@@ -1,4 +1,4 @@
-= Specification title
+= FPSOT permits specification
 :doctype: book
 :toc:
 
