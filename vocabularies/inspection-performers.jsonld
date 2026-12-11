@@ -1,0 +1,159 @@
+{
+  "@context": {
+    "dct": "http://purl.org/dc/terms/",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "https://fpsot.org/vocabularies/inspection-performers",
+      "@type": "skos:ConceptScheme",
+      "dct:license": {
+        "@id": "https://spdx.org/licenses/Community-Spec-1.0"
+      },
+      "dct:modified": {
+        "@type": "xsd:date",
+        "@value": "2026-12-11"
+      },
+      "dct:publisher": {
+        "@id": "https://fpsot.org/"
+      },
+      "owl:versionInfo": "0.1.0",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "Who performed an inspection (PRM-064). Closed list."
+        },
+        {
+          "@language": "fr",
+          "@value": "Qui a effectué une inspection (PRM-064). Liste fermée."
+        }
+      ],
+      "skos:hasTopConcept": [
+        {
+          "@id": "https://fpsot.org/vocabularies/inspection-performers/concepts/body-staff"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/inspection-performers/concepts/professional"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/inspection-performers/concepts/registered-agency"
+        }
+      ],
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Inspection performers"
+        },
+        {
+          "@language": "fr",
+          "@value": "Auteurs d’inspection"
+        }
+      ],
+      "skos:scopeNote": [
+        {
+          "@language": "en",
+          "@value": "Closed list: a minor release cannot add concepts, since the rules of the permits specification name each one."
+        },
+        {
+          "@language": "fr",
+          "@value": "Liste fermée : une version mineure ne peut pas ajouter de concepts, puisque les règles de la spécification sur les permis nomment chacun d’eux."
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/inspection-performers/concepts/body-staff",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "An inspector of the issuing body."
+        },
+        {
+          "@language": "fr",
+          "@value": "Un inspecteur de l’organisme émetteur."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/inspection-performers"
+      },
+      "skos:notation": "body-staff",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Staff of the body"
+        },
+        {
+          "@language": "fr",
+          "@value": "Personnel de l’organisme"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/inspection-performers"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/inspection-performers/concepts/professional",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A professional, such as an engineer or an architect, who attests the works for the holder."
+        },
+        {
+          "@language": "fr",
+          "@value": "Un professionnel, comme un ingénieur ou un architecte, qui atteste les travaux pour le titulaire."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/inspection-performers"
+      },
+      "skos:notation": "professional",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Professional"
+        },
+        {
+          "@language": "fr",
+          "@value": "Professionnel"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/inspection-performers"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/inspection-performers/concepts/registered-agency",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "An agency that a law registers to inspect for the body."
+        },
+        {
+          "@language": "fr",
+          "@value": "Une agence qu’une loi agrée pour inspecter au nom de l’organisme."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/inspection-performers"
+      },
+      "skos:notation": "registered-agency",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Registered agency"
+        },
+        {
+          "@language": "fr",
+          "@value": "Agence agréée"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/inspection-performers"
+      }
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+# Informative export mapping of the FPSOT permits specification (PRM-105): how the fields of a
+# PermitExportRow map to the column names of the Building and Land Development Specification (BLDS),
+# version 0.8, a draft, as the landing site of permitdata.org at commit
+# 1ca8dc05e65d6b652df7777982f9b7ce821f923f and the specification document it links describe it.
+# BLDS has no normative artifact and no maintenance process, so this file maps names and values only;
+# a body that publishes these columns conforms to this specification, not to BLDS. BLDS gives its
+# status values no definition; this specification defines the meaning of each mapped value itself,
+# from the four axes (PRM-030). BLDS publishes no concept URIs, so the mappings below are plain data
+# and no concept scheme of this specification carries a skos mapping to BLDS (VOC-042).
+# Not a profile of a jurisdiction: the class PermitProfile does not hold it.
+code: blds
+version: 0.1.0
+standard:
+  name: "Building and Land Development Specification (BLDS), version 0.8, draft"
+  landingSite: "https://raw.githubusercontent.com/open-data-standards/permitdata.org/1ca8dc05e65d6b652df7777982f9b7ce821f923f/index.html"
+  document: "https://docs.google.com/document/d/19F2I18MnqVa8-xrm6VGiSziJwniqE8rrYlx98lkTh3w/mobilebasic"
+  documentArchive: "https://web.archive.org/web/20261211052533/https://docs.google.com/document/d/19F2I18MnqVa8-xrm6VGiSziJwniqE8rrYlx98lkTh3w/mobilebasic"
+  read: "2026-12-10"
+columns:
+  - {column: PermitNum, fromField: permitNumber, note: "BLDS has no revision; the revision goes in ExtraFields."}
+  - {column: Description, fromField: description}
+  - {column: AppliedDate, fromField: appliedOn}
+  - {column: IssuedDate, fromField: issuedOn}
+  - {column: CompletedDate, fromField: closedOn, note: "Only when closureReason is completed."}
+  - {column: ExpiresDate, fromField: expiresOn}
+  - {column: COIssuedDate, fromField: occupancyCertificateOn}
+  - {column: OriginalAddress1, fromField: addressText}
+  - {column: PermitType, fromField: permitKindLocal}
+  - {column: PermitTypeMapped, fromField: permitKind, values: permitKindMapped}
+  - {column: WorkClass, fromField: workClassLocal}
+  - {column: WorkClassMapped, fromField: workClass, values: workClassMapped}
+  - {column: StatusCurrentMapped, fromField: "fileState, decisionOutcome, lifecycleState, inspectionProgress", values: statusMapped, note: "One BLDS value derived from the four axes; the four columns stay in the export beside it."}
+  - {column: StatusDate, fromField: "the date of the last of the four axes that changed"}
+  - {column: EstProjectCost, fromField: estimatedValue.amount, note: "BLDS asks for an integer in any currency; the export keeps the money object and gives the amount with its currency in ExtraFields."}
+  - {column: "Housing Units", fromField: "dwellingUnitsCreated minus dwellingUnitsLost"}
+  - {column: Latitude, fromField: "point.coordinates[1]"}
+  - {column: Longitude, fromField: "point.coordinates[0]"}
+  - {column: PIN, fromField: "subjectIdentifiers[0].value", note: "The first parcel identifier; the others go in ExtraFields with their schemes."}
+  - {column: Link, fromField: link}
+  - {column: ContractorCompanyName, fromField: holderOrganizationName, note: "Only under a name publicity rule of a profile (PRM-102); empty otherwise."}
+  - {column: ContractorLicNum, fromField: holderLicenseNumber, note: "Only under a name publicity rule of a profile (PRM-102); empty otherwise."}
+  - {column: ExtraFields, fromField: "revision, pointSource, generalized, decisionResultKind, outstandingRequiredInspections, flaggedConditionCount, instrumentsUsed, the other subjectIdentifiers, estimatedValue.currency", note: "A JSON object, as BLDS allows."}
+# BLDS PermitTypeMapped: Building, Demolition, Electrical, Mechanical, Plumbing, Roof, Fence, Grading,
+# Pool/Spa. Kinds with no BLDS value map to no value.
+permitKindMapped:
+  building: Building
+  demolition: Demolition
+  alteration: Building
+  excavation-grading: Grading
+  pool: Pool/Spa
+# BLDS WorkClassMapped: New, Existing.
+workClassMapped:
+  new: New
+  addition: Existing
+  alteration: Existing
+  repair: Existing
+  demolition: Existing
+  change-of-use: Existing
+  relocation: Existing
+  installation: Existing
+  operation: Existing
+# BLDS StatusCurrentMapped, with the meaning that this specification gives each value, from the
+# axes of PRM-030. BLDS itself defines none of them. Occupancy and Appeal are not states of a
+# permit here: an occupancy certificate is a separate entitlement and an appeal a case link, so the
+# export never derives them.
+statusMapped:
+  - {value: "Application Accepted", when: "fileState is submitted"}
+  - {value: "Fees/Payment", when: "fileState is in-review and the fee order of the file is awaiting-payment"}
+  - {value: "In Review", when: "fileState is in-review or information-requested"}
+  - {value: "Permit Issued", when: "lifecycleState is active and inspectionProgress is not-started"}
+  - {value: "Inspection Phase", when: "lifecycleState is active and inspectionProgress is in-progress"}
+  - {value: "Permit Finaled", when: "closureReason is completed and flaggedConditionCount is 0 and no condition is open"}
+  - {value: "Permit Finaled with Conditions", when: "closureReason is completed and a condition of kind post-completion or ongoing stays open"}
+  - {value: "Permit Cancelled", when: "lifecycleState is cancelled, revoked, surrendered, expired or lapsed, or fileState is withdrawn"}
+inspectionResultMapped:
+  passed: Passed
+  passed-with-deficiencies: Passed
+  not-passed: Rejected
+  partial: Partial
+  not-ready: Cancelled
+  no-access: Cancelled
+  cancelled-by-holder: Cancelled
+  cancelled-by-body: Cancelled

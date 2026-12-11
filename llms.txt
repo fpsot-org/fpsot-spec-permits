@@ -1,0 +1,38 @@
+# FPSOT permits specification
+
+> What software must record and prove while a public body issues and follows a permit for a place, from the complete application to the close-out: the permit as an entitlement of a register whose every act is a filing on the same record; four separate axes (application file state, decision outcome, lifecycle state, inspection progress) and time-driven states computed at query time; permit types as versioned data of an issuing authority with two axes and one required-document list; the geolocated subject with its identifiers and a point with its source; structured conditions with a legal basis, a due date, a state and an effect, discharged only on a decision record; inspections with their stage, origin, requester, checklist, closed-list result, deficiencies with dates and sealed report; a derived inspection plan with stalled and overdue flags; clocks that suspend only for listed requests and holder changes; figures as medians and percentiles that count open files; public notices, cases for non-compliance and 311 reports, appeals as case links; a nameless public export under a declaration; and every legal value in a jurisdiction profile.
+
+## Specification
+
+- [Overview](spec/en/index.adoc): scope, boundary, conformance classes, legal status, owners of the parts and conformance; PRM-001 to PRM-007.
+- [Jurisdiction profiles](spec/en/profiles.adoc): PRM-010 to PRM-016.
+- [Permit types and the domain pack](spec/en/permit-types.adoc): PRM-020 to PRM-027.
+- [Lifecycle and filings](spec/en/lifecycle-and-filings.adoc): PRM-030 to PRM-039.
+- [The geolocated subject](spec/en/subject.adoc): PRM-040 to PRM-045.
+- [Conditions](spec/en/conditions.adoc): PRM-050 to PRM-057.
+- [Inspections](spec/en/inspections.adoc): PRM-060 to PRM-069.
+- [Deficiencies, overrides and the plan](spec/en/deficiencies-and-plan.adoc): PRM-070 to PRM-076.
+- [Clocks, figures and deemed decisions](spec/en/clocks-and-figures.adoc): PRM-080 to PRM-087.
+- [Notices, enforcement and parties](spec/en/notices-and-enforcement.adoc): PRM-090 to PRM-096.
+- [Public export](spec/en/public-export.adoc): PRM-100 to PRM-106.
+- [Interfaces, events and conformance](spec/en/conformance.adoc): PRM-110 to PRM-116.
+- [Alignment with other standards](spec/en/alignment.adoc): informative.
+- [Questions for counsel](spec/en/questions-for-counsel.adoc): informative, not legal advice.
+
+## Model, profiles and examples
+
+- [LinkML model](model/permits.yaml)
+- [Domain pack](packs/permits.yaml)
+- [Concept schemes](vocabularies/)
+- [Profiles](profiles/)
+- [BLDS export mapping](profiles/exports/blds.yaml)
+- [Event schemas](registry/events/)
+- Examples: [Québec construction permit](examples/quebec-construction-permit/permits.json), [inspection stages](examples/inspection-stages/permits.json), [key-stage attestation](examples/key-stage-attestation/permits.json), [stalled and expiry](examples/stalled-and-expiry/permits.json), [renewal, amendment and transfer](examples/renewal-amendment-transfer/permits.json), [work without a permit](examples/work-without-permit/permits.json), [clock and measure](examples/clock-and-measure/permits.json), [public export](examples/public-export/permits.json), [French tacit permit](examples/french-tacit-permit/permits.json), [parks suspension and revocation](examples/parks-suspension-revocation/permits.json)
+- [Scenario](examples/features/en/permits.feature)
+- [Four axes diagram](diagrams/permit-axes-en.puml)
+- [How-to guide: issue and follow permits under the specification](docs/modules/en/pages/index.adoc)
+
+## Optional
+
+- [Agent skill](skill/SKILL.md)
+- [Français](spec/fr/index.adoc)

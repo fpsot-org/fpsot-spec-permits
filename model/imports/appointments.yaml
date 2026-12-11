@@ -1,0 +1,707 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+id: https://fpsot.org/model/appointments
+name: appointments
+title: FPSOT appointments model
+description: >-
+  LinkML model of the FPSOT appointments specification: the service point
+  with its address, its accessibility information and its time zone; the
+  bookable resource; the service type that a person books, with its timing,
+  its holds, its cut-offs, its duplicate rule, the personal data that it
+  collects and its service levels; recurring availability with dated
+  exceptions; the slot, materialized within a planning horizon; the booking
+  with its states, its history, its check-in, its no-show record and its
+  consequences; the walk-in ticket and its queue; the virtual waiting room
+  release, its queue entries and its admission tokens; the no-show policy as
+  data; the offer of priority rebooking; the record of a time zone
+  re-validation; notifications and calendar exports; and the jurisdiction
+  profile of appointments. Instants, local date-times, time zones, durations
+  and multilingual text come from the data types specification (DAT-010 to
+  DAT-034), legal sources and decision records from the decisions
+  specification (DEC-031, DEC-040), parties and postal addresses from the
+  Party model of the data models specification (DMO-040, DMO-045), and the
+  reference number, the acting party, the channel, the digest, the profile
+  source, the calendar rule, the language rule and the delivery status from
+  the applications specification (APP-010 to APP-091); this model redefines
+  none of them. Its notification class is AppointmentNotification, since the
+  applications model already holds a class named Notification. Each element
+  cites its requirement IDs. The model says nothing about storage (DMO-003).
+  The service point, the resource, the availability, the slot, the booking,
+  the ticket, the waiting room release, the queue entry, the admission
+  token, the rebooking offer, the time zone re-validation, the notification
+  and the calendar export are entities under DMO-021, each with its id. A
+  service type, a queue, a no-show policy and a profile are published
+  versioned artifacts, identified by code and version, so they have no id.
+version: 0.1.0
+license: Community-Spec-1.0
+prefixes:
+  linkml: https://w3id.org/linkml/
+  dat: https://fpsot.org/model/data-types/
+  decisions: https://fpsot.org/model/decisions/
+  party: https://fpsot.org/model/party/
+  applications: https://fpsot.org/model/applications/
+  appointments: https://fpsot.org/model/appointments/
+default_prefix: appointments
+default_range: string
+imports:
+  - linkml:types
+  # A copy of model/data-types.yaml, release v0.1.2 of the FPSOT data types specification (DMO-012).
+  - imports/data-types
+  # A copy of model/decisions.yaml, release v0.2.0 of the FPSOT decisions specification, with no
+  # change (DMO-012). LinkML resolves its own import, imports/data-types, from its folder, so
+  # model/imports/imports/data-types.yaml holds a second copy of the same data types file.
+  - imports/decisions
+  # A copy of model/party.yaml, release v0.1.1 of the FPSOT data models specification, with no
+  # change (DMO-012). It imports the same data types file from model/imports/imports/.
+  - imports/party
+  # A copy of model/applications.yaml, release v0.1.1 of the FPSOT applications specification, with
+  # no change. Its own imports resolve from model/imports/imports/, which holds unchanged copies of
+  # the same data types, decisions and party files, and model/imports/imports/imports/ holds the
+  # data types file that those copies import in turn.
+  - imports/applications
+
+types:
+  TzdbRelease:
+    typeof: string
+    description: "The release of the IANA time zone database that a system used, such as 2026f. DAT-033, APT-027."
+    pattern: "^[0-9]{4}[a-z]$"
+  QueueCode:
+    typeof: string
+    description: >-
+      The code of a queue, one or two capital letters from a set that leaves out I and O, which a
+      reader can take for 1 and 0. APT-051, APT-052.
+    pattern: "^[A-HJ-NP-Z]{1,2}$"
+  TicketCode:
+    typeof: string
+    description: "A ticket: the queue code and a daily number of three digits, such as B041. APT-051."
+    pattern: "^[A-HJ-NP-Z]{1,2}[0-9]{3}$"
+  CheckInCode:
+    typeof: string
+    description: "A short numeric code that staff can ask for at check-in, never the reference. APT-040."
+    pattern: "^[0-9]{4,6}$"
+  Pseudonym:
+    typeof: string
+    description: "A keyed pseudonym of a person or a key, as 64 lower-case hexadecimal digits of a keyed hash with SHA-256. APT-063, OBS-093."
+    pattern: "^[0-9a-f]{64}$"
+  CompactJws:
+    typeof: string
+    description: "A signed token in the compact serialization of JSON Web Signature: three base64url parts joined by dots. APT-063."
+    pattern: "^[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+$"
+
+classes:
+  AppointmentsContainer:
+    tree_root: true
+    description: >-
+      A container that carries records of this model in one document, one list per class, such as
+      for a fixture or a bulk export. It is not an entity. DMO-014.
+    attributes:
+      servicePoints: {range: ServicePoint, multivalued: true, inlined_as_list: true, description: "Service points. APT-020."}
+      resources: {range: Resource, multivalued: true, inlined_as_list: true, description: "Resources. APT-021."}
+      serviceTypes: {range: ServiceType, multivalued: true, inlined_as_list: true, description: "Service types. APT-022, APT-023."}
+      queues: {range: Queue, multivalued: true, inlined_as_list: true, description: "Queues of walk-in tickets. APT-052, APT-054."}
+      availabilities: {range: Availability, multivalued: true, inlined_as_list: true, description: "Availabilities. APT-025."}
+      slots: {range: Slot, multivalued: true, inlined_as_list: true, description: "Slots. APT-029, APT-030."}
+      bookings: {range: Booking, multivalued: true, inlined_as_list: true, description: "Bookings. APT-035."}
+      rebookingOffers: {range: RebookingOffer, multivalued: true, inlined_as_list: true, description: "Offers of priority rebooking. APT-095."}
+      tickets: {range: Ticket, multivalued: true, inlined_as_list: true, description: "Walk-in and check-in tickets. APT-050."}
+      releases: {range: WaitingRoomRelease, multivalued: true, inlined_as_list: true, description: "Scheduled releases through a waiting room. APT-060."}
+      queueEntries: {range: QueueEntry, multivalued: true, inlined_as_list: true, description: "Positions in a waiting room. APT-061."}
+      admissionTokens: {range: AdmissionToken, multivalued: true, inlined_as_list: true, description: "Admission tokens. APT-063."}
+      tzRevalidations: {range: TzRevalidation, multivalued: true, inlined_as_list: true, description: "Re-validations of future bookings after a new release of the time zone database. APT-028."}
+      notifications: {range: AppointmentNotification, multivalued: true, inlined_as_list: true, description: "Notifications. APT-070 to APT-072."}
+      calendarExports: {range: CalendarExport, multivalued: true, inlined_as_list: true, description: "Calendar exports. APT-074, APT-075."}
+
+  # Service points, resources and service types (APT-020 to APT-024)
+
+  ServicePoint:
+    description: "A place or a virtual channel where people are served, with its own time zone. APT-020."
+    attributes:
+      id: {identifier: true, range: Uuid, description: "DMO-021."}
+      code: {range: CodeValue, required: true, description: "The code of the service point. APT-020."}
+      name: {range: MultilingualText, inlined: true, required: true, description: "The name, in English and French. DAT-005."}
+      publicName: {range: MultilingualText, inlined: true, required: true, description: "A neutral name that names no program, such as a street address, which reminders, calendar exports and public displays use. APT-020, APT-071, APT-074."}
+      kind: {range: ServicePointKind, required: true, description: "place or virtual. APT-020."}
+      deployingBodyPartyId: {range: Organization, required: true, description: "The body that runs the service point. DMO-040."}
+      timeZone: {range: TimeZoneName, required: true, description: "The IANA time zone of the place, never of the jurisdiction as a whole. APT-020, DAT-030."}
+      address: {range: PostalAddress, inlined: true, description: "Required for a place. DMO-045."}
+      location: {range: Point, inlined: true, description: "Where the place is, for a map and for GEO in a calendar export. DAT-080, APT-074."}
+      conferenceUri: {range: uri, description: "Required for a virtual service point: where the person joins. APT-074."}
+      accessibility: {range: MultilingualText, inlined: true, required: true, description: "How a person reaches and uses the place or channel. APT-020."}
+      channels: {range: Channel, multivalued: true, required: true, description: "The channels through which the service point takes bookings and walk-ins. APT-090, APP-091."}
+      nonDigitalContact: {range: uri, required: true, description: "A route that is not digital, such as a tel: address. APT-070, APT-091."}
+      profiles: {range: CodeValue, multivalued: true, required: true, description: "The profiles whose law applies, core included. APT-010."}
+      createdAt: {range: Instant, required: true, description: "DMO-050."}
+      updatedAt: {range: Instant, required: true, description: "DMO-050."}
+
+  Resource:
+    description: "An actor that a booking takes: a staff role, a room, a device or an interpreter, each with one schedule and a capacity. APT-021."
+    attributes:
+      id: {identifier: true, range: Uuid, description: "DMO-021."}
+      code: {range: CodeValue, required: true, description: "The code of the resource. APT-021."}
+      servicePointId: {range: ServicePoint, required: true, description: "APT-021."}
+      kind: {range: ResourceKind, required: true, description: "APT-021."}
+      label: {range: MultilingualText, inlined: true, required: true, description: "A label that names a role, a room or a device, never a staff member. APT-021."}
+      capacity: {range: integer, minimum_value: 1, required: true, description: "How many slots it can serve at once; a group slot counts once. APT-021, APT-032."}
+      provides: {range: CodeValue, multivalued: true, description: "The codes of the adjustments that it provides, such as an interpreter of a sign language or a step-free room. APT-021, APT-081."}
+
+  ServiceType:
+    description: "What a person books, as data: its timing, its holds, its access, its data and its service levels. APT-022, APT-023, APT-024."
+    attributes:
+      code: {range: CodeValue, required: true, description: "APT-022."}
+      version: {range: SemanticVersion, required: true, description: "APT-011."}
+      title: {range: MultilingualText, inlined: true, required: true, description: "DAT-005."}
+      deployingBodyPartyId: {range: Organization, required: true, description: "DMO-040."}
+      profiles: {range: CodeValue, multivalued: true, required: true, description: "The profiles whose law applies, core included. APT-010."}
+      servicePoints: {range: ServicePoint, multivalued: true, required: true, description: "Where it is offered. APT-022."}
+      duration: {range: Duration, required: true, description: "APT-022."}
+      bufferBefore: {range: Duration, description: "Busy time of the resources before the slot. APT-022."}
+      bufferAfter: {range: Duration, description: "Busy time of the resources after the slot. APT-022."}
+      minimumNotice: {range: Duration, required: true, description: "How long before the start a booking must be made. APT-022."}
+      bookingHorizon: {range: Duration, required: true, description: "How far ahead a booking can be made. APT-022."}
+      capacityPerSlot: {range: integer, minimum_value: 1, required: true, description: "How many bookings one slot takes. APT-022."}
+      requiredResources: {range: ResourceRequirement, multivalued: true, inlined_as_list: true, required: true, description: "The resources that each booking takes. APT-022, APT-032."}
+      holdPolicy: {range: HoldPolicy, required: true, description: "none or hold; the core default is none. APT-031."}
+      holdDuration: {range: Duration, description: "Required with hold. APT-031."}
+      holdEssential: {range: boolean, description: "True when the service declares the hold limit essential, with its reason. APT-031."}
+      holdEssentialReason: {range: MultilingualText, inlined: true, description: "Required when holdEssential is true. APT-031."}
+      selfCancelCutoff: {range: Duration, required: true, description: "Until how long before the start a person may cancel without staff. APT-022."}
+      selfChangeCutoff: {range: Duration, required: true, description: "Until how long before the start a person may change without staff. APT-022."}
+      gracePeriod: {range: Duration, required: true, description: "How long after the start a late person still counts as arrived. APT-041."}
+      lateArrivalRule: {range: LateArrivalRule, required: true, description: "APT-041."}
+      outcomeWindow: {range: Duration, required: true, description: "How long after the end staff record the outcome; the manage link expires with it. APT-041, APT-073."}
+      noShowPolicy: {range: CodeValue, description: "The code of a no-show policy of a profile. Absent: no consequence. APT-043."}
+      noShowTerms: {range: NoShowTerms, inlined: true, description: "The terms of the program for its no-show policy: the excuse period and path, the notice and the timing. Required with noShowPolicy. APT-043, APT-045."}
+      checkInRules: {range: CheckInRule, multivalued: true, inlined_as_list: true, description: "The declared rules that may record an outcome without staff. Absent: only staff record outcomes. APT-041."}
+      bookableBy: {range: BookableBy, required: true, description: "APT-023."}
+      channels: {range: Channel, multivalued: true, required: true, description: "APT-023, APT-090."}
+      duplicateRule: {range: DuplicateRule, inlined: true, required: true, description: "APT-038."}
+      maxChangesPerBooking: {range: integer, minimum_value: 0, description: "How many changes a person may make; changes by the body never count. APT-096."}
+      nonTransferable: {range: boolean, required: true, description: "APT-096."}
+      linkedToApplication: {range: boolean, required: true, description: "True when each booking serves an application and carries its reference. APT-038."}
+      dataCollected: {range: DataField, multivalued: true, inlined_as_list: true, required: true, description: "Each field of personal data that the booking collects. APT-023, APT-080, APT-081."}
+      retentionClass: {range: CodeValue, required: true, description: "A retention class of a profile. APT-082."}
+      sensitive: {range: boolean, required: true, description: "True unless the service declares its name non-sensitive; a reminder then names no program. APT-023, APT-071."}
+      checkInCode: {range: boolean, required: true, description: "Whether each booking gets a short check-in code. APT-040."}
+      reminderLeadTime: {range: Duration, description: "How long before the start the reminder goes. APT-071."}
+      whatToBring: {range: MultilingualText, inlined: true, required: true, description: "APT-070."}
+      serviceLevels: {range: ServiceLevels, inlined: true, required: true, description: "APT-024."}
+      manageDomains: {multivalued: true, required: true, description: "The domains of the body to which links may point. APT-073, APP-086."}
+      managePageUri: {range: uri, required: true, description: "The page to manage a booking, which holds no secret and asks for the reference with a second factor, or a sign-in. A calendar export links to it. APT-073, APT-074."}
+      waitingRoom: {range: boolean, required: true, description: "Whether scheduled releases go through a waiting room. APT-060."}
+
+  CheckInRule:
+    description: "A declared rule that records an outcome without staff, such as a no-show when no kiosk or staff check-in came by the end and the grace period. APT-041."
+    attributes:
+      code: {range: CodeValue, required: true, description: "APT-041."}
+      version: {range: SemanticVersion, required: true, description: "APT-041."}
+      condition: {range: MultilingualText, inlined: true, required: true, description: "The condition in plain language, in each language. APT-041."}
+
+  NoShowTerms:
+    description: "The terms that a program adds to a no-show policy of its profile. APT-043, APT-045."
+    attributes:
+      excusePeriod: {range: Duration, required: true, description: "How long after the no-show the person has to give a reason. APT-043, APT-045."}
+      excusePath: {range: MultilingualText, inlined: true, required: true, description: "How to give a reason. APT-043."}
+      noticeTemplate: {range: CodeValue, required: true, description: "APT-043."}
+      timing: {range: NoShowTiming, required: true, description: "When a consequence may start. APT-045."}
+
+  ResourceRequirement:
+    description: "A resource that a booking takes. APT-032."
+    attributes:
+      kind: {range: ResourceKind, required: true, description: "APT-032."}
+      count: {range: integer, minimum_value: 1, required: true, description: "APT-032."}
+      provides: {range: CodeValue, description: "An adjustment that the resource must provide, when the booking asks for it. APT-081."}
+      whenAdjustment: {range: CodeValue, description: "The adjustment code that makes this requirement apply. Absent: it always applies. APT-081."}
+
+  DuplicateRule:
+    description: "How many open bookings of this service type one person or one key may hold. The core default is one. APT-038, APT-096."
+    attributes:
+      scope: {range: DuplicateScope, required: true, description: "APT-038."}
+      keyKind: {range: DeduplicationKeyKind, description: "Required when scope is deduplication-key. APT-038."}
+      maxOpen: {range: integer, minimum_value: 1, required: true, description: "APT-038."}
+
+  DataField:
+    description: "A field of personal data that a booking collects, with its notice. APT-080."
+    attributes:
+      field: {range: CodeValue, required: true, description: "APT-080."}
+      category: {range: DataCategory, required: true, description: "contact, deduplication-key, adjustment or program-need. APT-081."}
+      purpose: {range: CodeValue, required: true, description: "APT-080."}
+      mandatory: {range: boolean, required: true, description: "APT-080."}
+      authority: {range: CodeValue, required: true, description: "The id of the source of a profile that allows the collection. APT-080."}
+      hosting: {range: CountryCode, required: true, description: "Where the data are kept. APT-080."}
+      retentionClass: {range: CodeValue, required: true, description: "APT-080, APT-082."}
+
+  ServiceLevels:
+    description: "The published service levels of a service type. APT-024."
+    attributes:
+      leadTimeTarget: {range: Duration, description: "The target time to the first offered slot. APT-024."}
+      walkInWaitTarget: {range: Duration, description: "The target wait of a walk-in. APT-024."}
+      targetShare: {range: integer, minimum_value: 1, maximum_value: 100, description: "The share of cases, in percent, that the targets cover. APT-024."}
+      publishedUri: {range: uri, required: true, description: "Where the levels and their results are published. APT-024."}
+
+  # Availability and slots (APT-025 to APT-031)
+
+  Availability:
+    description: "The recurring hours of one resource, in local time with the zone of its service point, and their dated exceptions. APT-025."
+    attributes:
+      id: {identifier: true, range: Uuid, description: "DMO-021."}
+      resourceId: {range: Resource, required: true, description: "APT-025."}
+      servicePointId: {range: ServicePoint, required: true, description: "APT-025."}
+      timeZone: {range: TimeZoneName, required: true, description: "The zone of the service point. APT-025."}
+      serviceTypes: {range: CodeValue, multivalued: true, required: true, description: "APT-025."}
+      validity: {range: DateInterval, inlined: true, required: true, description: "APT-025."}
+      planningHorizon: {range: Duration, required: true, description: "How far ahead slots are materialized. APT-029."}
+      rules: {range: AvailabilityRule, multivalued: true, inlined_as_list: true, required: true, description: "APT-025."}
+      exceptions: {range: AvailabilityException, multivalued: true, inlined_as_list: true, description: "Dated closures, holidays and absences, which win over the rules. APT-025."}
+      calendar: {range: CodeValue, description: "The code of the calendar of a profile whose holidays close the resource. APT-025, APP-055."}
+
+  AvailabilityRule:
+    description: "Recurring opening hours, in local time. APT-025, DAT-016."
+    attributes:
+      weekdays: {range: Weekday, multivalued: true, required: true, description: "APT-025."}
+      start: {range: TimeOfDay, required: true, description: "DAT-016."}
+      end: {range: TimeOfDay, required: true, description: "DAT-016."}
+
+  AvailabilityException:
+    description: "A dated exception to the rules. APT-025."
+    attributes:
+      date: {range: CalendarDate, required: true, description: "APT-025."}
+      start: {range: TimeOfDay, description: "Absent: the whole day. APT-025."}
+      end: {range: TimeOfDay, description: "Absent: the whole day. APT-025."}
+      kind: {range: ExceptionKind, required: true, description: "APT-025."}
+      reason: {range: CodeValue, required: true, description: "APT-025."}
+
+  Slot:
+    description: "A bookable span of the resources of one service type, materialized within the planning horizon. APT-027, APT-029, APT-030."
+    attributes:
+      id: {identifier: true, range: Uuid, description: "DMO-021."}
+      availabilityId: {range: Availability, required: true, description: "APT-029."}
+      serviceType: {range: CodeValue, required: true, description: "APT-029."}
+      servicePointId: {range: ServicePoint, required: true, description: "APT-029."}
+      resourceIds: {range: Resource, multivalued: true, required: true, description: "APT-032."}
+      start: {range: ZonedLocalDateTime, inlined: true, required: true, description: "Local start with the zone of the service point. APT-027, DAT-015."}
+      end: {range: ZonedLocalDateTime, inlined: true, required: true, description: "APT-027, DAT-015."}
+      startAt: {range: Instant, required: true, description: "The instant of the start under tzdbRelease. APT-027."}
+      endAt: {range: Instant, required: true, description: "APT-027."}
+      tzdbRelease: {range: TzdbRelease, required: true, description: "APT-027, DAT-033."}
+      capacity: {range: integer, minimum_value: 1, required: true, description: "APT-022."}
+      state: {range: SlotState, required: true, description: "APT-030."}
+      holdExpiresAt: {range: Instant, description: "Required while held. APT-031."}
+      reservedForOfferId: {range: RebookingOffer, description: "An offer of priority rebooking that withholds the slot from new demand. APT-095."}
+      removedReason: {range: CodeValue, description: "Required when removed or blocked. APT-030."}
+
+  # Bookings (APT-032 to APT-044)
+
+  Booking:
+    description: "One appointment of one person, from the hold or the booking to its outcome. APT-035."
+    attributes:
+      id: {identifier: true, range: Uuid, description: "DMO-021."}
+      reference: {range: ReferenceNumber, required: true, description: "The reference under APP-045, with no prefix; a replacement keeps it. APT-037, APT-039."}
+      serviceType: {range: CodeValue, required: true, description: "APT-022."}
+      serviceTypeVersion: {range: SemanticVersion, required: true, description: "APT-022."}
+      servicePointId: {range: ServicePoint, required: true, description: "APT-020."}
+      slotIds: {range: Slot, multivalued: true, required: true, description: "APT-032."}
+      resourceIds: {range: Resource, multivalued: true, required: true, description: "Every resource that the booking takes. APT-032."}
+      start: {range: ZonedLocalDateTime, inlined: true, required: true, description: "APT-027, DAT-015."}
+      end: {range: ZonedLocalDateTime, inlined: true, required: true, description: "APT-027, DAT-015."}
+      startAt: {range: Instant, required: true, description: "APT-027."}
+      endAt: {range: Instant, required: true, description: "APT-027."}
+      tzdbRelease: {range: TzdbRelease, required: true, description: "APT-027, DAT-033."}
+      state: {range: BookingState, required: true, description: "APT-035."}
+      stateHistory: {range: BookingStateChange, multivalued: true, inlined_as_list: true, required: true, description: "Every move, in order. APT-036."}
+      subjectPartyId: {range: Party, required: true, description: "The person whom the booking serves. DMO-040, APP-071."}
+      channel: {range: Channel, required: true, description: "The channel of the booking. APT-090, APP-091."}
+      language: {range: LanguageTag, required: true, description: "The language that the person chose. APT-085."}
+      languageBasis: {range: CodeValue, required: true, description: "The code of the language rule of the profile that allows it. APT-085."}
+      adjustments: {range: CodeValue, multivalued: true, description: "Coded adjustments that the person asked for. APT-081."}
+      deduplicationKey: {range: DeduplicationKey, inlined: true, description: "APT-038."}
+      applicationReference: {range: ReferenceNumber, description: "The reference of the application that the booking serves, as a link. APT-038."}
+      applicationFileId: {range: ApplicationFile, description: "The application file that the booking serves. APT-038."}
+      replaces: {range: Booking, description: "The booking that this one replaces after a reschedule or a priority rebooking. APT-037, APT-095."}
+      priorityRebooking: {range: boolean, description: "True when the booking used an offer of priority rebooking. APT-095."}
+      rebookingOfferId: {range: RebookingOffer, description: "Required when priorityRebooking is true. APT-095."}
+      calendarUid: {range: Uuid, required: true, description: "The random UID of every calendar export of the booking and its replacements. APT-074."}
+      calendarSequence: {range: integer, minimum_value: 0, required: true, description: "The SEQUENCE of its latest calendar export. APT-075."}
+      checkInCode: {range: CheckInCode, description: "Required when the service type asks for one. APT-040."}
+      checkIn: {range: CheckIn, inlined: true, description: "APT-040."}
+      noShow: {range: NoShowRecord, inlined: true, description: "APT-042."}
+      consequences: {range: AppliedConsequence, multivalued: true, inlined_as_list: true, description: "APT-044."}
+      manageLink: {range: ManageLink, inlined: true, required: true, description: "APT-073."}
+      changeCount: {range: integer, minimum_value: 0, required: true, description: "Changes by the person; a replacement carries the count on. APT-096."}
+      nonTransferable: {range: boolean, required: true, description: "Copied from the service type. APT-096."}
+      retentionClass: {range: CodeValue, required: true, description: "APT-082."}
+      holdExpiresAt: {range: Instant, description: "Required while held. APT-031."}
+      createdAt: {range: Instant, required: true, description: "DMO-050."}
+      updatedAt: {range: Instant, required: true, description: "DMO-050."}
+
+  BookingStateChange:
+    description: "One move of a booking. APT-036."
+    attributes:
+      state: {range: BookingState, required: true, description: "APT-036."}
+      at: {range: Instant, required: true, description: "DAT-010."}
+      actor: {range: ActingParty, inlined: true, required: true, description: "Who moved it, and for whom. APT-036, APP-071."}
+      reason: {range: CodeValue, required: true, description: "A reason code, coded for each cancellation and each no-show. APT-036."}
+      channel: {range: Channel, description: "APT-090."}
+      ruleApplied: {range: CodeValue, description: "The code of a check-in rule of the service type, when the service moved it. APT-041."}
+
+  DeduplicationKey:
+    description: "The key that the duplicate rule counts open bookings by. APT-038."
+    attributes:
+      kind: {range: DeduplicationKeyKind, required: true, description: "APT-038."}
+      value: {required: true, pattern: "\\S", description: "The key, such as the reference of an application. APT-038."}
+
+  CheckIn:
+    description: "The arrival of the person. APT-040."
+    attributes:
+      at: {range: Instant, required: true, description: "APT-040."}
+      method: {range: CheckInMethod, required: true, description: "APT-040."}
+      actor: {range: ActingParty, inlined: true, required: true, description: "APT-040, APP-071."}
+      codeVerified: {range: boolean, description: "Whether staff checked the check-in code. APT-040."}
+      ticketId: {range: Ticket, description: "The ticket that the check-in issued, if any. APT-040, APT-050."}
+
+  NoShowRecord:
+    description: "A no-show that a person or a declared check-in rule recorded, after the grace period. APT-042."
+    attributes:
+      recordedAt: {range: Instant, required: true, description: "APT-042."}
+      actor: {range: ActingParty, inlined: true, required: true, description: "APT-042."}
+      graceEndedAt: {range: Instant, required: true, description: "The start plus the grace period. APT-041."}
+      reason: {range: CodeValue, required: true, description: "APT-042."}
+      reversal: {range: NoShowReversal, inlined: true, description: "APT-042."}
+
+  NoShowReversal:
+    description: "The reversal of a no-show, with its reason. APT-042."
+    attributes:
+      at: {range: Instant, required: true, description: "APT-042."}
+      actor: {range: ActingParty, inlined: true, required: true, description: "APT-042."}
+      reason: {range: CodeValue, required: true, description: "APT-042."}
+      newState: {range: BookingState, required: true, description: "fulfilled, cancelled-by-person or cancelled-by-body. APT-042."}
+
+  AppliedConsequence:
+    description: "A consequence of a no-show under a no-show policy. APT-044."
+    attributes:
+      policy: {range: CodeValue, required: true, description: "The code of the no-show policy. APT-043."}
+      policyVersion: {range: SemanticVersion, required: true, description: "APT-043."}
+      kind: {range: NoShowConsequence, required: true, description: "APT-043."}
+      decidedAt: {range: Instant, required: true, description: "APT-044."}
+      actor: {range: ActingParty, inlined: true, required: true, description: "APT-044."}
+      noticeId: {range: AppointmentNotification, required: true, description: "The notice to the person. APT-044."}
+      excuseDeadline: {range: CalendarDate, required: true, description: "Until when the person may give an excuse: the local date of the no-show plus the excuse period. APT-043, APT-045."}
+      feeOrderId: {range: Uuid, description: "The fee order under FEE-040, for a fee. APT-101."}
+      decisionRecordId: {range: DecisionRecord, description: "The decision record under DEC-040, when the consequence is a decision; its degree of automation is human-confirmed or human-decided under DEC-060. APT-044."}
+      withdrawnAt: {range: Instant, description: "When the consequence was withdrawn, such as after a reversal. APT-042, APT-044."}
+      withdrawnReason: {range: CodeValue, description: "Required with withdrawnAt. APT-044."}
+
+  ManageLink:
+    description: "A link that opens one booking only, and expires at the end of the outcome window. APT-073."
+    attributes:
+      uri: {range: uri, required: true, description: "On a domain of the body, in full. APT-073."}
+      expiresAt: {range: Instant, required: true, description: "APT-073."}
+      secondFactor: {range: boolean, required: true, description: "Whether a change or a cancellation through the link asks for a second factor; true for a non-transferable booking. APT-073."}
+
+  RebookingOffer:
+    description: "An offer of rebooking ahead of new demand, after the body canceled or moved a booking. APT-095."
+    attributes:
+      id: {identifier: true, range: Uuid, description: "DMO-021."}
+      bookingId: {range: Booking, required: true, description: "The booking that the body canceled. APT-095."}
+      slotIds: {range: Slot, multivalued: true, required: true, description: "The slots withheld from new demand for the offer. APT-095."}
+      offeredAt: {range: Instant, required: true, description: "APT-095."}
+      reservedUntil: {range: Instant, required: true, description: "APT-095."}
+      notificationId: {range: AppointmentNotification, required: true, description: "APT-095."}
+      acceptedBookingId: {range: Booking, description: "APT-095."}
+
+  TzRevalidation:
+    description: "The check of every future booking after a move to a new release of the time zone database. APT-028."
+    attributes:
+      id: {identifier: true, range: Uuid, description: "DMO-021."}
+      fromRelease: {range: TzdbRelease, required: true, description: "APT-028."}
+      toRelease: {range: TzdbRelease, required: true, description: "APT-028."}
+      at: {range: Instant, required: true, description: "APT-028."}
+      results: {range: TzCheck, multivalued: true, inlined_as_list: true, required: true, description: "One result per future booking. APT-028."}
+
+  TzCheck:
+    description: "The result of one booking in a re-validation. APT-028."
+    attributes:
+      bookingId: {range: Booking, required: true, description: "APT-028."}
+      start: {range: ZonedLocalDateTime, inlined: true, required: true, description: "The local start, which stays. APT-028."}
+      instantBefore: {range: Instant, required: true, description: "APT-028."}
+      instantAfter: {range: Instant, required: true, description: "APT-028."}
+      outcome: {range: RevalidationOutcome, required: true, description: "APT-028."}
+      notificationId: {range: AppointmentNotification, description: "Required when the instant changed. APT-028."}
+      resourcesRecheckedAt: {range: Instant, description: "When the service checked the resources again, required when the instant changed. APT-028."}
+
+  # Walk-in tickets and queues (APT-050 to APT-057)
+
+  Queue:
+    description: "A queue of one service point, with its code, its spoken name, its priority classes and its order of calls. APT-052, APT-054."
+    attributes:
+      code: {range: QueueCode, required: true, description: "APT-052."}
+      version: {range: SemanticVersion, required: true, description: "APT-054."}
+      servicePointId: {range: ServicePoint, required: true, description: "APT-052."}
+      name: {range: MultilingualText, inlined: true, required: true, description: "The name that announcements say, unless the queue is sensitive. APT-052."}
+      sensitive: {range: boolean, required: true, description: "True when a service type that the queue serves is sensitive. APT-052."}
+      announcesQueueName: {range: boolean, required: true, description: "Whether a call says the name of the queue; false for a sensitive queue. APT-052."}
+      priorityClasses: {range: CodeValue, multivalued: true, description: "Codes from the priority classes of a profile. APT-054."}
+      interleaveRule: {range: InterleaveRule, required: true, description: "APT-054."}
+      bookedGraceWindow: {range: Duration, description: "Required with booked-first-within-grace. APT-054."}
+      antiStarvationAfter: {range: integer, minimum_value: 1, required: true, description: "After this many calls out of arrival order, the next call takes the longest wait. APT-054."}
+      recallLimit: {range: integer, minimum_value: 0, required: true, description: "How many times a called ticket is called again before no-show. APT-050."}
+      estimatedWait: {range: EstimatedWait, inlined: true, description: "APT-057."}
+
+  EstimatedWait:
+    description: "A published estimate of the wait. APT-057."
+    attributes:
+      minutes: {range: integer, minimum_value: 0, required: true, description: "APT-057."}
+      method: {range: CodeValue, required: true, description: "How it is computed. APT-057."}
+      updatedAt: {range: Instant, required: true, description: "APT-057."}
+      publishedUri: {range: uri, required: true, description: "APT-057."}
+
+  Ticket:
+    description: "A walk-in or check-in visit in a queue. It holds no personal data and opens nothing online. APT-050, APT-051."
+    attributes:
+      id: {identifier: true, range: Uuid, description: "DMO-021."}
+      servicePointId: {range: ServicePoint, required: true, description: "APT-051."}
+      queueCode: {range: QueueCode, required: true, description: "APT-051."}
+      number: {range: integer, minimum_value: 0, maximum_value: 999, required: true, description: "The daily number. APT-051."}
+      code: {range: TicketCode, required: true, description: "The queue code and the number on three digits. APT-051."}
+      serviceDay: {range: CalendarDate, required: true, description: "The local day in the zone of the service point. APT-051."}
+      issuedAt: {range: Instant, required: true, description: "APT-050."}
+      issuedBy: {range: TicketIssuer, required: true, description: "APT-050."}
+      bookingId: {range: Booking, description: "For a check-in ticket. APT-040."}
+      priorityClass: {range: CodeValue, description: "APT-054."}
+      language: {range: LanguageTag, required: true, description: "APT-085."}
+      state: {range: TicketState, required: true, description: "APT-050."}
+      history: {range: TicketStateChange, multivalued: true, inlined_as_list: true, required: true, description: "APT-050, APT-055."}
+      transferredTo: {range: Ticket, description: "Required when transferred. APT-055."}
+      transferredFrom: {range: Ticket, description: "APT-055."}
+
+  TicketStateChange:
+    description: "One move of a ticket, which is also a business event under OBS-070. APT-050, APT-056."
+    attributes:
+      state: {range: TicketState, required: true, description: "APT-050."}
+      at: {range: Instant, required: true, description: "APT-050."}
+      counter: {pattern: "^\\S{1,16}$", description: "The counter, required with called and serving. APT-053."}
+      announced: {range: boolean, description: "Whether the call was shown and announced. APT-053."}
+      ruleApplied: {range: CodeValue, description: "The rule that served the ticket out of arrival order. APT-055."}
+
+  # Virtual waiting room (APT-060 to APT-066)
+
+  WaitingRoomRelease:
+    description: "A scheduled release of slots through a waiting room, with its published fairness rule. APT-060."
+    attributes:
+      id: {identifier: true, range: Uuid, description: "DMO-021."}
+      serviceType: {range: CodeValue, required: true, description: "APT-060."}
+      releaseAt: {range: Instant, required: true, description: "APT-061."}
+      releaseLocal: {range: ZonedLocalDateTime, inlined: true, required: true, description: "APT-060."}
+      prequeueOpensAt: {range: Instant, required: true, description: "APT-061."}
+      mode: {range: AdmissionMode, required: true, description: "APT-061."}
+      fairnessRuleUri: {range: uri, required: true, description: "APT-060."}
+      fairnessRulePublishedAt: {range: Instant, required: true, description: "APT-060."}
+      admissionRatePerMinute: {range: integer, minimum_value: 1, required: true, description: "APT-062."}
+      maxActiveSessions: {range: integer, minimum_value: 1, required: true, description: "APT-062."}
+      positionLifetime: {range: Duration, required: true, description: "APT-063, APT-064."}
+      tokenLifetime: {range: Duration, required: true, description: "APT-063, APT-064."}
+      tokenAlgorithm: {range: TokenAlgorithm, required: true, description: "APT-063."}
+      tokenKeyId: {required: true, pattern: "^\\S{1,64}$", description: "The id of the key that signs the tokens. APT-063."}
+      botCheck: {range: BotCheck, required: true, description: "APT-065."}
+      drawnAt: {range: Instant, description: "When the order of the pre-queue was drawn, required with random-at-opening. APT-066."}
+      orderDigest: {range: Digest, inlined: true, description: "SHA-256 of the drawn order, required with random-at-opening. APT-066."}
+
+  QueueEntry:
+    description: "A position in a waiting room. It holds a keyed pseudonym, never personal data. APT-061, APT-063."
+    attributes:
+      id: {identifier: true, range: Uuid, description: "DMO-021."}
+      releaseId: {range: WaitingRoomRelease, required: true, description: "APT-061."}
+      arrivedAt: {range: Instant, required: true, description: "APT-061."}
+      prequeue: {range: boolean, required: true, description: "True when it arrived before the release. APT-061."}
+      position: {range: integer, minimum_value: 1, required: true, description: "APT-061."}
+      state: {range: QueueEntryState, required: true, description: "APT-061."}
+      admittedAt: {range: Instant, description: "APT-062."}
+      bindingPseudonym: {range: Pseudonym, required: true, description: "The keyed pseudonym of the person or key that the entry binds to. APT-063."}
+
+  AdmissionToken:
+    description: "A signed, expiring admission to one booking session, with no personal data. APT-063."
+    attributes:
+      id: {identifier: true, range: Uuid, description: "The jti claim. DMO-021."}
+      releaseId: {range: WaitingRoomRelease, required: true, description: "APT-063."}
+      queueEntryId: {range: QueueEntry, required: true, description: "APT-063."}
+      token: {range: CompactJws, required: true, description: "APT-063."}
+      issuedAt: {range: Instant, required: true, description: "APT-063."}
+      expiresAt: {range: Instant, required: true, description: "APT-063."}
+      usedAt: {range: Instant, description: "APT-063."}
+      bookingId: {range: Booking, description: "The booking that the session made, if any. APT-063."}
+
+  # Notifications and exports (APT-070 to APT-077)
+
+  AppointmentNotification:
+    description: "A notification about a booking or a ticket. It names a place and a time, never the program of a sensitive service. APT-070 to APT-072."
+    attributes:
+      id: {identifier: true, range: Uuid, description: "DMO-021."}
+      bookingId: {range: Booking, description: "APT-070."}
+      kind: {range: AppointmentNotificationKind, required: true, description: "APT-070, APT-071."}
+      channel: {range: NotificationChannel, required: true, description: "APP-087."}
+      language: {range: LanguageTag, required: true, description: "APT-085."}
+      template: {range: CodeValue, required: true, description: "APT-071."}
+      text: {description: "The text of the message as sent, in its language; required for a reminder. APT-071."}
+      statesTime: {range: ZonedLocalDateTime, inlined: true, description: "The time that the message states, with its zone. APT-070, APT-071."}
+      namesServicePoint: {range: boolean, required: true, description: "APT-071."}
+      namesProgram: {range: boolean, required: true, description: "APT-071."}
+      asksForPaymentOrData: {range: boolean, required: true, description: "Always false for a reminder. APT-071."}
+      links: {range: uri, multivalued: true, description: "Each link, in full, on a domain of the body. APT-072, APP-086."}
+      calendarExportId: {range: CalendarExport, description: "APT-074."}
+      sentAt: {range: Instant, required: true, description: "APP-087."}
+      deliveryStatus: {range: DeliveryStatus, required: true, description: "APP-087."}
+      failedAt: {range: Instant, description: "Required when failed. APP-087."}
+
+  CalendarExport:
+    description: "One iCalendar file of a booking. APT-074, APT-075."
+    attributes:
+      id: {identifier: true, range: Uuid, description: "DMO-021."}
+      bookingId: {range: Booking, required: true, description: "APT-074."}
+      file: {required: true, pattern: "^[a-z0-9-/]+\\.ics$", description: "The path of the file, relative to the fixture. APT-074."}
+      digest: {range: Digest, inlined: true, required: true, description: "SHA-256 of the file. APP-062."}
+      uid: {range: Uuid, required: true, description: "APT-074."}
+      sequence: {range: integer, minimum_value: 0, required: true, description: "APT-075."}
+      method: {range: CalendarMethod, required: true, description: "APT-074, APT-075."}
+      status: {range: CalendarStatus, required: true, description: "APT-074, APT-075."}
+      tzdbRelease: {range: TzdbRelease, required: true, description: "The release of the time zone database that gave its VTIMEZONE. APT-028, APT-074."}
+      createdAt: {range: Instant, required: true, description: "APT-074."}
+
+  # Profiles (APT-010 to APT-014, APT-043)
+
+  AppointmentProfile:
+    description: "A jurisdiction profile of appointments, released apart from the core rules. APT-010, APT-011."
+    attributes:
+      code: {range: CodeValue, required: true, description: "APT-010."}
+      version: {range: SemanticVersion, required: true, description: "APT-011."}
+      title: {range: MultilingualText, inlined: true, required: true, description: "DAT-005."}
+      jurisdiction: {range: JurisdictionCode, description: "Absent for core. APT-010."}
+      sources: {range: ProfileSource, multivalued: true, inlined_as_list: true, description: "APT-010."}
+      defaults: {range: AppointmentDefaults, inlined: true, description: "Only in core. APT-014."}
+      calendars: {range: CalendarRule, multivalued: true, inlined_as_list: true, description: "APT-012, APP-055."}
+      legalTimeZones: {range: LegalTimeZone, multivalued: true, inlined_as_list: true, description: "APT-012."}
+      languageRules: {range: LanguageRule, multivalued: true, inlined_as_list: true, description: "APT-085."}
+      priorityClasses: {range: ProfileCode, multivalued: true, inlined_as_list: true, description: "APT-054."}
+      retentionClasses: {range: RetentionRule, multivalued: true, inlined_as_list: true, description: "APT-082."}
+      noShowPolicies: {range: NoShowPolicy, multivalued: true, inlined_as_list: true, description: "APT-043."}
+      rules: {range: ProfileRule, multivalued: true, inlined_as_list: true, description: "The other legal rules of the profile, each with its sources. APT-011."}
+
+  AppointmentDefaults:
+    description: "The defaults of core. APT-014."
+    attributes:
+      holdPolicy: {range: HoldPolicy, required: true, description: "APT-014, APT-031."}
+      reminderLeadTime: {range: Duration, required: true, description: "APT-014, APT-071."}
+      retentionClass: {range: CodeValue, required: true, description: "The short class. APT-014, APT-082."}
+      waitlistMaxNotices: {range: integer, minimum_value: 1, required: true, description: "APT-014, APT-093."}
+      waitlistMinInterval: {range: Duration, required: true, description: "APT-014, APT-093."}
+      scheduledReleaseMode: {range: AdmissionMode, required: true, description: "APT-014, APT-061."}
+      maxOpenPerPerson: {range: integer, minimum_value: 1, required: true, description: "APT-014, APT-038."}
+      noShowConsequence: {range: NoShowConsequence, required: true, description: "APT-014, APT-043."}
+
+  LegalTimeZone:
+    description: "The IANA zone of an area under the law on legal time. APT-012."
+    attributes:
+      timeZone: {range: TimeZoneName, required: true, description: "DAT-030."}
+      area: {range: MultilingualText, inlined: true, required: true, description: "APT-012."}
+      daylightTime: {range: boolean, required: true, description: "APT-012."}
+      sourceId: {range: CodeValue, required: true, description: "APT-011."}
+
+  RetentionRule:
+    description: "A retention class of booking records, with its period and its source. APT-082."
+    attributes:
+      code: {range: CodeValue, required: true, description: "APT-082."}
+      period: {range: Duration, description: "How long after the outcome. Absent: the retention schedule of the linked file governs. APT-082."}
+      appliesWhen: {range: MultilingualText, inlined: true, required: true, description: "APT-082."}
+      appliesTo: {range: RetentionTrigger, required: true, description: "The condition that a check can test. APT-082."}
+      sourceId: {range: CodeValue, description: "Absent only in core. APT-011."}
+
+  NoShowPolicy:
+    description: "The data that a consequence of a no-show needs: its legal basis, its window, its excuse path and its notice. APT-043."
+    attributes:
+      code: {range: CodeValue, required: true, description: "APT-043."}
+      version: {range: SemanticVersion, required: true, description: "APT-043."}
+      title: {range: MultilingualText, inlined: true, required: true, description: "DAT-005."}
+      consequence: {range: NoShowConsequence, required: true, description: "APT-043."}
+      legalBasis: {range: CodeValue, required: true, description: "The id of a source of the same profile. APT-043."}
+      cancellationWindow: {range: Duration, required: true, description: "A cancellation at least this long before the start avoids the consequence. APT-043."}
+      missesBeforeConsequence: {range: integer, minimum_value: 1, required: true, description: "APT-043."}
+      countingPeriod: {range: Duration, description: "The period in which misses count, required when more than one miss leads to the consequence. APT-043."}
+      excusePeriod: {range: Duration, description: "Only when the legal basis sets it; the terms of each service type then match it. APT-043."}
+      feeItem: {range: CodeValue, description: "The fee item of a fee schedule under FEE, required for a fee. APT-043, APT-101."}
+
+enums:
+  ServicePointKind:
+    description: "APT-020."
+    permissible_values: {place: {}, virtual: {}}
+  ResourceKind:
+    description: "APT-021."
+    permissible_values: {staff-role: {}, room: {}, device: {}, interpreter: {}}
+  HoldPolicy:
+    description: "APT-031."
+    permissible_values: {none: {}, hold: {}}
+  BookableBy:
+    description: "Who may book: the public, persons with an invitation, referrers and their persons, or staff only. APT-023."
+    permissible_values: {public: {}, invited: {}, referrer: {}, staff-only: {}}
+  LateArrivalRule:
+    description: "What happens to a person who arrives after the grace period. APT-041."
+    permissible_values: {serve: {}, serve-if-capacity: {}, rebook: {}}
+  DuplicateScope:
+    description: "APT-038."
+    permissible_values: {person: {}, deduplication-key: {}}
+  DeduplicationKeyKind:
+    description: "APT-038."
+    permissible_values: {application-reference: {}, file-number: {}, person: {}}
+  DataCategory:
+    description: "APT-081."
+    permissible_values: {contact: {}, deduplication-key: {}, adjustment: {}, program-need: {}}
+  ExceptionKind:
+    description: "APT-025."
+    permissible_values: {closure: {}, holiday: {}, absence: {}}
+  SlotState:
+    description: "APT-030."
+    permissible_values: {free: {}, held: {}, busy: {}, blocked: {}, removed: {}}
+  BookingState:
+    description: "APT-035."
+    permissible_values: {held: {}, booked: {}, confirmed: {}, checked-in: {}, in-service: {}, fulfilled: {}, no-show: {}, cancelled-by-person: {}, cancelled-by-body: {}, rescheduled: {}, entered-in-error: {}}
+  CheckInMethod:
+    description: "APT-040."
+    permissible_values: {counter: {}, kiosk: {}, staff-list: {}, remote: {}}
+  NoShowConsequence:
+    description: "APT-043."
+    permissible_values: {none: {}, fee: {}, rebooking-block: {}, lower-priority: {}, application-abandonment: {}}
+  TicketState:
+    description: "APT-050."
+    permissible_values: {issued: {}, waiting: {}, called: {}, serving: {}, on-hold: {}, served: {}, no-show: {}, cancelled: {}, transferred: {}, expired: {}}
+  TicketIssuer:
+    description: "APT-050."
+    permissible_values: {kiosk: {}, staff: {}, booking-check-in: {}, remote: {}}
+  InterleaveRule:
+    description: "How booked arrivals and walk-ins share a queue. APT-054."
+    permissible_values: {booked-first-within-grace: {}, fixed-ratio: {}, separate-counters: {}, arrival-order: {}}
+  AdmissionMode:
+    description: "APT-061."
+    permissible_values: {random-at-opening: {}, fifo: {}}
+  QueueEntryState:
+    description: "APT-061."
+    permissible_values: {waiting: {}, admitted: {}, used: {}, expired: {}, left: {}}
+  TokenAlgorithm:
+    description: "The JWS algorithm of the tokens. APT-063."
+    permissible_values: {HS256: {}, ES256: {}, EdDSA: {}}
+  BotCheck:
+    description: "APT-065."
+    permissible_values: {none: {}, non-interactive: {}, interactive-with-alternative: {}}
+  AppointmentNotificationKind:
+    description: "APT-070, APT-071, APT-095."
+    permissible_values: {confirmation: {}, change: {}, cancellation: {}, reminder: {}, waitlist-offer: {}, rebooking-offer: {}, no-show-notice: {}, time-change: {}}
+  CalendarMethod:
+    description: "The METHOD of the export. APT-074, APT-075."
+    permissible_values: {publish: {}, cancel: {}}
+  CalendarStatus:
+    description: "The STATUS of the event. APT-074, APT-075."
+    permissible_values: {confirmed: {}, tentative: {}, cancelled: {}}
+  RevalidationOutcome:
+    description: "referred: the kept local time no longer exists or occurs twice, and a person decides. APT-028."
+    permissible_values: {unchanged: {}, instant-changed: {}, referred: {}}
+  NoShowTiming:
+    description: "after-excuse-period: the consequence starts only after the excuse deadline; immediate-with-reversal: it starts at once and an excuse withdraws it. APT-045."
+    permissible_values: {after-excuse-period: {}, immediate-with-reversal: {}}
+  RetentionTrigger:
+    description: "default: any booking; linked-application: a booking that serves an application; consequence-applied: a booking with a no-show consequence. APT-082."
+    permissible_values: {default: {}, linked-application: {}, consequence-applied: {}}

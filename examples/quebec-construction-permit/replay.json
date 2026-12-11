@@ -1,0 +1,26 @@
+{
+  "registerCode": "saint-exemple-permits",
+  "entitlementId": "019b0003-0000-7000-8000-000000000001",
+  "expected": [
+    {
+      "afterSequence": 1,
+      "lifecycleState": "issued",
+      "revision": 1
+    },
+    {
+      "afterSequence": 2,
+      "lifecycleState": "issued",
+      "revision": 1
+    },
+    {
+      "afterSequence": 3,
+      "lifecycleState": "issued",
+      "revision": 1
+    },
+    {
+      "afterSequence": 5,
+      "lifecycleState": "closed",
+      "revision": 1
+    }
+  ]
+}

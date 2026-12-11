@@ -1,0 +1,44 @@
+# Comparison data. The format is defined by fpsot-spec-doc (model/jurisdiction.yaml).
+# The federal texts were read at the Justice Laws Website on 2026-12-10, current to 2026-11-29; each
+# archived copy predates that consolidation, and no later copy exists, so it is not a proof of that
+# text. These rows describe federal bodies that issue place-bound permits: land use permits in
+# national parks, authorizations on fish habitat and certificates for drone operations. This file is
+# informational and not legal advice.
+code: CA
+name: {en: Canada, fr: Canada}
+rows:
+  - id: PRM-026
+    text: {en: "The superintendent of a national park may issue or amend a permit when four criteria are met: a discretionary decision; the minister shall issue a special flight operations certificate when the applicant demonstrates that the operation does not affect aviation safety.", fr: "Le directeur d’un parc national peut délivrer ou modifier un permis quand quatre critères sont remplis : une décision discrétionnaire; le ministre délivre un certificat d’opérations aériennes spécialisées quand le demandeur démontre que l’exploitation ne compromet pas la sécurité aérienne."}
+    status: same
+    source: {title: "National Parks of Canada Land Use Planning Regulations, SOR/2024-230, section 11; Canadian Aviation Regulations, SOR/96-433, section 903.03", date: "2026-11-29", url: "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2024-230/FullText.html", archive: "https://web.archive.org/web/20260813032436/https://laws-lois.justice.gc.ca/eng/regulations/SOR-2024-230/FullText.html"}
+    last_checked: "2026-12-10"
+  - id: PRM-081
+    text: {en: "For an authorization on fish habitat, the minister tells the applicant within 90 days whether the application is adequate and what is missing, and decides within 60 days of that notice; the limit ceases to apply when the applicant proposes amendments or asks for a suspension, and starts over on a notified day.", fr: "Pour une autorisation visant l’habitat du poisson, le ministre indique au demandeur dans les 90 jours si la demande est adéquate et ce qui manque, et décide dans les 60 jours de cet avis; le délai cesse de s’appliquer quand le demandeur propose des modifications ou demande une suspension, et recommence à une date notifiée."}
+    status: stricter
+    source: {title: "Authorizations Concerning Fish and Fish Habitat Protection Regulations, SOR/2019-286, section 4", date: "2026-11-29", url: "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2019-286/FullText.html", archive: "https://web.archive.org/web/20260815105028/https://laws-lois.justice.gc.ca/eng/regulations/SOR-2019-286/FullText.html"}
+    last_checked: "2026-12-10"
+  - id: PRM-033
+    text: {en: "A park permit expires at the earlier of its second anniversary and its stated date, and may be renewed for at most twelve months when the criteria are still met.", fr: "Un permis de parc expire au premier des deux termes entre son deuxième anniversaire et la date indiquée, et peut être renouvelé pour au plus douze mois quand les critères sont toujours remplis."}
+    status: stricter
+    source: {title: "National Parks of Canada Land Use Planning Regulations, SOR/2024-230, section 15", date: "2026-11-29", url: "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2024-230/FullText.html", archive: "https://web.archive.org/web/20260813032436/https://laws-lois.justice.gc.ca/eng/regulations/SOR-2024-230/FullText.html"}
+    last_checked: "2026-12-10"
+  - id: PRM-038
+    text: {en: "A contravention leads to a suspension until reinstatement; a second suspension in the term, false information or a conviction leads to revocation, with written reasons and a chance to be heard in writing for false information; the holder may ask the chief executive officer for a review within 30 days.", fr: "Une contravention mène à une suspension jusqu’au rétablissement; une deuxième suspension pendant le terme, une fausse information ou une condamnation mène à la révocation, avec des motifs écrits et la possibilité d’être entendu par écrit pour une fausse information; le titulaire peut demander une révision au directeur général dans les 30 jours."}
+    status: stricter
+    source: {title: "National Parks of Canada Land Use Planning Regulations, SOR/2024-230, sections 18 to 21", date: "2026-11-29", url: "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2024-230/FullText.html", archive: "https://web.archive.org/web/20260813032436/https://laws-lois.justice.gc.ca/eng/regulations/SOR-2024-230/FullText.html"}
+    last_checked: "2026-12-10"
+  - id: PRM-064
+    text: {en: "The superintendent may enter a place in a park at any reasonable time to verify compliance, and a dwelling only with 24 hours of notice and consent; a compliance report is issued on application.", fr: "Le directeur peut entrer en tout lieu d’un parc à toute heure raisonnable pour vérifier la conformité, et dans une habitation seulement avec un préavis de 24 heures et un consentement; un rapport de conformité est délivré sur demande."}
+    status: stricter
+    source: {title: "National Parks of Canada Land Use Planning Regulations, SOR/2024-230, sections 27, 28 and 30", date: "2026-11-29", url: "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2024-230/FullText.html", archive: "https://web.archive.org/web/20260813032436/https://laws-lois.justice.gc.ca/eng/regulations/SOR-2024-230/FullText.html"}
+    last_checked: "2026-12-10"
+  - id: PRM-052
+    text: {en: "The superintendent attaches the conditions that he considers appropriate, such as plans, qualified professionals, a completion certificate before occupancy and mitigation, and may require a security deposit; every permit carries a building-code condition.", fr: "Le directeur rattache les conditions qu’il juge indiquées, comme des plans, des professionnels qualifiés, un certificat d’achèvement avant l’occupation et des mesures d’atténuation, et peut exiger un dépôt de garantie; chaque permis porte une condition de conformité au code du bâtiment."}
+    status: same
+    source: {title: "National Parks of Canada Land Use Planning Regulations, SOR/2024-230, sections 12 to 14", date: "2026-11-29", url: "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2024-230/FullText.html", archive: "https://web.archive.org/web/20260813032436/https://laws-lois.justice.gc.ca/eng/regulations/SOR-2024-230/FullText.html"}
+    last_checked: "2026-12-10"
+  - id: PRM-086
+    text: {en: "No federal text read gives silence an effect on a permit application.", fr: "Aucun texte fédéral lu ne donne un effet au silence sur une demande de permis."}
+    status: same
+    source: {title: "Fisheries Act, R.S.C. 1985, c. F-14, section 35", date: "2026-11-29", url: "https://laws-lois.justice.gc.ca/eng/acts/F-14/section-35.html", archive: "https://web.archive.org/web/20260119010241/https://laws-lois.justice.gc.ca/eng/acts/F-14/section-35.html"}
+    last_checked: "2026-12-10"

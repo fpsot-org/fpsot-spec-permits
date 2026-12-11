@@ -1,0 +1,227 @@
+{
+  "@context": {
+    "dct": "http://purl.org/dc/terms/",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "https://fpsot.org/vocabularies/inspection-origins",
+      "@type": "skos:ConceptScheme",
+      "dct:license": {
+        "@id": "https://spdx.org/licenses/Community-Spec-1.0"
+      },
+      "dct:modified": {
+        "@type": "xsd:date",
+        "@value": "2026-12-11"
+      },
+      "dct:publisher": {
+        "@id": "https://fpsot.org/"
+      },
+      "owl:versionInfo": "0.1.0",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "Why an inspection took place (PRM-063). Closed list."
+        },
+        {
+          "@language": "fr",
+          "@value": "Pourquoi une inspection a eu lieu (PRM-063). Liste fermée."
+        }
+      ],
+      "skos:hasTopConcept": [
+        {
+          "@id": "https://fpsot.org/vocabularies/inspection-origins/concepts/complaint"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/inspection-origins/concepts/permit-stage"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/inspection-origins/concepts/proactive-programme"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/inspection-origins/concepts/referral"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/inspection-origins/concepts/unrequested"
+        }
+      ],
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Inspection origins"
+        },
+        {
+          "@language": "fr",
+          "@value": "Origines d’inspection"
+        }
+      ],
+      "skos:scopeNote": [
+        {
+          "@language": "en",
+          "@value": "Closed list: a minor release cannot add concepts, since the rules of the permits specification name each one."
+        },
+        {
+          "@language": "fr",
+          "@value": "Liste fermée : une version mineure ne peut pas ajouter de concepts, puisque les règles de la spécification sur les permis nomment chacun d’eux."
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/inspection-origins/concepts/complaint",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A report of a condition, such as work without a permit, through a service request and a case."
+        },
+        {
+          "@language": "fr",
+          "@value": "Un signalement d’une situation, comme des travaux sans permis, par une requête de service et une affaire."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/inspection-origins"
+      },
+      "skos:notation": "complaint",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Complaint"
+        },
+        {
+          "@language": "fr",
+          "@value": "Plainte"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/inspection-origins"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/inspection-origins/concepts/permit-stage",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A stage of the inspection plan of a permit, on the notice of the holder."
+        },
+        {
+          "@language": "fr",
+          "@value": "Une étape du plan d’inspection d’un permis, sur avis du titulaire."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/inspection-origins"
+      },
+      "skos:notation": "permit-stage",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Permit stage"
+        },
+        {
+          "@language": "fr",
+          "@value": "Étape du permis"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/inspection-origins"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/inspection-origins/concepts/proactive-programme",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A programme of the body, such as a sweep of pools."
+        },
+        {
+          "@language": "fr",
+          "@value": "Un programme de l’organisme, comme une tournée des piscines."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/inspection-origins"
+      },
+      "skos:notation": "proactive-programme",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Proactive programme"
+        },
+        {
+          "@language": "fr",
+          "@value": "Programme proactif"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/inspection-origins"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/inspection-origins/concepts/referral",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A request of another unit or body, through a case."
+        },
+        {
+          "@language": "fr",
+          "@value": "Une demande d’une autre unité ou d’un autre organisme, par une affaire."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/inspection-origins"
+      },
+      "skos:notation": "referral",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Referral"
+        },
+        {
+          "@language": "fr",
+          "@value": "Renvoi"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/inspection-origins"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/inspection-origins/concepts/unrequested",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "An inspection that nobody asked for, such as a visit from the street."
+        },
+        {
+          "@language": "fr",
+          "@value": "Une inspection que personne n’a demandée, comme une visite depuis la rue."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/inspection-origins"
+      },
+      "skos:notation": "unrequested",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Unrequested"
+        },
+        {
+          "@language": "fr",
+          "@value": "Sans demande"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/inspection-origins"
+      }
+    }
+  ]
+}

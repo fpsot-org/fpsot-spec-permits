@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fpsot.org/schemas/permits/events/org.fpsot.permits.inspection.requested.schema.json",
+  "$comment": "SPDX-License-Identifier: Community-Spec-1.0. FPSOT permits event data (PRM-111). The data holds identifiers, codes and instants only, never a name, an address, an amount, a description or the value of an identifier (REG-103). A consumer reads the record by its id, with its own authority. The CloudEvents attributes follow API-101.",
+  "title": "org.fpsot.permits.inspection.requested",
+  "description": "A holder, a representative or the body asked for an inspection of a stage (PRM-063).",
+  "type": "object",
+  "required": [
+    "inspectionId",
+    "entitlementId",
+    "origin",
+    "requestedAt",
+    "actor"
+  ],
+  "properties": {
+    "inspectionId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "The inspection (PRM-062)."
+    },
+    "entitlementId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "The permit (PRM-030)."
+    },
+    "stageCode": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "The stage (PRM-061)."
+    },
+    "origin": {
+      "type": "string",
+      "enum": [
+        "permit-stage",
+        "complaint",
+        "proactive-programme",
+        "referral",
+        "unrequested"
+      ],
+      "description": "PRM-063."
+    },
+    "caseId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "The case, for a complaint or a referral (PRM-094)."
+    },
+    "requestedAt": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,9})?Z$",
+      "description": "When (PRM-063)."
+    },
+    "actor": {
+      "type": "object",
+      "required": [
+        "actorId",
+        "role"
+      ],
+      "properties": {
+        "actorId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._~:/-]{1,255}$",
+          "description": "The account that acted, by an opaque id, never a name (IAM-057, OBS-092)."
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "holder",
+            "representative",
+            "staff",
+            "inspector",
+            "supervisor",
+            "service",
+            "third-party"
+          ],
+          "description": "The role of the actor (PRM-111)."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Who acted: an opaque account id and a role, no personal data (PRM-111)."
+    }
+  },
+  "additionalProperties": false
+}

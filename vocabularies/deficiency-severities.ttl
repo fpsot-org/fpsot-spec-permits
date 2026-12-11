@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+# Concept scheme deficiency-severities of the FPSOT permits specification, release 0.1.0 (VOC-050, VOC-051).
+# This Turtle file is the source; deficiency-severities.jsonld and deficiency-severities.csv are generated from it with check-scheme.py.
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://fpsot.org/vocabularies/deficiency-severities/concepts/life-safety> a skos:Concept ;
+    skos:definition "A danger to life or health; no occupancy and no close-out while it is open."@en,
+        "Un danger pour la vie ou la santé; ni occupation ni fermeture tant qu’elle est ouverte."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/deficiency-severities> ;
+    skos:notation "life-safety" ;
+    skos:prefLabel "Life safety"@en,
+        "Sécurité des personnes"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/deficiency-severities> .
+
+<https://fpsot.org/vocabularies/deficiency-severities/concepts/major> a skos:Concept ;
+    skos:definition "A breach of a rule that must be corrected before the next stage or before occupancy."@en,
+        "Un manquement à une règle qui doit être corrigé avant l’étape suivante ou avant l’occupation."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/deficiency-severities> ;
+    skos:notation "major" ;
+    skos:prefLabel "Major"@en,
+        "Majeure"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/deficiency-severities> .
+
+<https://fpsot.org/vocabularies/deficiency-severities/concepts/minor> a skos:Concept ;
+    skos:definition "A breach that can be corrected before close-out."@en,
+        "Un manquement qui peut être corrigé avant la fermeture."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/deficiency-severities> ;
+    skos:notation "minor" ;
+    skos:prefLabel "Minor"@en,
+        "Mineure"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/deficiency-severities> .
+
+<https://fpsot.org/vocabularies/deficiency-severities> a skos:ConceptScheme ;
+    dct:license <https://spdx.org/licenses/Community-Spec-1.0> ;
+    dct:modified "2026-12-11"^^xsd:date ;
+    dct:publisher <https://fpsot.org/> ;
+    owl:versionInfo "0.1.0" ;
+    skos:definition "The severity of a deficiency (PRM-070). Closed list."@en,
+        "La gravité d’une non-conformité (PRM-070). Liste fermée."@fr ;
+    skos:hasTopConcept <https://fpsot.org/vocabularies/deficiency-severities/concepts/life-safety>,
+        <https://fpsot.org/vocabularies/deficiency-severities/concepts/major>,
+        <https://fpsot.org/vocabularies/deficiency-severities/concepts/minor> ;
+    skos:prefLabel "Deficiency severities"@en,
+        "Gravités des non-conformités"@fr ;
+    skos:scopeNote "Closed list: a minor release cannot add concepts, since the rules of the permits specification name each one."@en,
+        "Liste fermée : une version mineure ne peut pas ajouter de concepts, puisque les règles de la spécification sur les permis nomment chacun d’eux."@fr .
+

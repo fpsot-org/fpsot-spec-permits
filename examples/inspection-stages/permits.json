@@ -1,0 +1,727 @@
+{
+  "exportedAt": "2026-12-11T10:00:00Z",
+  "registerCode": "exampleton-permits",
+  "permitTypes": [
+    {
+      "code": "house-permit",
+      "version": "1.0.0",
+      "status": "active",
+      "issuingAuthorityPartyId": "019b0001-0000-7000-8000-000000000006",
+      "title": {
+        "en": "House building permit (Ontario benchmark, comparison)",
+        "fr": "Permis de construction d’une maison (référence ontarienne, comparaison)"
+      },
+      "kind": "building",
+      "workClasses": [
+        "new"
+      ],
+      "entitlementClass": "permit",
+      "applicationService": "house-permit-application",
+      "formVersion": "2026-01",
+      "grantDecisionType": "permit-grant",
+      "requiredDocuments": [
+        {
+          "code": "site-plan",
+          "title": {
+            "en": "Site plan",
+            "fr": "Plan d’implantation"
+          }
+        },
+        {
+          "code": "construction-plans",
+          "title": {
+            "en": "Construction plans",
+            "fr": "Plans de construction"
+          }
+        },
+        {
+          "code": "declared-value",
+          "title": {
+            "en": "Declared value of the works",
+            "fr": "Valeur déclarée des travaux"
+          }
+        }
+      ],
+      "decisionRuleCode": "on-bound",
+      "serviceStandards": [
+        {
+          "code": "decision",
+          "startEvent": "application-complete",
+          "stopEvent": "decision-recorded",
+          "target": "P60D",
+          "targetPercent": 90
+        }
+      ],
+      "feeScheduleCode": "house-permit-fees",
+      "feeScheduleVersion": "2026.1.0",
+      "sanctions": {
+        "en": "Works that depart from the permit or its conditions may lead to an order to stop, a case and a revocation under the by-law.",
+        "fr": "Des travaux qui s’écartent du permis ou de ses conditions peuvent mener à une ordonnance d’arrêt, à une affaire et à une révocation selon le règlement."
+      },
+      "holderNamePublic": false,
+      "dwellingGeneralization": false,
+      "profiles": [
+        {
+          "code": "core",
+          "version": "0.1.0"
+        },
+        {
+          "code": "on-comparison",
+          "version": "0.1.0"
+        }
+      ],
+      "lapseRuleCode": "on-discretionary-revocation",
+      "stageListCode": "on-division-c"
+    }
+  ],
+  "organizations": [
+    {
+      "id": "019b0001-0000-7000-8000-000000000006",
+      "partyType": "organization",
+      "createdAt": "2026-01-05T14:00:00Z",
+      "updatedAt": "2026-01-05T14:00:00Z",
+      "names": [
+        {
+          "name": "Town of Exampleton",
+          "nameType": "legal",
+          "language": "fr"
+        }
+      ]
+    }
+  ],
+  "persons": [
+    {
+      "id": "019b0001-0000-7000-8000-000000000011",
+      "partyType": "person",
+      "createdAt": "2026-01-05T14:00:00Z",
+      "updatedAt": "2026-01-05T14:00:00Z",
+      "names": [
+        {
+          "fullName": "Prénom Exemple",
+          "nameType": "legal",
+          "language": "fr"
+        }
+      ]
+    }
+  ],
+  "subjects": [
+    {
+      "id": "019b0002-0000-7000-8000-000000000002",
+      "assetKind": "permit-subject",
+      "createdAt": "2026-01-10T14:00:00Z",
+      "updatedAt": "2026-01-10T14:00:00Z",
+      "identifiers": [
+        {
+          "scheme": "on-pin",
+          "value": "00000-0000",
+          "searchKey": "00000-0000"
+        }
+      ],
+      "addressText": "45 Example Crescent, Exampleton",
+      "address": {
+        "addressScheme": "on-civic-address",
+        "civicNumber": "45",
+        "street": "Example Crescent",
+        "locality": "Exampleton",
+        "region": "ON",
+        "country": "CA",
+        "language": "fr"
+      },
+      "point": {
+        "type": "Point",
+        "coordinates": [
+          -79.123456,
+          44.123456
+        ]
+      },
+      "pointSource": "parcel-centroid",
+      "pointMethod": "geocoding against the address and road reference of the profile"
+    }
+  ],
+  "entitlements": [
+    {
+      "id": "019b0003-0000-7000-8000-000000000003",
+      "entitlementClass": "permit",
+      "number": {
+        "scheme": "permit-number",
+        "value": "BP-2026-0404",
+        "searchKey": "BP20260404"
+      },
+      "validity": {
+        "start": "2026-04-01",
+        "end": "2028-04-01"
+      },
+      "lifecycleState": "issued",
+      "parties": [
+        {
+          "partyId": "019b0001-0000-7000-8000-000000000011",
+          "role": "holder"
+        }
+      ],
+      "assetIds": [
+        "019b0002-0000-7000-8000-000000000002"
+      ]
+    }
+  ],
+  "filings": [
+    {
+      "id": "019b000d-0000-7000-8000-000000000011",
+      "createdAt": "2026-04-01T14:00:00Z",
+      "updatedAt": "2026-04-01T14:00:00Z",
+      "registerCode": "exampleton-permits",
+      "filingType": "issue",
+      "category": "change",
+      "sequence": 1,
+      "submittedAt": "2026-04-01T14:00:00Z",
+      "effectiveAt": "2026-04-01T14:00:00Z",
+      "completedAt": "2026-04-01T14:00:00Z",
+      "processingStatus": "completed",
+      "paymentStatus": "paid",
+      "reviewStatus": "approved",
+      "actorId": "agent-permis-0042",
+      "onBehalfOfPartyId": "019b0001-0000-7000-8000-000000000011",
+      "authority": {
+        "kind": "statutory-power",
+        "legalSource": {
+          "uri": "https://www.ontario.ca/laws/statute/92b23#BK11"
+        }
+      },
+      "decisionIds": [
+        "019b0005-0000-7000-8000-000000000005"
+      ],
+      "changes": {
+        "opens": {
+          "entitlements": [
+            {
+              "id": "019b0003-0000-7000-8000-000000000003",
+              "entitlementClass": "permit",
+              "number": {
+                "scheme": "permit-number",
+                "value": "BP-2026-0404",
+                "searchKey": "BP20260404"
+              },
+              "validity": {
+                "start": "2026-04-01",
+                "end": "2028-04-01"
+              },
+              "lifecycleState": "issued",
+              "parties": [
+                {
+                  "partyId": "019b0001-0000-7000-8000-000000000011",
+                  "role": "holder"
+                }
+              ],
+              "assetIds": [
+                "019b0002-0000-7000-8000-000000000002"
+              ]
+            }
+          ],
+          "assets": [
+            {
+              "id": "019b0002-0000-7000-8000-000000000002",
+              "assetKind": "permit-subject",
+              "createdAt": "2026-01-10T14:00:00Z",
+              "updatedAt": "2026-01-10T14:00:00Z",
+              "identifiers": [
+                {
+                  "scheme": "on-pin",
+                  "value": "00000-0000",
+                  "searchKey": "00000-0000"
+                }
+              ],
+              "addressText": "45 Example Crescent, Exampleton",
+              "address": {
+                "addressScheme": "on-civic-address",
+                "civicNumber": "45",
+                "street": "Example Crescent",
+                "locality": "Exampleton",
+                "region": "ON",
+                "country": "CA",
+                "language": "fr"
+              },
+              "point": {
+                "type": "Point",
+                "coordinates": [
+                  -79.123456,
+                  44.123456
+                ]
+              },
+              "pointSource": "parcel-centroid",
+              "pointMethod": "geocoding against the address and road reference of the profile"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "019b000d-0000-7000-8000-000000000012",
+      "createdAt": "2026-04-18T13:00:00Z",
+      "updatedAt": "2026-04-18T13:00:00Z",
+      "registerCode": "exampleton-permits",
+      "filingType": "works-started",
+      "category": "change",
+      "sequence": 2,
+      "submittedAt": "2026-04-18T13:00:00Z",
+      "effectiveAt": "2026-04-18T13:00:00Z",
+      "completedAt": "2026-04-18T13:00:00Z",
+      "processingStatus": "completed",
+      "paymentStatus": "not-required",
+      "reviewStatus": "approved",
+      "actorId": "agent-permis-0042",
+      "onBehalfOfPartyId": "019b0001-0000-7000-8000-000000000011",
+      "authority": {
+        "kind": "own-behalf"
+      },
+      "changes": {
+        "ends": [
+          {
+            "kind": "entitlement",
+            "entityId": "019b0003-0000-7000-8000-000000000003"
+          }
+        ],
+        "opens": {
+          "entitlements": [
+            {
+              "id": "019b0003-0000-7000-8000-000000000003",
+              "entitlementClass": "permit",
+              "number": {
+                "scheme": "permit-number",
+                "value": "BP-2026-0404",
+                "searchKey": "BP20260404"
+              },
+              "validity": {
+                "start": "2026-04-01",
+                "end": "2028-04-01"
+              },
+              "lifecycleState": "issued",
+              "parties": [
+                {
+                  "partyId": "019b0001-0000-7000-8000-000000000011",
+                  "role": "holder"
+                }
+              ],
+              "assetIds": [
+                "019b0002-0000-7000-8000-000000000002"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "applications": [
+    {
+      "fileId": "019b0004-0000-7000-8000-000000000002",
+      "reference": "3D7H-R2WN-F",
+      "service": "house-permit-application",
+      "permitTypeCode": "house-permit",
+      "permitTypeVersion": "1.0.0",
+      "state": "decided",
+      "receivedAt": "2026-03-02T14:00:00Z",
+      "origin": "standard",
+      "completeAt": "2026-03-04T15:00:00Z",
+      "completenessActor": {
+        "actorId": "agent-permis-0042",
+        "role": "staff"
+      },
+      "completenessNoticeId": "019b0009-0000-7000-8000-000000000900",
+      "decisionId": "019b0005-0000-7000-8000-000000000005",
+      "entitlementId": "019b0003-0000-7000-8000-000000000003"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "019b0005-0000-7000-8000-000000000005",
+      "decisionType": "permit-grant",
+      "resultKind": "decided",
+      "outcome": "granted",
+      "decidedAt": "2026-04-01T14:00:00Z",
+      "authorityKind": "officer",
+      "deemed": false,
+      "legalAuthorityUris": [
+        "https://www.ontario.ca/laws/statute/92b23#BK11"
+      ],
+      "applicationFileId": "019b0004-0000-7000-8000-000000000002"
+    }
+  ],
+  "inspections": [
+    {
+      "id": "019b0008-0000-7000-8000-000000000011",
+      "createdAt": "2026-04-20T14:00:00Z",
+      "updatedAt": "2026-04-20T14:00:00Z",
+      "origin": "permit-stage",
+      "performedBy": "body-staff",
+      "inspectorId": "inspecteur-0107",
+      "mode": "on-site",
+      "performedAt": "2026-04-20T14:00:00Z",
+      "recordedAt": "2026-04-20T14:00:00Z",
+      "lateEntry": false,
+      "result": "not-ready",
+      "reportSealManifestId": "seal-inspection-0011",
+      "entitlementId": "019b0003-0000-7000-8000-000000000003",
+      "stageCode": "footings",
+      "requestedBy": {
+        "actorId": "compte-titulaire-5501",
+        "role": "holder"
+      },
+      "requestedAt": "2026-04-18T13:00:00Z",
+      "approvedDocumentSet": {
+        "version": 1,
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "97e46a11a6ef946e568ea3265d9a328e33a813736621221dcd577541d5f22740"
+        }
+      },
+      "checklist": {
+        "templateCode": "footings-checklist",
+        "templateVersion": "1.0.0",
+        "items": [
+          {
+            "code": "matches-approved-plans",
+            "answer": "yes"
+          },
+          {
+            "code": "materials-as-specified",
+            "answer": "yes"
+          }
+        ]
+      },
+      "nextStep": "re-inspection"
+    },
+    {
+      "id": "019b0008-0000-7000-8000-000000000012",
+      "createdAt": "2026-04-23T14:00:00Z",
+      "updatedAt": "2026-04-23T14:00:00Z",
+      "origin": "permit-stage",
+      "performedBy": "body-staff",
+      "inspectorId": "inspecteur-0107",
+      "mode": "on-site",
+      "performedAt": "2026-04-23T14:00:00Z",
+      "recordedAt": "2026-04-23T14:00:00Z",
+      "lateEntry": false,
+      "result": "passed",
+      "reportSealManifestId": "seal-inspection-0012",
+      "entitlementId": "019b0003-0000-7000-8000-000000000003",
+      "stageCode": "footings",
+      "requestedBy": {
+        "actorId": "compte-titulaire-5501",
+        "role": "holder"
+      },
+      "requestedAt": "2026-04-21T13:00:00Z",
+      "approvedDocumentSet": {
+        "version": 1,
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "97e46a11a6ef946e568ea3265d9a328e33a813736621221dcd577541d5f22740"
+        }
+      },
+      "checklist": {
+        "templateCode": "footings-checklist",
+        "templateVersion": "1.0.0",
+        "items": [
+          {
+            "code": "matches-approved-plans",
+            "answer": "yes"
+          },
+          {
+            "code": "materials-as-specified",
+            "answer": "yes"
+          }
+        ]
+      },
+      "reinspectionOfId": "019b0008-0000-7000-8000-000000000011"
+    },
+    {
+      "id": "019b0008-0000-7000-8000-000000000013",
+      "createdAt": "2026-06-10T14:00:00Z",
+      "updatedAt": "2026-06-10T14:00:00Z",
+      "origin": "permit-stage",
+      "performedBy": "body-staff",
+      "inspectorId": "inspecteur-0107",
+      "mode": "on-site",
+      "performedAt": "2026-06-10T14:00:00Z",
+      "recordedAt": "2026-06-10T14:00:00Z",
+      "lateEntry": false,
+      "result": "passed",
+      "reportSealManifestId": "seal-inspection-0013",
+      "entitlementId": "019b0003-0000-7000-8000-000000000003",
+      "stageCode": "framing",
+      "requestedBy": {
+        "actorId": "compte-titulaire-5501",
+        "role": "holder"
+      },
+      "requestedAt": "2026-06-08T13:00:00Z",
+      "approvedDocumentSet": {
+        "version": 1,
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "97e46a11a6ef946e568ea3265d9a328e33a813736621221dcd577541d5f22740"
+        }
+      },
+      "checklist": {
+        "templateCode": "framing-checklist",
+        "templateVersion": "1.0.0",
+        "items": [
+          {
+            "code": "matches-approved-plans",
+            "answer": "yes"
+          },
+          {
+            "code": "materials-as-specified",
+            "answer": "yes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "019b0008-0000-7000-8000-000000000014",
+      "createdAt": "2026-06-12T14:00:00Z",
+      "updatedAt": "2026-06-12T14:00:00Z",
+      "origin": "permit-stage",
+      "performedBy": "body-staff",
+      "inspectorId": "inspecteur-0107",
+      "mode": "on-site",
+      "performedAt": "2026-06-12T14:00:00Z",
+      "recordedAt": "2026-06-12T14:00:00Z",
+      "lateEntry": false,
+      "result": "passed",
+      "reportSealManifestId": "seal-inspection-0014",
+      "entitlementId": "019b0003-0000-7000-8000-000000000003",
+      "stageCode": "foundation",
+      "requestedBy": {
+        "actorId": "compte-titulaire-5501",
+        "role": "holder"
+      },
+      "requestedAt": "2026-06-10T13:00:00Z",
+      "approvedDocumentSet": {
+        "version": 1,
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "97e46a11a6ef946e568ea3265d9a328e33a813736621221dcd577541d5f22740"
+        }
+      },
+      "checklist": {
+        "templateCode": "foundation-checklist",
+        "templateVersion": "1.0.0",
+        "items": [
+          {
+            "code": "matches-approved-plans",
+            "answer": "yes"
+          },
+          {
+            "code": "materials-as-specified",
+            "answer": "yes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "019b0008-0000-7000-8000-000000000015",
+      "createdAt": "2026-07-15T14:00:00Z",
+      "updatedAt": "2026-07-15T14:00:00Z",
+      "origin": "permit-stage",
+      "performedBy": "body-staff",
+      "inspectorId": "inspecteur-0107",
+      "mode": "on-site",
+      "performedAt": "2026-07-15T14:00:00Z",
+      "recordedAt": "2026-07-15T14:00:00Z",
+      "lateEntry": false,
+      "result": "passed-with-deficiencies",
+      "reportSealManifestId": "seal-inspection-0015",
+      "entitlementId": "019b0003-0000-7000-8000-000000000003",
+      "stageCode": "insulation",
+      "requestedBy": {
+        "actorId": "compte-titulaire-5501",
+        "role": "holder"
+      },
+      "requestedAt": "2026-07-13T13:00:00Z",
+      "approvedDocumentSet": {
+        "version": 1,
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "97e46a11a6ef946e568ea3265d9a328e33a813736621221dcd577541d5f22740"
+        }
+      },
+      "checklist": {
+        "templateCode": "insulation-checklist",
+        "templateVersion": "1.0.0",
+        "items": [
+          {
+            "code": "vapor-barrier-continuous",
+            "answer": "no",
+            "note": "Gap at the attic hatch.",
+            "evidenceDigests": [
+              {
+                "algorithm": "sha-256",
+                "value": "bf93de89aeaa278ab2d77ad507306a9f4e6884cf16931f8881c4d530fe917b18"
+              }
+            ]
+          },
+          {
+            "code": "insulation-value",
+            "answer": "yes"
+          }
+        ]
+      },
+      "nextStep": "deficiency-list",
+      "deficiencyIds": [
+        "019b0010-0000-7000-8000-000000000001"
+      ]
+    },
+    {
+      "id": "019b0008-0000-7000-8000-000000000016",
+      "createdAt": "2026-07-29T14:00:00Z",
+      "updatedAt": "2026-07-29T14:00:00Z",
+      "origin": "permit-stage",
+      "performedBy": "body-staff",
+      "inspectorId": "inspecteur-0107",
+      "mode": "on-site",
+      "performedAt": "2026-07-29T14:00:00Z",
+      "recordedAt": "2026-07-29T14:00:00Z",
+      "lateEntry": false,
+      "result": "passed",
+      "reportSealManifestId": "seal-inspection-0016",
+      "entitlementId": "019b0003-0000-7000-8000-000000000003",
+      "stageCode": "insulation",
+      "requestedBy": {
+        "actorId": "compte-titulaire-5501",
+        "role": "holder"
+      },
+      "requestedAt": "2026-07-27T13:00:00Z",
+      "approvedDocumentSet": {
+        "version": 1,
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "97e46a11a6ef946e568ea3265d9a328e33a813736621221dcd577541d5f22740"
+        }
+      },
+      "checklist": {
+        "templateCode": "insulation-checklist",
+        "templateVersion": "1.0.0",
+        "items": [
+          {
+            "code": "matches-approved-plans",
+            "answer": "yes"
+          },
+          {
+            "code": "materials-as-specified",
+            "answer": "yes"
+          }
+        ]
+      },
+      "reinspectionOfId": "019b0008-0000-7000-8000-000000000015",
+      "supervisorSignOff": {
+        "actor": {
+          "actorId": "superviseur-0003",
+          "role": "supervisor"
+        },
+        "at": "2026-07-29T18:00:00Z"
+      }
+    },
+    {
+      "id": "019b0008-0000-7000-8000-000000000017",
+      "createdAt": "2026-08-03T14:00:00Z",
+      "updatedAt": "2026-08-03T14:00:00Z",
+      "origin": "unrequested",
+      "performedBy": "body-staff",
+      "inspectorId": "inspecteur-0107",
+      "mode": "on-site",
+      "performedAt": "2026-08-03T14:00:00Z",
+      "recordedAt": "2026-08-03T14:00:00Z",
+      "lateEntry": false,
+      "result": "no-access",
+      "reportSealManifestId": "seal-inspection-0017",
+      "subjectId": "019b0002-0000-7000-8000-000000000002",
+      "nextStep": "none",
+      "entitlementId": "019b0003-0000-7000-8000-000000000003"
+    }
+  ],
+  "deficiencies": [
+    {
+      "id": "019b0010-0000-7000-8000-000000000001",
+      "createdAt": "2026-06-01T15:00:00Z",
+      "updatedAt": "2026-07-29T14:00:00Z",
+      "entitlementId": "019b0003-0000-7000-8000-000000000003",
+      "inspectionId": "019b0008-0000-7000-8000-000000000015",
+      "code": "vapor-barrier-gap",
+      "severity": "life-safety",
+      "complyBy": "2026-07-29",
+      "coveredBeforeInspection": false,
+      "state": "cleared",
+      "provisionUri": "https://www.ontario.ca/laws/regulation/240163",
+      "clearedByInspectionId": "019b0008-0000-7000-8000-000000000016",
+      "clearedAt": "2026-07-29T14:00:00Z"
+    }
+  ],
+  "overrides": [
+    {
+      "id": "019b0011-0000-7000-8000-000000000001",
+      "createdAt": "2026-06-10T15:00:00Z",
+      "updatedAt": "2026-06-10T15:00:00Z",
+      "inspectionId": "019b0008-0000-7000-8000-000000000013",
+      "stageCode": "framing",
+      "prerequisiteCode": "foundation",
+      "actor": {
+        "actorId": "superviseur-0003",
+        "role": "supervisor"
+      },
+      "reason": "foundation-report-of-engineer-received",
+      "note": "The backfill inspection was missed; an engineer's report on the foundation was filed and the foundation inspection follows.",
+      "at": "2026-06-10T15:00:00Z"
+    }
+  ],
+  "plans": [
+    {
+      "id": "019b000c-0000-7000-8000-000000000003",
+      "createdAt": "2026-07-29T15:00:00Z",
+      "updatedAt": "2026-07-29T15:00:00Z",
+      "entitlementId": "019b0003-0000-7000-8000-000000000003",
+      "derivedAt": "2026-07-29T15:00:00Z",
+      "revision": 1,
+      "permitTypeCode": "house-permit",
+      "permitTypeVersion": "1.0.0",
+      "stageListCode": "house-permit-stages",
+      "approvedDocumentSet": {
+        "version": 1,
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "97e46a11a6ef946e568ea3265d9a328e33a813736621221dcd577541d5f22740"
+        }
+      },
+      "declaredWorkPeriod": {
+        "start": "2026-04-18",
+        "end": "2026-11-30"
+      },
+      "requiredStages": [
+        {
+          "stageCode": "footings",
+          "status": "passed",
+          "inspectionId": "019b0008-0000-7000-8000-000000000012"
+        },
+        {
+          "stageCode": "foundation",
+          "status": "passed",
+          "inspectionId": "019b0008-0000-7000-8000-000000000014"
+        },
+        {
+          "stageCode": "framing",
+          "status": "passed",
+          "inspectionId": "019b0008-0000-7000-8000-000000000013"
+        },
+        {
+          "stageCode": "insulation",
+          "status": "passed",
+          "inspectionId": "019b0008-0000-7000-8000-000000000016"
+        },
+        {
+          "stageCode": "final",
+          "status": "outstanding",
+          "expectedBy": "2026-11-30"
+        }
+      ],
+      "outstandingRequiredCount": 1,
+      "nextExpectedEvent": "final",
+      "nextExpectedBy": "2026-11-30"
+    }
+  ]
+}

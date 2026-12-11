@@ -1,0 +1,179 @@
+= Lifecycle and filings
+include::_fpsot-terms.adoc[]
+
+San Francisco publishes one status column with 23 values.
+Among them stand filed, approved, issued, suspended, revoked, reinstated, expired, inspection, complete and appeal.
+The Building and Land Development Specification lists "Occupancy" and "Appeal" among its permit statuses.
+New York shows a renewal as a new permit row, and Chicago records a reinstatement as a permit type.
+Baltimore published wrong expiry dates after a migration.
+A Québec by-law declares a permit null after 90 days without works.
+
+This page keeps four axes apart.
+It computes time-driven states at query time, and makes every act a filing on one entitlement.
+
+image::../../diagrams/permit-axes-en.svg["Diagram of the four axes of a permit: the application file state that the applications specification sets, the decision result and outcome that the decisions specification sets, the lifecycle state of the entitlement that filings set and dates compute, and the inspection progress that the plan derives. A separate entitlement holds the occupancy certificate, and a case holds an appeal."]
+
+== Four axes, never one status
+
+[[PRM-030]]
+*PRM-030.* A permit MUST show four separate fields.
+The first is the state of its application file under APP-030.
+The second is the result kind and the outcome of its decision under DEC-024.
+The third is the lifecycle state of its entitlement under REG-045.
+The fourth is the progress of its inspections under PRM-075.
+A record, a view or an export MUST NOT hold one field that mixes two of them.
+
+A plan review, a fee due, a pending amendment, an appeal and an occupancy are not lifecycle states.
+A plan review is an application file, and a fee due a fee order status under FEE-045.
+A pending amendment is a linked application file, and an appeal a case link under CAS-100.
+An occupancy is a separate entitlement.
+
+A single mixed column cannot say whether a permit shown as "inspection" is valid, expired or revoked.
+Chicago keeps its state and its milestone in two columns.
+This rule asks for four.
+
+== Act-driven and time-driven states
+
+[[PRM-031]]
+*PRM-031.* The lifecycle state that a permit stores MUST be an act-driven state of its class in the pack.
+Those states are `issued`, `suspended`, `revoked`, `surrendered`, `cancelled` and `closed`.
+Each move between them MUST follow a pack transition, under REG-045.
+A completed filing of the type that the transition names causes the move.
+A replay of the filings of a permit MUST give its stored state.
+
+[[PRM-032]]
+*PRM-032.* The states `not-yet-valid`, `active`, `expired` and `lapsed` MUST follow from the dates at query time, under REG-045.
+A filing MUST NOT store or set one of them.
+The validity of a permit MUST equal the term of a profile in force at its issue, under REG-058.
+The term MUST be data of the profile, with its source.
+A view MUST give the time-driven state beside the stored state.
+It MUST name the instant at which it computed it.
+
+A batch job that stores `expired` turns a bug into a change of the law.
+A date and a term give the same answer on every system, at any instant.
+
+[[PRM-033]]
+*PRM-033.* An inactivity rule MUST be data of a profile, marked `automatic` or `discretionary`, with its source.
+Such a rule says that works did not start within a period, or stopped for more than a period.
+An `automatic` rule MUST give the state `lapsed` at query time once met.
+A `discretionary` rule MUST NOT change the state by itself.
+It allows a revoke filing on a decision record under PRM-038.
+
+The service MUST notify the holder before the validity ends, under APP-084 to APP-087, within the period of the profile.
+It MUST record the notice as a flag of the kind `expiry-notice` that names the notification.
+
+Québec by-laws declare a permit null by themselves.
+Ontario lets the official revoke after six months.
+Both are profile data, and the core only knows the two modes.
+
+== Filings on one entitlement
+
+[[PRM-034]]
+*PRM-034.* Every act on a permit MUST be a filing of the pack catalog, under REG-021 and REG-029.
+It MUST act on the same entitlement.
+An issue, an amendment, an extension, a renewal and a transfer MUST each name their decision record, under REG-026.
+So MUST a suspension, a reinstatement, a revocation, a cancellation and an occupancy issue.
+A renewal, an extension, a reinstatement, an amendment or a transfer MUST NOT create a new permit number.
+Nor MUST it create a new entitlement.
+
+The works-started and works-completed declarations of the holder MUST be filings too.
+Their effective instant MUST be the date that the holder declares.
+
+New York distinguishes a renewal by a "filing reason" on a new row, and Chicago by a permit type.
+Both break the history of the permit.
+France names the two declarations of the holder, which no Canadian text read does.
+This specification keeps them for every profile.
+
+[[PRM-035]]
+*PRM-035.* The revision of a permit MUST be one plus the number of its completed amendment filings.
+It MUST appear in the export under PRM-101.
+An amendment MUST open a new approved document set, under APP-062 and APP-064.
+The set is named by its version and its SHA-256 digest.
+After each amendment the service MUST derive the inspection plan again, under PRM-074.
+The new plan MUST name the one that it replaces.
+
+[[PRM-036]]
+*PRM-036.* A transfer filing MUST state its cause from the scheme `permit-transfer-causes`, under REG-055.
+The causes are `sale`, `succession`, `corporate-reorganization` and `court-order`.
+The mechanism of a transfer MUST be data of a profile.
+It is a by-law, an order of the authority or none.
+A transfer MUST name the former holder and the new holder as parties of the filing, under REG-025 and REG-061.
+
+Ontario lets a by-law provide for transfers.
+No Québec text read regulates them, which the questions for counsel record.
+
+== Stop-work orders
+
+[[PRM-037]]
+*PRM-037.* A stop-work order MUST be an `Encumbrance` of the type `stop-work`, under REG-059.
+It bears on the permit or on its subject.
+A filing MUST open it and a filing MUST end it.
+It MUST have a term when the law gives one.
+
+While it holds, the service MUST NOT record a stage as passed.
+It MUST NOT close the permit as `completed` either, under PRM-039.
+A stop-work order MUST NOT be a lifecycle state.
+
+== Suspension and revocation
+
+[[PRM-038]]
+*PRM-038.* A suspension, a revocation and a cancellation MUST each be a filing that names a decision record under DEC-040.
+Each MUST have a `PermitAdverseAct` that gives the ground from the scheme `permit-revocation-grounds`, the case and the notice of intent.
+Where a profile asks for a notice of intent before the act, the case MUST record a `NoticeOfIntent` under CAS-066.
+The body MUST send it before the decision.
+A decision made before its notice of intent is non-conformant.
+
+A failed inspection, a missed condition or a missed due date MUST NOT suspend or revoke a permit by itself.
+It may open a case under PRM-093, whose decision leads to the filing.
+
+The scheme of grounds is an open seed that the texts read suggest.
+Each profile checks it against its law.
+Whether a Québec by-law may declare a permit null without notice is a question for counsel.
+
+== Close-out and occupancy
+
+[[PRM-039]]
+*PRM-039.* A permit MUST end with a `close-out` filing and a `PermitCloseOut` whose reason comes from the scheme `permit-closure-reasons`.
+The reasons are `completed`, `expired`, `lapsed`, `revoked`, `surrendered`, `withdrawn-by-holder`, `dormant`, `superseded` and `entered-in-error`.
+A close-out as `completed` MUST meet all of these.
+
+* Every required stage of the plan passed, or a decision record waived it.
+* The plan counts no outstanding stage, under PRM-075.
+* A final inspection passed, or a decision record waived the final stage.
+* No deficiency of severity `life-safety` is open, under PRM-070.
+* Every condition with the effect `blocks-close-out` is `discharged` or `waived`, under PRM-056.
+* No enforcement case is open and no stop-work encumbrance holds, under PRM-037 and PRM-094.
+
+A works-completed declaration MUST start the final-inspection clock of the profile, under APP-054, where the profile gives one.
+Where a profile gives a conformity window, the service MUST compute its end from the receipt of the declaration.
+It MUST then give the certificate that the profile names on request, within its period.
+
+An occupancy certificate MUST be a separate entitlement in the class `occupancy-certificate`.
+An `occupancy-issue` filing on a decision record opens it.
+It MUST NOT issue while a condition with the effect `blocks-occupancy` or a life-safety deficiency is open.
+Close-out MUST NOT be a time-driven state.
+
+Toronto found permits open for years with the buildings occupied.
+Chicago found that half the permitted properties never obtained their occupancy certificate.
+A permit that nobody closes hides both.
+
+== References
+
+=== Informative
+
+* link:https://data.sf.gov/Housing-and-Buildings/Building-Permits/i98e-djp9[Building Permits], City and County of San Francisco, open data, read 2026-12-10. link:https://web.archive.org/web/20261202101633/https://data.sf.gov/Housing-and-Buildings/Building-Permits/i98e-djp9[Archived copy of 2026-12-02, older than the data read]
+* link:https://docs.google.com/document/d/19F2I18MnqVa8-xrm6VGiSziJwniqE8rrYlx98lkTh3w/mobilebasic[BLDS Data Specification], version 0.8, draft, Building and Land Development Specification, read 2026-12-10. link:https://web.archive.org/web/20261211052533/https://docs.google.com/document/d/19F2I18MnqVa8-xrm6VGiSziJwniqE8rrYlx98lkTh3w/mobilebasic[Archived copy]
+* link:https://data.cityofnewyork.us/Housing-Development/DOB-Permit-Issuance/ipu4-2q9a[DOB Permit Issuance], City of New York, open data, read 2026-12-10. link:https://web.archive.org/web/20261110134701/https://data.cityofnewyork.us/Housing-Development/DOB-Permit-Issuance/ipu4-2q9a[Archived copy of 2026-11-10, older than the data read]
+* link:https://data.cityofchicago.org/Buildings/Building-Permits/ydr8-5enu[Building Permits], City of Chicago, open data, read 2026-12-10. link:https://web.archive.org/web/20261209140626/https://data.cityofchicago.org/Buildings/Building-Permits/ydr8-5enu[Archived copy of 2026-12-09, older than the data read]
+* link:https://www.baltimorecity.gov/dhcd/building-permits-help-center/resolved-issues[E-Permits resolved issues], Department of Housing and Community Development, City of Baltimore, read 2026-12-10. link:https://web.archive.org/web/20260519002319/https://www.baltimorecity.gov/dhcd/building-permits-help-center/resolved-issues[Archived copy of 2026-05-19, older than the page read]
+* link:https://www.st-amable.qc.ca/wp-content/uploads/2025/06/saint-amable-reglement-permis-certificat-699-10-2025-codification.pdf[Règlement sur les permis et certificats numéro 699-00-2012, codification administrative], Municipalité de Saint-Amable, in force 2025-05-09. link:https://web.archive.org/web/20260514042900/https://www.st-amable.qc.ca/wp-content/uploads/2025/06/saint-amable-reglement-permis-certificat-699-10-2025-codification.pdf[Archived copy]
+* link:https://www.toronto.ca/legdocs/mmis/2023/au/bgrd/backgroundfile-234434.pdf[Building Better Outcomes: Audit of Toronto Building's Inspection Function], Auditor General of Toronto, 2023-01-27. link:https://web.archive.org/web/20230328211238/https://www.toronto.ca/legdocs/mmis/2023/au/bgrd/backgroundfile-234434.pdf[Archived copy]
+* link:https://igchicago.org/?p=28323[Audit of the Department of Buildings' permit inspections process], Office of Inspector General, City of Chicago, 2022-08-25. link:https://web.archive.org/web/20261211034000/https://igchicago.org/publications/audit-of-dob-permit-inspections-process/[Archived copy]
+
+== Document history
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Change
+|0.1.0 |Unreleased |First version.
+|===

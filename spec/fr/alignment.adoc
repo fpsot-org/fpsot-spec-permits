@@ -1,0 +1,148 @@
+= Alignement avec d’autres normes
+include::_fpsot-terms.adoc[]
+
+Cette page est informative, et elle ne fixe aucune règle.
+Aucune norme neutre et maintenue ne couvre les permis d’un organisme public dans leur ensemble.
+Un brouillon de 2015 couvre l’export des permis de construction aux États-Unis.
+Une spécification en développement couvre les demandes de planification en Angleterre, et une base statistique nationale couvre les permis français.
+Chaque produit couvre son propre modèle.
+Cette spécification s’y met en correspondance, et ne revendique la conformité à aucune d’elles.
+
+Les produits de cette page ne sont que des exemples, et aucune règle n’en exige un.
+
+== La Building and Land Development Specification
+
+La Building and Land Development Specification, dite BLDS, est un brouillon de version 0.8 tenu dans un document partagé.
+Son site d’accueil a connu son dernier commit le 2023-05-23.
+Elle n’a ni artefact normatif, ni processus de maintenance, ni mention de licence, ni définition de ses valeurs d’état.
+La recherche l’a lue au commit 1ca8dc0 du site d’accueil et dans le document le 2026-12-10.
+Cette spécification nomme ses noms de colonnes comme des faits et s’y met en correspondance dans `profiles/exports/blds.yaml`, selon PRM-105.
+
+[cols="2,3",options="header"]
+|===
+|BLDS |Cette spécification
+|`PermitNum`, `Description`, `AppliedDate`, `IssuedDate`, `CompletedDate`, `ExpiresDate`, `COIssuedDate` |Le numéro de permis, la description et les dates de PRM-101; la révision va dans `ExtraFields`
+|`PermitTypeMapped` (Building, Demolition, Electrical, Mechanical, Plumbing, Roof, Fence, Grading, Pool/Spa) |Les genres de `permit-kinds`, mis en correspondance quand une valeur existe; le type local dans `PermitType`
+|`WorkClassMapped` (New, Existing) |Les classes de `permit-work-classes`
+|`StatusCurrentMapped` (dix valeurs non définies, dont Occupancy et Appeal) |Une valeur dérivée des quatre axes selon les sens du fichier de correspondance; les quatre colonnes restent dans l’export; l’occupation et le recours ne sont jamais dérivés
+|`EstProjectCost`, un entier dans n’importe quelle monnaie |De l’argent selon DAT-050, avec sa monnaie dans `ExtraFields`
+|`Latitude`, `Longitude`, `PIN` |Le point de l’emplacement visé avec sa source, et le premier identifiant; les autres dans `ExtraFields`
+|`ContractorCompanyName`, `ContractorLicNum` |Vides à moins qu’une règle de publicité des noms d’un profil les ouvre, selon PRM-102
+|Jeu de données des inspections : `InspType`, `InspTypeMapped`, `Result`, `ResultMapped`, `InspectionNotes`, `Inspector` |L’étape d’une liste du profil, le résultat d’`inspection-results` mis en correspondance avec Passed, Rejected, Partial et Cancelled, des non-conformités codées au lieu de notes, et aucun inspecteur
+|===
+
+== schema.org
+
+`GovernmentPermit` de schema.org, version 30.1, tient l’émetteur, le service, le public et la validité d’un permis.
+Il n’a ni emplacement visé, ni condition, ni inspection, ni état.
+Une page publique peut le porter comme correspondance de découverte, comme APT-076 le fait pour `Reservation`.
+L’exemple `public-export/` en tient un.
+
+== La spécification des données de demandes de planification de l’Angleterre
+
+Le Ministry of Housing, Communities and Local Government développe une spécification pour échanger les demandes de planification.
+La recherche l’a lue au commit 354a6ee du 2026-12-10, avant qu’elle devienne obligatoire.
+Elle sépare `planning-condition`, un libellé avec son texte et son motif, de `decision-condition`.
+Celle-ci est une condition rattachée à un avis de décision, avec l’avis qui l’acquitte.
+Elle définit une vue publique nationale comme liste explicite de champs, et une liste de seize événements de procédure datés.
+Elle ne consigne ni état de condition, ni échéance, ni inspection.
+
+[cols="2,3",options="header"]
+|===
+|Angleterre |Cette spécification
+|`planning-condition` avec `reference`, `description`, `reason`, `organisation` |`ConditionClause` selon PRM-050, plus le fondement juridique
+|`decision-condition` avec `discharged-by` |`PermitCondition` selon PRM-051, plus le genre, le déclencheur, l’échéance, l’état, les preuves et l’effet, avec un enregistrement de décision pour chaque acquittement, levée ou non-respect
+|`decision` (grant, refuse) |Les issues de DEC-024
+|`permission-process-event` |Les événements datés de PRM-080 et les événements de PRM-111
+|Vue publique nationale : site avec UPRN et contour, avis de décision, conditions |L’export de PRM-101, avec les identifiants d’emplacement de PRM-044 et le contour de PRM-043
+|===
+
+== Sitadel
+
+La base statistique française des permis, Sitadel, garde le nom, la date de naissance et les coordonnées du demandeur.
+Elle les garde pour la statistique et la fiscalité.
+Elle publie des données ouvertes après le retrait de toute donnée personnelle sauf le lieu et le numéro.
+Elle tient les états autorisé, annulé, commencé et terminé, tirés des déclarations du titulaire.
+Elle garde au plus trois parcelles cadastrales pour un site.
+
+Cette spécification garde les deux déclarations du titulaire comme déclarations du registre selon PRM-034.
+Elle garde une liste non bornée de parcelles selon PRM-044, et aucun nom selon PRM-102.
+
+Le schéma `fr-parcelle` tient la parcelle française dans la forme de son émetteur.
+Personne n’a lu sa forme à quatorze caractères à la source.
+
+== INSPIRE Cadastral Parcels
+
+La spécification de données INSPIRE sur les parcelles cadastrales, version 3.1.1, donne trois choses à chaque parcelle.
+Ce sont une référence cadastrale nationale, une géométrie et un point de référence facultatif.
+Les identifiants de PRM-044 tiennent la référence nationale.
+Le point de PRM-042 est le point de référence, et le polygone cadastral reste hors de l’emplacement visé selon PRM-043.
+
+== Données ouvertes des villes du Québec
+
+Montréal publie ses permis chaque semaine.
+Chaque ligne porte les dates de demande et de délivrance, le genre, le nombre de logements et un point.
+Les genres sont construction, transformation, démolition et certificat d’autorisation.
+Elle ne publie ni nom, ni état, ni lot.
+
+Elle dit à ses lecteurs où se trouvent ses points : 73 pour cent au centroïde de l’unité d’évaluation.
+Un autre 24 pour cent se trouve sur un tronçon de rue.
+La Ville de Québec publie ses permis chaque semaine avec les lots, le genre et un point.
+Elle ne publie ni nom, ni état, ni date de demande.
+
+L’export de PRM-101 porte ce que les deux publient.
+Il ajoute les quatre axes, la fermeture et les inspections en attente, et garde la source du point par ligne.
+L’exemple `public-export/` donne les champs de Montréal à partir des lignes.
+La paire projetée de Montréal se trouve dans `extensions` selon PRM-042.
+
+== Plateformes commerciales
+
+Une plateforme commerciale modélise une condition comme règle qui verrouille, retient, signale ou exige.
+La règle se trouve sur un dossier ou sur une adresse, une parcelle, un propriétaire ou un professionnel.
+Elle modélise une inspection comme enregistrement planifiable avec une liste de vérification et un code de résultat.
+Les effets de PRM-056 correspondent à ces indicateurs.
+
+Les quatre effets bloquants correspondent au verrou, à la retenue et à l’exigence, et `notice-only` à l’avis.
+Une condition sur une parcelle ou un propriétaire survit à un permis.
+Elle est une charge sur l’emplacement visé selon PRM-056.
+
+La liste de vérification de PRM-065 suit le modèle d’une plateforme de l’Inde.
+Son rapport d’inspection tient des questions aux réponses oui, non ou sans objet.
+Son certificat d’occupation est un service d’affaires distinct.
+
+== GovStack
+
+Les blocs de construction de GovStack ne nomment ni permis, ni licence, ni inspection.
+Un service de permis hérite des énoncés d’adaptateur de REG-107, APP-104, CAS-126 et APT-104.
+Ils couvrent son registre, sa réception, ses affaires et ses rendez-vous.
+Il n’a rien de propre aux permis à mettre en correspondance.
+
+== Références
+
+=== Références informatives
+
+* link:https://raw.githubusercontent.com/open-data-standards/permitdata.org/1ca8dc05e65d6b652df7777982f9b7ce821f923f/index.html[permitdata.org, site d’accueil de la Building and Land Development Specification], Open Data Standards, commit 1ca8dc0, 2023-05-23.
+* link:https://docs.google.com/document/d/19F2I18MnqVa8-xrm6VGiSziJwniqE8rrYlx98lkTh3w/mobilebasic[BLDS Data Specification], version 0.8, brouillon, Building and Land Development Specification, lue le 2026-12-10. link:https://web.archive.org/web/20261211052533/https://docs.google.com/document/d/19F2I18MnqVa8-xrm6VGiSziJwniqE8rrYlx98lkTh3w/mobilebasic[Copie archivée]
+* link:https://schema.org/GovernmentPermit[GovernmentPermit], schema.org, version 30.1, lue le 2026-12-10. link:https://web.archive.org/web/20261208143828/https://schema.org/GovernmentPermit[Copie archivée du 2026-12-08, antérieure à la page lue]
+* link:https://raw.githubusercontent.com/digital-land/planning-application-data-specification/354a6eedf7f380e231417de689666577e11cfa2f/README.md[Planning application data specification, README], Ministry of Housing, Communities and Local Government, commit 354a6ee, 2026-12-10.
+* link:https://raw.githubusercontent.com/digital-land/planning-application-data-specification/354a6eedf7f380e231417de689666577e11cfa2f/specification/dataset/planning-condition.schema.md[Planning application data specification, planning-condition], commit 354a6ee, 2026-12-10.
+* link:https://raw.githubusercontent.com/digital-land/planning-application-data-specification/354a6eedf7f380e231417de689666577e11cfa2f/specification/dataset/decision-condition.schema.md[Planning application data specification, decision-condition], commit 354a6ee, 2026-12-10.
+* link:https://raw.githubusercontent.com/digital-land/planning-application-data-specification/354a6eedf7f380e231417de689666577e11cfa2f/specification/national-public-view.schema.md[Planning application data specification, national public view], commit 354a6ee, 2026-12-10.
+* link:https://raw.githubusercontent.com/digital-land/planning-application-data-specification/354a6eedf7f380e231417de689666577e11cfa2f/data/codelist/permission-process-event.csv[Planning application data specification, permission-process-event], commit 354a6ee, 2026-12-10.
+* link:https://www.statistiques.developpement-durable.gouv.fr/traitement-des-donnees-relatives-aux-demandes-durbanisme-sitadel[Traitement des données relatives aux demandes d'urbanisme (Sitadel), notice], Service des données et études statistiques, lue le 2026-12-10. link:https://web.archive.org/web/20260812053222/https://www.statistiques.developpement-durable.gouv.fr/traitement-des-donnees-relatives-aux-demandes-durbanisme-sitadel[Copie archivée du 2026-08-12, antérieure à la page lue]
+* link:https://www.statistiques.developpement-durable.gouv.fr/sites/default/files/2022-05/dictionnaire_variables%20logements_permis_construire_20220531.xls[Dictionnaire des variables, logements, Sitadel], Service des données et études statistiques, 2022-05-31. link:https://web.archive.org/web/20261020182001/https://www.statistiques.developpement-durable.gouv.fr/sites/default/files/2022-05/dictionnaire_variables%20logements_permis_construire_20220531.xls[Copie archivée]
+* link:https://inspire-mif.github.io/technical-guidelines/data/cp/dataspecification_cp.html[INSPIRE Data Specification on Cadastral Parcels, Technical Guidelines], version 3.1.1, 2024-07-31. link:https://web.archive.org/web/20260217120027/https://inspire-mif.github.io/technical-guidelines/data/cp/dataspecification_cp.html[Copie archivée]
+* link:https://donnees.montreal.ca/api/3/action/package_show?id=permis-construction[Permis de construction, transformation et démolition], Ville de Montréal, données ouvertes, métadonnées lues le 2026-12-10. link:https://web.archive.org/web/20261211034134/https://donnees.montreal.ca/api/3/action/package_show?id=permis-construction[Copie archivée]
+* link:https://www.donneesquebec.ca/recherche/api/3/action/package_show?id=permis-delivres-ville-de-quebec[Permis délivrés, Ville de Québec], Données Québec, lus le 2026-12-10. link:https://web.archive.org/web/20261122233934/https://www.donneesquebec.ca/recherche/dataset/permis-delivres-ville-de-quebec[Copie archivée de la page du jeu de données, 2026-11-22, antérieure à la fiche lue]
+* link:https://developer.accela.com/docs/construct-api-conditions.html[Conditions], documentation de l’API Accela Construct, lue le 2026-12-10. link:https://web.archive.org/web/20261211034304/https://developer.accela.com/docs/construct-api-conditions.html[Copie archivée]
+* link:https://developer.accela.com/docs/construct-api-inspections.html[Inspections], documentation de l’API Accela Construct, lue le 2026-12-10. link:https://web.archive.org/web/20261211034330/https://developer.accela.com/docs/construct-api-inspections.html[Copie archivée]
+* link:https://docs.digit.org/local-governance/v2.8/platform/configure-digit/configuring-digit-services/obpas-service-configuration[OBPAS service configuration], documentation de DIGIT, version 2.8, lue le 2026-12-10. link:https://web.archive.org/web/20260721161013/https://docs.digit.org/local-governance/v2.8/platform/configure-digit/configuring-digit-services/obpas-service-configuration[Copie archivée]
+* link:https://specs.govstack.global/llms.txt[Index des spécifications GovStack], GovStack, lu le 2026-12-10. link:https://web.archive.org/web/20261123191824/https://specs.govstack.global/llms.txt[Copie archivée du 2026-11-23, antérieure à la page lue]
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |Non publiée |Première version.
+|===

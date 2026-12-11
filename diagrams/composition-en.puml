@@ -1,0 +1,23 @@
+@startuml composition-en
+' SPDX-License-Identifier: Community-Spec-1.0
+' Composition of the permits specification (spec/en/index.adoc, PRM-002 and PRM-005).
+title Composition of the permits specification
+skinparam monochrome true
+package "Permits (PRM)" as prm {
+  rectangle "PermitType\nPermitSubject\nConditionClause, PermitCondition\nInspection, Deficiency, StageOverride\nInspectionPlan, PermitFlag\nPublicNotice\nExportDeclaration, PermitExportRow, PermitFigures" as own
+}
+rectangle "Registry (REG)\nEntitlement = the permit\nFiling = every act\nAsset, Encumbrance, Extract, DomainPack" as reg
+rectangle "Applications (APP)\nApplicationFile, InformationRequest\nClockState, representation, notifications" as app
+rectangle "Decisions (DEC)\nDecisionRecord: grant, refusal,\ndischarge, waiver, revocation" as dec
+rectangle "Case (CAS)\nenforcement, objections, appeals\nNoticeOfIntent, clocks, consultation tasks" as cas
+rectangle "Fees (FEE)\nFeeSchedule, FeeQuote, FeeOrder" as fee
+rectangle "Appointments (APT)\nBooking of the inspection visit" as apt
+rectangle "Service requests (SRQ)\nissue reporting work without a permit,\nhanded off as a case" as srq
+own -up-> reg : subject is_a Asset;\npermit, filings, pack (REG-050, REG-057, REG-100)
+own -left-> app : file state, requests, clocks (APP-030, APP-050, APP-054)
+own -right-> dec : decision records (DEC-040)
+own -down-> cas : cases and links (CAS-030, CAS-066, CAS-100)
+own -down-> fee : fee orders (FEE-022, FEE-040)
+own -down-> apt : bookings (APT-035, APT-038)
+cas -right-> srq : handoff of kind case (SRQ-038)
+@enduml

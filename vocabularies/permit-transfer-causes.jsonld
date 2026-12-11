@@ -1,0 +1,193 @@
+{
+  "@context": {
+    "dct": "http://purl.org/dc/terms/",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-transfer-causes",
+      "@type": "skos:ConceptScheme",
+      "dct:license": {
+        "@id": "https://spdx.org/licenses/Community-Spec-1.0"
+      },
+      "dct:modified": {
+        "@type": "xsd:date",
+        "@value": "2026-12-11"
+      },
+      "dct:publisher": {
+        "@id": "https://fpsot.org/"
+      },
+      "owl:versionInfo": "0.1.0",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "Why a permit passes to a new holder (REG-055, PRM-036). Closed list."
+        },
+        {
+          "@language": "fr",
+          "@value": "Pourquoi un permis passe à un nouveau titulaire (REG-055, PRM-036). Liste fermée."
+        }
+      ],
+      "skos:hasTopConcept": [
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-transfer-causes/concepts/corporate-reorganization"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-transfer-causes/concepts/court-order"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-transfer-causes/concepts/sale"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-transfer-causes/concepts/succession"
+        }
+      ],
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Permit transfer causes"
+        },
+        {
+          "@language": "fr",
+          "@value": "Causes de transfert des permis"
+        }
+      ],
+      "skos:scopeNote": [
+        {
+          "@language": "en",
+          "@value": "Closed list: a minor release cannot add concepts, since the rules of the permits specification name each one."
+        },
+        {
+          "@language": "fr",
+          "@value": "Liste fermée : une version mineure ne peut pas ajouter de concepts, puisque les règles de la spécification sur les permis nomment chacun d’eux."
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-transfer-causes/concepts/corporate-reorganization",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The holder merged, split or changed its legal person."
+        },
+        {
+          "@language": "fr",
+          "@value": "Le titulaire a fusionné, s’est scindé ou a changé de personne morale."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-transfer-causes"
+      },
+      "skos:notation": "corporate-reorganization",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Corporate reorganization"
+        },
+        {
+          "@language": "fr",
+          "@value": "Réorganisation d’entreprise"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-transfer-causes"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-transfer-causes/concepts/court-order",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A court ordered the transfer."
+        },
+        {
+          "@language": "fr",
+          "@value": "Un tribunal a ordonné le transfert."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-transfer-causes"
+      },
+      "skos:notation": "court-order",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Court order"
+        },
+        {
+          "@language": "fr",
+          "@value": "Ordonnance d’un tribunal"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-transfer-causes"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-transfer-causes/concepts/sale",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The property was sold."
+        },
+        {
+          "@language": "fr",
+          "@value": "Le bien a été vendu."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-transfer-causes"
+      },
+      "skos:notation": "sale",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Sale"
+        },
+        {
+          "@language": "fr",
+          "@value": "Vente"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-transfer-causes"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-transfer-causes/concepts/succession",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The holder died and the estate or an heir continues the works."
+        },
+        {
+          "@language": "fr",
+          "@value": "Le titulaire est décédé et la succession ou un héritier poursuit les travaux."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-transfer-causes"
+      },
+      "skos:notation": "succession",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Succession"
+        },
+        {
+          "@language": "fr",
+          "@value": "Succession"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-transfer-causes"
+      }
+    }
+  ]
+}

@@ -1,0 +1,812 @@
+{
+  "exportedAt": "2026-12-11T10:00:00Z",
+  "registerCode": "saint-exemple-permits",
+  "permitTypes": [
+    {
+      "code": "construction-residentielle",
+      "version": "1.0.0",
+      "status": "active",
+      "issuingAuthorityPartyId": "019b0001-0000-7000-8000-000000000001",
+      "title": {
+        "en": "Residential construction permit",
+        "fr": "Permis de construction résidentielle"
+      },
+      "kind": "building",
+      "workClasses": [
+        "new"
+      ],
+      "entitlementClass": "permit",
+      "applicationService": "construction-residentielle-application",
+      "formVersion": "2026-01",
+      "grantDecisionType": "permit-grant",
+      "requiredDocuments": [
+        {
+          "code": "site-plan",
+          "title": {
+            "en": "Site plan",
+            "fr": "Plan d’implantation"
+          }
+        },
+        {
+          "code": "construction-plans",
+          "title": {
+            "en": "Construction plans",
+            "fr": "Plans de construction"
+          }
+        },
+        {
+          "code": "declared-value",
+          "title": {
+            "en": "Declared value of the works",
+            "fr": "Valeur déclarée des travaux"
+          }
+        }
+      ],
+      "decisionRuleCode": "qc-municipal-bound",
+      "serviceStandards": [
+        {
+          "code": "decision",
+          "startEvent": "application-complete",
+          "stopEvent": "decision-recorded",
+          "target": "P60D",
+          "targetPercent": 90
+        }
+      ],
+      "feeScheduleCode": "construction-residentielle-fees",
+      "feeScheduleVersion": "2026.1.0",
+      "sanctions": {
+        "en": "Works that depart from the permit or its conditions may lead to an order to stop, a case and a revocation under the by-law.",
+        "fr": "Des travaux qui s’écartent du permis ou de ses conditions peuvent mener à une ordonnance d’arrêt, à une affaire et à une révocation selon le règlement."
+      },
+      "holderNamePublic": false,
+      "dwellingGeneralization": false,
+      "profiles": [
+        {
+          "code": "core",
+          "version": "0.1.0"
+        },
+        {
+          "code": "ca-qc",
+          "version": "0.1.0"
+        }
+      ],
+      "stages": [
+        {
+          "code": "footings",
+          "label": {
+            "en": "Footings",
+            "fr": "Semelles"
+          },
+          "kind": "readiness",
+          "mandatory": true,
+          "sourceVerified": true,
+          "order": 1,
+          "legalSourceId": "saint-exemple-by-law"
+        },
+        {
+          "code": "foundation",
+          "label": {
+            "en": "Foundation before backfill",
+            "fr": "Fondations avant remblai"
+          },
+          "kind": "completion-before-cover",
+          "mandatory": true,
+          "sourceVerified": true,
+          "order": 2,
+          "legalSourceId": "saint-exemple-by-law",
+          "prerequisiteCodes": [
+            "footings"
+          ]
+        },
+        {
+          "code": "framing",
+          "label": {
+            "en": "Framing",
+            "fr": "Charpente"
+          },
+          "kind": "completion-before-cover",
+          "mandatory": true,
+          "sourceVerified": true,
+          "order": 3,
+          "legalSourceId": "saint-exemple-by-law",
+          "prerequisiteCodes": [
+            "foundation"
+          ]
+        },
+        {
+          "code": "final",
+          "label": {
+            "en": "Final",
+            "fr": "Finale"
+          },
+          "kind": "final",
+          "mandatory": true,
+          "sourceVerified": true,
+          "order": 4,
+          "legalSourceId": "saint-exemple-by-law",
+          "prerequisiteCodes": [
+            "framing"
+          ]
+        }
+      ],
+      "validityTermCode": "saint-amable-main-building-one-year",
+      "lapseRuleCode": "saint-amable-lapse",
+      "conditionClauseCodes": [
+        "fence-screen",
+        "key-stage-attestation"
+      ]
+    }
+  ],
+  "organizations": [
+    {
+      "id": "019b0001-0000-7000-8000-000000000001",
+      "partyType": "organization",
+      "createdAt": "2026-01-05T14:00:00Z",
+      "updatedAt": "2026-01-05T14:00:00Z",
+      "names": [
+        {
+          "name": "Ville de Saint-Exemple",
+          "nameType": "legal",
+          "language": "fr"
+        }
+      ]
+    },
+    {
+      "id": "019b0001-0000-7000-8000-000000000007",
+      "partyType": "organization",
+      "createdAt": "2026-01-05T14:00:00Z",
+      "updatedAt": "2026-01-05T14:00:00Z",
+      "names": [
+        {
+          "name": "Service incendie exemple",
+          "nameType": "legal",
+          "language": "fr"
+        }
+      ]
+    }
+  ],
+  "persons": [
+    {
+      "id": "019b0001-0000-7000-8000-000000000011",
+      "partyType": "person",
+      "createdAt": "2026-01-05T14:00:00Z",
+      "updatedAt": "2026-01-05T14:00:00Z",
+      "names": [
+        {
+          "fullName": "Prénom Exemple",
+          "nameType": "legal",
+          "language": "fr"
+        }
+      ]
+    }
+  ],
+  "subjects": [
+    {
+      "id": "019b0002-0000-7000-8000-000000000007",
+      "assetKind": "permit-subject",
+      "createdAt": "2026-01-10T14:00:00Z",
+      "updatedAt": "2026-01-10T14:00:00Z",
+      "identifiers": [
+        {
+          "scheme": "qc-cadastre-lot",
+          "value": "6 789 012",
+          "searchKey": "6789012"
+        }
+      ],
+      "addressText": "22 rue des Exemples, Saint-Exemple",
+      "address": {
+        "addressScheme": "qc-civic-address",
+        "civicNumber": "22",
+        "street": "rue des Exemples",
+        "locality": "Saint-Exemple",
+        "region": "QC",
+        "country": "CA",
+        "language": "fr"
+      },
+      "point": {
+        "type": "Point",
+        "coordinates": [
+          -71.64,
+          46.85
+        ]
+      },
+      "pointSource": "parcel-centroid",
+      "pointMethod": "geocoding against the address and road reference of the profile"
+    }
+  ],
+  "entitlements": [
+    {
+      "id": "019b0003-0000-7000-8000-000000000008",
+      "entitlementClass": "permit",
+      "number": {
+        "scheme": "permit-number",
+        "value": "PC-2026-0022",
+        "searchKey": "PC20260022"
+      },
+      "validity": {
+        "start": "2026-05-20",
+        "end": "2027-05-20"
+      },
+      "lifecycleState": "issued",
+      "parties": [
+        {
+          "partyId": "019b0001-0000-7000-8000-000000000011",
+          "role": "holder"
+        }
+      ],
+      "assetIds": [
+        "019b0002-0000-7000-8000-000000000007"
+      ]
+    }
+  ],
+  "filings": [
+    {
+      "id": "019b000d-0000-7000-8000-000000000061",
+      "createdAt": "2026-05-20T14:00:00Z",
+      "updatedAt": "2026-05-20T14:00:00Z",
+      "registerCode": "saint-exemple-permits",
+      "filingType": "issue",
+      "category": "change",
+      "sequence": 1,
+      "submittedAt": "2026-05-20T14:00:00Z",
+      "effectiveAt": "2026-05-20T14:00:00Z",
+      "completedAt": "2026-05-20T14:00:00Z",
+      "processingStatus": "completed",
+      "paymentStatus": "paid",
+      "reviewStatus": "approved",
+      "actorId": "agent-permis-0042",
+      "onBehalfOfPartyId": "019b0001-0000-7000-8000-000000000011",
+      "authority": {
+        "kind": "statutory-power",
+        "legalSource": {
+          "uri": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-19.1#se:120"
+        }
+      },
+      "decisionIds": [
+        "019b0005-0000-7000-8000-000000000014"
+      ],
+      "changes": {
+        "opens": {
+          "entitlements": [
+            {
+              "id": "019b0003-0000-7000-8000-000000000008",
+              "entitlementClass": "permit",
+              "number": {
+                "scheme": "permit-number",
+                "value": "PC-2026-0022",
+                "searchKey": "PC20260022"
+              },
+              "validity": {
+                "start": "2026-05-20",
+                "end": "2027-05-20"
+              },
+              "lifecycleState": "issued",
+              "parties": [
+                {
+                  "partyId": "019b0001-0000-7000-8000-000000000011",
+                  "role": "holder"
+                }
+              ],
+              "assetIds": [
+                "019b0002-0000-7000-8000-000000000007"
+              ]
+            }
+          ],
+          "assets": [
+            {
+              "id": "019b0002-0000-7000-8000-000000000007",
+              "assetKind": "permit-subject",
+              "createdAt": "2026-01-10T14:00:00Z",
+              "updatedAt": "2026-01-10T14:00:00Z",
+              "identifiers": [
+                {
+                  "scheme": "qc-cadastre-lot",
+                  "value": "6 789 012",
+                  "searchKey": "6789012"
+                }
+              ],
+              "addressText": "22 rue des Exemples, Saint-Exemple",
+              "address": {
+                "addressScheme": "qc-civic-address",
+                "civicNumber": "22",
+                "street": "rue des Exemples",
+                "locality": "Saint-Exemple",
+                "region": "QC",
+                "country": "CA",
+                "language": "fr"
+              },
+              "point": {
+                "type": "Point",
+                "coordinates": [
+                  -71.64,
+                  46.85
+                ]
+              },
+              "pointSource": "parcel-centroid",
+              "pointMethod": "geocoding against the address and road reference of the profile"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "019b000d-0000-7000-8000-000000000062",
+      "createdAt": "2026-06-01T13:00:00Z",
+      "updatedAt": "2026-06-01T13:00:00Z",
+      "registerCode": "saint-exemple-permits",
+      "filingType": "works-started",
+      "category": "change",
+      "sequence": 2,
+      "submittedAt": "2026-06-01T13:00:00Z",
+      "effectiveAt": "2026-06-01T13:00:00Z",
+      "completedAt": "2026-06-01T13:00:00Z",
+      "processingStatus": "completed",
+      "paymentStatus": "not-required",
+      "reviewStatus": "approved",
+      "actorId": "agent-permis-0042",
+      "onBehalfOfPartyId": "019b0001-0000-7000-8000-000000000011",
+      "authority": {
+        "kind": "own-behalf"
+      },
+      "changes": {
+        "ends": [
+          {
+            "kind": "entitlement",
+            "entityId": "019b0003-0000-7000-8000-000000000008"
+          }
+        ],
+        "opens": {
+          "entitlements": [
+            {
+              "id": "019b0003-0000-7000-8000-000000000008",
+              "entitlementClass": "permit",
+              "number": {
+                "scheme": "permit-number",
+                "value": "PC-2026-0022",
+                "searchKey": "PC20260022"
+              },
+              "validity": {
+                "start": "2026-05-20",
+                "end": "2027-05-20"
+              },
+              "lifecycleState": "issued",
+              "parties": [
+                {
+                  "partyId": "019b0001-0000-7000-8000-000000000011",
+                  "role": "holder"
+                }
+              ],
+              "assetIds": [
+                "019b0002-0000-7000-8000-000000000007"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "applications": [
+    {
+      "fileId": "019b0004-0000-7000-8000-000000000007",
+      "reference": "4HJ6-M2ZT-J",
+      "service": "construction-residentielle-application",
+      "permitTypeCode": "construction-residentielle",
+      "permitTypeVersion": "1.0.0",
+      "state": "decided",
+      "receivedAt": "2026-01-28T14:00:00Z",
+      "origin": "standard",
+      "completeAt": "2026-02-03T16:00:00Z",
+      "completenessActor": {
+        "actorId": "agent-permis-0042",
+        "role": "staff"
+      },
+      "completenessNoticeId": "019b0009-0000-7000-8000-000000000900",
+      "decisionId": "019b0005-0000-7000-8000-000000000014",
+      "entitlementId": "019b0003-0000-7000-8000-000000000008",
+      "informationRequests": [
+        {
+          "requestId": "019b0004-0000-7000-8000-000000000071",
+          "openedAt": "2026-02-05T15:00:00Z",
+          "resolvedAt": "2026-02-19T14:00:00Z",
+          "itemCodes": [
+            "site-plan",
+            "declared-value"
+          ],
+          "allOnRequiredList": true,
+          "clockEffect": "suspends",
+          "reviewRound": 1
+        },
+        {
+          "requestId": "019b0004-0000-7000-8000-000000000072",
+          "openedAt": "2026-03-03T15:00:00Z",
+          "resolvedAt": "2026-03-10T14:00:00Z",
+          "itemCodes": [
+            "energy-opinion"
+          ],
+          "allOnRequiredList": false,
+          "clockEffect": "none",
+          "reviewRound": 2,
+          "lateItemReason": "new-item-not-on-list"
+        }
+      ],
+      "resubmissions": [
+        {
+          "fileVersionId": "019b0004-0000-7000-8000-000000000073",
+          "receivedAt": "2026-02-19T14:00:00Z",
+          "clockCode": "resubmission-review",
+          "dueAt": "2026-03-05T14:00:00Z",
+          "reviewedAt": "2026-02-26T14:00:00Z"
+        }
+      ],
+      "clocks": [
+        {
+          "code": "decision",
+          "changes": [
+            {
+              "change": "started",
+              "at": "2026-02-03T16:00:00Z"
+            },
+            {
+              "change": "suspended",
+              "at": "2026-02-05T15:00:00Z",
+              "requestId": "019b0004-0000-7000-8000-000000000071"
+            },
+            {
+              "change": "resumed",
+              "at": "2026-02-19T14:00:00Z",
+              "requestId": "019b0004-0000-7000-8000-000000000071"
+            },
+            {
+              "change": "stopped",
+              "at": "2026-05-20T14:00:00Z"
+            }
+          ]
+        },
+        {
+          "code": "resubmission-review",
+          "changes": [
+            {
+              "change": "started",
+              "at": "2026-02-19T14:00:00Z"
+            },
+            {
+              "change": "stopped",
+              "at": "2026-02-26T14:00:00Z"
+            }
+          ]
+        }
+      ],
+      "consultations": [
+        {
+          "taskId": "019b0004-0000-7000-8000-000000000074",
+          "consultedBodyPartyId": "019b0001-0000-7000-8000-000000000007",
+          "requestedAt": "2026-02-20T14:00:00Z",
+          "dueAt": "2026-03-20T14:00:00Z",
+          "respondedAt": "2026-03-12T14:00:00Z",
+          "exhibitId": "019b0009-0000-7000-8000-000000000061"
+        }
+      ]
+    },
+    {
+      "fileId": "019b0004-0000-7000-8000-000000000008",
+      "reference": "7WN3-Q5KP-R",
+      "service": "construction-residentielle-application",
+      "permitTypeCode": "construction-residentielle",
+      "permitTypeVersion": "1.0.0",
+      "state": "in-review",
+      "receivedAt": "2026-11-20T14:00:00Z",
+      "origin": "standard",
+      "completeAt": "2026-11-25T15:00:00Z",
+      "completenessActor": {
+        "actorId": "agent-permis-0042",
+        "role": "staff"
+      },
+      "completenessNoticeId": "019b0009-0000-7000-8000-000000000900"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "019b0005-0000-7000-8000-000000000014",
+      "decisionType": "permit-grant",
+      "resultKind": "decided",
+      "outcome": "granted",
+      "decidedAt": "2026-05-20T14:00:00Z",
+      "authorityKind": "officer",
+      "deemed": false,
+      "legalAuthorityUris": [
+        "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-19.1#se:120"
+      ],
+      "applicationFileId": "019b0004-0000-7000-8000-000000000007",
+      "inputFactRefs": [
+        {
+          "kind": "application-set",
+          "id": "019b0009-0000-7000-8000-000000000062"
+        }
+      ]
+    }
+  ],
+  "bookings": [
+    {
+      "bookingId": "019b000a-0000-7000-8000-000000000011",
+      "inspectionId": "019b0008-0000-7000-8000-000000000051",
+      "reference": "4HJ6-M2ZT-J",
+      "serviceType": "building-inspection",
+      "state": "rescheduled",
+      "startAt": "2026-06-03T14:00:00Z",
+      "endAt": "2026-06-03T15:00:00Z",
+      "servicePointId": "019b000b-0000-7000-8000-000000000001",
+      "resourceIds": [
+        "019b000b-0000-7000-8000-000000000002"
+      ]
+    },
+    {
+      "bookingId": "019b000a-0000-7000-8000-000000000012",
+      "inspectionId": "019b0008-0000-7000-8000-000000000051",
+      "reference": "4HJ6-M2ZT-J",
+      "serviceType": "building-inspection",
+      "state": "fulfilled",
+      "startAt": "2026-06-12T14:00:00Z",
+      "endAt": "2026-06-12T15:00:00Z",
+      "servicePointId": "019b000b-0000-7000-8000-000000000001",
+      "resourceIds": [
+        "019b000b-0000-7000-8000-000000000002"
+      ],
+      "replacesBookingId": "019b000a-0000-7000-8000-000000000011",
+      "changeInitiator": "holder",
+      "changeReason": "site-not-ready"
+    },
+    {
+      "bookingId": "019b000a-0000-7000-8000-000000000013",
+      "inspectionId": "019b0008-0000-7000-8000-000000000052",
+      "reference": "4HJ6-M2ZT-J",
+      "serviceType": "building-inspection",
+      "state": "rescheduled",
+      "startAt": "2026-07-03T14:00:00Z",
+      "endAt": "2026-07-03T15:00:00Z",
+      "servicePointId": "019b000b-0000-7000-8000-000000000001",
+      "resourceIds": [
+        "019b000b-0000-7000-8000-000000000002"
+      ]
+    },
+    {
+      "bookingId": "019b000a-0000-7000-8000-000000000014",
+      "inspectionId": "019b0008-0000-7000-8000-000000000052",
+      "reference": "4HJ6-M2ZT-J",
+      "serviceType": "building-inspection",
+      "state": "fulfilled",
+      "startAt": "2026-07-08T14:00:00Z",
+      "endAt": "2026-07-08T15:00:00Z",
+      "servicePointId": "019b000b-0000-7000-8000-000000000001",
+      "resourceIds": [
+        "019b000b-0000-7000-8000-000000000002"
+      ],
+      "replacesBookingId": "019b000a-0000-7000-8000-000000000013",
+      "changeInitiator": "body",
+      "changeReason": "inspector-unavailable"
+    }
+  ],
+  "inspections": [
+    {
+      "id": "019b0008-0000-7000-8000-000000000051",
+      "createdAt": "2026-06-12T14:00:00Z",
+      "updatedAt": "2026-06-12T14:00:00Z",
+      "origin": "permit-stage",
+      "performedBy": "body-staff",
+      "inspectorId": "inspecteur-0107",
+      "mode": "on-site",
+      "performedAt": "2026-06-12T14:00:00Z",
+      "recordedAt": "2026-06-12T14:00:00Z",
+      "lateEntry": false,
+      "result": "passed",
+      "reportSealManifestId": "seal-inspection-0051",
+      "entitlementId": "019b0003-0000-7000-8000-000000000008",
+      "stageCode": "footings",
+      "requestedBy": {
+        "actorId": "compte-titulaire-5501",
+        "role": "holder"
+      },
+      "requestedAt": "2026-06-01T13:00:00Z",
+      "approvedDocumentSet": {
+        "version": 1,
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "b6e716278fda099e1fa43bd3ec992ce1e4e14a71460c67bfd210815b3d594928"
+        }
+      },
+      "checklist": {
+        "templateCode": "footings-checklist",
+        "templateVersion": "1.0.0",
+        "items": [
+          {
+            "code": "matches-approved-plans",
+            "answer": "yes"
+          },
+          {
+            "code": "materials-as-specified",
+            "answer": "yes"
+          }
+        ]
+      },
+      "bookingId": "019b000a-0000-7000-8000-000000000012",
+      "clock": {
+        "code": "inspection",
+        "changes": [
+          {
+            "change": "started",
+            "at": "2026-06-01T13:00:00Z"
+          },
+          {
+            "change": "suspended",
+            "at": "2026-06-02T13:00:00Z"
+          },
+          {
+            "change": "resumed",
+            "at": "2026-06-10T13:00:00Z"
+          },
+          {
+            "change": "stopped",
+            "at": "2026-06-12T14:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "019b0008-0000-7000-8000-000000000052",
+      "createdAt": "2026-07-08T14:00:00Z",
+      "updatedAt": "2026-07-08T14:00:00Z",
+      "origin": "permit-stage",
+      "performedBy": "body-staff",
+      "inspectorId": "inspecteur-0107",
+      "mode": "on-site",
+      "performedAt": "2026-07-08T14:00:00Z",
+      "recordedAt": "2026-07-08T14:00:00Z",
+      "lateEntry": false,
+      "result": "passed",
+      "reportSealManifestId": "seal-inspection-0052",
+      "entitlementId": "019b0003-0000-7000-8000-000000000008",
+      "stageCode": "foundation",
+      "requestedBy": {
+        "actorId": "compte-titulaire-5501",
+        "role": "holder"
+      },
+      "requestedAt": "2026-07-02T13:00:00Z",
+      "approvedDocumentSet": {
+        "version": 1,
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "b6e716278fda099e1fa43bd3ec992ce1e4e14a71460c67bfd210815b3d594928"
+        }
+      },
+      "checklist": {
+        "templateCode": "foundation-checklist",
+        "templateVersion": "1.0.0",
+        "items": [
+          {
+            "code": "matches-approved-plans",
+            "answer": "yes"
+          },
+          {
+            "code": "materials-as-specified",
+            "answer": "yes"
+          }
+        ]
+      },
+      "bookingId": "019b000a-0000-7000-8000-000000000014",
+      "clock": {
+        "code": "inspection",
+        "changes": [
+          {
+            "change": "started",
+            "at": "2026-07-02T13:00:00Z"
+          },
+          {
+            "change": "stopped",
+            "at": "2026-07-08T14:00:00Z"
+          }
+        ]
+      }
+    }
+  ],
+  "plans": [
+    {
+      "id": "019b000c-0000-7000-8000-000000000009",
+      "createdAt": "2026-07-08T16:00:00Z",
+      "updatedAt": "2026-07-08T16:00:00Z",
+      "entitlementId": "019b0003-0000-7000-8000-000000000008",
+      "derivedAt": "2026-07-08T16:00:00Z",
+      "revision": 1,
+      "permitTypeCode": "construction-residentielle",
+      "permitTypeVersion": "1.0.0",
+      "stageListCode": "construction-residentielle-stages",
+      "approvedDocumentSet": {
+        "version": 1,
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "b6e716278fda099e1fa43bd3ec992ce1e4e14a71460c67bfd210815b3d594928"
+        }
+      },
+      "declaredWorkPeriod": {
+        "start": "2026-06-01",
+        "end": "2027-03-31"
+      },
+      "requiredStages": [
+        {
+          "stageCode": "footings",
+          "status": "passed",
+          "inspectionId": "019b0008-0000-7000-8000-000000000051"
+        },
+        {
+          "stageCode": "foundation",
+          "status": "passed",
+          "inspectionId": "019b0008-0000-7000-8000-000000000052"
+        },
+        {
+          "stageCode": "framing",
+          "status": "outstanding",
+          "expectedBy": "2026-10-15"
+        },
+        {
+          "stageCode": "final",
+          "status": "outstanding",
+          "expectedBy": "2027-03-31"
+        }
+      ],
+      "outstandingRequiredCount": 2,
+      "nextExpectedEvent": "framing",
+      "nextExpectedBy": "2026-10-15"
+    }
+  ],
+  "figures": [
+    {
+      "permitTypeCode": "construction-residentielle",
+      "issuingAuthorityPartyId": "019b0001-0000-7000-8000-000000000001",
+      "period": {
+        "start": "2026-10-01",
+        "end": "2027-01-01"
+      },
+      "calendar": "ca-qc",
+      "method": "receipt-to-issue-with-applicant-wait",
+      "received": 2,
+      "decided": 1,
+      "issued": 1,
+      "closedByReason": [
+        {
+          "code": "completed",
+          "count": 0
+        }
+      ],
+      "openAtEnd": 1,
+      "openAgeMedianDays": 21,
+      "excludesOpen": false,
+      "outstandingRequiredInspections": 2,
+      "processingTimes": [
+        {
+          "measure": "total-elapsed",
+          "scope": "all",
+          "medianDays": 78,
+          "p80Days": 78,
+          "p90Days": 78,
+          "count": 1
+        },
+        {
+          "measure": "applicant-wait",
+          "scope": "all",
+          "medianDays": 10,
+          "p80Days": 10,
+          "p90Days": 10,
+          "count": 1
+        },
+        {
+          "measure": "body-processing",
+          "scope": "all",
+          "medianDays": 68,
+          "p80Days": 68,
+          "p90Days": 68,
+          "count": 1
+        }
+      ],
+      "asOfRightCount": 2,
+      "discretionaryCount": 0
+    }
+  ]
+}

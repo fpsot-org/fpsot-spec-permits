@@ -1,0 +1,22 @@
+{
+  "specversion": "1.0",
+  "id": "019b000e-0000-7000-8000-000811810194",
+  "source": "https://permis.saint-exemple.example/permits",
+  "type": "org.fpsot.permits.inspection.recorded",
+  "subject": "019b0008-0000-7000-8000-000000000004",
+  "time": "2026-10-14T14:00:00Z",
+  "datacontenttype": "application/json",
+  "data": {
+    "inspectionId": "019b0008-0000-7000-8000-000000000004",
+    "entitlementId": "019b0003-0000-7000-8000-000000000001",
+    "stageCode": "final",
+    "result": "passed",
+    "performedAt": "2026-10-14T14:00:00Z",
+    "recordedAt": "2026-10-14T14:00:00Z",
+    "lateEntry": false,
+    "actor": {
+      "actorId": "inspecteur-0107",
+      "role": "inspector"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+# Comparison data. The format is defined by fpsot-spec-doc (model/jurisdiction.yaml).
+# Ontario serves as a benchmark only: this specification has no Ontario profile. e-Laws refuses
+# automated readers, so the research read its Word exports on 2026-12-10: the Building Code Act,
+# 1992, consolidated 2026-06-02; O. Reg. 332/12, as it read before its revocation for new work on
+# 2025-01-01; O. Reg. 163/24, consolidated 2026-10-02, which adopts the National Building Code 2020 as
+# the Ontario Amendments of 2026-10-01 change it, a document that is not online. Every value of
+# Division C below comes from O. Reg. 332/12 and is marked [unverified] for the current text; the
+# archived copy of O. Reg. 163/24 is older than the consolidation read. This file is informational
+# and not legal advice.
+code: CA-ON
+name: {en: Ontario, fr: Ontario}
+rows:
+  - id: PRM-026
+    text: {en: "The chief building official shall issue a permit unless the proposal contravenes the Act, the code or another applicable law, the application is incomplete or the fee is unpaid; the official decides within 10, 15, 20 or 30 business days by class of building, counted from the day after a complete application [unverified: values of O. Reg. 332/12 Division C 1.3.1.3, current numbering not read]; a dispute goes to the Building Code Commission, and no permit is deemed.", fr: "Le chef du service du bâtiment délivre le permis à moins que le projet contrevienne à la Loi, au code ou à une autre loi applicable, que la demande soit incomplète ou que les droits soient impayés; il décide dans les 10, 15, 20 ou 30 jours ouvrables selon la classe de bâtiment, comptés du lendemain d’une demande complète [non vérifié : valeurs du Règl. de l’Ont. 332/12, division C, 1.3.1.3, numérotation actuelle non lue]; un différend va à la Commission du code du bâtiment, et aucun permis n’est réputé."}
+    status: stricter
+    source: {title: "Building Code Act, 1992, S.O. 1992, c. 23, subsections 8(2), 8(2.2) and 24(1), Word export of e-Laws; O. Reg. 332/12, Division C, Article 1.3.1.3, as it read before revocation", date: "2026-06-02", url: "https://www.ontario.ca/laws/statute/92b23", archive: "https://web.archive.org/web/20261211034325/https://www.ontario.ca/laws/docs/92b23_e.doc"}
+    last_checked: "2026-12-10"
+  - id: PRM-033
+    text: {en: "The chief building official may revoke a permit when the construction has not been seriously commenced six months after issue, or has been substantially suspended for more than one year: a discretionary revocation, not an automatic lapse.", fr: "Le chef du service du bâtiment peut révoquer un permis quand la construction n’a pas sérieusement commencé six mois après la délivrance, ou a été substantiellement suspendue plus d’un an : une révocation discrétionnaire, non une caducité automatique."}
+    status: looser
+    source: {title: "Building Code Act, 1992, S.O. 1992, c. 23, subsection 8(10), Word export of e-Laws", date: "2026-06-02", url: "https://www.ontario.ca/laws/statute/92b23", archive: "https://web.archive.org/web/20261211034325/https://www.ontario.ca/laws/docs/92b23_e.doc"}
+    last_checked: "2026-12-10"
+  - id: PRM-036
+    text: {en: "A by-law may provide for the transfer of permits when the land changes ownership; a material change to the plans needs the authorization of the chief building official.", fr: "Un règlement municipal peut prévoir le transfert des permis quand le terrain change de propriétaire; un changement important aux plans exige l’autorisation du chef du service du bâtiment."}
+    status: same
+    source: {title: "Building Code Act, 1992, S.O. 1992, c. 23, clause 7(1)(h) and subsection 8(12), Word export of e-Laws", date: "2026-06-02", url: "https://www.ontario.ca/laws/statute/92b23", archive: "https://web.archive.org/web/20261211034325/https://www.ontario.ca/laws/docs/92b23_e.doc"}
+    last_checked: "2026-12-10"
+  - id: PRM-052
+    text: {en: "Conditions exist only on a conditional permit, under a written agreement with security that may be registered on title; a breach of the agreement is a ground of revocation.", fr: "Des conditions n’existent que sur un permis conditionnel, selon une entente écrite avec garantie qui peut être inscrite au titre; un manquement à l’entente est un motif de révocation."}
+    status: same
+    source: {title: "Building Code Act, 1992, S.O. 1992, c. 23, subsections 8(3) to 8(5) and clause 8(10)(f), Word export of e-Laws", date: "2026-06-02", url: "https://www.ontario.ca/laws/statute/92b23", archive: "https://web.archive.org/web/20261211034325/https://www.ontario.ca/laws/docs/92b23_e.doc"}
+    last_checked: "2026-12-10"
+  - id: PRM-061
+    text: {en: "The holder notifies the chief building official at prescribed stages: readiness for footings, foundations before backfill, framing and rough-in of services, insulation and vapor barriers, air barrier, fire separations and fire protection, fire access routes, plumbing tests, pools, sewage systems before backfill, and completion for occupancy; a by-law may add stages [unverified: list of O. Reg. 332/12 Division C 1.3.5.1, current numbering not read].", fr: "Le titulaire avise le chef du service du bâtiment aux étapes prescrites : semelles prêtes, fondations avant remblai, charpente et installation sommaire des services, isolant et pare-vapeur, pare-air, séparations coupe-feu et protection incendie, voies d’accès des pompiers, essais de plomberie, piscines, installations septiques avant remblai et achèvement pour l’occupation; un règlement municipal peut ajouter des étapes [non vérifié : liste du Règl. de l’Ont. 332/12, division C, 1.3.5.1, numérotation actuelle non lue]."}
+    status: stricter
+    source: {title: "O. Reg. 332/12, Building Code, Division C, Articles 1.3.5.1 and 1.3.5.2, as it read before revocation, Word export of e-Laws; Building Code Act, 1992, subsection 10.2(1)", date: "2024-12-31", url: "https://www.ontario.ca/laws/regulation/120332", archive: "https://web.archive.org/web/20260602180449/https://www.ontario.ca/laws/docs/120332_e.doc"}
+    last_checked: "2026-12-10"
+  - id: PRM-084
+    text: {en: "The inspection follows the notice within two days, five for a sewage system, counting the days the office is open; the inspector may inspect by other means than a visit to the site [unverified: O. Reg. 332/12 Division C 1.3.5.3, current numbering not read]. Elements covered before their inspection must be uncovered.", fr: "L’inspection suit l’avis dans les deux jours, cinq pour une installation septique, en comptant les jours d’ouverture du bureau; l’inspecteur peut inspecter par d’autres moyens qu’une visite sur place [non vérifié : Règl. de l’Ont. 332/12, division C, 1.3.5.3, numérotation actuelle non lue]. Les éléments recouverts avant leur inspection doivent être découverts."}
+    status: stricter
+    source: {title: "O. Reg. 332/12, Building Code, Division C, Article 1.3.5.3, as it read before revocation, Word export of e-Laws; Building Code Act, 1992, section 13", date: "2024-12-31", url: "https://www.ontario.ca/laws/regulation/120332", archive: "https://web.archive.org/web/20260602180449/https://www.ontario.ca/laws/docs/120332_e.doc"}
+    last_checked: "2026-12-10"
+  - id: PRM-038
+    text: {en: "An inspector who finds a contravention may order compliance; an order not to cover and an order to uncover follow; a stop work order takes effect when it is posted on the site; the texts read set no notice before the official revokes a permit, and an aggrieved person appeals to the Superior Court of Justice within 20 days.", fr: "L’inspecteur qui constate une contravention peut ordonner la conformité; une ordonnance de ne pas recouvrir et une ordonnance de découvrir suivent; une ordonnance d’arrêt des travaux prend effet à son affichage sur le chantier; les textes lus ne fixent aucun avis avant que le chef révoque un permis, et une personne lésée interjette appel à la Cour supérieure de justice dans les 20 jours."}
+    status: same
+    source: {title: "Building Code Act, 1992, S.O. 1992, c. 23, sections 12 to 14 and 25, Word export of e-Laws", date: "2026-06-02", url: "https://www.ontario.ca/laws/statute/92b23", archive: "https://web.archive.org/web/20261211034325/https://www.ontario.ca/laws/docs/92b23_e.doc"}
+    last_checked: "2026-12-10"
+  - id: PRM-086
+    text: {en: "No building permit is deemed; a heritage consent is deemed given 90 days after the notice of a complete application, and a heritage conservation district permit 90 days after the notice of receipt.", fr: "Aucun permis de construction n’est réputé accordé; un consentement patrimonial est réputé donné 90 jours après l’avis de demande complète, et un permis de district de conservation du patrimoine 90 jours après l’avis de réception."}
+    status: looser
+    source: {title: "Ontario Heritage Act, R.S.O. 1990, c. O.18, subsections 33(8), 34(4.4) and 42(5), Word export of e-Laws", date: "2026-04-01", url: "https://www.ontario.ca/laws/statute/90o18", archive: "https://web.archive.org/web/20261130031536/https://www.ontario.ca/laws/docs/90o18_e.doc"}
+    last_checked: "2026-12-10"
+  - id: PRM-090
+    text: {en: "An order may be posted on the site, on the website of the authority or registered on title; a building permit itself carries no posting duty; a minor variance decision is appealed to the Ontario Land Tribunal within 20 days.", fr: "Une ordonnance peut être affichée sur le chantier, sur le site Web de l’autorité ou inscrite au titre; le permis de construction lui-même ne porte aucune obligation d’affichage; une décision de dérogation mineure est portée en appel au Tribunal ontarien de l’aménagement du territoire dans les 20 jours."}
+    status: same
+    source: {title: "Building Code Act, 1992, subsection 12(5); Planning Act, R.S.O. 1990, c. P.13, subsection 45(12), Word exports of e-Laws", date: "2026-11-30", url: "https://www.ontario.ca/laws/statute/90p13", archive: "https://web.archive.org/web/20261130031720/https://www.ontario.ca/laws/docs/90p13_e.doc"}
+    last_checked: "2026-12-10"
+  - id: PRM-113
+    text: {en: "Fees must not exceed the anticipated reasonable costs of the authority, an annual fee report is public, and a change of fees needs notice and a public meeting; retention follows the by-laws of each municipality.", fr: "Les droits ne peuvent dépasser les coûts raisonnables prévus de l’autorité, un rapport annuel sur les droits est public, et un changement des droits exige un avis et une réunion publique; la conservation suit les règlements de chaque municipalité."}
+    status: not-covered
+    source: {title: "Building Code Act, 1992, S.O. 1992, c. 23, subsections 7(2) to 7(8), Word export of e-Laws", date: "2026-06-02", url: "https://www.ontario.ca/laws/statute/92b23", archive: "https://web.archive.org/web/20261211034325/https://www.ontario.ca/laws/docs/92b23_e.doc"}
+    last_checked: "2026-12-10"

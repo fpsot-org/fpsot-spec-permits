@@ -1,0 +1,21 @@
+{
+  "specversion": "1.0",
+  "id": "019b000e-0000-7000-8000-000759894086",
+  "source": "https://permis.saint-exemple.example/permits",
+  "type": "org.fpsot.permits.plan.changed",
+  "subject": "019b0003-0000-7000-8000-000000000001",
+  "time": "2026-10-14T16:00:00Z",
+  "datacontenttype": "application/json",
+  "data": {
+    "planId": "019b000c-0000-7000-8000-000000000002",
+    "entitlementId": "019b0003-0000-7000-8000-000000000001",
+    "supersedesPlanId": "019b000c-0000-7000-8000-000000000001",
+    "revision": 1,
+    "outstandingRequiredCount": 0,
+    "derivedAt": "2026-10-14T16:00:00Z",
+    "actor": {
+      "actorId": "service-permis",
+      "role": "service"
+    }
+  }
+}

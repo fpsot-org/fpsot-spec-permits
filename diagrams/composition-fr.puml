@@ -1,0 +1,23 @@
+@startuml composition-fr
+' SPDX-License-Identifier: Community-Spec-1.0
+' Composition de la spécification sur les permis (spec/fr/index.adoc, PRM-002 et PRM-005).
+title Composition de la spécification sur les permis
+skinparam monochrome true
+package "Permis (PRM)" as prm {
+  rectangle "PermitType\nPermitSubject\nConditionClause, PermitCondition\nInspection, Deficiency, StageOverride\nInspectionPlan, PermitFlag\nPublicNotice\nExportDeclaration, PermitExportRow, PermitFigures" as own
+}
+rectangle "Registre (REG)\nEntitlement = le permis\nFiling = chaque acte\nAsset, Encumbrance, Extract, DomainPack" as reg
+rectangle "Demandes (APP)\nApplicationFile, InformationRequest\nClockState, représentation, notifications" as app
+rectangle "Décisions (DEC)\nDecisionRecord : octroi, refus,\nacquittement, levée, révocation" as dec
+rectangle "Affaires (CAS)\nexécution forcée, objections, recours\nNoticeOfIntent, décomptes, tâches de consultation" as cas
+rectangle "Frais (FEE)\nFeeSchedule, FeeQuote, FeeOrder" as fee
+rectangle "Rendez-vous (APT)\nBooking de la visite d’inspection" as apt
+rectangle "Requêtes de service (SRQ)\nproblème signalé de travaux sans permis,\ntransmis comme affaire" as srq
+own -up-> reg : l’emplacement visé is_a Asset;\npermis, déclarations, module (REG-050, REG-057, REG-100)
+own -left-> app : état du dossier, demandes, décomptes (APP-030, APP-050, APP-054)
+own -right-> dec : enregistrements de décision (DEC-040)
+own -down-> cas : affaires et liens (CAS-030, CAS-066, CAS-100)
+own -down-> fee : demandes de paiement (FEE-022, FEE-040)
+own -down-> apt : rendez-vous (APT-035, APT-038)
+cas -right-> srq : transmission du genre case (SRQ-038)
+@enduml

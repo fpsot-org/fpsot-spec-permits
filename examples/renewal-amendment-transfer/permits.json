@@ -1,0 +1,861 @@
+{
+  "exportedAt": "2026-12-11T10:00:00Z",
+  "registerCode": "saint-exemple-permits",
+  "permitTypes": [
+    {
+      "code": "construction-residentielle",
+      "version": "1.0.0",
+      "status": "active",
+      "issuingAuthorityPartyId": "019b0001-0000-7000-8000-000000000001",
+      "title": {
+        "en": "Residential construction permit",
+        "fr": "Permis de construction résidentielle"
+      },
+      "kind": "building",
+      "workClasses": [
+        "new"
+      ],
+      "entitlementClass": "permit",
+      "applicationService": "construction-residentielle-application",
+      "formVersion": "2026-01",
+      "grantDecisionType": "permit-grant",
+      "requiredDocuments": [
+        {
+          "code": "site-plan",
+          "title": {
+            "en": "Site plan",
+            "fr": "Plan d’implantation"
+          }
+        },
+        {
+          "code": "construction-plans",
+          "title": {
+            "en": "Construction plans",
+            "fr": "Plans de construction"
+          }
+        },
+        {
+          "code": "declared-value",
+          "title": {
+            "en": "Declared value of the works",
+            "fr": "Valeur déclarée des travaux"
+          }
+        }
+      ],
+      "decisionRuleCode": "qc-municipal-bound",
+      "serviceStandards": [
+        {
+          "code": "decision",
+          "startEvent": "application-complete",
+          "stopEvent": "decision-recorded",
+          "target": "P60D",
+          "targetPercent": 90
+        }
+      ],
+      "feeScheduleCode": "construction-residentielle-fees",
+      "feeScheduleVersion": "2026.1.0",
+      "sanctions": {
+        "en": "Works that depart from the permit or its conditions may lead to an order to stop, a case and a revocation under the by-law.",
+        "fr": "Des travaux qui s’écartent du permis ou de ses conditions peuvent mener à une ordonnance d’arrêt, à une affaire et à une révocation selon le règlement."
+      },
+      "holderNamePublic": false,
+      "dwellingGeneralization": false,
+      "profiles": [
+        {
+          "code": "core",
+          "version": "0.1.0"
+        },
+        {
+          "code": "ca-qc",
+          "version": "0.1.0"
+        }
+      ],
+      "stages": [
+        {
+          "code": "footings",
+          "label": {
+            "en": "Footings",
+            "fr": "Semelles"
+          },
+          "kind": "readiness",
+          "mandatory": true,
+          "sourceVerified": true,
+          "order": 1,
+          "legalSourceId": "saint-exemple-by-law"
+        },
+        {
+          "code": "foundation",
+          "label": {
+            "en": "Foundation before backfill",
+            "fr": "Fondations avant remblai"
+          },
+          "kind": "completion-before-cover",
+          "mandatory": true,
+          "sourceVerified": true,
+          "order": 2,
+          "legalSourceId": "saint-exemple-by-law",
+          "prerequisiteCodes": [
+            "footings"
+          ]
+        },
+        {
+          "code": "framing",
+          "label": {
+            "en": "Framing",
+            "fr": "Charpente"
+          },
+          "kind": "completion-before-cover",
+          "mandatory": true,
+          "sourceVerified": true,
+          "order": 3,
+          "legalSourceId": "saint-exemple-by-law",
+          "prerequisiteCodes": [
+            "foundation"
+          ]
+        },
+        {
+          "code": "final",
+          "label": {
+            "en": "Final",
+            "fr": "Finale"
+          },
+          "kind": "final",
+          "mandatory": true,
+          "sourceVerified": true,
+          "order": 4,
+          "legalSourceId": "saint-exemple-by-law",
+          "prerequisiteCodes": [
+            "framing"
+          ]
+        }
+      ],
+      "validityTermCode": "saint-amable-main-building-one-year",
+      "lapseRuleCode": "saint-amable-lapse",
+      "conditionClauseCodes": [
+        "fence-screen",
+        "key-stage-attestation"
+      ]
+    }
+  ],
+  "organizations": [
+    {
+      "id": "019b0001-0000-7000-8000-000000000001",
+      "partyType": "organization",
+      "createdAt": "2026-01-05T14:00:00Z",
+      "updatedAt": "2026-01-05T14:00:00Z",
+      "names": [
+        {
+          "name": "Ville de Saint-Exemple",
+          "nameType": "legal",
+          "language": "fr"
+        }
+      ]
+    }
+  ],
+  "persons": [
+    {
+      "id": "019b0001-0000-7000-8000-000000000011",
+      "partyType": "person",
+      "createdAt": "2026-01-05T14:00:00Z",
+      "updatedAt": "2026-01-05T14:00:00Z",
+      "names": [
+        {
+          "fullName": "Prénom Exemple",
+          "nameType": "legal",
+          "language": "fr"
+        }
+      ]
+    },
+    {
+      "id": "019b0001-0000-7000-8000-000000000012",
+      "partyType": "person",
+      "createdAt": "2026-01-05T14:00:00Z",
+      "updatedAt": "2026-01-05T14:00:00Z",
+      "names": [
+        {
+          "fullName": "Autre Exemple",
+          "nameType": "legal",
+          "language": "fr"
+        }
+      ]
+    }
+  ],
+  "subjects": [
+    {
+      "id": "019b0002-0000-7000-8000-000000000005",
+      "assetKind": "permit-subject",
+      "createdAt": "2026-01-10T14:00:00Z",
+      "updatedAt": "2026-01-10T14:00:00Z",
+      "identifiers": [
+        {
+          "scheme": "qc-cadastre-lot",
+          "value": "4 567 890",
+          "searchKey": "4567890"
+        }
+      ],
+      "addressText": "7 rue de l’Exemple, Saint-Exemple",
+      "address": {
+        "addressScheme": "qc-civic-address",
+        "civicNumber": "7",
+        "street": "rue de l’Exemple",
+        "locality": "Saint-Exemple",
+        "region": "QC",
+        "country": "CA",
+        "language": "fr"
+      },
+      "point": {
+        "type": "Point",
+        "coordinates": [
+          -71.62,
+          46.83
+        ]
+      },
+      "pointSource": "parcel-centroid",
+      "pointMethod": "geocoding against the address and road reference of the profile"
+    }
+  ],
+  "entitlements": [
+    {
+      "id": "019b0003-0000-7000-8000-000000000006",
+      "entitlementClass": "permit",
+      "number": {
+        "scheme": "permit-number",
+        "value": "PC-2025-0007",
+        "searchKey": "PC20250007"
+      },
+      "validity": {
+        "start": "2026-06-02",
+        "end": "2027-06-02"
+      },
+      "lifecycleState": "issued",
+      "parties": [
+        {
+          "partyId": "019b0001-0000-7000-8000-000000000012",
+          "role": "holder"
+        }
+      ],
+      "assetIds": [
+        "019b0002-0000-7000-8000-000000000005"
+      ]
+    }
+  ],
+  "filings": [
+    {
+      "id": "019b000d-0000-7000-8000-000000000041",
+      "createdAt": "2025-06-02T14:00:00Z",
+      "updatedAt": "2025-06-02T14:00:00Z",
+      "registerCode": "saint-exemple-permits",
+      "filingType": "issue",
+      "category": "change",
+      "sequence": 1,
+      "submittedAt": "2025-06-02T14:00:00Z",
+      "effectiveAt": "2025-06-02T14:00:00Z",
+      "completedAt": "2025-06-02T14:00:00Z",
+      "processingStatus": "completed",
+      "paymentStatus": "paid",
+      "reviewStatus": "approved",
+      "actorId": "agent-permis-0042",
+      "onBehalfOfPartyId": "019b0001-0000-7000-8000-000000000011",
+      "authority": {
+        "kind": "statutory-power",
+        "legalSource": {
+          "uri": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-19.1#se:120"
+        }
+      },
+      "decisionIds": [
+        "019b0005-0000-7000-8000-000000000009"
+      ],
+      "changes": {
+        "opens": {
+          "entitlements": [
+            {
+              "id": "019b0003-0000-7000-8000-000000000006",
+              "entitlementClass": "permit",
+              "number": {
+                "scheme": "permit-number",
+                "value": "PC-2025-0007",
+                "searchKey": "PC20250007"
+              },
+              "validity": {
+                "start": "2025-06-02",
+                "end": "2026-06-02"
+              },
+              "lifecycleState": "issued",
+              "parties": [
+                {
+                  "partyId": "019b0001-0000-7000-8000-000000000011",
+                  "role": "holder"
+                }
+              ],
+              "assetIds": [
+                "019b0002-0000-7000-8000-000000000005"
+              ]
+            }
+          ],
+          "assets": [
+            {
+              "id": "019b0002-0000-7000-8000-000000000005",
+              "assetKind": "permit-subject",
+              "createdAt": "2026-01-10T14:00:00Z",
+              "updatedAt": "2026-01-10T14:00:00Z",
+              "identifiers": [
+                {
+                  "scheme": "qc-cadastre-lot",
+                  "value": "4 567 890",
+                  "searchKey": "4567890"
+                }
+              ],
+              "addressText": "7 rue de l’Exemple, Saint-Exemple",
+              "address": {
+                "addressScheme": "qc-civic-address",
+                "civicNumber": "7",
+                "street": "rue de l’Exemple",
+                "locality": "Saint-Exemple",
+                "region": "QC",
+                "country": "CA",
+                "language": "fr"
+              },
+              "point": {
+                "type": "Point",
+                "coordinates": [
+                  -71.62,
+                  46.83
+                ]
+              },
+              "pointSource": "parcel-centroid",
+              "pointMethod": "geocoding against the address and road reference of the profile"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "019b000d-0000-7000-8000-000000000042",
+      "createdAt": "2025-07-02T13:00:00Z",
+      "updatedAt": "2025-07-02T13:00:00Z",
+      "registerCode": "saint-exemple-permits",
+      "filingType": "works-started",
+      "category": "change",
+      "sequence": 2,
+      "submittedAt": "2025-07-02T13:00:00Z",
+      "effectiveAt": "2025-07-02T13:00:00Z",
+      "completedAt": "2025-07-02T13:00:00Z",
+      "processingStatus": "completed",
+      "paymentStatus": "not-required",
+      "reviewStatus": "approved",
+      "actorId": "agent-permis-0042",
+      "onBehalfOfPartyId": "019b0001-0000-7000-8000-000000000011",
+      "authority": {
+        "kind": "own-behalf"
+      },
+      "changes": {
+        "ends": [
+          {
+            "kind": "entitlement",
+            "entityId": "019b0003-0000-7000-8000-000000000006"
+          }
+        ],
+        "opens": {
+          "entitlements": [
+            {
+              "id": "019b0003-0000-7000-8000-000000000006",
+              "entitlementClass": "permit",
+              "number": {
+                "scheme": "permit-number",
+                "value": "PC-2025-0007",
+                "searchKey": "PC20250007"
+              },
+              "validity": {
+                "start": "2025-06-02",
+                "end": "2026-06-02"
+              },
+              "lifecycleState": "issued",
+              "parties": [
+                {
+                  "partyId": "019b0001-0000-7000-8000-000000000011",
+                  "role": "holder"
+                }
+              ],
+              "assetIds": [
+                "019b0002-0000-7000-8000-000000000005"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "019b000d-0000-7000-8000-000000000043",
+      "createdAt": "2025-09-15T14:00:00Z",
+      "updatedAt": "2025-09-15T14:00:00Z",
+      "registerCode": "saint-exemple-permits",
+      "filingType": "amend",
+      "category": "change",
+      "sequence": 3,
+      "submittedAt": "2025-09-15T14:00:00Z",
+      "effectiveAt": "2025-09-15T14:00:00Z",
+      "completedAt": "2025-09-15T14:00:00Z",
+      "processingStatus": "completed",
+      "paymentStatus": "paid",
+      "reviewStatus": "approved",
+      "actorId": "agent-permis-0042",
+      "onBehalfOfPartyId": "019b0001-0000-7000-8000-000000000011",
+      "authority": {
+        "kind": "statutory-power",
+        "legalSource": {
+          "uri": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-19.1#se:120"
+        }
+      },
+      "decisionIds": [
+        "019b0005-0000-7000-8000-000000000010"
+      ],
+      "evidence": [
+        {
+          "evidenceType": "approved-plans",
+          "documentId": "019b0009-0000-7000-8000-000000000042",
+          "digest": "45f8700ba764cfeba648b79dfddfb6257dad2d6ff601c506bac2620af032bc56",
+          "retentionClass": "permit-register-permanent"
+        }
+      ],
+      "changes": {
+        "ends": [
+          {
+            "kind": "entitlement",
+            "entityId": "019b0003-0000-7000-8000-000000000006"
+          }
+        ],
+        "opens": {
+          "entitlements": [
+            {
+              "id": "019b0003-0000-7000-8000-000000000006",
+              "entitlementClass": "permit",
+              "number": {
+                "scheme": "permit-number",
+                "value": "PC-2025-0007",
+                "searchKey": "PC20250007"
+              },
+              "validity": {
+                "start": "2025-06-02",
+                "end": "2026-06-02"
+              },
+              "lifecycleState": "issued",
+              "parties": [
+                {
+                  "partyId": "019b0001-0000-7000-8000-000000000011",
+                  "role": "holder"
+                }
+              ],
+              "assetIds": [
+                "019b0002-0000-7000-8000-000000000005"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "019b000d-0000-7000-8000-000000000044",
+      "createdAt": "2026-02-03T14:00:00Z",
+      "updatedAt": "2026-02-03T14:00:00Z",
+      "registerCode": "saint-exemple-permits",
+      "filingType": "transfer",
+      "category": "change",
+      "sequence": 4,
+      "submittedAt": "2026-02-03T14:00:00Z",
+      "effectiveAt": "2026-01-30T05:00:00Z",
+      "completedAt": "2026-02-03T14:00:00Z",
+      "processingStatus": "completed",
+      "paymentStatus": "not-required",
+      "reviewStatus": "approved",
+      "actorId": "agent-permis-0042",
+      "onBehalfOfPartyId": "019b0001-0000-7000-8000-000000000012",
+      "authority": {
+        "kind": "own-behalf"
+      },
+      "parties": [
+        {
+          "partyId": "019b0001-0000-7000-8000-000000000011",
+          "role": "holder"
+        },
+        {
+          "partyId": "019b0001-0000-7000-8000-000000000012",
+          "role": "new-holder"
+        }
+      ],
+      "transferCause": "sale",
+      "changes": {
+        "ends": [
+          {
+            "kind": "entitlement",
+            "entityId": "019b0003-0000-7000-8000-000000000006"
+          }
+        ],
+        "opens": {
+          "entitlements": [
+            {
+              "id": "019b0003-0000-7000-8000-000000000006",
+              "entitlementClass": "permit",
+              "number": {
+                "scheme": "permit-number",
+                "value": "PC-2025-0007",
+                "searchKey": "PC20250007"
+              },
+              "validity": {
+                "start": "2025-06-02",
+                "end": "2026-06-02"
+              },
+              "lifecycleState": "issued",
+              "parties": [
+                {
+                  "partyId": "019b0001-0000-7000-8000-000000000012",
+                  "role": "holder"
+                }
+              ],
+              "assetIds": [
+                "019b0002-0000-7000-8000-000000000005"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "019b000d-0000-7000-8000-000000000045",
+      "createdAt": "2026-06-01T14:00:00Z",
+      "updatedAt": "2026-06-01T14:00:00Z",
+      "registerCode": "saint-exemple-permits",
+      "filingType": "renew",
+      "category": "change",
+      "sequence": 5,
+      "submittedAt": "2026-06-01T14:00:00Z",
+      "effectiveAt": "2026-06-01T14:00:00Z",
+      "completedAt": "2026-06-01T14:00:00Z",
+      "processingStatus": "completed",
+      "paymentStatus": "paid",
+      "reviewStatus": "approved",
+      "actorId": "agent-permis-0042",
+      "onBehalfOfPartyId": "019b0001-0000-7000-8000-000000000012",
+      "authority": {
+        "kind": "statutory-power",
+        "legalSource": {
+          "uri": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-19.1#se:120"
+        }
+      },
+      "decisionIds": [
+        "019b0005-0000-7000-8000-000000000011"
+      ],
+      "changes": {
+        "ends": [
+          {
+            "kind": "entitlement",
+            "entityId": "019b0003-0000-7000-8000-000000000006"
+          }
+        ],
+        "opens": {
+          "entitlements": [
+            {
+              "id": "019b0003-0000-7000-8000-000000000006",
+              "entitlementClass": "permit",
+              "number": {
+                "scheme": "permit-number",
+                "value": "PC-2025-0007",
+                "searchKey": "PC20250007"
+              },
+              "validity": {
+                "start": "2026-06-02",
+                "end": "2027-06-02"
+              },
+              "lifecycleState": "issued",
+              "parties": [
+                {
+                  "partyId": "019b0001-0000-7000-8000-000000000012",
+                  "role": "holder"
+                }
+              ],
+              "assetIds": [
+                "019b0002-0000-7000-8000-000000000005"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "applications": [
+    {
+      "fileId": "019b0004-0000-7000-8000-000000000005",
+      "reference": "2XQ8-N7RM-B",
+      "service": "construction-residentielle-application",
+      "permitTypeCode": "construction-residentielle",
+      "permitTypeVersion": "1.0.0",
+      "state": "decided",
+      "receivedAt": "2025-05-01T14:00:00Z",
+      "origin": "standard",
+      "completeAt": "2025-05-08T15:00:00Z",
+      "completenessActor": {
+        "actorId": "agent-permis-0042",
+        "role": "staff"
+      },
+      "completenessNoticeId": "019b0009-0000-7000-8000-000000000900",
+      "decisionId": "019b0005-0000-7000-8000-000000000009",
+      "entitlementId": "019b0003-0000-7000-8000-000000000006"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "019b0005-0000-7000-8000-000000000009",
+      "decisionType": "permit-grant",
+      "resultKind": "decided",
+      "outcome": "granted",
+      "decidedAt": "2025-06-02T14:00:00Z",
+      "authorityKind": "officer",
+      "deemed": false,
+      "legalAuthorityUris": [
+        "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-19.1#se:120"
+      ],
+      "applicationFileId": "019b0004-0000-7000-8000-000000000005",
+      "inputFactRefs": [
+        {
+          "kind": "application-set",
+          "id": "019b0009-0000-7000-8000-000000000041"
+        }
+      ]
+    },
+    {
+      "id": "019b0005-0000-7000-8000-000000000010",
+      "decisionType": "permit-amendment",
+      "resultKind": "decided",
+      "outcome": "granted",
+      "decidedAt": "2025-09-15T14:00:00Z",
+      "authorityKind": "officer",
+      "deemed": false,
+      "legalAuthorityUris": [
+        "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-19.1#se:120"
+      ],
+      "entitlementId": "019b0003-0000-7000-8000-000000000006",
+      "inputFactRefs": [
+        {
+          "kind": "application-set",
+          "id": "019b0009-0000-7000-8000-000000000042"
+        }
+      ]
+    },
+    {
+      "id": "019b0005-0000-7000-8000-000000000011",
+      "decisionType": "permit-renewal",
+      "resultKind": "decided",
+      "outcome": "granted",
+      "decidedAt": "2026-06-01T14:00:00Z",
+      "authorityKind": "officer",
+      "deemed": false,
+      "legalAuthorityUris": [
+        "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-19.1#se:120"
+      ],
+      "entitlementId": "019b0003-0000-7000-8000-000000000006",
+      "inputFactRefs": [
+        {
+          "kind": "application-set",
+          "id": "019b0009-0000-7000-8000-000000000043"
+        }
+      ]
+    }
+  ],
+  "inspections": [
+    {
+      "id": "019b0008-0000-7000-8000-000000000031",
+      "createdAt": "2025-07-10T14:00:00Z",
+      "updatedAt": "2025-07-10T14:00:00Z",
+      "origin": "permit-stage",
+      "performedBy": "body-staff",
+      "inspectorId": "inspecteur-0107",
+      "mode": "on-site",
+      "performedAt": "2025-07-10T14:00:00Z",
+      "recordedAt": "2025-07-10T14:00:00Z",
+      "lateEntry": false,
+      "result": "passed",
+      "reportSealManifestId": "seal-inspection-0031",
+      "entitlementId": "019b0003-0000-7000-8000-000000000006",
+      "stageCode": "footings",
+      "requestedBy": {
+        "actorId": "compte-titulaire-5501",
+        "role": "holder"
+      },
+      "requestedAt": "2025-07-08T13:00:00Z",
+      "approvedDocumentSet": {
+        "version": 1,
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "7cd5ec9b288ddb222541255700d6f9741b0914091ea6e21e0701bad0bb98fca0"
+        }
+      },
+      "checklist": {
+        "templateCode": "footings-checklist",
+        "templateVersion": "1.0.0",
+        "items": [
+          {
+            "code": "matches-approved-plans",
+            "answer": "yes"
+          },
+          {
+            "code": "materials-as-specified",
+            "answer": "yes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "019b0008-0000-7000-8000-000000000032",
+      "createdAt": "2025-08-05T14:00:00Z",
+      "updatedAt": "2025-08-05T14:00:00Z",
+      "origin": "permit-stage",
+      "performedBy": "body-staff",
+      "inspectorId": "inspecteur-0107",
+      "mode": "on-site",
+      "performedAt": "2025-08-05T14:00:00Z",
+      "recordedAt": "2025-08-05T14:00:00Z",
+      "lateEntry": false,
+      "result": "passed",
+      "reportSealManifestId": "seal-inspection-0032",
+      "entitlementId": "019b0003-0000-7000-8000-000000000006",
+      "stageCode": "foundation",
+      "requestedBy": {
+        "actorId": "compte-titulaire-5501",
+        "role": "holder"
+      },
+      "requestedAt": "2025-08-01T13:00:00Z",
+      "approvedDocumentSet": {
+        "version": 1,
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "7cd5ec9b288ddb222541255700d6f9741b0914091ea6e21e0701bad0bb98fca0"
+        }
+      },
+      "checklist": {
+        "templateCode": "foundation-checklist",
+        "templateVersion": "1.0.0",
+        "items": [
+          {
+            "code": "matches-approved-plans",
+            "answer": "yes"
+          },
+          {
+            "code": "materials-as-specified",
+            "answer": "yes"
+          }
+        ]
+      }
+    }
+  ],
+  "plans": [
+    {
+      "id": "019b000c-0000-7000-8000-000000000006",
+      "createdAt": "2025-06-02T14:05:00Z",
+      "updatedAt": "2025-06-02T14:05:00Z",
+      "entitlementId": "019b0003-0000-7000-8000-000000000006",
+      "derivedAt": "2025-06-02T14:05:00Z",
+      "revision": 1,
+      "permitTypeCode": "construction-residentielle",
+      "permitTypeVersion": "1.0.0",
+      "stageListCode": "construction-residentielle-stages",
+      "approvedDocumentSet": {
+        "version": 1,
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "7cd5ec9b288ddb222541255700d6f9741b0914091ea6e21e0701bad0bb98fca0"
+        }
+      },
+      "declaredWorkPeriod": {
+        "start": "2025-07-02",
+        "end": "2026-03-31"
+      },
+      "requiredStages": [
+        {
+          "stageCode": "footings",
+          "status": "outstanding",
+          "expectedBy": "2026-03-31"
+        },
+        {
+          "stageCode": "foundation",
+          "status": "outstanding",
+          "expectedBy": "2026-03-31"
+        },
+        {
+          "stageCode": "framing",
+          "status": "outstanding",
+          "expectedBy": "2026-03-31"
+        },
+        {
+          "stageCode": "final",
+          "status": "outstanding",
+          "expectedBy": "2026-03-31"
+        }
+      ],
+      "outstandingRequiredCount": 4,
+      "nextExpectedEvent": "footings",
+      "nextExpectedBy": "2026-03-31"
+    },
+    {
+      "id": "019b000c-0000-7000-8000-000000000007",
+      "createdAt": "2025-09-15T14:05:00Z",
+      "updatedAt": "2025-09-15T14:05:00Z",
+      "entitlementId": "019b0003-0000-7000-8000-000000000006",
+      "derivedAt": "2025-09-15T14:05:00Z",
+      "revision": 2,
+      "permitTypeCode": "construction-residentielle",
+      "permitTypeVersion": "1.0.0",
+      "stageListCode": "construction-residentielle-stages",
+      "approvedDocumentSet": {
+        "version": 2,
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "45f8700ba764cfeba648b79dfddfb6257dad2d6ff601c506bac2620af032bc56"
+        }
+      },
+      "declaredWorkPeriod": {
+        "start": "2025-07-02",
+        "end": "2026-12-15"
+      },
+      "requiredStages": [
+        {
+          "stageCode": "footings",
+          "status": "passed",
+          "inspectionId": "019b0008-0000-7000-8000-000000000031"
+        },
+        {
+          "stageCode": "foundation",
+          "status": "passed",
+          "inspectionId": "019b0008-0000-7000-8000-000000000032"
+        },
+        {
+          "stageCode": "framing",
+          "status": "outstanding",
+          "expectedBy": "2026-09-30"
+        },
+        {
+          "stageCode": "final",
+          "status": "outstanding",
+          "expectedBy": "2026-12-15"
+        }
+      ],
+      "outstandingRequiredCount": 2,
+      "nextExpectedEvent": "framing",
+      "nextExpectedBy": "2026-09-30",
+      "supersedesPlanId": "019b000c-0000-7000-8000-000000000006"
+    }
+  ],
+  "flags": [
+    {
+      "id": "019b0012-0000-7000-8000-000000000004",
+      "createdAt": "2026-11-29T05:00:00Z",
+      "updatedAt": "2026-11-29T05:00:00Z",
+      "entitlementId": "019b0003-0000-7000-8000-000000000006",
+      "kind": "stalled",
+      "raisedAt": "2026-11-29T05:00:00Z",
+      "raisedBy": {
+        "actorId": "service-permis",
+        "role": "service"
+      },
+      "ruleCode": "saint-amable-interruption"
+    }
+  ]
+}

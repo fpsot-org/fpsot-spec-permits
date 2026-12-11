@@ -1,12 +1,113 @@
 # Comparison data. The format is defined by fpsot-spec-doc (model/jurisdiction.yaml).
-# This example row compares requirement TPL-001. Replace it with the rows of this specification.
-# Add one file per jurisdiction, such as ca.yaml or ca/qc.yaml, only when a source exists.
+# The international column draws on the Building and Land Development Specification (BLDS), the
+# planning application data specification of the United Kingdom, the audits of permit offices in
+# Toronto and Chicago, and the report of the Cour des comptes of France, which bind no Canadian body.
+# BLDS is pinned at commit 1ca8dc05e65d6b652df7777982f9b7ce821f923f of its landing site and the UK
+# specification at commit 354a6eedf7f380e231417de689666577e11cfa2f. This file is informational and
+# not legal advice.
 topics:
-  keywords: {en: Requirement keywords, fr: Mots clés des exigences}
+  decision-rule: {en: Decision rule and clock, fr: Règle de décision et décompte}
+  lifecycle: {en: "Validity, lapse and transfer", fr: "Validité, caducité et transfert"}
+  conditions: {en: Conditions, fr: Conditions}
+  inspections: {en: Inspection stages and deadlines, fr: Étapes et délais d’inspection}
+  enforcement: {en: Notice before an adverse decision, fr: Préavis d’une décision défavorable}
+  notices: {en: Public notice and appeals, fr: Avis public et recours}
+  public-data: {en: Public data and names, fr: Données publiques et noms}
+  retention: {en: Retention of the permit record, fr: Conservation du dossier de permis}
 rows:
-  - id: TPL-001
-    topic: keywords
-    requirement: {en: Use the BCP 14 keywords., fr: Utiliser les mots clés du BCP 14.}
-    international: {en: "BCP 14 defines MUST, SHOULD and MAY. Only the capital forms carry that meaning.", fr: "Le BCP 14 définit MUST, SHOULD et MAY. Seules les majuscules ont ce sens."}
-    international_source: {title: "RFC 8174, Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words (BCP 14)", version: "BCP 14", date: "2017-05", url: "https://www.rfc-editor.org/info/rfc8174", archive: "https://web.archive.org/web/20261103005743/https://www.rfc-editor.org/info/rfc8174/"}
-    fpsot: {en: "Keywords in capitals, with a fixed French mapping.", fr: "Mots clés en majuscules, avec une correspondance française fixe."}
+  - id: PRM-026
+    topic: decision-rule
+    requirement: {en: "Take the decision rule of each permit kind and its preconditions from a profile, with its source.", fr: "Prendre la règle de décision de chaque genre de permis et ses conditions préalables dans un profil, avec sa source."}
+    international: {en: "The UK specification records only grant or refuse as a decision, and sixteen dated process events; it states no decision rule.", fr: "La spécification britannique ne consigne que l’octroi ou le refus comme décision, et seize événements de procédure datés; elle n’énonce aucune règle de décision."}
+    international_source: {title: "Planning application data specification, codelist decision.csv, commit 354a6ee", date: "2026-12-10", url: "https://raw.githubusercontent.com/digital-land/planning-application-data-specification/354a6eedf7f380e231417de689666577e11cfa2f/data/codelist/decision.csv", archive: "https://raw.githubusercontent.com/digital-land/planning-application-data-specification/354a6eedf7f380e231417de689666577e11cfa2f/data/codelist/decision.csv"}
+    fpsot: {en: "A permit type names a decision rule of a profile: bound, discretionary or bound with a tacit grant; the core states none.", fr: "Un type de permis nomme une règle de décision d’un profil : liée, discrétionnaire ou liée avec octroi tacite; le noyau n’en énonce aucune."}
+  - id: PRM-033
+    topic: lifecycle
+    requirement: {en: "Compute expiry and lapse at query time from the dated rules of a profile, and tell the holder before expiry.", fr: "Calculer l’expiration et la caducité au moment de la consultation à partir des règles datées d’un profil, et aviser le titulaire avant l’expiration."}
+    international: {en: "In Chicago the public dataset showed 17,079 permits as expired and 303,337 with no status at all, and recorded a reinstatement as a permit type.", fr: "À Chicago, le jeu de données public montrait 17 079 permis expirés et 303 337 sans aucun état, et consignait un rétablissement comme type de permis."}
+    international_source: {title: "Building Permits, City of Chicago, dataset metadata and counts by permit_status, read 2026-12-10", date: "2026-12-10", url: "https://data.cityofchicago.org/Buildings/Building-Permits/ydr8-5enu", archive: "https://web.archive.org/web/20261209140626/https://data.cityofchicago.org/Buildings/Building-Permits/ydr8-5enu"}
+    fpsot: {en: "Expired and lapsed are time-driven states that no filing stores; reinstatement, extension and renewal are filings on one entitlement.", fr: "Expiré et caduc sont des états par le temps qu’aucune déclaration n’enregistre; le rétablissement, la prolongation et le renouvellement sont des déclarations sur un seul droit."}
+  - id: PRM-052
+    topic: conditions
+    requirement: {en: "Give each condition a legal basis and the decision that imposed it, and flag a condition that has none.", fr: "Donner à chaque condition un fondement juridique et la décision qui l’a imposée, et signaler une condition qui n’en a pas."}
+    international: {en: "The UK specification separates the condition clause, with its text and its reason, from the condition attached to a decision notice, with the notice that discharges it; it records no state and no due date.", fr: "La spécification britannique sépare le libellé de condition, avec son texte et son motif, de la condition rattachée à un avis de décision, avec l’avis qui l’acquitte; elle ne consigne ni état ni échéance."}
+    international_source: {title: "Planning application data specification, decision-condition schema, commit 354a6ee", date: "2026-12-10", url: "https://raw.githubusercontent.com/digital-land/planning-application-data-specification/354a6eedf7f380e231417de689666577e11cfa2f/specification/dataset/decision-condition.schema.md", archive: "https://raw.githubusercontent.com/digital-land/planning-application-data-specification/354a6eedf7f380e231417de689666577e11cfa2f/specification/dataset/decision-condition.schema.md"}
+    fpsot: {en: "A clause and an attached condition, as in the UK, plus a kind, a trigger, a due date, a state, evidence, an effect and the decision record of each discharge.", fr: "Un libellé et une condition rattachée, comme au Royaume-Uni, plus un genre, un déclencheur, une échéance, un état, des preuves, un effet et l’enregistrement de décision de chaque acquittement."}
+  - id: PRM-061
+    topic: inspections
+    requirement: {en: "Take the list of inspection stages, with its legal source, from a profile or a permit type, never from the core.", fr: "Prendre la liste des étapes d’inspection, avec sa source juridique, dans un profil ou un type de permis, jamais dans le noyau."}
+    international: {en: "BLDS lists about forty flat inspection type names of the United States, with no law behind them and no order.", fr: "BLDS énumère une quarantaine de noms plats de types d’inspection des États-Unis, sans loi derrière eux et sans ordre."}
+    international_source: {title: "BLDS Data Specification, version 0.8, draft, Inspections dataset", date: "2026-12-10", url: "https://docs.google.com/document/d/19F2I18MnqVa8-xrm6VGiSziJwniqE8rrYlx98lkTh3w/mobilebasic", archive: "https://web.archive.org/web/20261211052533/https://docs.google.com/document/d/19F2I18MnqVa8-xrm6VGiSziJwniqE8rrYlx98lkTh3w/mobilebasic"}
+    fpsot: {en: "A stage list is data of a profile or a permit type: code, labels, kind, mandatory flag, source, order and prerequisites; the core holds the kinds only.", fr: "Une liste d’étapes est une donnée d’un profil ou d’un type de permis : code, libellés, genre, caractère obligatoire, source, ordre et préalables; le noyau ne tient que les genres."}
+  - id: PRM-075
+    topic: inspections
+    requirement: {en: "Derive the inspection plan and the count of outstanding required inspections, and show them.", fr: "Dériver le plan d’inspection et le nombre d’inspections requises en attente, et les montrer."}
+    international: {en: "In Toronto, 178,200 open permits had received no inspection in 2021, and 57,900 had never been inspected since issue; the system relied on the holder to call for each inspection.", fr: "À Toronto, 178 200 permis ouverts n’avaient reçu aucune inspection en 2021, et 57 900 n’avaient jamais été inspectés depuis leur délivrance; le système comptait sur le titulaire pour demander chaque inspection."}
+    international_source: {title: "Building Better Outcomes: Audit of Toronto Building's Inspection Function, Auditor General of Toronto", date: "2023-01-27", url: "https://www.toronto.ca/legdocs/mmis/2023/au/bgrd/backgroundfile-234434.pdf", archive: "https://web.archive.org/web/20230328211238/https://www.toronto.ca/legdocs/mmis/2023/au/bgrd/backgroundfile-234434.pdf"}
+    fpsot: {en: "The service derives the plan at issue and after each amendment, counts the outstanding required stages and flags a stalled permit.", fr: "Le service dérive le plan à la délivrance et après chaque modification, compte les étapes requises en attente et signale un permis en souffrance."}
+  - id: PRM-038
+    topic: enforcement
+    requirement: {en: "Suspend or revoke only on a decision record, after the notice of intent that the profile asks for.", fr: "Suspendre ou révoquer seulement sur un enregistrement de décision, après le préavis que le profil exige."}
+    international: {en: "The Cour des comptes found the administrative sanctions available since 2020 unused, and the statements of offense rare.", fr: "La Cour des comptes a constaté que les sanctions administratives disponibles depuis 2020 n’étaient pas utilisées, et que les procès-verbaux étaient rares."}
+    international_source: {title: "La délivrance des permis de construire, un parcours complexe dans un cadre instable, Cour des comptes", date: "2024-09-26", url: "https://www.vie-publique.fr/files/rapport/pdf/295529.pdf", archive: "https://web.archive.org/web/20241212033441/https://www.vie-publique.fr/files/rapport/pdf/295529.pdf"}
+    fpsot: {en: "A suspension and a revocation are filings that name a decision record and a ground; a profile says whether a notice of intent precedes them.", fr: "Une suspension et une révocation sont des déclarations qui nomment un enregistrement de décision et un motif; un profil dit si un préavis les précède."}
+  - id: PRM-090
+    topic: notices
+    requirement: {en: "Record each public notice and posting as data of a profile rule, with its evidence.", fr: "Consigner chaque avis public et affichage selon une règle d’un profil, avec sa preuve."}
+    international: {en: "The UK national public view publishes the application, the site, the decision notice and the conditions as an explicit list of fields.", fr: "La vue publique nationale britannique publie la demande, le site, l’avis de décision et les conditions comme une liste explicite de champs."}
+    international_source: {title: "Planning application data specification, national public view, commit 354a6ee", date: "2026-12-10", url: "https://raw.githubusercontent.com/digital-land/planning-application-data-specification/354a6eedf7f380e231417de689666577e11cfa2f/specification/national-public-view.schema.md", archive: "https://raw.githubusercontent.com/digital-land/planning-application-data-specification/354a6eedf7f380e231417de689666577e11cfa2f/specification/national-public-view.schema.md"}
+    fpsot: {en: "No posting duty in the core; a profile names each duty, and the record keeps the dates, the evidence and the computed appeal end.", fr: "Aucune obligation d’affichage dans le noyau; un profil nomme chaque obligation, et le dossier garde les dates, la preuve et la fin calculée du recours."}
+  - id: PRM-102
+    topic: public-data
+    requirement: {en: "Publish no name of a natural person; open organization names only under a rule of a profile.", fr: "Ne publier aucun nom de personne physique; n’ouvrir les noms d’organisations que selon une règle d’un profil."}
+    international: {en: "BLDS recommends a contractor company name and license number in every row; the French statistics base strips every personal datum except the place and the permit number.", fr: "BLDS recommande le nom et le numéro de licence de l’entrepreneur dans chaque ligne; la base statistique française retire toute donnée personnelle sauf le lieu et le numéro de permis."}
+    international_source: {title: "BLDS Data Specification, version 0.8, draft, core dataset", date: "2026-12-10", url: "https://docs.google.com/document/d/19F2I18MnqVa8-xrm6VGiSziJwniqE8rrYlx98lkTh3w/mobilebasic", archive: "https://web.archive.org/web/20261211052533/https://docs.google.com/document/d/19F2I18MnqVa8-xrm6VGiSziJwniqE8rrYlx98lkTh3w/mobilebasic"}
+    fpsot: {en: "The core export is nameless; a profile may open organization names and license numbers per permit kind, with a legal source.", fr: "L’export de base est sans nom; un profil peut ouvrir les noms d’organisations et les numéros de licence par genre de permis, avec une source juridique."}
+  - id: PRM-113
+    topic: retention
+    requirement: {en: "Take the retention of the register, the file and the inspection reports from a profile.", fr: "Prendre la conservation du registre, du dossier et des rapports d’inspection dans un profil."}
+    international: {en: "The Chicago inspector general found that the department could not tell which permitted projects still needed inspections, and in 2024 that nothing had changed.", fr: "L’inspecteur général de Chicago a constaté que le service ne pouvait dire quels projets permis avaient encore besoin d’inspections, et en 2024 que rien n’avait changé."}
+    international_source: {title: "Audit of the Department of Buildings' permit inspections process, Office of Inspector General, City of Chicago", date: "2022-08-25", url: "https://igchicago.org/?p=28323", archive: "https://web.archive.org/web/20261211034000/https://igchicago.org/publications/audit-of-dob-permit-inspections-process/"}
+    fpsot: {en: "A profile gives each part of the record its rule of the schedule; the core sets none, and history is never shortened.", fr: "Un profil donne à chaque partie du dossier sa règle du calendrier; le noyau n’en fixe aucune, et l’historique n’est jamais raccourci."}
+  - id: PRM-036
+    topic: lifecycle
+    requirement: {en: "Record a transfer as a filing on the same permit, with its cause; the mechanism is profile data.", fr: "Consigner un transfert comme déclaration sur le même permis, avec sa cause; le mécanisme est une donnée de profil."}
+    international: {en: "The New York permit dataset distinguishes a renewal by a filing status on a new row, and names the permittee and the owner on each.", fr: "Le jeu de données des permis de New York distingue un renouvellement par un état de dépôt sur une nouvelle ligne, et nomme le titulaire et le propriétaire sur chacune."}
+    international_source: {title: "DOB Permit Issuance, City of New York, dataset metadata, read 2026-12-10", date: "2026-12-10", url: "https://data.cityofnewyork.us/Housing-Development/DOB-Permit-Issuance/ipu4-2q9a", archive: "https://web.archive.org/web/20261110134701/https://data.cityofnewyork.us/Housing-Development/DOB-Permit-Issuance/ipu4-2q9a"}
+    fpsot: {en: "A transfer filing states its cause and names both holders; a by-law, an order or no mechanism is a value of the profile.", fr: "Une déclaration de transfert énonce sa cause et nomme les deux titulaires; un règlement, une ordonnance ou l’absence de mécanisme est une valeur du profil."}
+  - id: PRM-039
+    topic: lifecycle
+    requirement: {en: "Close a permit with a reason and its gates; support a conformity window and an occupancy certificate as a separate entitlement.", fr: "Fermer un permis avec un motif et ses conditions; prendre en charge une fenêtre de conformité et un certificat d’occupation comme droit distinct."}
+    international: {en: "The French statistics base records a permit as started and completed from the declarations of the holder, and keeps no close-out.", fr: "La base statistique française consigne un permis comme commencé et terminé d’après les déclarations du titulaire, et ne garde aucune fermeture."}
+    international_source: {title: "Dictionnaire des variables, logements, Sitadel, Service des données et études statistiques", date: "2022-05-31", url: "https://www.statistiques.developpement-durable.gouv.fr/sites/default/files/2022-05/dictionnaire_variables%20logements_permis_construire_20220531.xls", archive: "https://web.archive.org/web/20261020182001/https://www.statistiques.developpement-durable.gouv.fr/sites/default/files/2022-05/dictionnaire_variables%20logements_permis_construire_20220531.xls"}
+    fpsot: {en: "A close-out filing with one of nine reasons; completed needs every stage, no life-safety deficiency, no blocking condition and no open order; the window is an optional profile mechanic.", fr: "Une déclaration de fermeture avec un de neuf motifs; completed exige chaque étape, aucune non-conformité de sécurité, aucune condition bloquante et aucune ordonnance ouverte; la fenêtre est une mécanique facultative du profil."}
+  - id: PRM-064
+    topic: inspections
+    requirement: {en: "Record the performer, the inspector by an opaque id, the mode and any prior notice; take the power of entry from a profile.", fr: "Consigner l’auteur, l’inspecteur par identifiant opaque, le mode et tout préavis; prendre le pouvoir d’entrée dans un profil."}
+    international: {en: "BLDS recommends an inspector field with no form, and a free-text note that usually explains why the inspection failed.", fr: "BLDS recommande un champ inspecteur sans forme, et une note en texte libre qui explique d’ordinaire pourquoi l’inspection a échoué."}
+    international_source: {title: "BLDS Data Specification, version 0.8, draft, Inspections dataset", date: "2026-12-10", url: "https://docs.google.com/document/d/19F2I18MnqVa8-xrm6VGiSziJwniqE8rrYlx98lkTh3w/mobilebasic", archive: "https://web.archive.org/web/20261211052533/https://docs.google.com/document/d/19F2I18MnqVa8-xrm6VGiSziJwniqE8rrYlx98lkTh3w/mobilebasic"}
+    fpsot: {en: "Performer from a closed list, inspector by opaque id, an attestation for a third party, a mode and the notice instant; hours and dwellings are profile data.", fr: "Auteur d’une liste fermée, inspecteur par identifiant opaque, une attestation pour un tiers, un mode et l’instant du préavis; les heures et les habitations sont des données de profil."}
+  - id: PRM-081
+    topic: decision-rule
+    requirement: {en: "Suspend the decision clock only for a request whose items are all on the published required-document list.", fr: "Suspendre le décompte de décision seulement pour une demande dont tous les éléments sont sur la liste publiée des documents requis."}
+    international: {en: "The Cour des comptes found communes that requested documents outside the code, sometimes to lengthen the instruction, until a court ruled such requests without effect on the period.", fr: "La Cour des comptes a trouvé des communes qui demandaient des pièces hors du code, parfois pour allonger l’instruction, jusqu’à ce qu’un tribunal juge ces demandes sans effet sur le délai."}
+    international_source: {title: "La délivrance des permis de construire, un parcours complexe dans un cadre instable, Cour des comptes", date: "2024-09-26", url: "https://www.vie-publique.fr/files/rapport/pdf/295529.pdf", archive: "https://web.archive.org/web/20241212033441/https://www.vie-publique.fr/files/rapport/pdf/295529.pdf"}
+    fpsot: {en: "A request names list items by code; an off-list request has the effect none; one request per review round.", fr: "Une demande nomme les éléments de la liste par code; une demande hors liste a l’effet none; une demande par tour d’examen."}
+  - id: PRM-084
+    topic: inspections
+    requirement: {en: "Run the inspection clock from the notice of readiness and suspend it only for a change that the holder made.", fr: "Faire courir le décompte d’inspection dès l’avis de préparation et ne le suspendre que pour un changement du titulaire."}
+    international: {en: "In Toronto the inspection clock restarted whenever a visit was rescheduled, whoever moved it, and a third of inspections had no request behind them.", fr: "À Toronto, le décompte d’inspection repartait à chaque déplacement d’une visite, peu importe qui la déplaçait, et un tiers des inspections n’avait aucune demande."}
+    international_source: {title: "Building Better Outcomes: Audit of Toronto Building's Inspection Function, Auditor General of Toronto", date: "2023-01-27", url: "https://www.toronto.ca/legdocs/mmis/2023/au/bgrd/backgroundfile-234434.pdf", archive: "https://web.archive.org/web/20230328211238/https://www.toronto.ca/legdocs/mmis/2023/au/bgrd/backgroundfile-234434.pdf"}
+    fpsot: {en: "Each booking change records its initiator; only holder-initiated changes suspend; the deadline and remote inspections are profile data.", fr: "Chaque changement de rendez-vous consigne son initiateur; seuls les changements du titulaire suspendent; le délai et l’inspection à distance sont des données de profil."}
+  - id: PRM-086
+    topic: decision-rule
+    requirement: {en: "Record a deemed decision as a decision record that names the clock expiry, only where a profile gives silence an effect.", fr: "Consigner une décision réputée comme enregistrement de décision qui nomme l’expiration du décompte, seulement quand un profil donne un effet au silence."}
+    international: {en: "The Cour des comptes recommended a certificate that proves the documents filed and the date of transmission of a tacit permit, since the existing one carries no sanction.", fr: "La Cour des comptes a recommandé un certificat qui prouve les pièces déposées et la date de transmission d’un permis tacite, puisque celui qui existe n’a aucune sanction."}
+    international_source: {title: "La délivrance des permis de construire, un parcours complexe dans un cadre instable, Cour des comptes", date: "2024-09-26", url: "https://www.vie-publique.fr/files/rapport/pdf/295529.pdf", archive: "https://web.archive.org/web/20241212033441/https://www.vie-publique.fr/files/rapport/pdf/295529.pdf"}
+    fpsot: {en: "The core gives silence no effect; a profile rule may; the record is marked deemed and names the expiry and the sealed application set.", fr: "Le noyau ne donne aucun effet au silence; une règle de profil peut le faire; l’enregistrement est marqué deemed et nomme l’expiration et l’ensemble scellé de la demande."}
+  - id: PRM-095
+    topic: notices
+    requirement: {en: "Record objections as case exhibits and appeals as linked cases; routes and windows are profile data.", fr: "Consigner les objections comme pièces d’affaire et les recours comme affaires liées; les voies et les fenêtres sont des données de profil."}
+    international: {en: "In England a third of first-time appeal submissions were invalid, and the appeal body needs the complete decision file.", fr: "En Angleterre, un tiers des premiers dépôts d’appel étaient invalides, et l’organe d’appel a besoin du dossier de décision complet."}
+    international_source: {title: "Planning Application Statistics, July to September 2025, factsheet, Ministry of Housing, Communities and Local Government", date: "2025-12", url: "https://assets.publishing.service.gov.uk/media/6942809b36f089d38be1f1d6/Planning_Application_Statistics_-_July_to_September_2025_factsheet.pdf", archive: "https://web.archive.org/web/20260512150401/https://assets.publishing.service.gov.uk/media/6942809b36f089d38be1f1d6/Planning_Application_Statistics_-_July_to_September_2025_factsheet.pdf"}
+    fpsot: {en: "The appeal package is the sealed application set, the decision record and the conditions; a derogation is a case of its own.", fr: "Le dossier de recours tient l’ensemble scellé de la demande, l’enregistrement de décision et les conditions; une dérogation est une affaire à elle."}

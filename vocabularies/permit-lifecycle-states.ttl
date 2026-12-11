@@ -1,0 +1,120 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+# Concept scheme permit-lifecycle-states of the FPSOT permits specification, release 0.1.0 (VOC-050, VOC-051).
+# This Turtle file is the source; permit-lifecycle-states.jsonld and permit-lifecycle-states.csv are generated from it with check-scheme.py.
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/active> a skos:Concept ;
+    skos:definition "Time-driven: issued, within validity, with no suspension and no lapse."@en,
+        "Par le temps : délivré, dans sa validité, sans suspension ni caducité."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-lifecycle-states> ;
+    skos:notation "active" ;
+    skos:prefLabel "Active"@en,
+        "En vigueur"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-lifecycle-states> .
+
+<https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/cancelled> a skos:Concept ;
+    skos:definition "Act-driven: the body cancelled the permit."@en,
+        "Par acte : l’organisme a annulé le permis."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-lifecycle-states> ;
+    skos:notation "cancelled" ;
+    skos:prefLabel "Cancelled"@en,
+        "Annulé"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-lifecycle-states> .
+
+<https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/closed> a skos:Concept ;
+    skos:definition "Act-driven: a close-out filing ended the permit with a reason."@en,
+        "Par acte : une déclaration de fermeture a mis fin au permis avec un motif."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-lifecycle-states> ;
+    skos:notation "closed" ;
+    skos:prefLabel "Closed"@en,
+        "Fermé"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-lifecycle-states> .
+
+<https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/expired> a skos:Concept ;
+    skos:definition "Time-driven: the validity ended and no renewal followed."@en,
+        "Par le temps : la validité a pris fin et aucun renouvellement n’a suivi."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-lifecycle-states> ;
+    skos:notation "expired" ;
+    skos:prefLabel "Expired"@en,
+        "Expiré"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-lifecycle-states> .
+
+<https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/issued> a skos:Concept ;
+    skos:definition "Act-driven: the issue filing completed, and no later filing changed the state."@en,
+        "Par acte : la déclaration de délivrance est complétée, et aucune déclaration ultérieure n’a changé l’état."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-lifecycle-states> ;
+    skos:notation "issued" ;
+    skos:prefLabel "Issued"@en,
+        "Délivré"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-lifecycle-states> .
+
+<https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/lapsed> a skos:Concept ;
+    skos:definition "Time-driven: an automatic inactivity rule of the profile is met."@en,
+        "Par le temps : une règle automatique d’inactivité du profil est remplie."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-lifecycle-states> ;
+    skos:notation "lapsed" ;
+    skos:prefLabel "Lapsed"@en,
+        "Caduc"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-lifecycle-states> .
+
+<https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/not-yet-valid> a skos:Concept ;
+    skos:definition "Time-driven: the validity has not started."@en,
+        "Par le temps : la validité n’a pas commencé."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-lifecycle-states> ;
+    skos:notation "not-yet-valid" ;
+    skos:prefLabel "Not yet valid"@en,
+        "Pas encore valide"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-lifecycle-states> .
+
+<https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/revoked> a skos:Concept ;
+    skos:definition "Act-driven: a revocation filing ended the permit."@en,
+        "Par acte : une déclaration de révocation a mis fin au permis."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-lifecycle-states> ;
+    skos:notation "revoked" ;
+    skos:prefLabel "Revoked"@en,
+        "Révoqué"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-lifecycle-states> .
+
+<https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/surrendered> a skos:Concept ;
+    skos:definition "Act-driven: the holder gave the permit up."@en,
+        "Par acte : le titulaire a renoncé au permis."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-lifecycle-states> ;
+    skos:notation "surrendered" ;
+    skos:prefLabel "Surrendered"@en,
+        "Abandonné"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-lifecycle-states> .
+
+<https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/suspended> a skos:Concept ;
+    skos:definition "Act-driven: a suspension filing holds."@en,
+        "Par acte : une déclaration de suspension s’applique."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-lifecycle-states> ;
+    skos:notation "suspended" ;
+    skos:prefLabel "Suspended"@en,
+        "Suspendu"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-lifecycle-states> .
+
+<https://fpsot.org/vocabularies/permit-lifecycle-states> a skos:ConceptScheme ;
+    dct:license <https://spdx.org/licenses/Community-Spec-1.0> ;
+    dct:modified "2026-12-11"^^xsd:date ;
+    dct:publisher <https://fpsot.org/> ;
+    owl:versionInfo "0.1.0" ;
+    skos:definition "The states of a permit: act-driven states that only a filing sets, and time-driven states that only dates set at query time (REG-045, PRM-031, PRM-032). Closed list."@en,
+        "Les états d’un permis : des états par acte que seule une déclaration fixe, et des états par le temps que seules les dates fixent au moment de la consultation (REG-045, PRM-031, PRM-032). Liste fermée."@fr ;
+    skos:hasTopConcept <https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/active>,
+        <https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/cancelled>,
+        <https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/closed>,
+        <https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/expired>,
+        <https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/issued>,
+        <https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/lapsed>,
+        <https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/not-yet-valid>,
+        <https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/revoked>,
+        <https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/surrendered>,
+        <https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/suspended> ;
+    skos:prefLabel "Permit lifecycle states"@en,
+        "États du cycle de vie des permis"@fr ;
+    skos:scopeNote "Closed list: a minor release cannot add concepts, since the rules of the permits specification name each one."@en,
+        "Liste fermée : une version mineure ne peut pas ajouter de concepts, puisque les règles de la spécification sur les permis nomment chacun d’eux."@fr .
+

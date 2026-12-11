@@ -1,0 +1,142 @@
+= Permit types and the domain pack
+include::_fpsot-terms.adoc[]
+
+The Commission municipale du Québec audited five municipalities.
+Their required-document lists differed between the website, the online form and the by-law.
+An audit of Westmount found the same in 2026, and sanctions that neither the website nor the permit stated.
+Montréal issues permits through nineteen boroughs on one system, each with its own rules and attributes.
+Chicago recorded "reinstate revoked permit" and "extension of permit" as permit types.
+A permit type there is sometimes an act.
+
+This page sets the permit type as versioned data of one issuing authority.
+It gives the type two axes, one required-document list, and the parts of the permit domain pack.
+
+== The permit type
+
+[[PRM-020]]
+*PRM-020.* Each kind of permit that an authority grants MUST be a `PermitType` of `model/permits.yaml`.
+The type MUST have a code, a version under Semantic Versioning 2.0.0 and a status.
+Its status MUST be `draft`, `active` or `retired`, as CAS-020 sets for a case type.
+A type MUST NOT take a new application unless its status is `active`.
+Each permit MUST name the type and the version under which it issued.
+A later version MUST NOT change the type of a permit already issued.
+
+[[PRM-021]]
+*PRM-021.* Each permit type MUST name the authority that issues it, as an `Organization` under DMO-040.
+A body with several issuing authorities, such as boroughs, MUST publish one schema with one type per authority.
+Two authorities MAY share a code only when their types are the same version of the same data.
+
+One city can then publish one dataset.
+A reader still sees which borough issued each permit under which rules.
+
+[[PRM-022]]
+*PRM-022.* Each permit type MUST declare, as data, the parts of this list.
+
+* The service declaration and the form version of the applications specification that take the application, under APP-010 and APP-020.
+* The decision type of the grant, under DEC-040.
+* The required-document list of PRM-024.
+* The stage list of PRM-061, by reference to a profile or in the type itself, when the type needs inspections.
+* The condition clauses that a decision may attach, under PRM-050.
+* The decision rule, the validity term and the inactivity rule of a profile, by code, under PRM-026, PRM-032 and PRM-033.
+* Its service standards, in the form of CAS-024.
+* The fee schedule of the fees specification, with its version, under FEE-020.
+* The sanctions that the permit document prints, under PRM-027.
+* Whether the name of an organization holder is public, under PRM-102, and whether the export generalizes its location, under PRM-103.
+* The profiles whose law applies, with their versions.
+
+A fee on the declared value or the floor area MUST be a fee item whose basis is not `flat`.
+Such an item names its unit under FEE-022.
+The service MUST keep, with each quote, the input values, the schedule version and the amount, as a `PermitFeeInput`.
+A fee computed outside a decision record is non-conformant, under FEE-026.
+
+Two audits found permit fees computed on the wrong base, or rounded in two directions.
+The input and the rule version make each amount checkable.
+
+== The two axes
+
+[[PRM-023]]
+*PRM-023.* Each permit type MUST state its kind, from the scheme `permit-kinds`, and its work classes, from the scheme `permit-work-classes`.
+The kind says what the permit allows, and the work class says what the holder does.
+A process route, a risk level or an express lane MUST NOT be a kind.
+It is an attribute of the application service or of the case type.
+An act on a permit, such as a reinstatement or an extension, MUST NOT be a kind.
+It is a filing under PRM-034.
+
+Both schemes are open seeds.
+An authority MAY add its own kinds and work classes in a scheme of its own.
+That scheme maps to these, under VOC-041.
+
+== The required-document list
+
+[[PRM-024]]
+*PRM-024.* Each permit type MUST publish one required-document list.
+Each item MUST have a code and a title in each language.
+The same list MUST feed the public page, the intake form and the by-law citation.
+An item that a law requires SHOULD name the source of the profile.
+A request for information MUST name items of the list by their codes, under PRM-081.
+
+When three places hold three lists, the applicant cannot know which one binds.
+One list, published once, ends the divergence that the auditors found.
+
+== The domain pack
+
+[[PRM-025]]
+*PRM-025.* The permit register MUST use the domain pack `packs/permits.yaml`, in the form of the `DomainPack` of REG-100.
+The pack MUST declare the asset kind `permit-subject`, the identifier schemes of PRM-044 and the filing catalog of PRM-034.
+It MUST declare two entitlement classes: `permit` and `occupancy-certificate`.
+Each class MUST list its act-driven states, its time-driven states and its transitions, under REG-045.
+The pack MUST NOT hold a value that a law sets, under REG-101.
+
+The catalog holds `issue`, `amend`, `extend`, `renew`, `transfer`, `suspend`, `reinstate`, `revoke`, `surrender` and `cancel`.
+It also holds `works-started`, `works-completed`, `close-out`, `occupancy-issue`, `stop-work`, `migrate`, `correct` and `destroy`.
+The class `permit` has the act-driven states `issued`, `suspended`, `revoked`, `surrendered`, `cancelled` and `closed`.
+Its time-driven states are `not-yet-valid`, `active`, `expired` and `lapsed`.
+An occupancy certificate is a separate entitlement, linked to its permit through the subject.
+It is never a state of the permit.
+
+== The decision rule and its preconditions
+
+[[PRM-026]]
+*PRM-026.* Each permit type MUST name a decision rule of a profile, with its source.
+The rule is `bound`, `discretionary` or `bound-with-tacit-grant`.
+What the issue requires MUST be data of the profile, under PRM-012.
+Conformity, a complete file and a paid fee are such preconditions.
+
+The service MUST evaluate the preconditions at completeness and record which one blocks the issue.
+A grant that departs from the as-of-right rule MUST name its instrument in its decision link.
+A minor variance is such an instrument.
+
+The core states no decision rule.
+
+Québec and Ontario bind the officer.
+France grants on silence, and federal regimes leave the decision to the superintendent or the minister.
+Whether a paid fee is a precondition is a value of the profile too.
+So is whether a refused applicant gets it back.
+
+== What the permit prints
+
+[[PRM-027]]
+*PRM-027.* Each permit type MUST publish, as reference data, when a permit is needed and which documents it needs.
+It MUST give examples.
+It MUST also publish the fee rule, the service standard and what follows non-compliance.
+The issued permit document of PRM-112 MUST print the conditions, the required inspections and the validity.
+It MUST print the sanctions of its type.
+The same data MUST feed the public page and the intake form.
+
+== References
+
+=== Informative
+
+* link:https://www.cmq.gouv.qc.ca/rapport-audit-gestion-permis-certificats[Gestion des permis et des certificats, audit de performance], Commission municipale du Québec, 2020-05. link:https://web.archive.org/web/20250826220721/https://www.cmq.gouv.qc.ca/rapport-audit-gestion-permis-certificats[Archived copy]
+* link:https://www.cmq.gouv.qc.ca/contentFiles/files/Verif/Externe/2026/Rapport_VOR_Westmount_2026.pdf[Audit d’optimisation des ressources, gestion des permis, Ville de Westmount], Raymond Chabot Grant Thornton for the Commission municipale du Québec, 2026-03-13. link:https://web.archive.org/web/20261211033833/https://www.cmq.gouv.qc.ca/contentFiles/files/Verif/Externe/2026/Rapport_VOR_Westmount_2026.pdf[Archived copy]
+* link:https://donnees.montreal.ca/api/3/action/package_show?id=permis-construction[Permis de construction, transformation et démolition], Ville de Montréal, open data, metadata read 2026-12-10. link:https://web.archive.org/web/20261211034134/https://donnees.montreal.ca/api/3/action/package_show?id=permis-construction[Archived copy]
+* link:https://data.cityofchicago.org/Buildings/Building-Permits/ydr8-5enu[Building Permits], City of Chicago, open data, read 2026-12-10. link:https://web.archive.org/web/20261209140626/https://data.cityofchicago.org/Buildings/Building-Permits/ydr8-5enu[Archived copy of 2026-12-09, older than the data read]
+* link:https://semver.org/spec/v2.0.0.html[Semantic Versioning 2.0.0], Tom Preston-Werner. link:https://web.archive.org/web/20261101110429/https://semver.org/spec/v2.0.0.html[Archived copy]
+
+== Document history
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Change
+|0.1.0 |Unreleased |First version.
+|===

@@ -1,0 +1,129 @@
+= Avis, exécution forcée et parties
+include::_fpsot-terms.adoc[]
+
+Toronto avait 3 450 ordonnances ouvertes à la fin de 2021, la plupart pour des travaux sans permis.
+Soixante-dix pour cent d’entre elles n’ont eu aucun suivi dans l’année.
+Les municipalités du Québec envoyaient des avis sans échéance et presque jamais de constat d’infraction.
+Une non-conformité durait depuis plus de deux ans.
+En France, l’affichage d’un permis sur le chantier fait courir les deux mois de recours des tiers.
+À New York, l’exécution forcée reposait presque entièrement sur des plaintes anonymes au 311.
+
+Cette page fixe l’avis public comme enregistrement sous une règle d’un profil.
+Elle transmet la non-conformité et les signalements à une affaire, et fait d’un recours un lien entre affaires.
+Elle fixe aussi les parties d’un permis.
+
+== Avis publics
+
+[[PRM-090]]
+*PRM-090.* Chaque avis public ou affichage sur une demande ou un permis DOIT être un `PublicNotice` de `model/permits.yaml`.
+Son genre vient du schéma `public-notice-kinds` : `deposit-notice`, `site-posting`, `office-posting`, `online-publication` ou `derogation-notice`.
+Il DOIT nommer la règle du profil qui l’exige, et ses premier et dernier jours.
+Le noyau ne fixe aucune obligation d’avis ni d’affichage.
+Chaque obligation, son moment et sa durée sont des données d’un profil.
+
+Aucun texte québécois ou ontarien lu n’exige l’affichage d’un permis de construction.
+La France l’exige pour toute la durée des travaux.
+Le Québec exige un avis de dérogation mineure, aux frais du demandeur.
+L’avis nomme l’immeuble et aucune personne.
+
+[[PRM-091]]
+*PRM-091.* Chaque avis DOIT tenir sa preuve par une empreinte SHA-256.
+La preuve est une photographie, un constat, une capture d’écran ou un reçu.
+Quand la règle du profil ouvre une fenêtre de recours pour les tiers, le service DOIT en calculer la fin.
+La fin se compte du premier jour de l’avis, et le dossier la tient.
+Une publication en ligne NE DOIT PAS remplacer un affichage sur le chantier qu’un profil exige.
+
+[[PRM-092]]
+*PRM-092.* Un avis NE DOIT PAS montrer le nom d’une personne physique.
+La seule exception est une règle du profil qui dit qu’il le montre.
+Un avis PEUT nommer l’immeuble par son adresse ou son identifiant de parcelle.
+
+La question de savoir si l’affichage français doit montrer le nom du bénéficiaire va aux conseillers juridiques.
+
+== Non-respect
+
+[[PRM-093]]
+*PRM-093.* Une inspection non réussie, une non-conformité ouverte ou une condition non remplie NE DOIT PAS modifier le permis seule.
+Un organisme qui y donne suite DOIT ouvrir une affaire avec la cause `own-motion` selon CAS-030.
+La non-conformité ou la condition nomme l’affaire, et sa première étape est un avis avec une échéance.
+Une ordonnance d’arrêter, de découvrir, de se conformer ou de démolir DOIT être une décision de cette affaire selon CAS-033.
+Une ordonnance d’arrêt des travaux DOIT aussi être une charge selon PRM-037.
+
+La décision défavorable de l’affaire mène à une déclaration de suspension ou de révocation selon PRM-038.
+Quand le profil l’exige, le préavis de CAS-066 vient d’abord.
+Le dossier du permis DOIT lier chaque affaire par son identifiant, son objet et son état.
+La spécification sur les affaires donne ces valeurs.
+Le dossier NE DOIT PAS les fixer.
+
+== Travaux sans permis
+
+[[PRM-094]]
+*PRM-094.* Un signalement de travaux sans permis DOIT rester un problème signalé.
+Le problème est transmis à une affaire selon SRQ-038 avec le genre `case`.
+Le problème reste ouvert tant que l’affaire court, selon SRQ-057.
+L’affaire DOIT s’ouvrir avec la cause `complaint` selon CAS-030.
+Sa première étape DOIT être un avis avec une échéance.
+
+L’inspection qui suit DOIT avoir l’origine `complaint` et nommer l’affaire, selon PRM-063.
+Une demande faite pour régulariser les travaux DOIT consigner l’origine `regularization` et l’affaire.
+L’affaire NE DOIT se fermer que sur l’un de quatre fondements, et DOIT consigner lequel.
+Ce sont un permis délivré et inspecté, un constat d’infraction et une ordonnance respectée.
+Le quatrième est un enregistrement de décision de ne pas poursuivre.
+
+Le dossier du permis NE DOIT PAS tenir l’identité de l’auteur du signalement.
+Il nomme le problème par son identifiant public seulement, selon SRQ-073 et SRQ-077.
+La spécification sur les requêtes de service n’a aucune transmission du genre inspection, et aucune n’est nécessaire.
+Une inspection sans permis ni affaire n’a aucun titulaire.
+Une surcharge pour travaux sans permis est un élément de frais du profil selon FEE-022.
+
+== Objections et recours
+
+[[PRM-095]]
+*PRM-095.* Une objection d’un tiers DOIT être une pièce d’une affaire selon CAS-076.
+Elle vient d’un participant au rôle `interested-party`.
+Un recours ou une révision d’une décision DOIT être une nouvelle affaire liée selon CAS-100 et CAS-101.
+Le dossier du permis DOIT la lier par son genre.
+Le dossier remis au recours DOIT tenir l’ensemble scellé de la demande, l’enregistrement de décision et les conditions.
+
+Chaque voie de recours ou de révision DOIT être une donnée d’un profil.
+Le profil donne son forum, sa fenêtre et qui peut l’exercer.
+Une dérogation que le conseil entend DOIT être une décision de sa propre affaire.
+Sa résolution devient alors une exigence du permis lié selon PRM-026.
+
+Le Canada n’entend des objections que sur les décisions discrétionnaires.
+La France donne aux tiers un recours, non une phase d’objection.
+Le noyau ne connaît ni l’un ni l’autre.
+
+== Parties, représentation et licences
+
+[[PRM-096]]
+*PRM-096.* Le titulaire, le propriétaire, l’entrepreneur et chaque professionnel d’un permis DOIVENT être une `Party` selon DMO-040.
+Le dossier nomme chacun par identifiant selon REG-061, dans un rôle du module.
+Le numéro de licence ou le numéro d’entreprise d’un entrepreneur DOIT être une `PartyIdentification` selon DMO-046.
+Il garde la forme exacte de son émetteur selon DAT-066.
+Le service DOIT consigner chaque vérification d’une licence contre son registre, avec la date, le registre et le résultat.
+Il NE DOIT PAS juger si l’entrepreneur est compétent.
+
+Un entrepreneur ou un professionnel qui dépose pour un propriétaire DOIT agir sous une représentation.
+IAM-061 à IAM-064 et APP-070 à APP-074 la fixent.
+Un dossier de permis NE DOIT PAS tenir un entrepreneur en texte libre.
+Le vérificateur du Québec a trouvé l’autorité des licences qui inspectait une petite part des entrepreneurs.
+Le dossier du permis garde l’identifiant et la vérification, et le registre garde le jugement.
+
+== Références
+
+=== Références informatives
+
+* link:https://www.toronto.ca/legdocs/mmis/2023/au/bgrd/backgroundfile-234434.pdf[Building Better Outcomes: Audit of Toronto Building's Inspection Function], vérificateur général de Toronto, 2023-01-27. link:https://web.archive.org/web/20230328211238/https://www.toronto.ca/legdocs/mmis/2023/au/bgrd/backgroundfile-234434.pdf[Copie archivée]
+* link:https://www.cmq.gouv.qc.ca/rapport-audit-gestion-permis-certificats[Gestion des permis et des certificats, audit de performance], Commission municipale du Québec, 2020-05. link:https://web.archive.org/web/20250826220721/https://www.cmq.gouv.qc.ca/rapport-audit-gestion-permis-certificats[Copie archivée]
+* link:https://www.vie-publique.fr/files/rapport/pdf/295529.pdf[La délivrance des permis de construire, un parcours complexe dans un cadre instable], Cour des comptes, 2024-09-26. link:https://web.archive.org/web/20241212033441/https://www.vie-publique.fr/files/rapport/pdf/295529.pdf[Copie archivée]
+* link:https://comptroller.nyc.gov/wp-content/uploads/2025/11/Audit_Glance_DOB-Code-enforcement_FINAL.pdf.pdf[Audit of the Department of Buildings' code enforcement, ME24-059A, at a glance], New York City Comptroller, 2025-04-21. link:https://web.archive.org/web/20260601103625/https://comptroller.nyc.gov/wp-content/uploads/2025/11/Audit_Glance_DOB-Code-enforcement_FINAL.pdf.pdf[Copie archivée]
+* link:https://www.vgq.qc.ca/Fichiers/Publications/rapport-annuel/174/32347_vgq_ch03_juin-2021_web.pdf[Gestion des licences d’entrepreneur en construction et tarification, chapitre 3], Vérificateur général du Québec, 2021-06. link:https://web.archive.org/web/20251215025500/https://www.vgq.qc.ca/Fichiers/Publications/rapport-annuel/174/32347_vgq_ch03_juin-2021_web.pdf[Copie archivée]
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |Non publiée |Première version.
+|===

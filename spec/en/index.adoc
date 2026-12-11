@@ -1,8 +1,235 @@
 = FPSOT permits specification
 include::_fpsot-terms.adoc[]
 
-Replace this page with the normative text of the specification.
-Start with the scope, then the conformance classes, then the requirements.
+This specification sets what software must record and prove while a public body issues and follows a permit.
+A permit is a right that a body grants for a place.
+It lets its holder build, demolish or alter a building, change its use, divide a lot or occupy a building.
+It can also cover another place-bound activity that a law controls.
+The permit is an entitlement in a register, and its application an application file.
+Its enforcement is a case, its fee a fee order and its inspection visit a booking.
+
+This specification owns what no other one does.
+It owns the structured condition, the inspection record, the geolocated subject, the permit domain pack and the public export.
+
+Auditors in Toronto, Ottawa and Chicago found the same failures.
+So did the Commission municipale du Québec and the Cour des comptes of France.
+Hundreds of thousands of permits stayed open for years.
+Nobody knew whether the works had started, stopped or ended.
+Stages passed out of order, deficiencies had no date, and conditions had no legal basis.
+
+Clocks restarted when the body itself moved an inspection.
+The published figures did not count the open files.
+Exports mixed four things in one status column: the application, the decision, the permit and the inspections.
+
+The rules therefore rest on a few records that work under any law.
+
+* The permit type: versioned data of one issuing authority, with its two axes, its required documents and its stages.
+* The permit: an entitlement whose every act is a filing on the same record, with four separate axes.
+* The subject: the place, with its identifiers in the schemes of the pack and a point with its source.
+* The condition: a clause attached to one permit, with its legal basis, its due date, its state and its effect.
+* The inspection: its stage, its origin, its requester, its checklist, its result from a closed list and its sealed report.
+* The plan: derived at issue and after each amendment, with the outstanding stages and the flags.
+* The export: nameless rows under a declaration, with the four axes apart and a point source per row.
+
+Intake belongs to the applications specification, and decisions to the decisions specification.
+Enforcement and appeals belong to the case specification, fees to the fees specification and bookings to the appointments specification.
+Reports through 311 belong to the service requests specification.
+The rules reuse the other specifications of the {abbr-fpsot-first} and redefine none of their parts.
+
+== Scope
+
+[[PRM-001]]
+*PRM-001.* These rules apply to software that issues and follows the permits of a public body for a place.
+They apply in any channel.
+A system MUST apply them to each permit type, permit, subject and condition that it keeps.
+It MUST also apply them to each inspection, deficiency, plan, notice and export.
+
+Building, demolition, alteration, change-of-use, subdivision and land-use permits and certificates are in scope.
+So are occupancy certificates.
+So are other place-bound permits with the same mechanics, such as heritage, park and drone permits at a site.
+A trade or business license is in scope only as a kind of permit tied to an establishment.
+
+The content of a building code, a zoning by-law or a plan review is out of scope.
+Discretionary approvals, intake, disputes, scheduling, money, 311 reports and appeals have their own specifications.
+Building information models and licensing registers are out of scope too.
+
+The specification starts when an application for a permit is complete.
+It stops when the permit closes, and keeps what the retention rules ask for after that.
+
+== Boundary with other specifications
+
+[[PRM-002]]
+*PRM-002.* A permit MUST be an entitlement in a register under REG-057.
+Each act on it MUST be a filing under REG-021.
+Its application MUST be an application file under APP-030.
+Its grant, its refusal and each discharge, waiver or revocation MUST be a decision record under DEC-040.
+
+Enforcement, an objection and an appeal MUST be a case under CAS-030.
+A fee MUST be a fee order under FEE-040, and an inspection visit a booking under APT-035.
+A report of work without a permit MUST stay a service request issue under SRQ-038, handed off to a case.
+This specification MUST NOT redefine the file states of APP-030 or the result kinds and outcomes of DEC-024.
+It MUST NOT redefine the lifecycle mechanics of REG-045 or the clocks of CAS-060 to CAS-065.
+
+It owns the permit type, the subject, the condition and the inspection.
+It also owns the deficiency, the plan, the flags, the notice and the export.
+Every other part comes from a cited rule.
+
+== Roles and conformance classes
+
+[[PRM-003]]
+*PRM-003.* Each party that claims conformance MUST state which of these six {term-conformance-class} names it claims.
+A party can claim more than one.
+
+[cols="1,2,3",options="header"]
+|===
+|Class |Who claims it |Rules
+|`permit-service` |A service that keeps permit types, permits, subjects, conditions, plans, flags and notices |The rules of every page, except those that bind only another class
+|`inspection-service` |A service that takes notices of readiness, records inspections, deficiencies and overrides |PRM-060 to PRM-076 and PRM-084
+|`export-publisher` |A service that publishes the public export and the figures |PRM-085, PRM-087 and PRM-100 to PRM-106
+|`front-end` |A web form, a mobile app, a staff screen or a field device |PRM-068 and PRM-116
+|`profile` |The author of a jurisdiction profile or of a permit type |PRM-010 to PRM-016 and PRM-020 to PRM-027
+|`operator` |A {term-deploying-body} that issues permits for its territory |PRM-004, PRM-085, PRM-100, PRM-113 and PRM-115
+|===
+
+A rule listed for another class still binds the `permit-service` class for its sentences on the service.
+
+== Legal status
+
+[[PRM-004]]
+*PRM-004.* A conformance claim MUST NOT state or suggest that a permit or a figure meets a law.
+The same holds for a condition or an inspection.
+Conformance shows that the software keeps the records that several laws ask for.
+Only the body, with its counsel, can say what its law asks.
+
+This specification states the practice of {abbr-fpsot}, and it is not legal advice.
+Jurisdiction facts sit in the profile files and the comparison data, never in a rule.
+Legal questions sit on the page xref:questions-for-counsel.adoc[Questions for counsel].
+A legal text that nobody read at its source carries the mark _to be verified_ or _[unverified]_.
+
+The research read the French codes only in reproductions.
+The current Ontario building code text is not online.
+Each French article and each Ontario value therefore carries the mark.
+
+== Owners of the parts
+
+[[PRM-005]]
+*PRM-005.* An implementation MUST take each part of this table from the specification that owns it.
+It MUST NOT define its own.
+
+[cols="2,3",options="header"]
+|===
+|Part |Owner and rules
+|Instants, dates, durations, intervals, identifiers, money and geometry |Data types: DAT-010, DAT-014, DAT-023, DAT-043, DAT-050 to DAT-055, DAT-060 to DAT-066, DAT-080 to DAT-082
+|Parties, issued identifiers, history and extensions |Data models: DMO-021 to DMO-023, DMO-040, DMO-043, DMO-044, DMO-046, DMO-050 to DMO-057
+|Entitlements, filings, assets, identifiers, encumbrances, lifecycle mechanics, visibility, extracts, retention and domain packs |Registry: REG-016, REG-021 to REG-031, REG-045, REG-046, REG-050 to REG-052, REG-055, REG-057 to REG-059, REG-061, REG-070 to REG-077, REG-080 to REG-084, REG-090 to REG-094, REG-100 to REG-106
+|File states, requests for information, clocks, calendars, attachments, representation, status projection and notifications |Applications: APP-030 to APP-032, APP-037, APP-050 to APP-057, APP-060 to APP-066, APP-070 to APP-074, APP-080 to APP-088, APP-101
+|Cases, clocks, notices of intent, exhibits, consultation tasks and links |Case: CAS-020, CAS-024, CAS-030, CAS-037, CAS-038, CAS-060 to CAS-067, CAS-070 to CAS-076, CAS-083, CAS-100 to CAS-102
+|Fee schedules, quotes, orders, refunds and remissions |Fees: FEE-020 to FEE-030, FEE-040, FEE-045, FEE-060 to FEE-066
+|Service points, resources, service types and bookings |Appointments: APT-020 to APT-023, APT-035 to APT-038, APT-041, APT-095
+|Decision records, legal sources, parameters, reasons and notices |Decisions: DEC-024, DEC-031, DEC-037, DEC-040 to DEC-046, DEC-050 to DEC-057
+|Service request issues, handoffs, reporter privacy and open data |Service requests: SRQ-038, SRQ-057, SRQ-073, SRQ-077, SRQ-081, SRQ-084
+|Concept schemes, mappings and their files |Vocabularies: VOC-001 to VOC-008, VOC-010, VOC-011, VOC-030 to VOC-037, VOC-041, VOC-042, VOC-050 to VOC-053
+|Interfaces, idempotency, errors and events |RESTful API: API-019, API-049, API-060, API-092, API-093, API-100 to API-104
+|Seals and sealed records |Signed records: LOG-010, LOG-019, LOG-031, LOG-080 to LOG-082
+|Access events, business events, privacy and retention |Observability: OBS-042, OBS-070 to OBS-079, OBS-095, OBS-100 to OBS-104
+|Authorization, representation and actor events |Identity: IAM-050, IAM-051, IAM-061 to IAM-064, IAM-091
+|Scenarios, conformance suites and synthetic data |Testing: TST-020 to TST-029, TST-044, TST-045, TST-050
+|Addresses and accessibility |Internationalization: LOC-053, LOC-055. Accessibility: ACC-001, ACC-002
+|===
+
+The model in `model/permits.yaml` imports unchanged copies of eight models.
+They are the models of the data types, the party, the decisions and the applications.
+The others are the models of the registry, the fees, the appointments and the case.
+Thirteen names appear in two or more of them with different definitions and the same meaning.
+They are `Any`, `LegalSource`, `Profile`, `ProfileDefaults`, `ProfileSource`, `Verification`, `JurisdictionCode`, `VisibilityClass`, `OpaqueId`, `SemanticVersion`, `Sha256Digest`, `MonthDay` and `LanguageTag`.
+
+The permits model MUST NOT range a slot over one of the thirteen.
+It MUST NOT define `Condition`, `Deadline` or `Notice`, which the registry and decisions models hold.
+It names its own classes with a prefix, such as `PermitProfile`, `PermitType` and `PermitCondition`.
+The check of `examples/check-examples.py` lists the thirteen and refuses any other name defined twice.
+
+== Versions and conformance testing
+
+[[PRM-006]]
+*PRM-006.* An implementation MUST follow the versions of the other specifications and outside standards that this page lists.
+It MAY follow a later version of the same standard when the parts that it uses keep their meaning.
+
+[[PRM-007]]
+*PRM-007.* A conformance suite of this specification MUST check the output of an implementation, under TST-044.
+The output is the permit types, the permits with their filings, the subjects, the conditions and the inspections.
+It also holds the deficiencies, the plans, the flags, the notices, the export, the figures, the events and the profiles.
+The suite MUST NOT need the source code of the implementation.
+
+The folders `model/`, `packs/`, `profiles/`, `vocabularies/`, `registry/` and `examples/` hold the first fixtures.
+The script `examples/check-examples.py` checks them.
+
+== Parts
+
+The rules come in twelve parts, and two informative pages follow them.
+
+* xref:profiles.adoc[Jurisdiction profiles] sets the profile files with their sources and the defaults of `core`.
+* xref:permit-types.adoc[Permit types and the domain pack] sets the permit type, its two axes, its required documents and the pack.
+* xref:lifecycle-and-filings.adoc[Lifecycle and filings] sets the four axes, the states, the filings, the revision, the transfer and the close-out.
+* xref:subject.adoc[The geolocated subject] sets the place, its identifiers, its point and its outline.
+* xref:conditions.adoc[Conditions] sets the clause, the attached condition, its legal basis, its state, its evidence and its effect.
+* xref:inspections.adoc[Inspections] sets the stage lists, the inspection record, its origin, its performer, its result and its report.
+* xref:deficiencies-and-plan.adoc[Deficiencies, overrides and the plan] sets the deficiency, the override, the derived plan and the flags.
+* xref:clocks-and-figures.adoc[Clocks, figures and deemed decisions] sets the dated events, what suspends a clock, the figures and the deemed decisions.
+* xref:notices-and-enforcement.adoc[Notices, enforcement and parties] sets the public notices, the cases, the work without a permit, the appeals and the parties.
+* xref:public-export.adoc[Public export] sets the declaration, the nameless rows, the name publicity, the generalization and the mappings.
+* xref:conformance.adoc[Interfaces, events and conformance] sets the interfaces, the events, the history, the migration, the fixtures and the holder view.
+* xref:alignment.adoc[Alignment with other standards] is informative, and maps the model to BLDS, schema.org and other systems.
+* xref:questions-for-counsel.adoc[Questions for counsel] is informative, and lists the legal points that a lawyer must settle.
+
+== Related specifications
+
+This specification builds on other {abbr-fpsot} specifications, and cites their rules by number.
+
+* The registry specification sets the entitlement under REG-057, the filing under REG-021 and the lifecycle under REG-045.
+It sets the asset under REG-050, the encumbrance under REG-059, the extract under REG-084 and the domain pack under REG-100.
+* The applications specification sets the file states under APP-030, the requests for information under APP-050 and the clocks under APP-054.
+It sets representation under APP-070 to APP-074 and notifications under APP-084 to APP-087.
+* The case specification sets the opening causes under CAS-030, the clocks under CAS-060 to CAS-065 and the links under CAS-100.
+It sets the notice of intent under CAS-066.
+* The fees specification sets the fee item under FEE-022, the order under FEE-040 and its status under FEE-045.
+* The appointments specification sets the booking under APT-035 and its key under APT-038.
+* The decisions specification sets the result under DEC-024, the legal source under DEC-031 and the record under DEC-040.
+* The service requests specification sets the handoff under SRQ-038 and the export declaration under SRQ-084.
+* The vocabularies specification sets the concept schemes under VOC-001 to VOC-005, and their mappings under VOC-041 and VOC-042.
+* The RESTful API specification sets idempotency under API-060, and events under API-100 to API-104.
+* The naming specification sets the names of fields, events and codes, under NAM-010, NAM-050 and NAM-060.
+
+This release cites these versions of the other specifications.
+
+* Registry v0.1.0, applications v0.2.0, case v0.1.0, fees v0.1.0, appointments v0.1.0 and service requests v0.1.0.
+* Decisions v0.2.0, data types v0.1.2 and data models v0.1.1.
+The model imports the applications v0.1.1 copy that the case and appointments models import.
+Every path then resolves to the same content.
+* Vocabularies v0.1.0, RESTful API v0.2.0, identity v0.1.0 and observability v0.1.1.
+* Signed records v0.1.1 and testing v0.1.1.
+* Accessibility v0.1.1 and internationalization v0.1.3.
+* Writing v0.2.15, naming v0.5.2 and documentation v0.3.1.
+It follows their rules.
+
+== Examples
+
+The folder `examples/` holds ten synthetic examples under the profiles `core`, `ca-federal` and `ca-qc`, and two comparison fixtures.
+Every person, number, body, lot and address in it is fictional, except the texts of law that the profiles cite.
+
+* `quebec-construction-permit/` holds a complete application, a bound grant, a value-based fee, a condition of a council resolution and four stages.
+It ends with an occupancy certificate and a close-out as `completed`.
+* `inspection-stages/` holds the Ontario stages as a comparison fixture, with a supervisor override, a life-safety deficiency and a re-inspection.
+* `key-stage-attestation/` holds an inspection by a professional with its attestation.
+* `stalled-and-expiry/` holds a started permit with no inspection, flagged `stalled`, whose expiry the service computes and announces.
+* `renewal-amendment-transfer/` holds one permit through an amendment, a transfer with its cause and a renewal.
+* `work-without-permit/` holds a 311 report handed off to a case, a complaint inspection, a regularization and the closed case.
+* `clock-and-measure/` holds a request on the list, one off the list, a resubmission clock, two reschedules and the figures.
+* `public-export/` holds nameless rows with a point source each, the BLDS mapping and the Données Québec fields.
+* `french-tacit-permit/` holds a deemed decision that names the clock expiry, a site posting and the appeal end.
+* `parks-suspension-revocation/` holds a federal park permit suspended, reinstated and revoked on decisions after notices of intent.
+* `features/` holds the scenarios in English and in French.
+
+The script `examples/test-examples.sh` checks that `examples/check-examples.py` rejects broken copies of these files.
 
 == Conformance
 
@@ -11,35 +238,31 @@ ____
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 (link:https://www.rfc-editor.org/info/rfc2119[RFC 2119], link:https://www.rfc-editor.org/info/rfc8174[RFC 8174]) when, and only when, they appear in all capitals, as shown here.
 ____
 
-The keywords follow requirement WRT-010 of the {abbr-fpsot-first} writing specification.
+The keywords follow requirement WRT-010 of the {abbr-fpsot} writing specification.
 The French version uses the French keywords of WRT-011.
 
-== Requirements
+== Standards
 
-Give each requirement an anchor line with its ID, directly above its paragraph.
-The anchor looks like `+[[XYZ-001]]+`.
-The example below shows the form. Replace it with the first requirement.
-
-[[TPL-001]]
-*TPL-001.* A normative statement MUST use one of the {abbr-bcp-first} 14 keywords in capitals.
-The keyword gives the rule its strength.
+The rules summarize outside standards in their own words and take no text from them.
+The Building and Land Development Specification is a draft with no license statement and no maintenance.
+This specification names its column names as facts and maps to them only.
+The model follows link:https://linkml.io/linkml/[LinkML], and the events follow the versions that the RESTful API specification pins.
 
 == References
-
-List here each outside source that this page cites, with the same address as its link in the text.
-Each entry gives the title, publisher, version, date and an archived copy.
 
 === Normative
 
 * link:https://www.rfc-editor.org/info/rfc2119[RFC 2119, Key words for use in RFCs to Indicate Requirement Levels], IETF, BCP 14, 1997-03. link:https://web.archive.org/web/20261103005705/https://www.rfc-editor.org/info/rfc2119/[Archived copy]
 * link:https://www.rfc-editor.org/info/rfc8174[RFC 8174, Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words], IETF, BCP 14, 2017-05. link:https://web.archive.org/web/20261103005743/https://www.rfc-editor.org/info/rfc8174/[Archived copy]
 
-== Document history
+=== Informative
 
-Add one row for each version that changes this page.
+* link:https://linkml.io/linkml/[LinkML documentation], Linked Data Modeling Language. link:https://web.archive.org/web/20261107221213/https://linkml.io/linkml/[Archived copy]
+
+== Document history
 
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.1.0 |2026-11-03 |First version.
+|0.1.0 |Unreleased |First version.
 |===

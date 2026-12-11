@@ -1,0 +1,141 @@
+= Interfaces, événements et conformité
+include::_fpsot-terms.adoc[]
+
+Honolulu a remplacé un système qui consignait et horodatait chaque action du personnel.
+Dans le nouveau, le personnel pouvait désactiver en silence le suivi des champs.
+Personne ne pouvait montrer l’état passé d’un permis.
+Baltimore a laissé des tâches d’inspection ouvertes après leur achèvement jusqu’à ce qu’un fournisseur les ferme automatiquement.
+Ottawa a remplacé son système en 2024, et le système de Toronto date de 1999.
+
+Cette page fixe l’interface native, les événements, l’historique et le scellement.
+Elle fixe aussi la migration, les données d’essai et la vue du titulaire.
+
+image::../../diagrams/composition-fr.svg["Composition de la spécification sur les permis : le permis est un droit du registre, sa demande un dossier de la spécification sur les demandes, son exécution forcée et ses recours des affaires, ses frais une demande de paiement, ses visites des rendez-vous, son octroi et ses acquittements des enregistrements de décision, et un signalement de travaux sans permis un problème signalé; la spécification sur les permis possède le type de permis, l’emplacement visé, la condition, l’inspection, la non-conformité, le plan, l’avis et l’export."]
+
+== Interfaces
+
+[[PRM-110]]
+*PRM-110.* Une interface native DOIT créer chaque déclaration, inspection et non-conformité par `POST`.
+Il en va de même pour chaque dérogation, changement de condition, avis et export.
+Elle les sert sous le chemin de base `/permits` d’API-019.
+Elle DOIT accepter un en-tête `Idempotency-Key` sur chacun, selon API-060.
+Un enregistrement NE DOIT PAS changer en place, et rien NE DOIT le supprimer.
+Une correction est un nouvel enregistrement qui nomme l’ancien.
+
+Une recherche sur un titulaire ou un inspecteur DOIT employer `POST`, selon API-049.
+Un appelant qui ne peut pas connaître un permis, une inspection ou une affaire DOIT recevoir `404 Not Found`, selon API-093.
+Les vérifications d’IAM-050 et d’API-092 viennent d’abord.
+
+== Événements
+
+[[PRM-111]]
+*PRM-111.* Le service DOIT envoyer les événements de ce tableau comme CloudEvents, selon API-100 à API-104.
+Les données de chaque type DOIVENT suivre leur schéma JSON dans `registry/events/`, selon API-103.
+Elles DOIVENT nommer leur acteur par un identifiant opaque et un rôle selon IAM-091 et OBS-092.
+Les données DOIVENT tenir seulement des identifiants, des codes et des instants, selon REG-103.
+Elles ne tiennent ni nom, ni adresse, ni montant, ni description, ni valeur d’identifiant.
+Chaque événement DOIT aussi être un événement d’affaires selon OBS-070, dont l’objet principal est le permis selon OBS-079.
+
+Les déclarations, les dossiers, les affaires et les rendez-vous gardent les événements de leurs responsables.
+Il en va de même pour les demandes de paiement et les enregistrements de décision.
+
+[cols="2,3",options="header"]
+|===
+|Type |Quand
+|`org.fpsot.permits.inspection.requested` |Un titulaire, un représentant ou l’organisme demande une inspection, selon PRM-063.
+|`org.fpsot.permits.inspection.changed` |Un rendez-vous d’inspection est réservé, déplacé ou annulé, avec son initiateur, selon PRM-084.
+|`org.fpsot.permits.inspection.recorded` |Une inspection consigne son résultat, selon PRM-066.
+|`org.fpsot.permits.inspection.overridden` |Un superviseur laisse une étape réussir avant son préalable, selon PRM-072.
+|`org.fpsot.permits.deficiency.changed` |Une non-conformité est constatée, levée ou portée à une affaire, selon PRM-070 et PRM-071.
+|`org.fpsot.permits.condition.changed` |Une condition est rattachée, acceptée, change d’état ou reçoit une preuve, selon PRM-055 et PRM-057.
+|`org.fpsot.permits.plan.changed` |Le plan est dérivé ou dérivé de nouveau, selon PRM-074.
+|`org.fpsot.permits.permit.flagged` |Un indicateur est levé ou retiré : en souffrance, en retard ou avis d’expiration, selon PRM-033 et PRM-076.
+|`org.fpsot.permits.notice.recorded` |Un avis public ou un affichage est consigné, selon PRM-090.
+|`org.fpsot.permits.export.published` |Un export public est publié, selon PRM-100.
+|===
+
+== Historique et scellement
+
+[[PRM-112]]
+*PRM-112.* Chaque changement d’un type de permis, d’une condition, d’une inspection ou d’une non-conformité DOIT être un événement.
+L’événement nomme son acteur, et il en va de même pour un plan, un indicateur ou un avis.
+OBS-070 et IAM-091 fixent l’événement, et l’historique est en ajout seulement.
+Un produit NE DOIT PAS offrir un réglage qui désactive l’historique.
+Il NE DOIT PAS laisser un champ changer sans trace.
+
+Le document de permis délivré DOIT être un extrait du registre selon REG-084, scellé selon LOG-010.
+Il énumère les conditions, les inspections requises, la validité et les sanctions.
+Il nomme l’ensemble de documents approuvés par son empreinte.
+Chaque rapport d’inspection DOIT avoir un cachet selon PRM-069.
+Cette spécification n’ajoute aucun mécanisme d’intégrité à elle.
+Le cachet et le journal de transparence de la spécification sur les enregistrements signés suffisent.
+
+== Conservation et migration
+
+[[PRM-113]]
+*PRM-113.* La durée de conservation du registre, du dossier de permis et des rapports d’inspection DOIT venir d’un profil.
+Chaque partie nomme la règle du calendrier selon OBS-102 et REG-090.
+Rien NE DOIT purger le registre là où le calendrier le garde en permanence.
+
+Un organisme qui passe à un autre produit DOIT migrer chaque permis ouvert par une déclaration de migration selon REG-046.
+Le permis vient avec ses déclarations, ses inspections, ses non-conformités, ses conditions, son plan et ses affaires ouvertes.
+Les états, les indicateurs et les plans des permis déplacés DOIVENT continuer de changer après le passage.
+Ils changent dans chaque interface et dans l’export.
+Un produit qui en remplace un autre DOIT réussir la même suite, selon TST-045.
+
+== Données d’essai
+
+[[PRM-114]]
+*PRM-114.* Une suite de conformité DOIT tenir des types de permis et des permis avec leurs déclarations ordonnées.
+Elle DOIT tenir les états et les révisions attendus après chaque déclaration.
+Elle DOIT tenir des emplacements visés, des conditions, des inspections et des non-conformités.
+Elle DOIT tenir les dérogations, les plans, les indicateurs et les avis, avec un export et des chiffres.
+
+Elle DOIT tenir des scénarios en anglais et en français, selon TST-020 à TST-029.
+Les deux versions portent les mêmes étiquettes et les mêmes valeurs citées.
+Chaque scénario DOIT énoncer ses dates, ses états et ses identifiants.
+Un producteur DEVRAIT tester chaque événement contre le schéma de son type.
+
+Le dossier `examples/` tient les premières données d’essai, et `examples/test-examples.sh` vérifie que la vérification rejette des copies altérées.
+
+[[PRM-115]]
+*PRM-115.* Les données d’essai, les exemples et les tests DOIVENT n’employer que des données synthétiques, selon TST-050.
+Les personnes, les organismes, les lots et les adresses DOIVENT être fictifs.
+Il en va de même pour les numéros de référence, les numéros de licence et les comptes.
+Les identifiants de parcelle DOIVENT prendre des formes qu’aucun registre n’attribue.
+Les domaines DOIVENT être ceux que les normes réservent à la documentation.
+Les numéros de téléphone DOIVENT être dans 555-01xx.
+
+== La vue du titulaire
+
+[[PRM-116]]
+*PRM-116.* Ce qu’un titulaire ou un représentant voit DOIT être une projection selon APP-080 à APP-083.
+Elle porte les libellés de la spécification sur les demandes.
+Elle DOIT montrer les inspections requises en attente et les non-conformités ouvertes avec leurs échéances.
+Elle DOIT montrer les conditions ouvertes avec leurs échéances et leurs indicateurs.
+Elle DOIT montrer les consultations ouvertes, quel organisme tient le dossier, et le décompte qui court.
+Elle NE DOIT PAS montrer une file, une note, un indicateur de risque ou le nom d’un membre du personnel.
+
+La page publique d’un permis DOIT montrer son existence, sa portée et ses quatre axes, par adresse.
+Elle DOIT montrer sa fermeture ou son occupation, et elle reste dans les champs de PRM-101.
+
+Le vérificateur de Toronto a demandé que les titulaires voient leurs inspections et leurs non-conformités en ligne.
+La vue leur donne cela.
+
+== Références
+
+=== Références informatives
+
+* link:https://civilbeat.org/2025/10/complete-failure-honolulu-permit-workers-say-tech-upgrade-is-a-bust/[Complete Failure: Honolulu Permit Workers Say Tech Upgrade Is A Bust], Honolulu Civil Beat, 2025-10-20. link:https://web.archive.org/web/20260902060027/https://civilbeat.org/2025/10/complete-failure-honolulu-permit-workers-say-tech-upgrade-is-a-bust/[Copie archivée]
+* link:https://www.baltimorecity.gov/dhcd/building-permits-help-center/resolved-issues[E-Permits resolved issues], Department of Housing and Community Development, City of Baltimore, lue le 2026-12-10. link:https://web.archive.org/web/20260519002319/https://www.baltimorecity.gov/dhcd/building-permits-help-center/resolved-issues[Copie archivée du 2026-05-19, antérieure à la page lue]
+* link:https://calendar.oagottawa.ca/media/g2xhpbb1/document-1-oag-building-code-services-investigation.pdf[Investigation of Building Code Services], Bureau du vérificateur général d’Ottawa, 2024. link:https://web.archive.org/web/20261211033839/https://calendar.oagottawa.ca/media/g2xhpbb1/document-1-oag-building-code-services-investigation.pdf[Copie archivée]
+* link:https://www.toronto.ca/legdocs/mmis/2024/au/bgrd/backgroundfile-243032.pdf[Audit of Intake and Plan Review of Applications for Building Permits], vérificateur général de Toronto, 2024-02-08. link:https://web.archive.org/web/20260517145912/https://www.toronto.ca/legdocs/mmis/2024/au/bgrd/backgroundfile-243032.pdf[Copie archivée]
+* link:https://www.toronto.ca/legdocs/mmis/2023/au/bgrd/backgroundfile-237849.pdf[Investigation into Allegations of Wrongdoing Regarding Building Inspections of 2 Houses], vérificateur général de Toronto, 2023-06-22. link:https://web.archive.org/web/20240222065432/https://www.toronto.ca/legdocs/mmis/2023/au/bgrd/backgroundfile-237849.pdf[Copie archivée]
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |Non publiée |Première version.
+|===

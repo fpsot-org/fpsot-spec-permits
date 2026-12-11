@@ -1,8 +1,254 @@
 = Spécification FPSOT sur les permis
 include::_fpsot-terms.adoc[]
 
-Remplacez cette page par le texte normatif de la spécification.
-Commencez par la portée, puis les classes de conformité, puis les exigences.
+Cette spécification fixe ce qu’un logiciel doit consigner et prouver pendant qu’un organisme public délivre et suit un permis.
+Un permis est un droit qu’un organisme accorde pour un lieu.
+Il permet à son titulaire de construire, de démolir ou de transformer un bâtiment.
+Il lui permet aussi d’en changer l’usage, de lotir ou d’occuper un bâtiment.
+Il peut aussi viser une autre activité liée à un lieu qu’une loi encadre.
+
+Le permis est un droit d’un registre, et sa demande un dossier de demande.
+Son exécution forcée est une affaire, ses frais une demande de paiement et sa visite d’inspection un rendez-vous.
+
+Cette spécification possède ce qu’aucune autre ne possède.
+Elle possède la condition structurée, la fiche d’inspection, l’emplacement visé géolocalisé, le module de domaine des permis et l’export public.
+
+Les vérificateurs de Toronto, d’Ottawa et de Chicago ont constaté les mêmes défaillances.
+La Commission municipale du Québec et la Cour des comptes de France aussi.
+Des centaines de milliers de permis sont restés ouverts pendant des années.
+Personne ne savait si les travaux avaient commencé, cessé ou pris fin.
+Des étapes ont été réussies dans le désordre.
+Des non-conformités n’avaient pas d’échéance, et des conditions n’avaient pas de fondement juridique.
+
+Les décomptes repartaient quand l’organisme lui-même déplaçait une inspection.
+Les chiffres publiés ne comptaient pas les dossiers ouverts.
+Les exports mélangeaient quatre choses dans une seule colonne d’état : la demande, la décision, le permis et les inspections.
+
+Les règles reposent donc sur quelques enregistrements qui fonctionnent sous toute loi.
+
+* Le type de permis : donnée versionnée d’une autorité émettrice, avec ses deux axes, ses documents requis et ses étapes.
+* Le permis : un droit dont chaque acte est une déclaration sur le même enregistrement, avec quatre axes distincts.
+* L’emplacement visé : le lieu, avec ses identifiants dans les schémas du module et un point avec sa source.
+* La condition : un libellé rattaché à un permis, avec son fondement juridique, son échéance, son état et son effet.
+* L’inspection : son étape, son origine, son demandeur, sa liste de vérification, son résultat d’une liste fermée et son rapport scellé.
+* Le plan : dérivé à la délivrance et après chaque modification, avec les étapes en attente et les indicateurs.
+* L’export : des lignes sans nom sous une déclaration, avec les quatre axes séparés et une source du point par ligne.
+
+La réception relève de la spécification sur les demandes, et les décisions de la spécification sur les décisions.
+L’exécution forcée et les recours relèvent de la spécification sur les affaires.
+Les frais relèvent de celle sur les frais, et les rendez-vous de celle sur les rendez-vous.
+Les signalements au 311 relèvent de la spécification sur les requêtes de service.
+Les règles réutilisent les autres spécifications de la {abbr-fpsot-first} et n’en redéfinissent aucune partie.
+
+== Portée
+
+[[PRM-001]]
+*PRM-001.* Ces règles s’appliquent aux logiciels qui délivrent et suivent les permis d’un organisme public pour un lieu.
+Elles s’appliquent par tout canal.
+Un système DOIT les appliquer à chaque type de permis, permis, emplacement visé et condition qu’il tient.
+Il DOIT aussi les appliquer à chaque inspection, non-conformité, plan, avis et export.
+
+Les permis et certificats de construction, de démolition, de transformation et de changement d’usage sont visés.
+Ceux de lotissement et d’usage du sol le sont aussi.
+Les certificats d’occupation aussi.
+Les autres permis liés à un lieu qui ont la même mécanique le sont aussi.
+Les permis de patrimoine, de parc et de drone sur un site en sont.
+Un permis de commerce ou de métier n’est visé que comme genre de permis lié à un établissement.
+
+Le contenu d’un code du bâtiment, d’un règlement de zonage ou d’un examen des plans est hors de la portée.
+Les approbations discrétionnaires, la réception, les litiges et les rendez-vous ont leurs propres spécifications.
+L’argent, les signalements au 311 et les recours aussi.
+Les maquettes numériques du bâtiment et les registres de licences sont aussi hors de la portée.
+
+La spécification commence quand une demande de permis est complète.
+Elle s’arrête quand le permis se ferme, et garde ensuite ce que les règles de conservation exigent.
+
+== Frontière avec les autres spécifications
+
+[[PRM-002]]
+*PRM-002.* Un permis DOIT être un droit dans un registre selon REG-057.
+Chaque acte sur ce permis DOIT être une déclaration selon REG-021.
+Sa demande DOIT être un dossier de demande selon APP-030.
+Son octroi, son refus et chaque acquittement, levée ou révocation DOIVENT être un enregistrement de décision selon DEC-040.
+
+L’exécution forcée, une objection et un recours DOIVENT être une affaire selon CAS-030.
+Des frais DOIVENT être une demande de paiement selon FEE-040, et une visite d’inspection un rendez-vous selon APT-035.
+Un signalement de travaux sans permis DOIT rester un problème signalé selon SRQ-038, transmis à une affaire.
+Cette spécification NE DOIT PAS redéfinir les états de dossier d’APP-030.
+Elle NE DOIT PAS redéfinir les types de résultat ni les issues de DEC-024.
+Elle NE DOIT PAS redéfinir la mécanique du cycle de vie de REG-045 ni les décomptes de CAS-060 à CAS-065.
+
+Elle possède le type de permis, l’emplacement visé, la condition et l’inspection.
+Elle possède aussi la non-conformité, le plan, les indicateurs, l’avis et l’export.
+Chaque autre élément vient d’une règle citée.
+
+== Rôles et classes de conformité
+
+[[PRM-003]]
+*PRM-003.* Chaque partie qui revendique la conformité DOIT indiquer laquelle de ces six {term-conformance-class} elle revendique.
+Une partie peut en revendiquer plus d’une.
+
+[cols="1,2,3",options="header"]
+|===
+|Classe |Qui la revendique |Règles
+|`permit-service` |Un service qui tient les types de permis, les permis, les emplacements visés, les conditions, les plans, les indicateurs et les avis |Les règles de chaque page, sauf celles qui ne lient qu’une autre classe
+|`inspection-service` |Un service qui reçoit les avis de préparation et consigne les inspections, les non-conformités et les dérogations |PRM-060 à PRM-076 et PRM-084
+|`export-publisher` |Un service qui publie l’export public et les chiffres |PRM-085, PRM-087 et PRM-100 à PRM-106
+|`front-end` |Un formulaire Web, une application mobile, un écran du personnel ou un appareil de terrain |PRM-068 et PRM-116
+|`profile` |L’auteur d’un profil juridictionnel ou d’un type de permis |PRM-010 à PRM-016 et PRM-020 à PRM-027
+|`operator` |Un {term-deploying-body} qui délivre des permis pour son territoire |PRM-004, PRM-085, PRM-100, PRM-113 et PRM-115
+|===
+
+Une règle attribuée à une autre classe lie toujours la classe `permit-service` pour ses phrases sur le service.
+
+== Statut juridique
+
+[[PRM-004]]
+*PRM-004.* Une revendication de conformité NE DOIT PAS affirmer ni laisser entendre qu’un permis ou un chiffre respecte une loi.
+Il en va de même pour une condition ou une inspection.
+La conformité montre que le logiciel tient les enregistrements que plusieurs lois exigent.
+Seul l’organisme, avec ses conseillers juridiques, peut dire ce que sa loi exige.
+
+Cette spécification énonce la pratique de la {abbr-fpsot}, et ne constitue pas un avis juridique.
+Les faits juridictionnels se trouvent dans les fichiers de profil et les données de comparaison, jamais dans une règle.
+Les questions juridiques se trouvent sur la page xref:questions-for-counsel.adoc[Questions pour les conseillers juridiques].
+Un texte de loi que personne n’a lu à sa source porte une marque.
+La marque est _à vérifier_ ou _[non vérifié]_.
+
+La recherche n’a lu les codes français que dans des reproductions.
+Le texte actuel du code du bâtiment de l’Ontario n’est pas en ligne.
+Chaque article français et chaque valeur ontarienne porte donc la marque.
+
+== Responsables des éléments
+
+[[PRM-005]]
+*PRM-005.* Une implémentation DOIT prendre chaque élément de ce tableau dans la spécification qui le possède.
+Elle NE DOIT PAS définir le sien.
+
+[cols="2,3",options="header"]
+|===
+|Élément |Responsable et règles
+|Instants, dates, durées, intervalles, identifiants, argent et géométrie |Types de données : DAT-010, DAT-014, DAT-023, DAT-043, DAT-050 à DAT-055, DAT-060 à DAT-066, DAT-080 à DAT-082
+|Parties, identifiants attribués, historique et extensions |Modèles de données : DMO-021 à DMO-023, DMO-040, DMO-043, DMO-044, DMO-046, DMO-050 à DMO-057
+|Droits, déclarations, biens, identifiants, charges, mécanique du cycle de vie, visibilité, extraits, conservation et modules de domaine |Registre : REG-016, REG-021 à REG-031, REG-045, REG-046, REG-050 à REG-052, REG-055, REG-057 à REG-059, REG-061, REG-070 à REG-077, REG-080 à REG-084, REG-090 à REG-094, REG-100 à REG-106
+|États de dossier, demandes de renseignements, décomptes, calendriers, pièces jointes, représentation, projection d’état et notifications |Demandes : APP-030 à APP-032, APP-037, APP-050 à APP-057, APP-060 à APP-066, APP-070 à APP-074, APP-080 à APP-088, APP-101
+|Affaires, décomptes, préavis, pièces, tâches de consultation et liens |Affaires : CAS-020, CAS-024, CAS-030, CAS-037, CAS-038, CAS-060 à CAS-067, CAS-070 à CAS-076, CAS-083, CAS-100 à CAS-102
+|Barèmes de frais, devis, demandes de paiement, remboursements et remises |Frais : FEE-020 à FEE-030, FEE-040, FEE-045, FEE-060 à FEE-066
+|Points de service, ressources, types de service et rendez-vous |Rendez-vous : APT-020 à APT-023, APT-035 à APT-038, APT-041, APT-095
+|Enregistrements de décision, sources juridiques, paramètres, motifs et avis |Décisions : DEC-024, DEC-031, DEC-037, DEC-040 à DEC-046, DEC-050 à DEC-057
+|Problèmes signalés, transmissions, vie privée de l’auteur et données ouvertes |Requêtes de service : SRQ-038, SRQ-057, SRQ-073, SRQ-077, SRQ-081, SRQ-084
+|Schémas de concepts, correspondances et leurs fichiers |Vocabulaires : VOC-001 à VOC-008, VOC-010, VOC-011, VOC-030 à VOC-037, VOC-041, VOC-042, VOC-050 à VOC-053
+|Interfaces, idempotence, erreurs et événements |API REST : API-019, API-049, API-060, API-092, API-093, API-100 à API-104
+|Cachets et enregistrements scellés |Enregistrements signés : LOG-010, LOG-019, LOG-031, LOG-080 à LOG-082
+|Événements d’accès, événements d’affaires, vie privée et conservation |Observabilité : OBS-042, OBS-070 à OBS-079, OBS-095, OBS-100 à OBS-104
+|Autorisation, représentation et événements d’acteur |Identité : IAM-050, IAM-051, IAM-061 à IAM-064, IAM-091
+|Scénarios, suites de conformité et données synthétiques |Essais : TST-020 à TST-029, TST-044, TST-045, TST-050
+|Adresses et accessibilité |Internationalisation : LOC-053, LOC-055. Accessibilité : ACC-001, ACC-002
+|===
+
+Le modèle de `model/permits.yaml` importe des copies inchangées de huit modèles.
+Ce sont les modèles des types de données, de la partie, des décisions et des demandes.
+Les autres sont les modèles du registre, des frais, des rendez-vous et des affaires.
+Treize noms figurent dans deux ou plus d’entre eux avec des définitions différentes et le même sens.
+Ce sont `Any`, `LegalSource`, `Profile`, `ProfileDefaults`, `ProfileSource`, `Verification`, `JurisdictionCode`, `VisibilityClass`, `OpaqueId`, `SemanticVersion`, `Sha256Digest`, `MonthDay` et `LanguageTag`.
+
+Le modèle des permis NE DOIT PAS donner l’un des treize comme portée d’un attribut.
+Il NE DOIT PAS définir `Condition`, `Deadline` ni `Notice`, que les modèles du registre et des décisions tiennent.
+Il nomme ses propres classes avec un préfixe, comme `PermitProfile`, `PermitType` et `PermitCondition`.
+La vérification d’`examples/check-examples.py` énumère les treize et refuse tout autre nom défini deux fois.
+
+== Versions et essais de conformité
+
+[[PRM-006]]
+*PRM-006.* Une implémentation DOIT suivre les versions des autres spécifications et des normes externes que cette page énumère.
+Elle PEUT suivre une version ultérieure de la même norme quand les parties qu’elle emploie gardent leur sens.
+
+[[PRM-007]]
+*PRM-007.* Une suite de conformité de cette spécification DOIT vérifier la sortie d’une implémentation, selon TST-044.
+La sortie, ce sont les types de permis et les permis avec leurs déclarations.
+Ce sont aussi les emplacements visés, les conditions et les inspections.
+Elle tient aussi les non-conformités, les plans, les indicateurs, les avis, l’export, les chiffres, les événements et les profils.
+La suite NE DOIT PAS exiger le code source de l’implémentation.
+
+Les dossiers `model/`, `packs/`, `profiles/`, `vocabularies/`, `registry/` et `examples/` tiennent les premières données d’essai.
+Le script `examples/check-examples.py` les vérifie.
+
+== Parties
+
+Les règles viennent en douze parties, et deux pages informatives les suivent.
+
+* xref:profiles.adoc[Profils juridictionnels] fixe les fichiers de profil avec leurs sources et les valeurs par défaut de `core`.
+* xref:permit-types.adoc[Types de permis et module de domaine] fixe le type de permis, ses axes, ses documents requis et le module.
+* xref:lifecycle-and-filings.adoc[Cycle de vie et déclarations] fixe les quatre axes, les états, les déclarations, la révision, le transfert et la fermeture.
+* xref:subject.adoc[L’emplacement visé géolocalisé] fixe le lieu, ses identifiants, son point et son contour.
+* xref:conditions.adoc[Conditions] fixe le libellé, la condition rattachée, son fondement juridique, son état, ses preuves et son effet.
+* xref:inspections.adoc[Inspections] fixe les listes d’étapes, la fiche d’inspection, son origine, son auteur, son résultat et son rapport.
+* xref:deficiencies-and-plan.adoc[Non-conformités, dérogations et plan] fixe la non-conformité, la dérogation, le plan dérivé et les indicateurs.
+* xref:clocks-and-figures.adoc[Décomptes, chiffres et décisions réputées] fixe les événements datés, ce qui suspend un décompte, les chiffres et les décisions réputées.
+* xref:notices-and-enforcement.adoc[Avis, exécution forcée et parties] fixe les avis publics, les affaires, les travaux sans permis, les recours et les parties.
+* xref:public-export.adoc[Export public] fixe la déclaration, les lignes sans nom, la publicité des noms, la généralisation et les correspondances.
+* xref:conformance.adoc[Interfaces, événements et conformité] fixe les interfaces, les événements, l’historique, la migration, les données d’essai et la vue du titulaire.
+* xref:alignment.adoc[Alignement avec d’autres normes] est informative, et met le modèle en correspondance avec BLDS, schema.org et d’autres systèmes.
+* xref:questions-for-counsel.adoc[Questions pour les conseillers juridiques] est informative, et énumère les points juridiques qu’un juriste doit régler.
+
+== Spécifications connexes
+
+Cette spécification s’appuie sur d’autres spécifications de la {abbr-fpsot}, et cite leurs règles par numéro.
+
+* La spécification sur le registre fixe le droit selon REG-057 et la déclaration selon REG-021.
+Elle fixe le cycle de vie selon REG-045.
+Elle fixe le bien selon REG-050, la charge selon REG-059, l’extrait selon REG-084 et le module de domaine selon REG-100.
+* La spécification sur les demandes fixe les états de dossier selon APP-030 et les demandes de renseignements selon APP-050.
+Elle fixe les décomptes selon APP-054.
+Elle fixe la représentation selon APP-070 à APP-074 et les notifications selon APP-084 à APP-087.
+* La spécification sur les affaires fixe les causes d’ouverture selon CAS-030 et les décomptes selon CAS-060 à CAS-065.
+Elle fixe les liens selon CAS-100.
+Elle fixe le préavis selon CAS-066.
+* La spécification sur les frais fixe l’élément de frais selon FEE-022 et la demande de paiement selon FEE-040.
+Elle fixe l’état de celle-ci selon FEE-045.
+* La spécification sur les rendez-vous fixe le rendez-vous selon APT-035 et sa clé selon APT-038.
+* La spécification sur les décisions fixe le résultat selon DEC-024, la source juridique selon DEC-031 et l’enregistrement selon DEC-040.
+* La spécification sur les requêtes de service fixe la transmission selon SRQ-038 et la déclaration d’export selon SRQ-084.
+* La spécification sur les vocabulaires fixe les schémas de concepts selon VOC-001 à VOC-005.
+Elle fixe leurs correspondances selon VOC-041 et VOC-042.
+* La spécification sur les API REST fixe l’idempotence selon API-060, et les événements selon API-100 à API-104.
+* La spécification sur le nommage fixe les noms des champs, des événements et des codes, selon NAM-010, NAM-050 et NAM-060.
+
+Cette version cite ces versions des autres spécifications.
+
+* Registre v0.1.0, demandes v0.2.0, affaires v0.1.0 et frais v0.1.0.
+* Rendez-vous v0.1.0 et requêtes de service v0.1.0.
+* Décisions v0.2.0, types de données v0.1.2 et modèles de données v0.1.1.
+Le modèle importe la copie v0.1.1 des demandes que les modèles des affaires et des rendez-vous importent.
+Chaque chemin résout alors vers le même contenu.
+* Vocabulaires v0.1.0, API REST v0.2.0, identité v0.1.0 et observabilité v0.1.1.
+* Enregistrements signés v0.1.1 et essais v0.1.1.
+* Accessibilité v0.1.1 et internationalisation v0.1.3.
+* Rédaction v0.2.15, nommage v0.5.2 et documentation v0.3.1.
+Elle suit leurs règles.
+
+== Exemples
+
+Le dossier `examples/` tient dix exemples synthétiques sous les profils `core`, `ca-federal` et `ca-qc`, et deux données de comparaison.
+Chaque personne, numéro, organisme, lot et adresse y est fictif, sauf les textes de loi que les profils citent.
+
+* `quebec-construction-permit/` tient une demande complète, un octroi lié, des frais sur la valeur et quatre étapes.
+Il tient une condition d’une résolution du conseil.
+Il se termine par un certificat d’occupation et une fermeture pour `completed`.
+* `inspection-stages/` tient les étapes ontariennes comme donnée de comparaison.
+Il tient une dérogation du superviseur, une non-conformité de sécurité et une réinspection.
+* `key-stage-attestation/` tient une inspection par un professionnel avec son attestation.
+* `stalled-and-expiry/` tient un permis commencé sans inspection, marqué `stalled`, dont le service calcule et annonce l’expiration.
+* `renewal-amendment-transfer/` tient un seul permis à travers une modification, un transfert avec sa cause et un renouvellement.
+* `work-without-permit/` tient un signalement au 311 transmis à une affaire, une inspection sur plainte, une régularisation et l’affaire fermée.
+* `clock-and-measure/` tient une demande sur la liste, une hors liste, un décompte de resoumission, deux déplacements et les chiffres.
+* `public-export/` tient des lignes sans nom avec une source du point chacune.
+Il tient la correspondance BLDS et les champs de Données Québec.
+* `french-tacit-permit/` tient une décision réputée qui nomme l’expiration du décompte, un affichage sur le chantier et la fin du recours.
+* `parks-suspension-revocation/` tient un permis de parc fédéral suspendu, rétabli et révoqué sur des décisions après des préavis.
+* `features/` tient les scénarios en anglais et en français.
+
+Le script `examples/test-examples.sh` vérifie que `examples/check-examples.py` rejette des copies altérées de ces fichiers.
 
 == Conformité
 
@@ -11,35 +257,31 @@ ____
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 (link:https://www.rfc-editor.org/info/rfc2119[RFC 2119], link:https://www.rfc-editor.org/info/rfc8174[RFC 8174]) when, and only when, they appear in all capitals, as shown here.
 ____
 
-Les mots clés suivent l'exigence WRT-010 de la spécification de rédaction de la {abbr-fpsot-first}.
-La version française emploie les mots clés français de l'exigence WRT-011.
+Les mots clés suivent l’exigence WRT-010 de la spécification de rédaction de la {abbr-fpsot}.
+La version française emploie les mots clés français de l’exigence WRT-011.
 
-== Exigences
+== Normes
 
-Donnez à chaque exigence une ancre avec son identifiant, juste au-dessus de son paragraphe.
-L'ancre ressemble à `+[[XYZ-001]]+`.
-L'exemple ci-dessous montre la forme. Remplacez-le par la première exigence.
-
-[[TPL-001]]
-*TPL-001.* Un énoncé normatif DOIT employer un des mots clés du {abbr-bcp-first} 14, en majuscules.
-Le mot clé donne sa force à la règle.
+Les règles résument les normes externes dans leurs propres mots et n’en reprennent aucun texte.
+La Building and Land Development Specification est un brouillon sans mention de licence et sans maintenance.
+Cette spécification nomme ses noms de colonnes comme des faits et ne fait que s’y mettre en correspondance.
+Le modèle suit link:https://linkml.io/linkml/[LinkML], et les événements suivent les versions que fixe la spécification sur les API REST.
 
 == Références
-
-Donnez ici chaque source externe que cite cette page, avec la même adresse que son lien dans le texte.
-Chaque entrée donne le titre, l'éditeur, la version, la date et une copie archivée.
 
 === Références normatives
 
 * link:https://www.rfc-editor.org/info/rfc2119[RFC 2119, Key words for use in RFCs to Indicate Requirement Levels], IETF, BCP 14, 1997-03. link:https://web.archive.org/web/20261103005705/https://www.rfc-editor.org/info/rfc2119/[Copie archivée]
 * link:https://www.rfc-editor.org/info/rfc8174[RFC 8174, Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words], IETF, BCP 14, 2017-05. link:https://web.archive.org/web/20261103005743/https://www.rfc-editor.org/info/rfc8174/[Copie archivée]
 
-== Historique du document
+=== Références informatives
 
-Ajoutez une ligne pour chaque version qui modifie cette page.
+* link:https://linkml.io/linkml/[Documentation de LinkML], Linked Data Modeling Language. link:https://web.archive.org/web/20261107221213/https://linkml.io/linkml/[Copie archivée]
+
+== Historique du document
 
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.1.0 |2026-11-03 |Première version.
+|0.1.0 |Non publiée |Première version.
 |===

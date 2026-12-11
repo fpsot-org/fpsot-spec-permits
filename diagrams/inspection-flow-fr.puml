@@ -1,0 +1,44 @@
+@startuml inspection-flow-fr
+' SPDX-License-Identifier: Community-Spec-1.0
+' Flux d’une inspection (spec/fr/inspections.adoc et deficiencies-and-plan.adoc, PRM-060 à PRM-076).
+title Flux d’une inspection
+skinparam monochrome true
+start
+:Le titulaire donne un avis de préparation
+(demandeur, instant; PRM-062, PRM-063);
+:Le service réserve une visite
+(APT-035, clé = numéro de référence, APT-038);
+:Le décompte d’inspection court (PRM-084);
+if (Déplacement?) then (par le titulaire)
+  :Décompte suspendu;
+else (par l’organisme)
+  :Le décompte continue;
+endif
+:L’inspecteur consigne un résultat contre
+l’ensemble de documents approuvés et la liste
+(PRM-065, PRM-066);
+switch (Résultat)
+case (passed)
+  :Étape réussie dans le plan (PRM-074);
+case (passed-with-deficiencies)
+  :Non-conformités avec échéances (PRM-070);
+  :Réinspection ou décision de levée (PRM-067, PRM-071);
+case (not-passed / partial)
+  :Étape suivante : réinspection, liste ou affaire (PRM-066);
+case (not-ready / no-access / cancelled)
+  :Consigné tel quel, jamais « en cours » (PRM-066);
+endswitch
+:Rapport scellé (LOG-010, PRM-069)
+et événements (PRM-111);
+if (Non-respect?) then (oui)
+  :Affaire ouverte own-motion (CAS-030, PRM-093);
+  :Décision défavorable après préavis (CAS-066);
+  :Déclaration de suspension ou de révocation (PRM-038);
+endif
+:Conditions de fermeture (PRM-039) :
+chaque étape requise réussie ou levée,
+aucune non-conformité de sécurité ouverte,
+aucune condition bloquante ouverte,
+aucune ordonnance ni charge d’arrêt ouverte;
+stop
+@enduml

@@ -1,0 +1,4 @@
+uri,code,labelEn,labelFr,definitionEn,definitionFr,broader,deprecated,replacedBy
+https://fpsot.org/vocabularies/deficiency-severities/concepts/life-safety,life-safety,Life safety,Sécurité des personnes,A danger to life or health; no occupancy and no close-out while it is open.,Un danger pour la vie ou la santé; ni occupation ni fermeture tant qu’elle est ouverte.,,false,
+https://fpsot.org/vocabularies/deficiency-severities/concepts/major,major,Major,Majeure,A breach of a rule that must be corrected before the next stage or before occupancy.,Un manquement à une règle qui doit être corrigé avant l’étape suivante ou avant l’occupation.,,false,
+https://fpsot.org/vocabularies/deficiency-severities/concepts/minor,minor,Minor,Mineure,A breach that can be corrected before close-out.,Un manquement qui peut être corrigé avant la fermeture.,,false,

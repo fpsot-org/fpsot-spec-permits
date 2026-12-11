@@ -1,33 +1,41 @@
-= FPSOT specification template
+= FPSOT permits specification
 
-This repository is the starting point for an FPSOT specification.
-Create a new repository from it, then replace this text.
-
-== Start a specification
-
-. Set `SPEC_PREFIX` in `.github/workflows/ci.yml` to the three-letter prefix of the requirement IDs.
-. Replace the titles in `spec/`, `docs/antora.yml`, `publiccode.yml`, `AGENTS.md`, `NOTICE` and `skill/SKILL.md`.
-. Replace the example requirement TPL-001 and the example row in `jurisdictions/baseline.yaml`.
-. List each spec page in `spec/<lang>/book.adoc`. The glossary stays the last include.
-
-Each page ends with a document history.
-Each guide page sets `:page-type:` to tutorial, how-to, reference or explanation.
-Write abbreviations and defined terms as `{abbr-…}` and `{term-…}` from the term base of `fpsot-spec-writing`.
-Write English in US spelling.
-Each page that cites outside sources ends with a References section, right before its document history.
-Each code block names its language, such as `[source,text]` or `[source,plantuml]`.
-The continuous integration writes `_fpsot-terms.adoc`, the glossaries and the comparison pages. Git ignores them.
+Rules for software that issues and follows the permits of a public body for a place: building, demolition, alteration, change-of-use, subdivision, land-use and occupancy permits and certificates, and other place-bound permits with the same mechanics.
+The permit is an entitlement of a register whose every act is a filing on the same record, with four separate axes: the application file state, the decision outcome, the lifecycle state and the inspection progress.
+Time-driven states such as expired and lapsed come from dates at query time, never from a stored value.
+Conditions are structured records with a legal basis, a due date, a state and an effect, discharged only on a decision record.
+Inspections are records with their stage, origin, requester, checklist, result from a closed list, deficiencies with dates and a sealed report; the service derives the inspection plan and flags stalled permits.
+Every legal value, such as the decision rule, the validity term, the stage list or the name publicity, lives in a jurisdiction profile.
+The public export is nameless, declared, and gives a point source per row.
+Version 0.1 is a draft.
 
 == Implement this spec
 
 Read the normative text in `spec/en/` or `spec/fr/`.
-Each requirement has an ID, such as `XYZ-001`.
-Check your implementation against every requirement.
+Each requirement has an ID from `PRM-001` to `PRM-116`.
+
+* State your conformance classes, respect the boundary with the registry, applications, decisions, case, fees, appointments and service requests specifications, and never claim that a permit meets a law (PRM-001 to PRM-007).
+* Take every decision rule, term, lapse rule, stage list, deadline, entry power, condition authority, notice duty, appeal route, name publicity and retention rule from a jurisdiction profile (PRM-010 to PRM-016). The profiles are data files in `profiles/`.
+* Declare each permit type as versioned data of its issuing authority, with two axes and one required-document list, on the domain pack of `packs/permits.yaml` (PRM-020 to PRM-027).
+* Keep four axes apart, store only act-driven states, make every act a filing on one entitlement, and close out with a reason and its gates (PRM-030 to PRM-039).
+* Hold the subject with its identifiers, its point and its source (PRM-040 to PRM-045).
+* Attach structured conditions with a legal basis, a due date, a state, evidence and an effect (PRM-050 to PRM-057).
+* Record inspections with their stage, origin, requester, performer, checklist, result and sealed report (PRM-060 to PRM-069).
+* Give deficiencies a severity and a date, record supervisor overrides, derive the plan and raise the flags (PRM-070 to PRM-076).
+* Date completeness, suspend clocks only for listed items and holder changes, publish honest figures, record deemed decisions (PRM-080 to PRM-087).
+* Record public notices, hand non-compliance and 311 reports to cases, link appeals, name parties by id (PRM-090 to PRM-096).
+* Publish a nameless export under a declaration, with mappings that claim no conformance (PRM-100 to PRM-106).
+* Offer interfaces that never delete, send the events, keep an append-only history, migrate with the whole record, test on synthetic fixtures and give holders their view (PRM-110 to PRM-116).
+* Run `bash examples/test-examples.sh` to check the example files, after `pip install --require-hashes -r examples/requirements.txt`.
 
 == Adopt this spec
 
-Read the guides in `docs/modules/en/pages/` or `docs/modules/fr/pages/`.
-They explain what the spec gives your organization and how to require it.
+Read the guide in `docs/modules/en/pages/index.adoc` or `docs/modules/fr/pages/index.adoc`.
+It takes a body through every step, with ten synthetic examples.
+A request for proposals can require a permit service, an inspection service, an export publisher, a front end, a profile or an operator to meet the conformance classes of PRM-003.
+The comparison data in `jurisdictions/` shows how Canada, Québec, Ontario and France handle the same topics.
+The pages `alignment.adoc` and `questions-for-counsel.adoc` are informative, and the latter lists the legal questions that a lawyer must settle.
+This specification is not legal advice.
 
 == Layout
 
@@ -36,10 +44,28 @@ They explain what the spec gives your organization and how to require it.
 | Folder | Content
 
 | `spec/`
-| Normative text, in English and French. `book.adoc` joins the pages into one book.
+| Normative text, in English and French. `book.adoc` joins the pages into one book, published as PDF with each release.
 
 | `docs/`
 | Guides, in the Antora folder layout.
+
+| `model/`
+| The LinkML model of permits and the domain pack schema, with unchanged copies of the data types, party, decisions, applications, registry, fees, appointments and case models and their own imports.
+
+| `packs/`
+| The permit domain pack: asset kind, identifier schemes, filing catalog, lifecycles, statuses, roles and visibility defaults.
+
+| `profiles/`
+| The jurisdiction profiles, each released apart from the core rules, and the informative BLDS export mapping in `profiles/exports/`.
+
+| `vocabularies/`
+| The eighteen concept schemes of kinds, work classes, filing types, states, closure reasons, condition kinds, states and effects, stage kinds, results, origins, modes, performers, severities, point sources, notice kinds, transfer causes and revocation grounds, in Turtle, JSON-LD and CSV.
+
+| `registry/`
+| The JSON Schemas of the data of each event type.
+
+| `examples/`
+| Synthetic permits, filings, subjects, conditions, inspections, deficiencies, plans, flags, notices, an export and figures, with their check, its test and scenarios in English and French.
 
 | `skill/`
 | The agent skill: a short summary that cites requirement IDs.
@@ -48,10 +74,10 @@ They explain what the spec gives your organization and how to require it.
 | Machine-checkable rules.
 
 | `diagrams/`
-| PlantUML sources and their rendered SVG files.
+| PlantUML sources of the four axes, the inspection flow and the composition. The continuous integration renders the SVG files.
 
 | `jurisdictions/`
-| Comparison data per jurisdiction. `baseline.yaml` lists the compared requirements.
+| Comparison data: how each government handles the same topics.
 |===
 
 == License

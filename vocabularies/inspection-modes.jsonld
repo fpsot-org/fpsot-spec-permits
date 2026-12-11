@@ -1,0 +1,159 @@
+{
+  "@context": {
+    "dct": "http://purl.org/dc/terms/",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "https://fpsot.org/vocabularies/inspection-modes",
+      "@type": "skos:ConceptScheme",
+      "dct:license": {
+        "@id": "https://spdx.org/licenses/Community-Spec-1.0"
+      },
+      "dct:modified": {
+        "@type": "xsd:date",
+        "@value": "2026-12-11"
+      },
+      "dct:publisher": {
+        "@id": "https://fpsot.org/"
+      },
+      "owl:versionInfo": "0.1.0",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "How an inspection took place (PRM-064). Closed list."
+        },
+        {
+          "@language": "fr",
+          "@value": "Comment une inspection a eu lieu (PRM-064). Liste fermée."
+        }
+      ],
+      "skos:hasTopConcept": [
+        {
+          "@id": "https://fpsot.org/vocabularies/inspection-modes/concepts/document-review"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/inspection-modes/concepts/on-site"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/inspection-modes/concepts/remote"
+        }
+      ],
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Inspection modes"
+        },
+        {
+          "@language": "fr",
+          "@value": "Modes d’inspection"
+        }
+      ],
+      "skos:scopeNote": [
+        {
+          "@language": "en",
+          "@value": "Closed list: a minor release cannot add concepts, since the rules of the permits specification name each one."
+        },
+        {
+          "@language": "fr",
+          "@value": "Liste fermée : une version mineure ne peut pas ajouter de concepts, puisque les règles de la spécification sur les permis nomment chacun d’eux."
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/inspection-modes/concepts/document-review",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The inspector relied on reports or documents, with no view of the works."
+        },
+        {
+          "@language": "fr",
+          "@value": "L’inspecteur s’est fondé sur des rapports ou des documents, sans voir les travaux."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/inspection-modes"
+      },
+      "skos:notation": "document-review",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Document review"
+        },
+        {
+          "@language": "fr",
+          "@value": "Examen de documents"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/inspection-modes"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/inspection-modes/concepts/on-site",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The inspector went to the place."
+        },
+        {
+          "@language": "fr",
+          "@value": "L’inspecteur s’est rendu sur les lieux."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/inspection-modes"
+      },
+      "skos:notation": "on-site",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "On site"
+        },
+        {
+          "@language": "fr",
+          "@value": "Sur place"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/inspection-modes"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/inspection-modes/concepts/remote",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The inspector saw the works through video or photographs taken at the time."
+        },
+        {
+          "@language": "fr",
+          "@value": "L’inspecteur a vu les travaux par vidéo ou par des photographies prises au moment même."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/inspection-modes"
+      },
+      "skos:notation": "remote",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Remote"
+        },
+        {
+          "@language": "fr",
+          "@value": "À distance"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/inspection-modes"
+      }
+    }
+  ]
+}

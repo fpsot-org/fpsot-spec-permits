@@ -1,0 +1,397 @@
+{
+  "@context": {
+    "dct": "http://purl.org/dc/terms/",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-lifecycle-states",
+      "@type": "skos:ConceptScheme",
+      "dct:license": {
+        "@id": "https://spdx.org/licenses/Community-Spec-1.0"
+      },
+      "dct:modified": {
+        "@type": "xsd:date",
+        "@value": "2026-12-11"
+      },
+      "dct:publisher": {
+        "@id": "https://fpsot.org/"
+      },
+      "owl:versionInfo": "0.1.0",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The states of a permit: act-driven states that only a filing sets, and time-driven states that only dates set at query time (REG-045, PRM-031, PRM-032). Closed list."
+        },
+        {
+          "@language": "fr",
+          "@value": "Les états d’un permis : des états par acte que seule une déclaration fixe, et des états par le temps que seules les dates fixent au moment de la consultation (REG-045, PRM-031, PRM-032). Liste fermée."
+        }
+      ],
+      "skos:hasTopConcept": [
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/active"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/cancelled"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/closed"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/expired"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/issued"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/lapsed"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/not-yet-valid"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/revoked"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/surrendered"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/suspended"
+        }
+      ],
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Permit lifecycle states"
+        },
+        {
+          "@language": "fr",
+          "@value": "États du cycle de vie des permis"
+        }
+      ],
+      "skos:scopeNote": [
+        {
+          "@language": "en",
+          "@value": "Closed list: a minor release cannot add concepts, since the rules of the permits specification name each one."
+        },
+        {
+          "@language": "fr",
+          "@value": "Liste fermée : une version mineure ne peut pas ajouter de concepts, puisque les règles de la spécification sur les permis nomment chacun d’eux."
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/active",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "Time-driven: issued, within validity, with no suspension and no lapse."
+        },
+        {
+          "@language": "fr",
+          "@value": "Par le temps : délivré, dans sa validité, sans suspension ni caducité."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-lifecycle-states"
+      },
+      "skos:notation": "active",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Active"
+        },
+        {
+          "@language": "fr",
+          "@value": "En vigueur"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-lifecycle-states"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/cancelled",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "Act-driven: the body cancelled the permit."
+        },
+        {
+          "@language": "fr",
+          "@value": "Par acte : l’organisme a annulé le permis."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-lifecycle-states"
+      },
+      "skos:notation": "cancelled",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Cancelled"
+        },
+        {
+          "@language": "fr",
+          "@value": "Annulé"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-lifecycle-states"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/closed",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "Act-driven: a close-out filing ended the permit with a reason."
+        },
+        {
+          "@language": "fr",
+          "@value": "Par acte : une déclaration de fermeture a mis fin au permis avec un motif."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-lifecycle-states"
+      },
+      "skos:notation": "closed",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Closed"
+        },
+        {
+          "@language": "fr",
+          "@value": "Fermé"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-lifecycle-states"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/expired",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "Time-driven: the validity ended and no renewal followed."
+        },
+        {
+          "@language": "fr",
+          "@value": "Par le temps : la validité a pris fin et aucun renouvellement n’a suivi."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-lifecycle-states"
+      },
+      "skos:notation": "expired",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Expired"
+        },
+        {
+          "@language": "fr",
+          "@value": "Expiré"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-lifecycle-states"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/issued",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "Act-driven: the issue filing completed, and no later filing changed the state."
+        },
+        {
+          "@language": "fr",
+          "@value": "Par acte : la déclaration de délivrance est complétée, et aucune déclaration ultérieure n’a changé l’état."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-lifecycle-states"
+      },
+      "skos:notation": "issued",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Issued"
+        },
+        {
+          "@language": "fr",
+          "@value": "Délivré"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-lifecycle-states"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/lapsed",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "Time-driven: an automatic inactivity rule of the profile is met."
+        },
+        {
+          "@language": "fr",
+          "@value": "Par le temps : une règle automatique d’inactivité du profil est remplie."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-lifecycle-states"
+      },
+      "skos:notation": "lapsed",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Lapsed"
+        },
+        {
+          "@language": "fr",
+          "@value": "Caduc"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-lifecycle-states"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/not-yet-valid",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "Time-driven: the validity has not started."
+        },
+        {
+          "@language": "fr",
+          "@value": "Par le temps : la validité n’a pas commencé."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-lifecycle-states"
+      },
+      "skos:notation": "not-yet-valid",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Not yet valid"
+        },
+        {
+          "@language": "fr",
+          "@value": "Pas encore valide"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-lifecycle-states"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/revoked",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "Act-driven: a revocation filing ended the permit."
+        },
+        {
+          "@language": "fr",
+          "@value": "Par acte : une déclaration de révocation a mis fin au permis."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-lifecycle-states"
+      },
+      "skos:notation": "revoked",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Revoked"
+        },
+        {
+          "@language": "fr",
+          "@value": "Révoqué"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-lifecycle-states"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/surrendered",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "Act-driven: the holder gave the permit up."
+        },
+        {
+          "@language": "fr",
+          "@value": "Par acte : le titulaire a renoncé au permis."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-lifecycle-states"
+      },
+      "skos:notation": "surrendered",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Surrendered"
+        },
+        {
+          "@language": "fr",
+          "@value": "Abandonné"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-lifecycle-states"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/suspended",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "Act-driven: a suspension filing holds."
+        },
+        {
+          "@language": "fr",
+          "@value": "Par acte : une déclaration de suspension s’applique."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-lifecycle-states"
+      },
+      "skos:notation": "suspended",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Suspended"
+        },
+        {
+          "@language": "fr",
+          "@value": "Suspendu"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-lifecycle-states"
+      }
+    }
+  ]
+}

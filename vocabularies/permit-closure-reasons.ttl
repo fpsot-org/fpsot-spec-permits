@@ -1,0 +1,110 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+# Concept scheme permit-closure-reasons of the FPSOT permits specification, release 0.1.0 (VOC-050, VOC-051).
+# This Turtle file is the source; permit-closure-reasons.jsonld and permit-closure-reasons.csv are generated from it with check-scheme.py.
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://fpsot.org/vocabularies/permit-closure-reasons/concepts/completed> a skos:Concept ;
+    skos:definition "Every required inspection passed or was waived, every blocking condition was discharged, and no order or stop-work encumbrance stays open."@en,
+        "Chaque inspection requise a été réussie ou levée, chaque condition bloquante a été acquittée, et aucune ordonnance ni charge d’arrêt des travaux ne reste ouverte."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-closure-reasons> ;
+    skos:notation "completed" ;
+    skos:prefLabel "Completed"@en,
+        "Travaux achevés"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-closure-reasons> .
+
+<https://fpsot.org/vocabularies/permit-closure-reasons/concepts/dormant> a skos:Concept ;
+    skos:definition "Nothing moved the permit for the period of the profile, and the body closed it without a final inspection."@en,
+        "Rien n’a fait avancer le permis pendant la période du profil, et l’organisme l’a fermé sans inspection finale."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-closure-reasons> ;
+    skos:notation "dormant" ;
+    skos:prefLabel "Dormant"@en,
+        "Dormant"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-closure-reasons> .
+
+<https://fpsot.org/vocabularies/permit-closure-reasons/concepts/entered-in-error> a skos:Concept ;
+    skos:definition "Staff created the permit by mistake."@en,
+        "Le personnel a créé le permis par erreur."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-closure-reasons> ;
+    skos:notation "entered-in-error" ;
+    skos:prefLabel "Entered in error"@en,
+        "Créé par erreur"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-closure-reasons> .
+
+<https://fpsot.org/vocabularies/permit-closure-reasons/concepts/expired> a skos:Concept ;
+    skos:definition "The validity ended and the body closed the permit."@en,
+        "La validité a pris fin et l’organisme a fermé le permis."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-closure-reasons> ;
+    skos:notation "expired" ;
+    skos:prefLabel "Expired"@en,
+        "Expiré"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-closure-reasons> .
+
+<https://fpsot.org/vocabularies/permit-closure-reasons/concepts/lapsed> a skos:Concept ;
+    skos:definition "An inactivity rule was met and the body closed the permit."@en,
+        "Une règle d’inactivité a été remplie et l’organisme a fermé le permis."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-closure-reasons> ;
+    skos:notation "lapsed" ;
+    skos:prefLabel "Lapsed"@en,
+        "Caduc"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-closure-reasons> .
+
+<https://fpsot.org/vocabularies/permit-closure-reasons/concepts/revoked> a skos:Concept ;
+    skos:definition "A revocation ended the permit."@en,
+        "Une révocation a mis fin au permis."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-closure-reasons> ;
+    skos:notation "revoked" ;
+    skos:prefLabel "Revoked"@en,
+        "Révoqué"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-closure-reasons> .
+
+<https://fpsot.org/vocabularies/permit-closure-reasons/concepts/superseded> a skos:Concept ;
+    skos:definition "Another permit replaced this one for the same works."@en,
+        "Un autre permis a remplacé celui-ci pour les mêmes travaux."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-closure-reasons> ;
+    skos:notation "superseded" ;
+    skos:prefLabel "Superseded"@en,
+        "Remplacé"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-closure-reasons> .
+
+<https://fpsot.org/vocabularies/permit-closure-reasons/concepts/surrendered> a skos:Concept ;
+    skos:definition "The holder gave the permit up."@en,
+        "Le titulaire a renoncé au permis."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-closure-reasons> ;
+    skos:notation "surrendered" ;
+    skos:prefLabel "Surrendered"@en,
+        "Abandonné"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-closure-reasons> .
+
+<https://fpsot.org/vocabularies/permit-closure-reasons/concepts/withdrawn-by-holder> a skos:Concept ;
+    skos:definition "The holder withdrew before the works started."@en,
+        "Le titulaire s’est retiré avant le début des travaux."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-closure-reasons> ;
+    skos:notation "withdrawn-by-holder" ;
+    skos:prefLabel "Withdrawn by the holder"@en,
+        "Retiré par le titulaire"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-closure-reasons> .
+
+<https://fpsot.org/vocabularies/permit-closure-reasons> a skos:ConceptScheme ;
+    dct:license <https://spdx.org/licenses/Community-Spec-1.0> ;
+    dct:modified "2026-12-11"^^xsd:date ;
+    dct:publisher <https://fpsot.org/> ;
+    owl:versionInfo "0.1.0" ;
+    skos:definition "Why a permit closed (PRM-039). Closed list: the rules name each one."@en,
+        "Pourquoi un permis a été fermé (PRM-039). Liste fermée : les règles nomment chacun d’eux."@fr ;
+    skos:hasTopConcept <https://fpsot.org/vocabularies/permit-closure-reasons/concepts/completed>,
+        <https://fpsot.org/vocabularies/permit-closure-reasons/concepts/dormant>,
+        <https://fpsot.org/vocabularies/permit-closure-reasons/concepts/entered-in-error>,
+        <https://fpsot.org/vocabularies/permit-closure-reasons/concepts/expired>,
+        <https://fpsot.org/vocabularies/permit-closure-reasons/concepts/lapsed>,
+        <https://fpsot.org/vocabularies/permit-closure-reasons/concepts/revoked>,
+        <https://fpsot.org/vocabularies/permit-closure-reasons/concepts/superseded>,
+        <https://fpsot.org/vocabularies/permit-closure-reasons/concepts/surrendered>,
+        <https://fpsot.org/vocabularies/permit-closure-reasons/concepts/withdrawn-by-holder> ;
+    skos:prefLabel "Permit closure reasons"@en,
+        "Motifs de fermeture des permis"@fr ;
+    skos:scopeNote "Closed list: a minor release cannot add concepts, since the rules of the permits specification name each one."@en,
+        "Liste fermée : une version mineure ne peut pas ajouter de concepts, puisque les règles de la spécification sur les permis nomment chacun d’eux."@fr .
+

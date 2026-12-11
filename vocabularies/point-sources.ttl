@@ -1,0 +1,70 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+# Concept scheme point-sources of the FPSOT permits specification, release 0.1.0 (VOC-050, VOC-051).
+# This Turtle file is the source; point-sources.jsonld and point-sources.csv are generated from it with check-scheme.py.
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://fpsot.org/vocabularies/point-sources/concepts/address-point> a skos:Concept ;
+    skos:definition "The point of the civic address in the address reference of the profile."@en,
+        "Le point de l’adresse civique dans le référentiel d’adresses du profil."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/point-sources> ;
+    skos:notation "address-point" ;
+    skos:prefLabel "Address point"@en,
+        "Point d’adresse"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/point-sources> .
+
+<https://fpsot.org/vocabularies/point-sources/concepts/building-footprint> a skos:Concept ;
+    skos:definition "The centroid of the footprint of the building."@en,
+        "Le centroïde de l’empreinte du bâtiment."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/point-sources> ;
+    skos:notation "building-footprint" ;
+    skos:prefLabel "Building footprint"@en,
+        "Empreinte du bâtiment"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/point-sources> .
+
+<https://fpsot.org/vocabularies/point-sources/concepts/parcel-centroid> a skos:Concept ;
+    skos:definition "The centroid of the parcel or the assessment unit."@en,
+        "Le centroïde de la parcelle ou de l’unité d’évaluation."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/point-sources> ;
+    skos:notation "parcel-centroid" ;
+    skos:prefLabel "Parcel centroid"@en,
+        "Centroïde de la parcelle"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/point-sources> .
+
+<https://fpsot.org/vocabularies/point-sources/concepts/staff-placed> a skos:Concept ;
+    skos:definition "A point that staff placed on a map."@en,
+        "Un point que le personnel a placé sur une carte."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/point-sources> ;
+    skos:notation "staff-placed" ;
+    skos:prefLabel "Staff placed"@en,
+        "Placé par le personnel"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/point-sources> .
+
+<https://fpsot.org/vocabularies/point-sources/concepts/street-segment> a skos:Concept ;
+    skos:definition "A point on the nearest street segment, when no finer source exists."@en,
+        "Un point sur le tronçon de rue le plus proche, faute d’une source plus fine."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/point-sources> ;
+    skos:notation "street-segment" ;
+    skos:prefLabel "Street segment"@en,
+        "Tronçon de rue"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/point-sources> .
+
+<https://fpsot.org/vocabularies/point-sources> a skos:ConceptScheme ;
+    dct:license <https://spdx.org/licenses/Community-Spec-1.0> ;
+    dct:modified "2026-12-11"^^xsd:date ;
+    dct:publisher <https://fpsot.org/> ;
+    owl:versionInfo "0.1.0" ;
+    skos:definition "How the point of a subject was obtained (PRM-042). Closed list."@en,
+        "Comment le point d’un emplacement visé a été obtenu (PRM-042). Liste fermée."@fr ;
+    skos:hasTopConcept <https://fpsot.org/vocabularies/point-sources/concepts/address-point>,
+        <https://fpsot.org/vocabularies/point-sources/concepts/building-footprint>,
+        <https://fpsot.org/vocabularies/point-sources/concepts/parcel-centroid>,
+        <https://fpsot.org/vocabularies/point-sources/concepts/staff-placed>,
+        <https://fpsot.org/vocabularies/point-sources/concepts/street-segment> ;
+    skos:prefLabel "Point sources"@en,
+        "Sources du point"@fr ;
+    skos:scopeNote "Closed list: a minor release cannot add concepts, since the rules of the permits specification name each one."@en,
+        "Liste fermée : une version mineure ne peut pas ajouter de concepts, puisque les règles de la spécification sur les permis nomment chacun d’eux."@fr .
+

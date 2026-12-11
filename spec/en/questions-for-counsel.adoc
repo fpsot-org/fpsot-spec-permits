@@ -1,0 +1,114 @@
+= Questions for counsel
+include::_fpsot-terms.adoc[]
+
+This page is informative.
+It sets no rule, and it is not legal advice.
+It lists the legal questions that this specification raises but cannot answer.
+A lawyer must answer each one before {abbr-fpsot-first} or a body that issues permits relies on it.
+
+The research read the Québec texts at LégisQuébec, current to 2026-10-15.
+It read the federal texts at the Justice Laws Website, current to 2026-11-29.
+It read the Ontario texts in the Word exports of e-Laws, and the French codes only in reproductions.
+The current Ontario building code text, which a document of 2026-10-01 amends, is not online.
+A point marked _to be verified_ rests on a reproduction, a summary or a search result.
+
+== Québec
+
+. *The name of the holder.* Is the name of a natural person who holds a building permit personal information?
+Does any rule of the access act make it public?
+Does article 57 make public only the name and the establishment address of a trade or business license holder?
+The `ca-qc` profile reads it so, under PRM-102.
+
+. *A binding delay.* May a permits by-law set a binding delay for the officer to decide?
+What follows when the officer misses it?
+Does the bound decision of the planning act create a right that a court may enforce?
+
+. *A pending minor variance.* Does the duty of the officer survive a pending application for a minor variance?
+Or must the permit wait for the council resolution?
+Under PRM-095 the bound permit requires that resolution.
+
+. *Automatic nullity.* May a by-law declare a permit null when the works do not start in time?
+May it do so with no notice and no decision?
+Does any duty of procedural fairness apply, since the administrative justice act does not bind municipalities?
+PRM-033 marks such a rule `automatic`.
+
+. *Entry, photographs and dwellings.* Do the municipal entry powers extend to photographs?
+Do they extend to a dwelling without consent?
+What limits does the Charter set on an inspection for a permit?
+
+. *A remote inspection.* Does an inspection by video or by photographs satisfy a visit under those powers?
+PRM-064 records the mode and leaves the answer to the profile.
+
+. *The third-party attestation.* What legal weight does the conformity attestation under the law of 2024 carry?
+Can it close a municipal permit?
+The regulation on the key stages is not yet out.
+
+. *Transfer.* How does a municipal permit pass to a new owner, since no text read regulates it?
+PRM-036 marks the mechanism `unknown` in `ca-qc`.
+
+. *The permit file.* Which rule of the municipal retention schedule applies to the permit file and the inspection reports?
+The research found only the permanent register in the text.
+
+. *Contractor names.* May a municipality publish the business name and the license number of a contractor with a permit?
+Some cities do.
+
+. *Open orders by address.* May a municipality publish its open orders by address?
+The Ontario building code act allows it on a website.
+
+. *Dependent approvals.* When a permit depends on an environmental authorization or a heritage consent, which body's clock governs?
+May the permit issue conditional on the other approval, as the Ontario conditional permit does?
+
+== Ontario
+
+. *The current text.* Where is the current text of Division C on the decision time and the notice stages?
+Did the amendments of 2026-10-01 change the periods or the list?
+Every Ontario value of this specification carries the mark `[unverified]` until then.
+
+. *Notice before revocation.* Must the chief building official hear the holder before revoking a permit for a lack of commencement?
+Is the appeal within 20 days the only remedy?
+
+. *A report as notice.* Does a 311 report of work without a permit start a duty of the official?
+Does it start the one-year limit of the offense from the official's knowledge?
+
+== France
+
+. *Withdrawal.* On a withdrawal of a permit within three months, does the contradictory procedure of the general code apply?
+How does it interact with the certificate of a tacit permit?
+The texts read are reproductions.
+
+. *The name on the posting.* Must the site posting show the name of the beneficiary?
+May a commune include it when it publishes the extract online?
+Nobody read the order on the posting.
+
+. *The electronic channel.* Must the electronic procedure of a commune accept every electronic submission under the general code?
+Or may it accept only its own portal?
+The texts read are reproductions.
+
+. *Transfer and amendment.* Did the research read the articles on the permit transfer and on the amending permit correctly?
+Nobody read either, and the comparison data marks them.
+
+== Federal
+
+. *A missed limit.* Does a missed 90-day or 60-day limit on a fish habitat authorization carry a consequence?
+Is an order to decide the only one?
+Does a remission under the service fees act apply?
+
+. *Service standards.* Is the service standard for a special flight operations certificate a performance standard under the service fees act?
+Does a late decision then trigger a remission?
+The standards come from search results only.
+
+== All jurisdictions
+
+. *A parcel and an address.* Is the parcel identifier and the civic address of a single-family house personal information?
+The export publishes them with no name.
+PRM-103 publishes both for a building permit by default.
+
+. *A 311 report.* Does a 311 report of work without a permit start a duty or a limit?
+
+== Document history
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Change
+|0.1.0 |Unreleased |First version.
+|===

@@ -1,0 +1,4 @@
+uri,code,labelEn,labelFr,definitionEn,definitionFr,broader,deprecated,replacedBy
+https://fpsot.org/vocabularies/inspection-modes/concepts/document-review,document-review,Document review,Examen de documents,"The inspector relied on reports or documents, with no view of the works.","L’inspecteur s’est fondé sur des rapports ou des documents, sans voir les travaux.",,false,
+https://fpsot.org/vocabularies/inspection-modes/concepts/on-site,on-site,On site,Sur place,The inspector went to the place.,L’inspecteur s’est rendu sur les lieux.,,false,
+https://fpsot.org/vocabularies/inspection-modes/concepts/remote,remote,Remote,À distance,The inspector saw the works through video or photographs taken at the time.,L’inspecteur a vu les travaux par vidéo ou par des photographies prises au moment même.,,false,

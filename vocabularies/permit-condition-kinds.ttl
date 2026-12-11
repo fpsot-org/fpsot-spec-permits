@@ -1,0 +1,80 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+# Concept scheme permit-condition-kinds of the FPSOT permits specification, release 0.1.0 (VOC-050, VOC-051).
+# This Turtle file is the source; permit-condition-kinds.jsonld and permit-condition-kinds.csv are generated from it with check-scheme.py.
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://fpsot.org/vocabularies/permit-condition-kinds/concepts/during-works> a skos:Concept ;
+    skos:definition "To be met while the works go on."@en,
+        "À remplir pendant les travaux."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-condition-kinds> ;
+    skos:notation "during-works" ;
+    skos:prefLabel "During works"@en,
+        "Pendant les travaux"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-condition-kinds> .
+
+<https://fpsot.org/vocabularies/permit-condition-kinds/concepts/ongoing> a skos:Concept ;
+    skos:definition "To be met for as long as the permit or the use lasts."@en,
+        "À remplir tant que dure le permis ou l’usage."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-condition-kinds> ;
+    skos:notation "ongoing" ;
+    skos:prefLabel "Ongoing"@en,
+        "Continue"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-condition-kinds> .
+
+<https://fpsot.org/vocabularies/permit-condition-kinds/concepts/post-completion> a skos:Concept ;
+    skos:definition "To be met after the works are complete, such as a report."@en,
+        "À remplir après l’achèvement des travaux, comme un rapport."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-condition-kinds> ;
+    skos:notation "post-completion" ;
+    skos:prefLabel "Post-completion"@en,
+        "Après l’achèvement"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-condition-kinds> .
+
+<https://fpsot.org/vocabularies/permit-condition-kinds/concepts/precedent-to-issue> a skos:Concept ;
+    skos:definition "To be met before the permit issues."@en,
+        "À remplir avant la délivrance du permis."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-condition-kinds> ;
+    skos:notation "precedent-to-issue" ;
+    skos:prefLabel "Precedent to issue"@en,
+        "Préalable à la délivrance"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-condition-kinds> .
+
+<https://fpsot.org/vocabularies/permit-condition-kinds/concepts/prior-to-commencement> a skos:Concept ;
+    skos:definition "To be met before the works start."@en,
+        "À remplir avant le début des travaux."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-condition-kinds> ;
+    skos:notation "prior-to-commencement" ;
+    skos:prefLabel "Prior to commencement"@en,
+        "Préalable au début des travaux"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-condition-kinds> .
+
+<https://fpsot.org/vocabularies/permit-condition-kinds/concepts/prior-to-occupancy> a skos:Concept ;
+    skos:definition "To be met before the building is occupied."@en,
+        "À remplir avant l’occupation du bâtiment."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-condition-kinds> ;
+    skos:notation "prior-to-occupancy" ;
+    skos:prefLabel "Prior to occupancy"@en,
+        "Préalable à l’occupation"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-condition-kinds> .
+
+<https://fpsot.org/vocabularies/permit-condition-kinds> a skos:ConceptScheme ;
+    dct:license <https://spdx.org/licenses/Community-Spec-1.0> ;
+    dct:modified "2026-12-11"^^xsd:date ;
+    dct:publisher <https://fpsot.org/> ;
+    owl:versionInfo "0.1.0" ;
+    skos:definition "When a condition attached to a permit applies (PRM-053). Closed list."@en,
+        "Moment où s’applique une condition rattachée à un permis (PRM-053). Liste fermée."@fr ;
+    skos:hasTopConcept <https://fpsot.org/vocabularies/permit-condition-kinds/concepts/during-works>,
+        <https://fpsot.org/vocabularies/permit-condition-kinds/concepts/ongoing>,
+        <https://fpsot.org/vocabularies/permit-condition-kinds/concepts/post-completion>,
+        <https://fpsot.org/vocabularies/permit-condition-kinds/concepts/precedent-to-issue>,
+        <https://fpsot.org/vocabularies/permit-condition-kinds/concepts/prior-to-commencement>,
+        <https://fpsot.org/vocabularies/permit-condition-kinds/concepts/prior-to-occupancy> ;
+    skos:prefLabel "Permit condition kinds"@en,
+        "Genres de condition des permis"@fr ;
+    skos:scopeNote "Closed list: a minor release cannot add concepts, since the rules of the permits specification name each one."@en,
+        "Liste fermée : une version mineure ne peut pas ajouter de concepts, puisque les règles de la spécification sur les permis nomment chacun d’eux."@fr .
+

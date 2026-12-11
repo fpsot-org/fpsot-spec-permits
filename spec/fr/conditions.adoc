@@ -1,0 +1,131 @@
+= Conditions
+include::_fpsot-terms.adoc[]
+
+Le vérificateur général de Toronto a trouvé des permis conditionnels dont les conditions ne figuraient pas toutes dans l’entente formelle.
+La ville appliquait les ententes de façon inégale.
+La Cour des comptes de France a trouvé des communes qui imposaient des prescriptions tirées de chartes sans fondement juridique.
+Un tribunal a annulé une telle charte.
+
+Chicago publie ses conditions en une seule colonne de texte libre.
+L’Angleterre sépare le libellé de la condition rattachée à une décision.
+Ses données de planification ne consignent ni état ni échéance.
+
+Cette page fixe la condition comme enregistrement structuré.
+Un libellé réutilisable se distingue de la condition rattachée à un permis.
+La condition porte son fondement juridique, son genre, son échéance, son état et son effet.
+
+== Le libellé
+
+[[PRM-050]]
+*PRM-050.* Chaque condition réutilisable DOIT être un `ConditionClause` de `model/permits.yaml`.
+Il DOIT tenir un code, une version et l’organisme qui le maintient.
+Il DOIT tenir son texte et son motif en anglais et en français.
+Il DOIT nommer la disposition qui l’autorise comme URI stable selon DEC-031.
+Un type de permis DOIT énumérer les libellés qu’une décision peut rattacher à ses permis.
+Un libellé sans fondement juridique DOIT porter un indicateur, et un service NE DEVRAIT PAS laisser une décision le rattacher.
+
+== La condition rattachée
+
+[[PRM-051]]
+*PRM-051.* Chaque condition d’un permis DOIT être une `PermitCondition`, qui nomme son permis, son libellé et sa version.
+Son code DOIT être le code que les `conditions` du droit répètent selon REG-057.
+Un simple lecteur du registre voit alors les codes.
+Le droit NE DOIT PAS énumérer un code de condition qu’aucune condition rattachée ne porte.
+Le titulaire DOIT accepter les conditions par un consentement consigné, avec l’acteur et l’instant, selon PRM-057.
+
+== Fondement juridique et autorité qui impose
+
+[[PRM-052]]
+*PRM-052.* Chaque condition DOIT nommer la disposition qui l’autorise comme URI stable, ou porter l’indicateur `legalBasisMissing`.
+Une condition marquée DOIT montrer son indicateur dans le dossier, dans la vue du titulaire et sur le permis public.
+L’export DOIT compter les conditions marquées de chaque permis.
+Chaque condition DOIT nommer l’enregistrement de décision qui l’a imposée, selon DEC-040.
+Elle DOIT nommer l’autorité qui a décidé.
+
+Cette autorité est le fonctionnaire, le conseil, un organisme consultatif ou un ministre.
+Elle peut aussi être le dirigeant de l’organisme, un tribunal ou une cour.
+Qui peut imposer une condition, et par quel instrument, DOIT être une donnée d’un profil.
+
+Une condition qu’une autorité a imposée hors de la règle du profil pour le genre est non conforme.
+Au Québec, le fonctionnaire ne peut en imposer aucune.
+Les conditions viennent d’une résolution du conseil sur une dérogation mineure, d’un PIIA ou d’une autorisation provinciale.
+Dans un parc fédéral, le directeur rattache les conditions qu’il juge indiquées.
+Le noyau ne connaît que l’enregistrement.
+
+== Genre, déclencheur, échéance et portée
+
+[[PRM-053]]
+*PRM-053.* Chaque condition DOIT énoncer son genre du schéma `permit-condition-kinds`.
+Les genres sont `precedent-to-issue`, `prior-to-commencement`, `during-works`, `prior-to-occupancy`, `ongoing` et `post-completion`.
+Elle DOIT énoncer son déclencheur, un code d’événement ou une date.
+Elle DOIT énoncer son échéance, sauf si son genre est `ongoing`.
+Elle DOIT énoncer sa portée, le permis entier ou une étape.
+Elle DOIT nommer l’étape quand la portée est une étape.
+
+== Vérification, garantie et preuves
+
+[[PRM-054]]
+*PRM-054.* Chaque condition DOIT énoncer comment l’organisme la vérifie : `inspection`, `document`, `declaration` ou `payment`.
+Une condition garantie par un dépôt DOIT nommer la demande de paiement de la garantie, selon FEE-040.
+Chaque preuve DOIT nommer une pièce jointe de la demande ou une pièce d’une affaire.
+Elle DOIT donner son identifiant et son empreinte SHA-256, selon APP-062 et CAS-070.
+
+== État
+
+[[PRM-055]]
+*PRM-055.* Chaque condition DOIT tenir son état du schéma `permit-condition-states`.
+Les états sont `open`, `evidence-submitted`, `discharged`, `not-met`, `waived` et `lapsed`.
+Elle DOIT tenir son historique d’états, avec l’acteur et l’instant de chaque changement.
+Un passage à `discharged`, `not-met` ou `waived` DOIT nommer un enregistrement de décision selon DEC-040.
+Un service NE DOIT PAS acquitter, lever ou juger non remplie une condition par le seul changement d’un champ.
+
+L’Angleterre nomme l’avis de décision qui acquitte une condition.
+Cette spécification demande le même enregistrement pour les trois issues.
+
+== Effet
+
+[[PRM-056]]
+*PRM-056.* Chaque condition DOIT énoncer son effet du schéma `permit-condition-effects`.
+Les effets sont `blocks-issue`, `blocks-stage`, `blocks-occupancy`, `blocks-close-out` et `notice-only`.
+Un service DOIT appliquer l’effet tant que la condition est `open`, `evidence-submitted` ou `not-met`.
+Comme l’effet le dit, il NE DOIT PAS délivrer le permis ni réussir l’étape nommée.
+Il NE DOIT PAS non plus délivrer le certificat d’occupation ni fermer le permis pour `completed`.
+
+Une condition sur une parcelle qui survit à un permis DOIT être une charge sur l’emplacement visé, selon REG-059.
+Le permis suivant au même lieu la voit alors.
+Les indicateurs de verrou, de retenue, d’avis et d’exigence d’une plateforme commerciale sont des effets de ce genre.
+La page xref:alignment.adoc[Alignement] les met en correspondance.
+
+== Acceptation et non-respect
+
+[[PRM-057]]
+*PRM-057.* Une condition jugée `not-met` NE DOIT PAS modifier le permis par elle-même.
+Elle PEUT ouvrir une affaire avec la cause `own-motion` selon CAS-030.
+Cette affaire décide, après le préavis que le profil exige selon CAS-066.
+Sa décision défavorable mène à une déclaration de suspension ou de révocation selon PRM-038.
+Une échéance manquée NE DOIT PAS suspendre le permis sans une telle décision.
+
+Quand le titulaire ou le représentant accepte les conditions, le dossier DOIT porter l’acteur et l’instant.
+Le service NE DEVRAIT PAS délivrer le permis avant.
+
+Aucun texte lu ne permet à un organisme de suspendre un permis sur une échéance manquée sans décision.
+L’audit de Westmount a trouvé des demandes signées par quelqu’un sans mandat.
+L’acceptation consignée y répond.
+
+== Références
+
+=== Références informatives
+
+* link:https://www.toronto.ca/legdocs/mmis/2017/au/bgrd/backgroundfile-108177.pdf[Toronto Building Division: Conditional Permits], vérificateur général de Toronto, 2017-10-20. link:https://web.archive.org/web/20240201195523/https://www.toronto.ca/legdocs/mmis/2017/au/bgrd/backgroundfile-108177.pdf[Copie archivée]
+* link:https://www.vie-publique.fr/files/rapport/pdf/295529.pdf[La délivrance des permis de construire, un parcours complexe dans un cadre instable], Cour des comptes, 2024-09-26. link:https://web.archive.org/web/20241212033441/https://www.vie-publique.fr/files/rapport/pdf/295529.pdf[Copie archivée]
+* link:https://data.cityofchicago.org/Buildings/Building-Permits/ydr8-5enu[Building Permits], City of Chicago, données ouvertes, lues le 2026-12-10. link:https://web.archive.org/web/20261209140626/https://data.cityofchicago.org/Buildings/Building-Permits/ydr8-5enu[Copie archivée du 2026-12-09, antérieure aux données lues]
+* link:https://raw.githubusercontent.com/digital-land/planning-application-data-specification/354a6eedf7f380e231417de689666577e11cfa2f/specification/dataset/decision-condition.schema.md[Planning application data specification, decision-condition], Ministry of Housing, Communities and Local Government, commit 354a6ee, 2026-12-10.
+* link:https://www.cmq.gouv.qc.ca/contentFiles/files/Verif/Externe/2026/Rapport_VOR_Westmount_2026.pdf[Audit d’optimisation des ressources, gestion des permis, Ville de Westmount], Raymond Chabot Grant Thornton pour la Commission municipale du Québec, 2026-03-13. link:https://web.archive.org/web/20261211033833/https://www.cmq.gouv.qc.ca/contentFiles/files/Verif/Externe/2026/Rapport_VOR_Westmount_2026.pdf[Copie archivée]
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |Non publiée |Première version.
+|===

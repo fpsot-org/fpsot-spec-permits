@@ -1,0 +1,150 @@
+= Décomptes, chiffres et décisions réputées
+include::_fpsot-terms.adoc[]
+
+Mont-Royal a délivré neuf des 25 permis échantillonnés après ses propres 30 ou 60 jours.
+Elle ne pouvait pas prouver quand chaque demande était devenue complète.
+Sept villes du Québec ne pouvaient pas exporter leurs permis avec une date de demande et une date de délivrance.
+À Toronto, le décompte d’inspection repartait chaque fois qu’une visite bougeait, peu importe qui la bougeait.
+Les resoumissions n’avaient aucun niveau de service.
+Toronto a publié des délais de traitement que son propre échantillon d’audit contredisait.
+
+En France, la plus haute juridiction administrative a statué sur une demande de pièce non prévue par le code.
+Une telle demande n’interrompt ni ne prolonge le délai d’instruction.
+Cette page n’ajoute aucun décompte à elle.
+Chaque décompte de permis est un décompte de la spécification sur les demandes ou sur les affaires.
+La page fixe les événements qui les font courir et s’arrêter, et ce qui les suspend.
+Elle fixe les chiffres qu’un organisme publie.
+
+== Complétude
+
+[[PRM-080]]
+*PRM-080.* La réception d’une demande et le constat qu’elle est complète DOIVENT être deux événements.
+Chacun DOIT porter son instant et son acteur.
+La complétude DOIT nommer l’avis envoyé au demandeur selon APP-087.
+Le décompte de décision d’un permis DOIT être un décompte du dossier selon APP-054, qui court dès la complétude.
+La norme de service du type DOIT nommer ce départ.
+
+La décision, la délivrance, les deux déclarations du titulaire et la fermeture DOIVENT chacune porter leur instant.
+L’export de PRM-101 les montre.
+Cette spécification ne définit aucune classe de décompte.
+Un décompte de permis est un `ClockState` de la spécification sur les demandes ou un décompte d’affaire selon CAS-060.
+
+== Demandes de renseignements
+
+[[PRM-081]]
+*PRM-081.* Une demande de renseignements DOIT nommer par leurs codes les éléments de la liste de documents requis.
+Cette liste est celle du type de permis.
+PRM-024 et APP-050 fixent cette liste et cette demande.
+Elle DOIT suspendre le décompte de décision seulement quand chaque élément qu’elle nomme est sur cette liste.
+Une demande pour tout autre élément DOIT avoir l’effet `none`, quoi que dise son texte.
+
+Tous les éléments trouvés dans un même tour d’examen DOIVENT aller dans une seule demande.
+Un tour ultérieur qui ajoute un élément visible dans un tour antérieur DOIT consigner un motif.
+Un décompte suspendu pour une demande à l’effet `none` est non conforme.
+
+Une demande de pièce hors liste a prolongé le délai d’instruction en France jusqu’à ce qu’un tribunal dise le contraire.
+La liste publiée borne le décompte.
+
+== Resoumissions
+
+[[PRM-082]]
+*PRM-082.* Chaque resoumission DOIT être une nouvelle version de dossier selon APP-037, avec son propre décompte et sa propre cible.
+La cible vient de la déclaration de service.
+Le service DOIT consigner quand la resoumission est arrivée et quand son examen a pris fin.
+Une resoumission NE DOIT PAS échapper à tout décompte.
+
+== Consultations
+
+[[PRM-083]]
+*PRM-083.* Quand l’organisme consulte un autre organisme ou une autre unité, cette consultation DOIT être une tâche selon CAS-083.
+Un service d’incendie, un organisme du patrimoine ou un ministère de l’environnement est un tel organisme.
+La tâche tient l’organisme, la date de demande, l’échéance et la réponse.
+
+La vue du titulaire de PRM-116 DOIT montrer quel organisme tient le dossier tant qu’une consultation est ouverte.
+Un permis qui dépend d’une autre approbation DOIT nommer cette approbation comme lien de décision.
+Le temps qu’elle a pris DOIT figurer à part dans les chiffres de PRM-085.
+Il NE DOIT PAS se cacher dans le traitement de l’organisme.
+
+== Décomptes d’inspection
+
+[[PRM-084]]
+*PRM-084.* Le décompte d’inspection d’un profil DOIT courir dès l’avis de préparation du titulaire.
+C’est un `ClockState` sur l’inspection.
+Seul un déplacement ou une annulation que le titulaire a demandé PEUT le suspendre ou le relancer.
+Un changement que l’organisme a demandé NE DOIT PAS le faire.
+
+Chaque changement d’un rendez-vous DOIT consigner qui l’a demandé, selon APT-036 et APT-037.
+Le service DOIT émettre l’événement `org.fpsot.permits.inspection.changed` avec l’initiateur.
+La question de savoir si une inspection à distance satisfait le délai est une donnée du profil.
+
+== Chiffres publiés
+
+[[PRM-085]]
+*PRM-085.* Un {term-deploying-body} DEVRAIT publier des chiffres pour chaque type de permis et chaque trimestre.
+Les chiffres sont les demandes reçues, les décisions, les permis délivrés et les permis fermés par motif.
+Ils donnent aussi les dossiers ouverts avec leur âge médian, les inspections requises en attente et les délais de traitement.
+Chaque délai de traitement DOIT paraître en médiane, 80^e^ centile et 90^e^ centile, jamais en moyenne seule.
+Il se compte en jours ouvrables du calendrier du profil.
+
+La méthode du profil `core` donne trois mesures.
+La première est le temps global de la réception à la délivrance.
+La deuxième est le temps d’attente du demandeur, pendant que le dossier attendait un paiement, une information ou une correction.
+La troisième est le délai de traitement de l’organisme, soit la première moins la deuxième.
+Les chiffres DOIVENT compter chaque dossier ouvert, et DOIVENT indiquer leur calendrier.
+Ils DOIVENT donner à part les dossiers de plein droit et les dossiers discrétionnaires, par les instruments de PRM-026.
+
+Quand un profil a un décompte légal, les chiffres DOIVENT donner deux parts.
+La première est la part décidée dans le délai légal.
+La deuxième est la part décidée dans ce délai ou dans une prolongation convenue.
+Une prolongation convenue DOIT être un événement consigné, avec qui l’a proposée, qui l’a acceptée et la nouvelle date.
+Les chiffres DOIVENT être calculables à partir de l’export de PRM-101.
+
+Montréal publie les trois mesures chaque trimestre, et l’Angleterre publie les deux parts.
+Deux villes ont publié des chiffres que des tiers ne pouvaient pas recalculer, et leurs propres échantillons les contredisaient.
+
+== Décisions réputées
+
+[[PRM-086]]
+*PRM-086.* Quand une règle d’un profil donne un effet au silence, l’expiration du décompte DOIT l’énoncer selon CAS-065.
+L’organisme DOIT alors consigner la décision réputée comme enregistrement de décision selon DEC-040, marqué `deemed`.
+Cet enregistrement DOIT nommer l’expiration du décompte et l’ensemble scellé de la demande parmi ses intrants selon DEC-042.
+Un service de permis NE DOIT PAS écrire la décision lui-même.
+Le titulaire DOIT pouvoir obtenir un certificat de la décision réputée quand le profil en donne un.
+Une décision réputée sous un profil dont la règle ne donne aucun effet au silence est non conforme.
+
+Les profils `core`, `ca-qc` et `ca-federal` ne donnent aucun effet au silence.
+Le permis tacite français figure comme donnée de comparaison.
+La spécification sur les décisions n’a aucune marque pour une décision réputée.
+Cette spécification demande à l’enregistrement de nommer l’expiration, et consigne la lacune.
+
+== Populations honnêtes
+
+[[PRM-087]]
+*PRM-087.* Un chiffre NE DOIT PAS présenter la vitesse de la réception comme le délai de traitement des permis.
+Il en va de même pour la vitesse d’un comptoir.
+Il en va de même pour la vitesse d’un centre de contact.
+Un organisme NE DOIT PAS exclure une filière d’examen de la population publiée sans le dire.
+Une soumission différée, une filière spécialisée et une resoumission sont de telles filières.
+
+Portland excluait les soumissions différées et les programmes spécialisés de ses rapports de délais.
+
+== Références
+
+=== Références informatives
+
+* link:https://www.cmq.gouv.qc.ca/contentFiles/files/Verif/Ville%20Mont-Royal%202021-12-31%20Rapport%20V%C3%A9rification%20-%20Final.pdf[Rapport de vérification, Ville de Mont-Royal], Commission municipale du Québec, 2021-12-31. link:https://web.archive.org/web/20251109023434/https://www.cmq.gouv.qc.ca/contentFiles/files/Verif/Ville%20Mont-Royal%202021-12-31%20Rapport%20V%C3%A9rification%20-%20Final.pdf[Copie archivée]
+* link:https://www.acq.org/wp-content/uploads/2026/06/2026-06-09-idu-x-apchq-x-acq-x-corpiq-x-volume-dix-delais-des-permis-vfinal.pdf[L’engrenage des permis], IDU, APCHQ, ACQ et CORPIQ, 2026-06-09. link:https://web.archive.org/web/20260810110406/https://www.acq.org/wp-content/uploads/2026/06/2026-06-09-idu-x-apchq-x-acq-x-corpiq-x-volume-dix-delais-des-permis-vfinal.pdf[Copie archivée]
+* link:https://www.toronto.ca/legdocs/mmis/2023/au/bgrd/backgroundfile-234434.pdf[Building Better Outcomes: Audit of Toronto Building's Inspection Function], vérificateur général de Toronto, 2023-01-27. link:https://web.archive.org/web/20230328211238/https://www.toronto.ca/legdocs/mmis/2023/au/bgrd/backgroundfile-234434.pdf[Copie archivée]
+* link:https://www.toronto.ca/legdocs/mmis/2024/au/bgrd/backgroundfile-243032.pdf[Audit of Intake and Plan Review of Applications for Building Permits], vérificateur général de Toronto, 2024-02-08. link:https://web.archive.org/web/20260517145912/https://www.toronto.ca/legdocs/mmis/2024/au/bgrd/backgroundfile-243032.pdf[Copie archivée]
+* link:https://www.vie-publique.fr/files/rapport/pdf/295529.pdf[La délivrance des permis de construire, un parcours complexe dans un cadre instable], Cour des comptes, 2024-09-26. link:https://web.archive.org/web/20241212033441/https://www.vie-publique.fr/files/rapport/pdf/295529.pdf[Copie archivée]
+* link:https://donnees.montreal.ca/api/3/action/package_show?id=mesure-harmonisee-delais-delivrance-permis[Mesure harmonisée des délais de délivrance de permis], Ville de Montréal, données ouvertes, métadonnées modifiées le 2026-11-13, lues le 2026-12-10. link:https://web.archive.org/web/20261211034216/https://donnees.montreal.ca/api/3/action/package_show?id=mesure-harmonisee-delais-delivrance-permis[Copie archivée]
+* link:++https://assets.publishing.service.gov.uk/media/6942809b36f089d38be1f1d6/Planning_Application_Statistics_-_July_to_September_2025_factsheet.pdf++[Planning Application Statistics, July to September 2025, factsheet], Ministry of Housing, Communities and Local Government. link:++https://web.archive.org/web/20260512150401/https://assets.publishing.service.gov.uk/media/6942809b36f089d38be1f1d6/Planning_Application_Statistics_-_July_to_September_2025_factsheet.pdf++[Copie archivée]
+* link:https://www.portland.gov/audit-services/news/2021/3/23/building-permit-review-audit[Building Permit Review Audit], Portland City Auditor, 2021-03-23. link:https://web.archive.org/web/20240911042433/https://www.portland.gov/audit-services/news/2021/3/23/building-permit-review-audit[Copie archivée]
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |Non publiée |Première version.
+|===

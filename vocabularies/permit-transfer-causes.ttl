@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+# Concept scheme permit-transfer-causes of the FPSOT permits specification, release 0.1.0 (VOC-050, VOC-051).
+# This Turtle file is the source; permit-transfer-causes.jsonld and permit-transfer-causes.csv are generated from it with check-scheme.py.
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://fpsot.org/vocabularies/permit-transfer-causes/concepts/corporate-reorganization> a skos:Concept ;
+    skos:definition "The holder merged, split or changed its legal person."@en,
+        "Le titulaire a fusionné, s’est scindé ou a changé de personne morale."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-transfer-causes> ;
+    skos:notation "corporate-reorganization" ;
+    skos:prefLabel "Corporate reorganization"@en,
+        "Réorganisation d’entreprise"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-transfer-causes> .
+
+<https://fpsot.org/vocabularies/permit-transfer-causes/concepts/court-order> a skos:Concept ;
+    skos:definition "A court ordered the transfer."@en,
+        "Un tribunal a ordonné le transfert."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-transfer-causes> ;
+    skos:notation "court-order" ;
+    skos:prefLabel "Court order"@en,
+        "Ordonnance d’un tribunal"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-transfer-causes> .
+
+<https://fpsot.org/vocabularies/permit-transfer-causes/concepts/sale> a skos:Concept ;
+    skos:definition "The property was sold."@en,
+        "Le bien a été vendu."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-transfer-causes> ;
+    skos:notation "sale" ;
+    skos:prefLabel "Sale"@en,
+        "Vente"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-transfer-causes> .
+
+<https://fpsot.org/vocabularies/permit-transfer-causes/concepts/succession> a skos:Concept ;
+    skos:definition "The holder died and the estate or an heir continues the works."@en,
+        "Le titulaire est décédé et la succession ou un héritier poursuit les travaux."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-transfer-causes> ;
+    skos:notation "succession" ;
+    skos:prefLabel "Succession"@en,
+        "Succession"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-transfer-causes> .
+
+<https://fpsot.org/vocabularies/permit-transfer-causes> a skos:ConceptScheme ;
+    dct:license <https://spdx.org/licenses/Community-Spec-1.0> ;
+    dct:modified "2026-12-11"^^xsd:date ;
+    dct:publisher <https://fpsot.org/> ;
+    owl:versionInfo "0.1.0" ;
+    skos:definition "Why a permit passes to a new holder (REG-055, PRM-036). Closed list."@en,
+        "Pourquoi un permis passe à un nouveau titulaire (REG-055, PRM-036). Liste fermée."@fr ;
+    skos:hasTopConcept <https://fpsot.org/vocabularies/permit-transfer-causes/concepts/corporate-reorganization>,
+        <https://fpsot.org/vocabularies/permit-transfer-causes/concepts/court-order>,
+        <https://fpsot.org/vocabularies/permit-transfer-causes/concepts/sale>,
+        <https://fpsot.org/vocabularies/permit-transfer-causes/concepts/succession> ;
+    skos:prefLabel "Permit transfer causes"@en,
+        "Causes de transfert des permis"@fr ;
+    skos:scopeNote "Closed list: a minor release cannot add concepts, since the rules of the permits specification name each one."@en,
+        "Liste fermée : une version mineure ne peut pas ajouter de concepts, puisque les règles de la spécification sur les permis nomment chacun d’eux."@fr .
+

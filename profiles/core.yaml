@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+# Core profile of the FPSOT permits specification (PRM-010, PRM-014), in the form of the class
+# PermitProfile of model/permits.yaml. Released apart from the core rules (PRM-011).
+# It holds no value of a law: no source, no decision rule, no validity term, no lapse rule, no stage
+# list, no inspection deadline, no condition authority, no notice duty, no appeal window, no name
+# publicity rule and no retention rule. It sets the defaults that apply when no other profile sets a
+# value: a nameless export; counts under ten grouped; the harmonized measure of Montréal as the
+# method of the published figures; no deemed decision; no posting duty; inspection outcomes
+# published as counts per stage; no dwelling-tied generalization for a building permit; no holder
+# name; the conformity window supported as an optional mechanic whose duration a profile gives; a
+# permit stalled after six months of works with no inspection and no act; and a late entry after one
+# day. The six months, the ten and the one day are choices of this specification, not values of a
+# law (PRM-014).
+code: core
+version: 0.1.0
+title: {en: Core profile, fr: Profil de base}
+defaults:
+  namelessExport: true
+  groupingThreshold: 10
+  figuresMethod: receipt-to-issue-with-applicant-wait
+  deemedDecisionEffect: none
+  postingDuty: false
+  inspectionOutcomes: counts-per-stage
+  dwellingGeneralizationForBuildingPermits: false
+  holderNamePublic: false
+  conformityWindowSupported: true
+  stalledAfter: P6M
+  lateEntryAfter: P1D
+stalledPeriods:
+  - code: core-stalled
+    kinds: [building, demolition, alteration, change-of-use, subdivision, land-use, sign, excavation-grading, pool, heritage, environmental, parks-land-use, drone-operation, trade-business, public-domain-occupation, other, occupancy]
+    period: P6M

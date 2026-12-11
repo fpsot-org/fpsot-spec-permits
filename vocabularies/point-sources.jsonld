@@ -1,0 +1,227 @@
+{
+  "@context": {
+    "dct": "http://purl.org/dc/terms/",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "https://fpsot.org/vocabularies/point-sources",
+      "@type": "skos:ConceptScheme",
+      "dct:license": {
+        "@id": "https://spdx.org/licenses/Community-Spec-1.0"
+      },
+      "dct:modified": {
+        "@type": "xsd:date",
+        "@value": "2026-12-11"
+      },
+      "dct:publisher": {
+        "@id": "https://fpsot.org/"
+      },
+      "owl:versionInfo": "0.1.0",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "How the point of a subject was obtained (PRM-042). Closed list."
+        },
+        {
+          "@language": "fr",
+          "@value": "Comment le point d’un emplacement visé a été obtenu (PRM-042). Liste fermée."
+        }
+      ],
+      "skos:hasTopConcept": [
+        {
+          "@id": "https://fpsot.org/vocabularies/point-sources/concepts/address-point"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/point-sources/concepts/building-footprint"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/point-sources/concepts/parcel-centroid"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/point-sources/concepts/staff-placed"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/point-sources/concepts/street-segment"
+        }
+      ],
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Point sources"
+        },
+        {
+          "@language": "fr",
+          "@value": "Sources du point"
+        }
+      ],
+      "skos:scopeNote": [
+        {
+          "@language": "en",
+          "@value": "Closed list: a minor release cannot add concepts, since the rules of the permits specification name each one."
+        },
+        {
+          "@language": "fr",
+          "@value": "Liste fermée : une version mineure ne peut pas ajouter de concepts, puisque les règles de la spécification sur les permis nomment chacun d’eux."
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/point-sources/concepts/address-point",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The point of the civic address in the address reference of the profile."
+        },
+        {
+          "@language": "fr",
+          "@value": "Le point de l’adresse civique dans le référentiel d’adresses du profil."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/point-sources"
+      },
+      "skos:notation": "address-point",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Address point"
+        },
+        {
+          "@language": "fr",
+          "@value": "Point d’adresse"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/point-sources"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/point-sources/concepts/building-footprint",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The centroid of the footprint of the building."
+        },
+        {
+          "@language": "fr",
+          "@value": "Le centroïde de l’empreinte du bâtiment."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/point-sources"
+      },
+      "skos:notation": "building-footprint",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Building footprint"
+        },
+        {
+          "@language": "fr",
+          "@value": "Empreinte du bâtiment"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/point-sources"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/point-sources/concepts/parcel-centroid",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The centroid of the parcel or the assessment unit."
+        },
+        {
+          "@language": "fr",
+          "@value": "Le centroïde de la parcelle ou de l’unité d’évaluation."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/point-sources"
+      },
+      "skos:notation": "parcel-centroid",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Parcel centroid"
+        },
+        {
+          "@language": "fr",
+          "@value": "Centroïde de la parcelle"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/point-sources"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/point-sources/concepts/staff-placed",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A point that staff placed on a map."
+        },
+        {
+          "@language": "fr",
+          "@value": "Un point que le personnel a placé sur une carte."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/point-sources"
+      },
+      "skos:notation": "staff-placed",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Staff placed"
+        },
+        {
+          "@language": "fr",
+          "@value": "Placé par le personnel"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/point-sources"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/point-sources/concepts/street-segment",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A point on the nearest street segment, when no finer source exists."
+        },
+        {
+          "@language": "fr",
+          "@value": "Un point sur le tronçon de rue le plus proche, faute d’une source plus fine."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/point-sources"
+      },
+      "skos:notation": "street-segment",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Street segment"
+        },
+        {
+          "@language": "fr",
+          "@value": "Tronçon de rue"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/point-sources"
+      }
+    }
+  ]
+}

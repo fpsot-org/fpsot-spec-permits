@@ -1,0 +1,397 @@
+{
+  "@context": {
+    "dct": "http://purl.org/dc/terms/",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-work-classes",
+      "@type": "skos:ConceptScheme",
+      "dct:license": {
+        "@id": "https://spdx.org/licenses/Community-Spec-1.0"
+      },
+      "dct:modified": {
+        "@type": "xsd:date",
+        "@value": "2026-12-11"
+      },
+      "dct:publisher": {
+        "@id": "https://fpsot.org/"
+      },
+      "owl:versionInfo": "0.1.0",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The class of work that a permit type covers: the second axis of a permit type (PRM-023). An open seed."
+        },
+        {
+          "@language": "fr",
+          "@value": "La classe de travaux que couvre un type de permis : le deuxième axe d’un type de permis (PRM-023). Liste de départ ouverte."
+        }
+      ],
+      "skos:hasTopConcept": [
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-work-classes/concepts/addition"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-work-classes/concepts/alteration"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-work-classes/concepts/change-of-use"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-work-classes/concepts/demolition"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-work-classes/concepts/installation"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-work-classes/concepts/new"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-work-classes/concepts/operation"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-work-classes/concepts/other"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-work-classes/concepts/relocation"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-work-classes/concepts/repair"
+        }
+      ],
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Permit work classes"
+        },
+        {
+          "@language": "fr",
+          "@value": "Classes de travaux des permis"
+        }
+      ],
+      "skos:scopeNote": [
+        {
+          "@language": "en",
+          "@value": "Open list: a minor release can add concepts, and an issuing authority may add its own in a scheme of its own that maps to this one."
+        },
+        {
+          "@language": "fr",
+          "@value": "Liste ouverte : une version mineure peut ajouter des concepts, et une autorité émettrice peut ajouter les siens dans un schéma à elle qui se lie à celui-ci."
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-work-classes/concepts/addition",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "An addition to an existing building."
+        },
+        {
+          "@language": "fr",
+          "@value": "Un agrandissement d’un bâtiment existant."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-work-classes"
+      },
+      "skos:notation": "addition",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Addition"
+        },
+        {
+          "@language": "fr",
+          "@value": "Agrandissement"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-work-classes"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-work-classes/concepts/alteration",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A change to an existing building or installation."
+        },
+        {
+          "@language": "fr",
+          "@value": "Une modification d’un bâtiment ou d’une installation existants."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-work-classes"
+      },
+      "skos:notation": "alteration",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Alteration"
+        },
+        {
+          "@language": "fr",
+          "@value": "Modification"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-work-classes"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-work-classes/concepts/change-of-use",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A change of use without works, or with minor ones."
+        },
+        {
+          "@language": "fr",
+          "@value": "Un changement d’usage sans travaux, ou avec des travaux mineurs."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-work-classes"
+      },
+      "skos:notation": "change-of-use",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Change of use"
+        },
+        {
+          "@language": "fr",
+          "@value": "Changement d’usage"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-work-classes"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-work-classes/concepts/demolition",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The removal of all or part of a building."
+        },
+        {
+          "@language": "fr",
+          "@value": "L’enlèvement de tout ou partie d’un bâtiment."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-work-classes"
+      },
+      "skos:notation": "demolition",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Demolition"
+        },
+        {
+          "@language": "fr",
+          "@value": "Démolition"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-work-classes"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-work-classes/concepts/installation",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The installation of equipment, a sign, a pool or a system."
+        },
+        {
+          "@language": "fr",
+          "@value": "L’installation d’un équipement, d’une enseigne, d’une piscine ou d’un système."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-work-classes"
+      },
+      "skos:notation": "installation",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Installation"
+        },
+        {
+          "@language": "fr",
+          "@value": "Installation"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-work-classes"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-work-classes/concepts/new",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A new building, structure or installation."
+        },
+        {
+          "@language": "fr",
+          "@value": "Un bâtiment, une construction ou une installation neufs."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-work-classes"
+      },
+      "skos:notation": "new",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "New"
+        },
+        {
+          "@language": "fr",
+          "@value": "Neuf"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-work-classes"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-work-classes/concepts/operation",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The operation of an activity at a place, with no works."
+        },
+        {
+          "@language": "fr",
+          "@value": "L’exploitation d’une activité en un lieu, sans travaux."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-work-classes"
+      },
+      "skos:notation": "operation",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Operation"
+        },
+        {
+          "@language": "fr",
+          "@value": "Exploitation"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-work-classes"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-work-classes/concepts/other",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A class of work that the authority names in its type."
+        },
+        {
+          "@language": "fr",
+          "@value": "Une classe de travaux que l’autorité nomme dans son type."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-work-classes"
+      },
+      "skos:notation": "other",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Other"
+        },
+        {
+          "@language": "fr",
+          "@value": "Autre"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-work-classes"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-work-classes/concepts/relocation",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The moving of a building to another place."
+        },
+        {
+          "@language": "fr",
+          "@value": "Le déplacement d’un bâtiment vers un autre lieu."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-work-classes"
+      },
+      "skos:notation": "relocation",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Relocation"
+        },
+        {
+          "@language": "fr",
+          "@value": "Déplacement"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-work-classes"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-work-classes/concepts/repair",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A repair that restores an existing building or installation."
+        },
+        {
+          "@language": "fr",
+          "@value": "Une réparation qui remet en état un bâtiment ou une installation existants."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-work-classes"
+      },
+      "skos:notation": "repair",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Repair"
+        },
+        {
+          "@language": "fr",
+          "@value": "Réparation"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-work-classes"
+      }
+    }
+  ]
+}

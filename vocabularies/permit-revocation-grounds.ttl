@@ -1,0 +1,160 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+# Concept scheme permit-revocation-grounds of the FPSOT permits specification, release 0.1.0 (VOC-050, VOC-051).
+# This Turtle file is the source; permit-revocation-grounds.jsonld and permit-revocation-grounds.csv are generated from it with check-scheme.py.
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://fpsot.org/vocabularies/permit-revocation-grounds/concepts/change-in-law> a skos:Concept ;
+    skos:definition "A law or a by-law ended the permits of a class."@en,
+        "Une loi ou un règlement a mis fin aux permis d’une classe."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-revocation-grounds> ;
+    skos:notation "change-in-law" ;
+    skos:prefLabel "Change in law"@en,
+        "Changement de la loi"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-revocation-grounds> .
+
+<https://fpsot.org/vocabularies/permit-revocation-grounds/concepts/contractor-license-lost> a skos:Concept ;
+    skos:definition "The contractor lost the license that the permit required."@en,
+        "L’entrepreneur a perdu la licence que le permis exigeait."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-revocation-grounds> ;
+    skos:notation "contractor-license-lost" ;
+    skos:prefLabel "Contractor license lost"@en,
+        "Perte de la licence de l’entrepreneur"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-revocation-grounds> .
+
+<https://fpsot.org/vocabularies/permit-revocation-grounds/concepts/conviction> a skos:Concept ;
+    skos:definition "The holder was convicted of an offense under the law of the permit."@en,
+        "Le titulaire a été déclaré coupable d’une infraction à la loi du permis."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-revocation-grounds> ;
+    skos:notation "conviction" ;
+    skos:prefLabel "Conviction"@en,
+        "Condamnation"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-revocation-grounds> .
+
+<https://fpsot.org/vocabularies/permit-revocation-grounds/concepts/court-order> a skos:Concept ;
+    skos:definition "A court ordered the revocation."@en,
+        "Un tribunal a ordonné la révocation."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-revocation-grounds> ;
+    skos:notation "court-order" ;
+    skos:prefLabel "Court order"@en,
+        "Ordonnance d’un tribunal"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-revocation-grounds> .
+
+<https://fpsot.org/vocabularies/permit-revocation-grounds/concepts/false-statement-in-application> a skos:Concept ;
+    skos:definition "The permit rested on false, mistaken or incomplete information."@en,
+        "Le permis reposait sur une information fausse, erronée ou incomplète."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-revocation-grounds> ;
+    skos:notation "false-statement-in-application" ;
+    skos:prefLabel "False statement in the application"@en,
+        "Fausse déclaration dans la demande"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-revocation-grounds> .
+
+<https://fpsot.org/vocabularies/permit-revocation-grounds/concepts/holder-request> a skos:Concept ;
+    skos:definition "The holder asked for the revocation in writing."@en,
+        "Le titulaire a demandé la révocation par écrit."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-revocation-grounds> ;
+    skos:notation "holder-request" ;
+    skos:prefLabel "Holder request"@en,
+        "Demande du titulaire"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-revocation-grounds> .
+
+<https://fpsot.org/vocabularies/permit-revocation-grounds/concepts/issued-in-error> a skos:Concept ;
+    skos:definition "The body issued the permit by mistake."@en,
+        "L’organisme a délivré le permis par erreur."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-revocation-grounds> ;
+    skos:notation "issued-in-error" ;
+    skos:prefLabel "Issued in error"@en,
+        "Délivré par erreur"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-revocation-grounds> .
+
+<https://fpsot.org/vocabularies/permit-revocation-grounds/concepts/non-compliance-with-conditions> a skos:Concept ;
+    skos:definition "A condition of the permit was not met, as a decision record found."@en,
+        "Une condition du permis n’a pas été respectée, comme l’a constaté un enregistrement de décision."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-revocation-grounds> ;
+    skos:notation "non-compliance-with-conditions" ;
+    skos:prefLabel "Non-compliance with conditions"@en,
+        "Non-respect des conditions"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-revocation-grounds> .
+
+<https://fpsot.org/vocabularies/permit-revocation-grounds/concepts/non-payment> a skos:Concept ;
+    skos:definition "A fee or a security was not paid."@en,
+        "Des frais ou une garantie n’ont pas été payés."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-revocation-grounds> ;
+    skos:notation "non-payment" ;
+    skos:prefLabel "Non-payment"@en,
+        "Non-paiement"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-revocation-grounds> .
+
+<https://fpsot.org/vocabularies/permit-revocation-grounds/concepts/not-commenced> a skos:Concept ;
+    skos:definition "The works did not start within the period of the profile, where revocation is discretionary."@en,
+        "Les travaux n’ont pas commencé dans la période du profil, là où la révocation est discrétionnaire."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-revocation-grounds> ;
+    skos:notation "not-commenced" ;
+    skos:prefLabel "Not commenced"@en,
+        "Travaux non commencés"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-revocation-grounds> .
+
+<https://fpsot.org/vocabularies/permit-revocation-grounds/concepts/second-suspension> a skos:Concept ;
+    skos:definition "The permit was suspended a second time in its term."@en,
+        "Le permis a été suspendu une deuxième fois pendant son terme."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-revocation-grounds> ;
+    skos:notation "second-suspension" ;
+    skos:prefLabel "Second suspension"@en,
+        "Deuxième suspension"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-revocation-grounds> .
+
+<https://fpsot.org/vocabularies/permit-revocation-grounds/concepts/unsafe-work> a skos:Concept ;
+    skos:definition "The works endanger persons or property."@en,
+        "Les travaux mettent en danger des personnes ou des biens."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-revocation-grounds> ;
+    skos:notation "unsafe-work" ;
+    skos:prefLabel "Unsafe work"@en,
+        "Travaux dangereux"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-revocation-grounds> .
+
+<https://fpsot.org/vocabularies/permit-revocation-grounds/concepts/work-without-inspection> a skos:Concept ;
+    skos:definition "Works went on past a mandatory stage with no inspection."@en,
+        "Les travaux ont dépassé une étape obligatoire sans inspection."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-revocation-grounds> ;
+    skos:notation "work-without-inspection" ;
+    skos:prefLabel "Work without inspection"@en,
+        "Travaux sans inspection"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-revocation-grounds> .
+
+<https://fpsot.org/vocabularies/permit-revocation-grounds/concepts/works-interrupted> a skos:Concept ;
+    skos:definition "The works stopped for more than the period of the profile, where revocation is discretionary."@en,
+        "Les travaux ont été interrompus plus longtemps que la période du profil, là où la révocation est discrétionnaire."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-revocation-grounds> ;
+    skos:notation "works-interrupted" ;
+    skos:prefLabel "Works interrupted"@en,
+        "Travaux interrompus"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-revocation-grounds> .
+
+<https://fpsot.org/vocabularies/permit-revocation-grounds> a skos:ConceptScheme ;
+    dct:license <https://spdx.org/licenses/Community-Spec-1.0> ;
+    dct:modified "2026-12-11"^^xsd:date ;
+    dct:publisher <https://fpsot.org/> ;
+    owl:versionInfo "0.1.0" ;
+    skos:definition "Why a permit is revoked (PRM-038). An open seed, inferred from the texts the research read; each profile checks it against its law."@en,
+        "Pourquoi un permis est révoqué (PRM-038). Liste de départ ouverte, déduite des textes que la recherche a lus; chaque profil la vérifie contre son droit."@fr ;
+    skos:hasTopConcept <https://fpsot.org/vocabularies/permit-revocation-grounds/concepts/change-in-law>,
+        <https://fpsot.org/vocabularies/permit-revocation-grounds/concepts/contractor-license-lost>,
+        <https://fpsot.org/vocabularies/permit-revocation-grounds/concepts/conviction>,
+        <https://fpsot.org/vocabularies/permit-revocation-grounds/concepts/court-order>,
+        <https://fpsot.org/vocabularies/permit-revocation-grounds/concepts/false-statement-in-application>,
+        <https://fpsot.org/vocabularies/permit-revocation-grounds/concepts/holder-request>,
+        <https://fpsot.org/vocabularies/permit-revocation-grounds/concepts/issued-in-error>,
+        <https://fpsot.org/vocabularies/permit-revocation-grounds/concepts/non-compliance-with-conditions>,
+        <https://fpsot.org/vocabularies/permit-revocation-grounds/concepts/non-payment>,
+        <https://fpsot.org/vocabularies/permit-revocation-grounds/concepts/not-commenced>,
+        <https://fpsot.org/vocabularies/permit-revocation-grounds/concepts/second-suspension>,
+        <https://fpsot.org/vocabularies/permit-revocation-grounds/concepts/unsafe-work>,
+        <https://fpsot.org/vocabularies/permit-revocation-grounds/concepts/work-without-inspection>,
+        <https://fpsot.org/vocabularies/permit-revocation-grounds/concepts/works-interrupted> ;
+    skos:prefLabel "Permit revocation grounds"@en,
+        "Motifs de révocation des permis"@fr ;
+    skos:scopeNote "Open list: a minor release can add concepts, and an issuing authority may add its own in a scheme of its own that maps to this one."@en,
+        "Liste ouverte : une version mineure peut ajouter des concepts, et une autorité émettrice peut ajouter les siens dans un schéma à elle qui se lie à celui-ci."@fr .
+

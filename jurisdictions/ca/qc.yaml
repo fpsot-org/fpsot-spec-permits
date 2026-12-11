@@ -1,0 +1,59 @@
+# Comparison data. The format is defined by fpsot-spec-doc (model/jurisdiction.yaml).
+# The research read the French text of each act at LégisQuébec on 2026-12-10, current to
+# 2026-10-15, one municipal by-law as a worked example and the municipal retention schedule of BAnQ
+# in its version of 2025. The archived copies of C-27.1 (2026-03-14), P-9.002 (2026-04-20), Q-2
+# (2026-03-30) and A-2.1 (2026-10-07) are older than the text read, and no later copy exists, so they
+# are not a proof of that text. This file is informational and not legal advice.
+code: CA-QC
+name: {en: Québec, fr: Québec}
+rows:
+  - id: PRM-026
+    text: {en: "The designated officer issues a construction permit or a certificate of authorization when the application conforms to the by-laws, the documents are complete and the fee is paid: a bound decision. No statute sets a time to decide or a deemed decision.", fr: "Le fonctionnaire désigné délivre un permis de construction ou un certificat d’autorisation quand la demande est conforme aux règlements, que les documents sont complets et que le tarif est payé : une décision liée. Aucune loi ne fixe un délai pour décider ni de décision réputée."}
+    status: same
+    source: {title: "Loi sur l'aménagement et l'urbanisme, RLRQ, c. A-19.1, articles 119 à 122", date: "2026-10-15", url: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-19.1", archive: "https://web.archive.org/web/20261118202657/https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-19.1"}
+    last_checked: "2026-12-10"
+  - id: PRM-033
+    text: {en: "No statute sets the validity or the lapse of a municipal permit; one by-law read as an example declares a permit null when the works do not start within 90 days or stop for more than 180 days, and sets validity from six months to two years by kind.", fr: "Aucune loi ne fixe la validité ni la caducité d’un permis municipal; un règlement lu comme exemple déclare un permis nul quand les travaux ne commencent pas dans les 90 jours ou s’interrompent plus de 180 jours, et fixe la validité de six mois à deux ans selon le genre."}
+    status: same
+    source: {title: "Règlement sur les permis et certificats numéro 699-00-2012, Municipalité de Saint-Amable, codification administrative, articles 29.1 et 53.1", date: "2025-05-09", url: "https://www.st-amable.qc.ca/wp-content/uploads/2025/06/saint-amable-reglement-permis-certificat-699-10-2025-codification.pdf", archive: "https://web.archive.org/web/20260514042900/https://www.st-amable.qc.ca/wp-content/uploads/2025/06/saint-amable-reglement-permis-certificat-699-10-2025-codification.pdf"}
+    last_checked: "2026-12-10"
+  - id: PRM-052
+    text: {en: "The officer may impose no condition beyond the law and the by-laws; a council resolution on a minor variance may set conditions to lessen its impact, and the officer issues the permit once those due at the application are met.", fr: "Le fonctionnaire ne peut imposer aucune condition au-delà de la loi et des règlements; la résolution du conseil sur une dérogation mineure peut fixer des conditions pour en atténuer l’impact, et le fonctionnaire délivre le permis une fois remplies celles dues au moment de la demande."}
+    status: stricter
+    source: {title: "Loi sur l'aménagement et l'urbanisme, RLRQ, c. A-19.1, articles 120, 145.7 et 145.8", date: "2026-10-15", url: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-19.1", archive: "https://web.archive.org/web/20261118202657/https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-19.1"}
+    last_checked: "2026-12-10"
+  - id: PRM-061
+    text: {en: "A law of 2024 requires inspections at least at three key stages under a site surveillance plan, by a third party, with an attestation of conformity; the regulation that names the categories of works was not published, so no stage list exists yet. To be verified.", fr: "Une loi de 2024 exige des inspections à au moins trois étapes clés selon un plan de surveillance, par un tiers, avec une attestation de conformité; le règlement qui nomme les catégories de travaux n’était pas publié, de sorte qu’aucune liste d’étapes n’existe encore. À vérifier."}
+    status: not-covered
+    source: {title: "Surveillance des chantiers au Québec, communiqué de la Régie du bâtiment du Québec", date: "2025-04-29", url: "https://www.rbq.gouv.qc.ca/salle-de-presse/les-nouvelles/nouvelles-detail/item/2025-04-29-communique-surveillance-des-chantiers-au-quebec-un-comite-dexperts-reuni-pour-elaborer-un-guide-de-bonnes-pratiques/", archive: "https://web.archive.org/web/20260721111646/https://www.rbq.gouv.qc.ca/salle-de-presse/les-nouvelles/nouvelles-detail/item/2025-04-29-communique-surveillance-des-chantiers-au-quebec-un-comite-dexperts-reuni-pour-elaborer-un-guide-de-bonnes-pratiques/"}
+    last_checked: "2026-12-10"
+  - id: PRM-064
+    text: {en: "A by-law under the Cities and Towns Act lets officers visit and examine any property at any reasonable hour, and owners and occupants must let them in; under the Municipal Code the hours are 07:00 to 19:00; officers show their certificate on request.", fr: "Un règlement pris en vertu de la Loi sur les cités et villes permet aux fonctionnaires de visiter et d’examiner toute propriété à toute heure raisonnable, et les propriétaires et occupants doivent les laisser entrer; sous le Code municipal, les heures vont de 7 h à 19 h; les fonctionnaires exhibent leur certificat sur demande."}
+    status: same
+    source: {title: "Loi sur les cités et villes, RLRQ, c. C-19, article 411; Code municipal du Québec, RLRQ, c. C-27.1, article 492", date: "2026-10-15", url: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-19", archive: "https://web.archive.org/web/20261204124842/https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-19"}
+    last_checked: "2026-12-10"
+  - id: PRM-038
+    text: {en: "Before refusing or revoking an environmental authorization, the minister gives a prior notice and at least 15 days for observations; an authorization is annulled by law after two consecutive years of cessation. No text read sets a notice before a municipal permit lapses.", fr: "Avant de refuser ou de révoquer une autorisation environnementale, le ministre donne un préavis et au moins 15 jours pour des observations; une autorisation est annulée de plein droit après deux années consécutives de cessation. Aucun texte lu ne fixe d’avis avant la caducité d’un permis municipal."}
+    status: stricter
+    source: {title: "Loi sur la qualité de l'environnement, RLRQ, c. Q-2, articles 31.0.3 et 31.0.5", date: "2026-10-15", url: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/Q-2", archive: "https://web.archive.org/web/20260330175405/https://www.legisquebec.gouv.qc.ca/fr/document/lc/Q-2"}
+    last_checked: "2026-12-10"
+  - id: PRM-090
+    text: {en: "A notice of a minor variance is published at least 15 days before the council sitting, at the cost of the applicant, with the property by street and number or cadastral number and no name; a demolition certificate is held on the site. No posting duty exists for a building permit.", fr: "Un avis de dérogation mineure est publié au moins 15 jours avant la séance du conseil, aux frais du demandeur, avec la désignation de l’immeuble par rue et numéro ou numéro cadastral et sans nom; le certificat de démolition est détenu sur le chantier. Aucune obligation d’affichage n’existe pour un permis de construction."}
+    status: same
+    source: {title: "Loi sur l'aménagement et l'urbanisme, RLRQ, c. A-19.1, articles 145.6 et 148.0.23", date: "2026-10-15", url: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-19.1", archive: "https://web.archive.org/web/20261118202657/https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-19.1"}
+    last_checked: "2026-12-10"
+  - id: PRM-095
+    text: {en: "Any interested person may ask the Superior Court to order the cessation of a non-conforming use or construction; no statutory appeal of a permit decision exists.", fr: "Tout intéressé peut demander à la Cour supérieure d’ordonner la cessation d’un usage ou d’une construction non conforme; aucun appel légal d’une décision de permis n’existe."}
+    status: same
+    source: {title: "Loi sur l'aménagement et l'urbanisme, RLRQ, c. A-19.1, article 227", date: "2026-10-15", url: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-19.1", archive: "https://web.archive.org/web/20261118202657/https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-19.1"}
+    last_checked: "2026-12-10"
+  - id: PRM-102
+    text: {en: "The access act makes public the name and establishment address of the holder of a license that a law requires to carry on a trade or a business; a natural person's name on a building permit has no such rule. Question 1 for counsel.", fr: "La loi sur l’accès rend publics le nom et l’adresse de l’établissement du titulaire d’un permis dont la détention est requise par la loi pour exercer un commerce ou un métier; le nom d’une personne physique sur un permis de construction n’a aucune règle de ce genre. Question 1 pour les conseillers juridiques."}
+    status: same
+    source: {title: "Loi sur l'accès aux documents des organismes publics et sur la protection des renseignements personnels, RLRQ, c. A-2.1, articles 54, 56 et 57", date: "2026-10-15", url: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1", archive: "https://web.archive.org/web/20261007185511/https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1"}
+    last_checked: "2026-12-10"
+  - id: PRM-113
+    text: {en: "The municipal retention schedule keeps the register of construction, demolition and renovation permits permanently; the rule for permit files was not located in the text read. To be verified.", fr: "Le calendrier municipal de conservation garde en permanence le registre des permis de construction, de démolition et de rénovation; la règle des dossiers de permis n’a pas été localisée dans le texte lu. À vérifier."}
+    status: stricter
+    source: {title: "Recueil des règles de conservation des documents des organismes municipaux, BAnQ", version: "2025", date: "2025-10", url: "https://www.banq.qc.ca/sites/default/files/2025-10/Recueil_Municipal_2025_vf2.docx", archive: "https://web.archive.org/web/20260123110205/https://www.banq.qc.ca/sites/default/files/2025-10/Recueil_Municipal_2025_vf2.docx"}
+    last_checked: "2026-12-10"

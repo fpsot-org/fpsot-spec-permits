@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+# Concept scheme inspection-stage-kinds of the FPSOT permits specification, release 0.1.0 (VOC-050, VOC-051).
+# This Turtle file is the source; inspection-stage-kinds.jsonld and inspection-stage-kinds.csv are generated from it with check-scheme.py.
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://fpsot.org/vocabularies/inspection-stage-kinds/concepts/completion-before-cover> a skos:Concept ;
+    skos:definition "After a step is done and before it is covered or backfilled."@en,
+        "Après qu’une étape est faite et avant qu’elle soit recouverte ou remblayée."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/inspection-stage-kinds> ;
+    skos:notation "completion-before-cover" ;
+    skos:prefLabel "Completion before cover"@en,
+        "Achèvement avant recouvrement"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/inspection-stage-kinds> .
+
+<https://fpsot.org/vocabularies/inspection-stage-kinds/concepts/final> a skos:Concept ;
+    skos:definition "The last inspection, after which the permit can close as completed."@en,
+        "La dernière inspection, après laquelle le permis peut être fermé pour travaux achevés."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/inspection-stage-kinds> ;
+    skos:notation "final" ;
+    skos:prefLabel "Final"@en,
+        "Finale"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/inspection-stage-kinds> .
+
+<https://fpsot.org/vocabularies/inspection-stage-kinds/concepts/occupancy> a skos:Concept ;
+    skos:definition "The components needed before a building may be occupied."@en,
+        "Les éléments requis avant que le bâtiment puisse être occupé."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/inspection-stage-kinds> ;
+    skos:notation "occupancy" ;
+    skos:prefLabel "Occupancy"@en,
+        "Occupation"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/inspection-stage-kinds> .
+
+<https://fpsot.org/vocabularies/inspection-stage-kinds/concepts/readiness> a skos:Concept ;
+    skos:definition "Before a step of the works starts, such as before footings are poured."@en,
+        "Avant qu’une étape des travaux commence, comme avant la coulée des semelles."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/inspection-stage-kinds> ;
+    skos:notation "readiness" ;
+    skos:prefLabel "Readiness"@en,
+        "Préparation"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/inspection-stage-kinds> .
+
+<https://fpsot.org/vocabularies/inspection-stage-kinds> a skos:ConceptScheme ;
+    dct:license <https://spdx.org/licenses/Community-Spec-1.0> ;
+    dct:modified "2026-12-11"^^xsd:date ;
+    dct:publisher <https://fpsot.org/> ;
+    owl:versionInfo "0.1.0" ;
+    skos:definition "The family of an inspection stage (PRM-061). Closed list; the stages themselves are data of a profile or a permit type."@en,
+        "La famille d’une étape d’inspection (PRM-061). Liste fermée; les étapes elles-mêmes sont des données d’un profil ou d’un type de permis."@fr ;
+    skos:hasTopConcept <https://fpsot.org/vocabularies/inspection-stage-kinds/concepts/completion-before-cover>,
+        <https://fpsot.org/vocabularies/inspection-stage-kinds/concepts/final>,
+        <https://fpsot.org/vocabularies/inspection-stage-kinds/concepts/occupancy>,
+        <https://fpsot.org/vocabularies/inspection-stage-kinds/concepts/readiness> ;
+    skos:prefLabel "Inspection stage kinds"@en,
+        "Genres d’étape d’inspection"@fr ;
+    skos:scopeNote "Closed list: a minor release cannot add concepts, since the rules of the permits specification name each one."@en,
+        "Liste fermée : une version mineure ne peut pas ajouter de concepts, puisque les règles de la spécification sur les permis nomment chacun d’eux."@fr .
+

@@ -1,15 +1,81 @@
-= Guide
-:page-type: explanation
+= Issue and follow permits under the permits specification
+:page-type: how-to
 include::_fpsot-terms.adoc[]
 
-This page explains the specification for the people who adopt it.
-Each guide page has one type.
-It is a tutorial, a how-to guide, a reference or an explanation.
+This guide takes a public body from its permit types to conforming permits.
+Each step cites the rule that it meets.
+It is not legal advice, and the page of questions for counsel lists the points that a lawyer must settle.
+The files in `examples/` follow ten synthetic permits through every step.
+
+== Name the law
+
+Find the profile whose law applies to your permit types, such as `ca-qc` or `ca-federal`, under PRM-010.
+Cite a source for each value, under PRM-011.
+Keep the decision rule, the validity term and the lapse rules in the profile, under PRM-012.
+Keep the stage lists and the notice duties there too.
+Never put them in code.
+
+Mark a value from one by-law as an example, under PRM-011.
+Mark a text that nobody read as unverified, under PRM-015.
+
+== Publish your permit types
+
+Describe each kind of permit as a versioned `PermitType` of your issuing authority, under PRM-020 and PRM-021.
+Give it its two axes, under PRM-023, and one required-document list, under PRM-024.
+Name the decision rule, the term and the lapse rule of your profile, under PRM-026.
+Use the domain pack `packs/permits.yaml` for your register, under PRM-025.
+The file `examples/quebec-construction-permit/permits.json` declares a residential construction permit type.
+
+== Issue the permit as filings
+
+Take the application as a file of the applications specification, and record completeness as a dated event, under PRM-080.
+Issue the permit as an entitlement with an `issue` filing on the grant decision, under PRM-034.
+Keep the four axes apart, under PRM-030, and store only act-driven states, under PRM-031 and PRM-032.
+Record an amendment, a transfer or a renewal as a filing on the same permit, under PRM-034 to PRM-036.
+Hold the subject with its identifiers and a point with its source, under PRM-040 to PRM-044.
+
+== Attach and verify conditions
+
+Attach each condition as a `PermitCondition` with its clause, under PRM-050 and PRM-051.
+Give it its legal basis and the decision that imposed it, under PRM-052.
+Give it a kind, a due date, a verification method and an effect, under PRM-053 to PRM-056.
+Discharge, waive or find it not met only on a decision record, under PRM-055.
+Take non-compliance to a case, never to the permit itself, under PRM-057 and PRM-093.
+
+== Inspect against a plan
+
+Take the stage list from your profile or your type, under PRM-061.
+Record each inspection with its origin, its requester, its performer, its document set and its checklist, under PRM-062 to PRM-065.
+Record a result from the closed list with its next step, under PRM-066.
+Give each deficiency a severity and a date, under PRM-070.
+Pass a later stage only after its prerequisites, or with a supervisor override, under PRM-072.
+Derive the plan at issue and after each amendment, and raise the `stalled` and `overdue` flags, under PRM-074 to PRM-076.
+
+== Run honest clocks
+
+Suspend the decision clock only for a request whose items are all on the published list, under PRM-081.
+Give each resubmission its own clock, under PRM-082.
+Suspend the inspection clock only for a change that the holder made, under PRM-084.
+Publish medians and percentiles that count open files, under PRM-085.
+
+== Close the permit
+
+Close the permit with a `close-out` filing and one reason, under PRM-039.
+Close it as `completed` only when every required stage passed and no order runs.
+No life-safety deficiency and no blocking condition may stay open.
+Issue the occupancy certificate as a separate entitlement.
+
+== Publish and prove
+
+Publish a nameless export under a declaration, with a point source per row, under PRM-100 to PRM-103.
+Open organization names only under a rule of your profile, under PRM-102.
+Send the events of PRM-111, keep an append-only history, under PRM-112, and give holders their view, under PRM-116.
+Run `bash examples/test-examples.sh` on your own fixtures, under PRM-114.
 
 == Document history
 
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.1.0 |2026-11-03 |First version.
+|0.1.0 |Unreleased |First version.
 |===

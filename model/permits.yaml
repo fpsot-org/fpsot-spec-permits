@@ -1,0 +1,1457 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+id: https://fpsot.org/model/permits
+name: permits
+title: FPSOT permits model
+description: >-
+  LinkML model of the FPSOT permits specification: the domain pack schema of the permit register
+  (REG-100, REG-101) and the record forms that no other specification owns. The permit itself is an
+  Entitlement of the registry model, its subject a PermitSubject that extends Asset, and each act on
+  it a Filing of the registry model (PRM-030 to PRM-039). This model adds the permit type (PRM-020),
+  the geolocated subject (PRM-040), the condition clause and the attached condition (PRM-050), the
+  inspection stage, the inspection, its checklist, the deficiency and the supervisor override
+  (PRM-060 to PRM-073), the derived inspection plan and the flags (PRM-074 to PRM-076), the public
+  notice (PRM-090), the export declaration, the export row and the published figures (PRM-085,
+  PRM-100 to PRM-104), and the jurisdiction profile of permits (PRM-010). Links to the application
+  file, the decision records, the cases, the fee quote and the booking copy only identifiers and
+  codes that their owners set, as APP-032 and CAS-033 do for a decision; the records themselves stay
+  with the applications, decisions, case, fees and appointments specifications. Instants, dates,
+  durations, intervals, money and points come from the data types specification; parties from the
+  Party model; the file state, the clock state, the digest and the reference number from the
+  applications model; the result kind from the decisions model; the opening cause, the case state,
+  the expiry effect and the service standard from the case model; the fee basis and the order status
+  from the fees model; the booking state from the appointments model; and the asset, the
+  identifier, the entitlement, the filing, the encumbrance, the register declaration and the domain
+  pack from the registry model. This model redefines none of them. Thirteen names are defined
+  differently in two or more of the imported models, with the same meaning (Any, LegalSource,
+  Profile, ProfileDefaults, ProfileSource, Verification, JurisdictionCode, VisibilityClass,
+  OpaqueId, SemanticVersion, Sha256Digest, MonthDay, LanguageTag); this model never ranges a slot
+  over one of them, and never defines Condition, Deadline or Notice, which the registry and
+  decisions models hold (PRM-005). Each element cites its requirement IDs. The model says nothing
+  about storage (DMO-003). The subject, the condition, the inspection, the deficiency, the override,
+  the plan, the flag and the notice are entities under DMO-021, each with its id. A permit type, a
+  condition clause, an export declaration and a profile are published versioned artifacts,
+  identified by code and version, so they have no id.
+version: 0.1.0
+license: Community-Spec-1.0
+prefixes:
+  linkml: https://w3id.org/linkml/
+  dat: https://fpsot.org/model/data-types/
+  party: https://fpsot.org/model/party/
+  decisions: https://fpsot.org/model/decisions/
+  applications: https://fpsot.org/model/applications/
+  registry: https://fpsot.org/model/registry/
+  fees: https://fpsot.org/model/fees/
+  appointments: https://fpsot.org/model/appointments/
+  case: https://fpsot.org/model/case/
+  prm: https://fpsot.org/model/permits/
+  prmkind: https://fpsot.org/vocabularies/permit-kinds/concepts/
+  prmwork: https://fpsot.org/vocabularies/permit-work-classes/concepts/
+  prmfiling: https://fpsot.org/vocabularies/permit-filing-types/concepts/
+  prmstate: https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/
+  prmclose: https://fpsot.org/vocabularies/permit-closure-reasons/concepts/
+  prmcondkind: https://fpsot.org/vocabularies/permit-condition-kinds/concepts/
+  prmcondstate: https://fpsot.org/vocabularies/permit-condition-states/concepts/
+  prmcondeffect: https://fpsot.org/vocabularies/permit-condition-effects/concepts/
+  prmstagekind: https://fpsot.org/vocabularies/inspection-stage-kinds/concepts/
+  prmresult: https://fpsot.org/vocabularies/inspection-results/concepts/
+  prmorigin: https://fpsot.org/vocabularies/inspection-origins/concepts/
+  prmmode: https://fpsot.org/vocabularies/inspection-modes/concepts/
+  prmperformer: https://fpsot.org/vocabularies/inspection-performers/concepts/
+  prmseverity: https://fpsot.org/vocabularies/deficiency-severities/concepts/
+  prmpoint: https://fpsot.org/vocabularies/point-sources/concepts/
+  prmnotice: https://fpsot.org/vocabularies/public-notice-kinds/concepts/
+  prmtransfer: https://fpsot.org/vocabularies/permit-transfer-causes/concepts/
+  prmground: https://fpsot.org/vocabularies/permit-revocation-grounds/concepts/
+default_prefix: prm
+default_range: string
+imports:
+  - linkml:types
+  # A copy of model/data-types.yaml, release v0.1.2 of the FPSOT data types specification, with no
+  # change (DMO-012). The file is identical in releases v0.1.1 and v0.1.2.
+  - imports/data-types
+  # A copy of model/party.yaml, release v0.1.1 of the FPSOT data models specification, with no
+  # change (DMO-012). The file is identical in releases v0.1.0 and v0.1.1.
+  - imports/party
+  # A copy of model/decisions.yaml, release v0.2.0 of the FPSOT decisions specification, with no
+  # change. Its own import resolves from model/imports/imports/.
+  - imports/decisions
+  # A copy of model/applications.yaml, release v0.1.1 of the FPSOT applications specification, with
+  # no change. It is the copy that the case and appointments models import, so every path resolves
+  # to the same file content (PRM-005, known gap 1 of the changelog). Its own imports resolve from
+  # model/imports/imports/.
+  - imports/applications
+  # A copy of model/registry.yaml, release v0.1.0 of the FPSOT registry specification, with no
+  # change (REG-050, REG-100). Its own imports resolve from model/imports/imports/.
+  - imports/registry
+  # A copy of model/fees.yaml, release v0.1.0 of the FPSOT fees specification, with no change.
+  - imports/fees
+  # A copy of model/appointments.yaml, release v0.1.0 of the FPSOT appointments specification, with
+  # no change. Its own imports resolve from model/imports/imports/.
+  - imports/appointments
+  # A copy of model/case.yaml, release v0.1.0 of the FPSOT case specification, with no change. Its
+  # imports resolve from model/imports/imports/, which holds unchanged copies of the files that
+  # model/imports/ of the case specification holds at that release.
+  - imports/case
+
+types:
+  PermitSemanticVersion:
+    typeof: string
+    description: "A version number under Semantic Versioning 2.0.0, such as 0.1.0, for the artifacts of this model. The imported models each define SemanticVersion with their own description, so this model names its own type (PRM-005). PRM-011, PRM-020."
+    pattern: "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+  PermitJurisdictionCode:
+    typeof: string
+    description: "An ISO 3166 code of a country or of a subdivision, such as CA or CA-QC. Named apart for the same reason as PermitSemanticVersion. PRM-010."
+    pattern: "^[A-Z]{2}(-[A-Z0-9]{1,3})?$"
+  PermitOpaqueId:
+    typeof: string
+    description: "An opaque identifier of an account, a workload or a sealed record, never a name. IAM-057, OBS-092. Named apart for the same reason as PermitSemanticVersion."
+    pattern: "^[A-Za-z0-9._~:/-]{1,255}$"
+  PublicId:
+    typeof: string
+    description: "A random version 4 UUID that a public page or an export may show, such as the public id of a service request issue. DAT-064, SRQ-033."
+    pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+
+classes:
+  PermitContainer:
+    tree_root: true
+    description: >-
+      A container that carries records of this model and of the models it imports in one document,
+      one list per class, such as for a fixture or a bulk export. It is not an entity. DMO-014,
+      PRM-007, PRM-114.
+    attributes:
+      exportedAt: {range: Instant, required: true, description: "The instant at which the records were read; time-driven states and flags are judged at that instant. PRM-032, PRM-076."}
+      registerCode: {range: CodeValue, description: "The register whose records the document holds. REG-010."}
+      permitTypes: {range: PermitType, multivalued: true, inlined_as_list: true, description: "Permit types. PRM-020."}
+      organizations: {range: Organization, multivalued: true, inlined_as_list: true, description: "Organizations of the Party model, such as the issuing authority and a contractor. DMO-040, PRM-096."}
+      persons: {range: Person, multivalued: true, inlined_as_list: true, description: "Natural persons of the Party model, such as an owner. They never reach a public output. DMO-040, PRM-101."}
+      partyIdentifications: {range: PartyIdentification, multivalued: true, inlined_as_list: true, description: "Issued identifiers of parties, such as a contractor license number in the form of its issuer. DMO-046, PRM-096."}
+      subjects: {range: PermitSubject, multivalued: true, inlined_as_list: true, description: "The places that permits cover. PRM-040."}
+      entitlements: {range: Entitlement, multivalued: true, inlined_as_list: true, description: "The permits and the occupancy certificates, as entitlements of the registry model. REG-057, PRM-030."}
+      filings: {range: Filing, multivalued: true, inlined_as_list: true, description: "The filings of the register, in order of sequence. REG-021, PRM-034."}
+      encumbrances: {range: Encumbrance, multivalued: true, inlined_as_list: true, description: "Stop-work orders and other encumbrances on a permit or a subject. REG-059, PRM-037."}
+      closeOuts: {range: PermitCloseOut, multivalued: true, inlined_as_list: true, description: "The reason and the gates of each close-out filing. PRM-039."}
+      adverseActs: {range: PermitAdverseAct, multivalued: true, inlined_as_list: true, description: "The ground, the decision and the notice behind each suspension, revocation or cancellation filing. PRM-038."}
+      applications: {range: PermitApplicationLink, multivalued: true, inlined_as_list: true, description: "Links to the application files. PRM-080."}
+      decisions: {range: PermitDecisionLink, multivalued: true, inlined_as_list: true, description: "Links to the decision records. PRM-033."}
+      cases: {range: PermitCaseLink, multivalued: true, inlined_as_list: true, description: "Links to the cases. PRM-093."}
+      feeInputs: {range: PermitFeeInput, multivalued: true, inlined_as_list: true, description: "The inputs of each fee quote of a permit. PRM-022."}
+      bookings: {range: InspectionBookingLink, multivalued: true, inlined_as_list: true, description: "Links to the bookings of inspections. PRM-062."}
+      conditionClauses: {range: ConditionClause, multivalued: true, inlined_as_list: true, description: "Reusable condition clauses. PRM-050."}
+      conditions: {range: PermitCondition, multivalued: true, inlined_as_list: true, description: "Conditions attached to permits. PRM-051."}
+      inspections: {range: Inspection, multivalued: true, inlined_as_list: true, description: "Inspections. PRM-062."}
+      deficiencies: {range: Deficiency, multivalued: true, inlined_as_list: true, description: "Deficiencies. PRM-070."}
+      overrides: {range: StageOverride, multivalued: true, inlined_as_list: true, description: "Supervisor overrides of the stage order. PRM-072."}
+      plans: {range: InspectionPlan, multivalued: true, inlined_as_list: true, description: "Derived inspection plans. PRM-074."}
+      flags: {range: PermitFlag, multivalued: true, inlined_as_list: true, description: "Flags raised and cleared on permits. PRM-076."}
+      notices: {range: PublicNotice, multivalued: true, inlined_as_list: true, description: "Public notices and postings. PRM-090."}
+      exportDeclarations: {range: ExportDeclaration, multivalued: true, inlined_as_list: true, description: "Declarations of public exports. PRM-100."}
+      exportRows: {range: PermitExportRow, multivalued: true, inlined_as_list: true, description: "Rows of a public export. PRM-101."}
+      figures: {range: PermitFigures, multivalued: true, inlined_as_list: true, description: "Published figures. PRM-085."}
+
+  PermitActor:
+    description: "Who acted: an opaque account id and a role, never a name. IAM-057, OBS-092, PRM-111."
+    attributes:
+      actorId: {range: PermitOpaqueId, required: true, description: "The account that acted, by an opaque id."}
+      role: {range: PermitActorRole, required: true, description: "The role of the actor."}
+
+  # ---- Permit types and the domain pack ----
+
+  PermitType:
+    description: >-
+      A kind of permit that one issuing authority grants: its two axes, the application service and
+      form behind it, the decision type of its grant, its required documents, its inspection stages,
+      the condition clauses it may attach, the profile rules that govern its term, its lapse, its
+      decision rule and its fee, and what it prints. Versioned data of the authority, as CAS-020
+      versions a case type. PRM-020 to PRM-027.
+    attributes:
+      code: {range: CodeValue, required: true, description: "The code of the type, unique for its issuing authority. PRM-020."}
+      version: {range: PermitSemanticVersion, required: true, description: "PRM-020."}
+      status: {range: PermitTypeStatus, required: true, description: "draft, active or retired; only an active type takes a new application. PRM-020."}
+      issuingAuthorityPartyId: {range: Organization, required: true, description: "The authority that issues permits of this type, such as a borough. PRM-021."}
+      title: {range: MultilingualText, inlined: true, required: true, description: "DAT-005."}
+      kind: {range: PermitKind, required: true, description: "The first axis: what the permit allows. PRM-023."}
+      workClasses: {range: PermitWorkClass, multivalued: true, required: true, description: "The second axis: the classes of work that the type covers. PRM-023."}
+      entitlementClass: {range: CodeValue, required: true, description: "The entitlement class of the pack that permits of this type take: permit or occupancy-certificate. REG-045, PRM-025."}
+      applicationService: {range: CodeValue, required: true, description: "The service declaration of the applications specification that takes the application. APP-010, PRM-022."}
+      formVersion: {required: true, pattern: "\\S", description: "The form version of the application. APP-020, PRM-022."}
+      grantDecisionType: {range: CodeValue, required: true, description: "The decision type of the grant. DEC-040, PRM-022."}
+      requiredDocuments: {range: RequiredDocument, multivalued: true, inlined_as_list: true, required: true, description: "The one published list that the web page, the intake form and the by-law citation reuse. PRM-024."}
+      stageListCode: {range: CodeValue, description: "The stage list of a profile that permits of this type follow, when a profile publishes one. PRM-061."}
+      stages: {range: InspectionStage, multivalued: true, inlined_as_list: true, description: "The stages of the authority itself, from its by-law, when no profile publishes a list. Either stages or stageListCode, when the type needs inspections. PRM-061."}
+      conditionClauseCodes: {range: CodeValue, multivalued: true, description: "The clauses that a decision may attach to a permit of this type. PRM-050."}
+      decisionRuleCode: {range: CodeValue, required: true, description: "The decision rule of a profile: bound, discretionary or bound with a tacit grant, with its source. PRM-026."}
+      validityTermCode: {range: CodeValue, description: "The validity term of a profile, under REG-058. PRM-032."}
+      lapseRuleCode: {range: CodeValue, description: "The inactivity rule of a profile. PRM-033."}
+      serviceStandards: {range: ServiceStandard, multivalued: true, inlined_as_list: true, description: "Service standards, in the form of CAS-024. PRM-022."}
+      feeScheduleCode: {range: CodeValue, description: "The fee schedule of the fees specification. FEE-020, PRM-022."}
+      feeScheduleVersion: {range: PermitSemanticVersion, description: "FEE-020."}
+      sanctions: {range: MultilingualText, inlined: true, required: true, description: "The consequence of non-compliance, as the permit document prints it. PRM-027."}
+      holderNamePublic: {range: boolean, required: true, description: "Whether the name of an organization holder is public for this type; true only under a name publicity rule of a profile. PRM-102."}
+      namePublicityRuleCode: {range: CodeValue, description: "The rule of the profile that opens the name, required when holderNamePublic is true. PRM-102."}
+      dwellingGeneralization: {range: boolean, required: true, description: "Whether export rows of this type generalize the location as a dwelling-tied category does under SRQ-081. PRM-103."}
+      profiles: {range: ProfileReference, multivalued: true, inlined_as_list: true, required: true, description: "The profiles whose law applies, with their versions. PRM-010."}
+
+  RequiredDocument:
+    description: "One item of the required-document list of a permit type. PRM-024."
+    attributes:
+      code: {range: CodeValue, required: true, description: "The code that a request for information names. APP-050."}
+      title: {range: MultilingualText, inlined: true, required: true}
+      legalSourceId: {range: CodeValue, description: "The source of the profile that requires the item, when a law does."}
+      exampleUrl: {range: uri, description: "A published example of the item, on a domain of the body."}
+
+  # ---- The geolocated subject ----
+
+  PermitSubject:
+    is_a: Asset
+    description: >-
+      The place that a permit covers: its civic address, its parcel, building and assessment
+      identifiers in the schemes of the pack, a WGS 84 point with its source, and an optional site
+      outline. One subclass of Asset, as REG-050 asks of a pack. PRM-040 to PRM-045.
+    attributes:
+      addressText: {pattern: "\\S", description: "The civic address as one line, in its original language. LOC-055, PRM-041."}
+      address: {range: SubjectAddress, inlined: true, description: "The structured address in the scheme of the profile. LOC-053, PRM-041."}
+      point: {range: Point, inlined: true, description: "A GeoJSON point in WGS 84, longitude first. DAT-080 to DAT-082, PRM-042."}
+      pointSource: {range: PointSource, description: "How the point was obtained. Required with a point. PRM-042."}
+      pointMethod: {pattern: "\\S", description: "The method or the reference data behind the point, such as the geocoding service of the profile. PRM-042."}
+      noPointReason: {range: NoPointReason, description: "Why the subject has no point. Required without a point. PRM-042."}
+      boundaryUrl: {range: uri, description: "A published GeoJSON polygon of the site outline, never the cadastral polygon. PRM-043."}
+      unit: {pattern: "\\S", description: "The unit, suite or apartment, as written."}
+      floor: {pattern: "\\S", description: "The floor, as written."}
+
+  SubjectAddress:
+    description: "The parts of an address, as written, in the address scheme of the profile. The field names follow the PostalAddress of the Party model. LOC-053, LOC-055, DMO-033, PRM-041."
+    attributes:
+      addressScheme: {range: CodeValue, required: true, description: "The address scheme of the profile, such as the civic addressing of a province."}
+      civicNumber: {pattern: "\\S"}
+      unit: {pattern: "\\S"}
+      street: {pattern: "\\S"}
+      locality: {pattern: "\\S", description: "Never translated. LOC-055."}
+      region: {pattern: "\\S"}
+      postalCode: {pattern: "\\S"}
+      country: {range: CountryCode, required: true}
+      language: {pattern: "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$", description: "The BCP 47 tag of the language of the address as written. LOC-001, LOC-055."}
+
+  PermitCloseOut:
+    is_a: Entity
+    description: "What a close-out filing rests on: its reason and the gates that the service checked. PRM-039."
+    attributes:
+      entitlementId: {range: Uuid, required: true}
+      filingId: {range: Uuid, required: true, description: "The close-out filing. PRM-034."}
+      reason: {range: PermitClosureReason, required: true}
+      at: {range: Instant, required: true}
+      actor: {range: PermitActor, inlined: true, required: true}
+      finalInspectionId: {range: Uuid, description: "The final inspection that passed. Required for completed, unless a decision record waived the final stage."}
+      waiverDecisionIds: {range: Uuid, multivalued: true, description: "The decision records that waived required stages. PRM-039."}
+      planId: {range: Uuid, description: "The plan whose outstanding count was zero. Required for completed."}
+
+  PermitAdverseAct:
+    is_a: Entity
+    description: "What a suspension, a revocation or a cancellation filing rests on: the decision record, the ground, the case and the notice of intent. PRM-038."
+    attributes:
+      entitlementId: {range: Uuid, required: true}
+      filingId: {range: Uuid, required: true}
+      act: {range: AdverseAct, required: true}
+      ground: {range: PermitRevocationGround, required: true}
+      decisionId: {range: Uuid, required: true, description: "The decision record. DEC-040, PRM-038."}
+      caseId: {range: Uuid, description: "The case whose decision it is."}
+      noticeOfIntentId: {range: Uuid, description: "The notice of intent that preceded the decision, where the profile asks for one. CAS-066."}
+      at: {range: Instant, required: true}
+
+  # ---- Links to the records that other specifications own ----
+
+  PermitApplicationLink:
+    description: >-
+      What the permit keeps of its application file: identifiers, the file state that the
+      applications specification sets, the dated events of receipt and completeness, its requests
+      for information with their effect on the clock, its resubmissions, its clocks and its
+      consultations. The file itself is an ApplicationFile under APP-030. PRM-080 to PRM-083.
+    attributes:
+      fileId: {range: Uuid, required: true, description: "The application file. APP-030."}
+      reference: {range: ReferenceNumber, required: true, description: "The reference of the file. APP-045."}
+      service: {range: CodeValue, required: true, description: "The service declaration. APP-010."}
+      permitTypeCode: {range: CodeValue, required: true, description: "PRM-020."}
+      permitTypeVersion: {range: PermitSemanticVersion, required: true}
+      state: {range: FileState, required: true, description: "The state of the file, as its owner gives it; the first of the four axes. APP-030, PRM-030."}
+      receivedAt: {range: Instant, required: true, description: "When the body received the application. APP-040, PRM-080."}
+      completeAt: {range: Instant, description: "When the body determined that the application was complete; a dated event apart from receipt. PRM-080."}
+      completenessActor: {range: PermitActor, inlined: true, description: "Who determined completeness. Required with completeAt. PRM-080."}
+      completenessNoticeId: {range: Uuid, description: "The notice of completeness sent to the applicant. APP-087, PRM-080."}
+      origin: {range: ApplicationOrigin, required: true, description: "standard, or regularization of work done without a permit. PRM-094."}
+      regularizationCaseId: {range: Uuid, description: "The case that the regularization answers. Required when origin is regularization. PRM-094."}
+      informationRequests: {range: InformationRequestLink, multivalued: true, inlined_as_list: true, description: "PRM-081."}
+      resubmissions: {range: Resubmission, multivalued: true, inlined_as_list: true, description: "PRM-082."}
+      clocks: {range: ClockState, multivalued: true, inlined_as_list: true, description: "The clocks of the file, in the form of APP-054. PRM-080."}
+      consultations: {range: ConsultationTask, multivalued: true, inlined_as_list: true, description: "Consultations of other bodies, as tasks of CAS-083. PRM-083."}
+      discretionaryInstruments: {range: CodeValue, multivalued: true, description: "The discretionary instruments that the file needed, such as a minor variance; they flag the figures. PRM-085."}
+      decisionId: {range: Uuid, description: "The decision record of the grant or the refusal. DEC-040, APP-032."}
+      entitlementId: {range: Uuid, description: "The permit that the grant opened, once issued. PRM-034."}
+
+  InformationRequestLink:
+    description: "A request for information of the file, with its items against the published required-document list and its effect on the clock. APP-050, PRM-081."
+    attributes:
+      requestId: {range: Uuid, required: true, description: "The InformationRequest of APP-050."}
+      openedAt: {range: Instant, required: true}
+      resolvedAt: {range: Instant}
+      itemCodes: {range: CodeValue, multivalued: true, required: true, description: "The codes of the items asked for."}
+      allOnRequiredList: {range: boolean, required: true, description: "Whether every item is on the required-document list of the permit type."}
+      clockEffect: {range: RequestClockEffect, required: true, description: "suspends only when allOnRequiredList is true; none otherwise. PRM-081."}
+      reviewRound: {range: integer, minimum_value: 1, required: true, description: "The review round that found the items. PRM-081."}
+      lateItemReason: {range: CodeValue, description: "Why an item visible in an earlier round appears only now. Required when reviewRound is more than 1 and an item was visible earlier. PRM-081."}
+
+  Resubmission:
+    description: "A resubmission of the file, with its own clock and target. APP-053, PRM-082."
+    attributes:
+      fileVersionId: {range: Uuid, required: true, description: "The FileVersion of APP-037."}
+      receivedAt: {range: Instant, required: true}
+      clockCode: {range: CodeValue, required: true, description: "The clock of the resubmission review."}
+      dueAt: {range: Instant, required: true}
+      reviewedAt: {range: Instant}
+
+  ConsultationTask:
+    description: "A consultation of another body or unit, as a task of CAS-083, so the holder view can show who holds the file. PRM-083."
+    attributes:
+      taskId: {range: Uuid, required: true}
+      consultedBodyPartyId: {range: Organization, required: true}
+      requestedAt: {range: Instant, required: true}
+      dueAt: {range: Instant, required: true}
+      respondedAt: {range: Instant}
+      exhibitId: {range: Uuid, description: "The opinion received, as an exhibit. CAS-083."}
+
+  PermitDecisionLink:
+    description: >-
+      What the permit keeps of a decision record: its id, its type, the result kind and the outcome
+      that the decisions specification set, the authority and the instrument behind it, and the
+      input facts that it names. The record itself is a DecisionRecord under DEC-040; this link
+      copies codes only, as APP-032 and CAS-033 do. PRM-026, PRM-033, PRM-086.
+    attributes:
+      id: {identifier: true, range: Uuid, description: "The id of the decision record. DEC-041."}
+      decisionType: {range: CodeValue, required: true, description: "DEC-040."}
+      resultKind: {range: ResultKind, required: true, description: "DEC-024."}
+      outcome: {range: CodeValue, description: "The outcome code of the record, such as granted or refused. DEC-024."}
+      decidedAt: {range: Instant, required: true, description: "The completedAt of the record. DEC-040."}
+      authorityKind: {range: DecidingAuthorityKind, required: true, description: "Who decided: the officer, the council, an advisory body, a minister, the head of the body, a tribunal or a court. PRM-052."}
+      instrument: {range: CodeValue, description: "The discretionary instrument used, such as minor-variance, when the decision departs from the as-of-right rule. PRM-026."}
+      deemed: {range: boolean, required: true, description: "Whether the body recorded the decision because silence had an effect under a rule of a profile. PRM-086."}
+      inputFactRefs: {range: InputFactReference, multivalued: true, inlined_as_list: true, description: "The input facts of the record, by kind and id. DEC-042."}
+      legalAuthorityUris: {range: uri, multivalued: true, required: true, description: "The provisions that the record names. DEC-031."}
+      applicationFileId: {range: Uuid, description: "The file that the decision decides, when it decides one."}
+      caseId: {range: Uuid, description: "The case that the decision ends or moves, when there is one."}
+      entitlementId: {range: Uuid, description: "The permit that the decision bears on, when it exists already."}
+
+  InputFactReference:
+    description: "An input fact of a decision record, by kind and id. DEC-042, PRM-086."
+    attributes:
+      kind: {range: InputFactKind, required: true}
+      id: {range: Uuid, required: true}
+
+  PermitCaseLink:
+    description: >-
+      What the permit keeps of a case: identifiers, the opening cause and the state that the case
+      specification set, what the case is about, the notice of intent and the decisions, and how it
+      closed. The case itself is a Case under CAS-030. PRM-053, PRM-093 to PRM-095.
+    attributes:
+      caseId: {range: Uuid, required: true}
+      reference: {range: ReferenceNumber, required: true}
+      caseType: {range: CodeValue, required: true}
+      openingCause: {range: OpeningCause, required: true, description: "CAS-030."}
+      state: {range: CoreCaseState, required: true, description: "CAS-031."}
+      purpose: {range: CasePurpose, required: true, description: "What the case is about for the permit. PRM-093."}
+      openedAt: {range: Instant, required: true}
+      closedAt: {range: Instant}
+      entitlementId: {range: Uuid, description: "The permit concerned, when one exists."}
+      subjectId: {range: Uuid, description: "The subject concerned, when no permit exists yet."}
+      applicationFileId: {range: Uuid, description: "The regularization application, when one was made. PRM-094."}
+      issuePublicId: {range: PublicId, description: "The public id of the service request issue that reported the matter, never its reporter. SRQ-038, PRM-094."}
+      firstStepDueAt: {range: Instant, description: "The due date of the first notice, required for a complaint case. PRM-094."}
+      noticeOfIntentId: {range: Uuid, description: "The NoticeOfIntent of CAS-066 that preceded the adverse decision."}
+      noticeOfIntentSentAt: {range: Instant}
+      decisionIds: {range: Uuid, multivalued: true, description: "The decision records of the case. CAS-033."}
+      closureBasis: {range: CaseClosureBasis, description: "What closed an enforcement case. Required when the case is closed. PRM-094."}
+      linkedCaseId: {range: Uuid, description: "An appeal or a review of this case, under CAS-100."}
+      linkKind: {range: CaseLinkKind, description: "The kind of the link to linkedCaseId. CAS-100."}
+
+  PermitFeeInput:
+    description: "The inputs of a fee quote of a permit: the fee item, its basis and unit, the declared quantity, the rule version and the amount, so that a base or rounding error shows. FEE-022, FEE-026, PRM-022."
+    attributes:
+      quoteDecisionRecordId: {range: Uuid, required: true, description: "The decision record of the quote. FEE-026."}
+      feeOrderId: {range: Uuid, required: true, description: "FEE-040."}
+      applicationFileId: {range: Uuid, required: true}
+      feeItemCode: {range: CodeValue, required: true}
+      basis: {range: FeeBasis, required: true, description: "FEE-022."}
+      quantity: {range: DecimalString, description: "Required when the basis is not flat."}
+      unit: {pattern: "\\S", description: "Required when the basis is not flat. DAT-043."}
+      quantitySource: {range: CodeValue, description: "Where the quantity came from, such as applicant-declaration. DEC-042."}
+      ruleVersion: {range: PermitSemanticVersion, required: true, description: "The version of the fee schedule. FEE-020."}
+      amount: {range: Money, inlined: true, required: true, description: "DAT-050."}
+      orderStatus: {range: OrderStatus, required: true, description: "The status of the order, as the fees specification gives it. FEE-045."}
+
+  InspectionBookingLink:
+    description: "What the inspection keeps of its booking: identifiers, the state that the appointments specification set, the time, the service point and the resources, and who initiated each change. The booking itself is a Booking under APT-035. PRM-062, PRM-084."
+    attributes:
+      bookingId: {range: Uuid, required: true}
+      inspectionId: {range: Uuid, required: true, description: "The inspection that the booking serves. PRM-062."}
+      reference: {range: ReferenceNumber, required: true, description: "The reference of the application, which the booking uses as its key. APT-038."}
+      serviceType: {range: CodeValue, required: true, description: "APT-022."}
+      state: {range: BookingState, required: true, description: "APT-035."}
+      startAt: {range: Instant, required: true}
+      endAt: {range: Instant, required: true}
+      servicePointId: {range: Uuid, required: true, description: "The field service point of the unit. APT-020."}
+      resourceIds: {range: Uuid, multivalued: true, required: true, description: "The inspector as a resource. APT-021."}
+      replacesBookingId: {range: Uuid, description: "The booking that a reschedule replaced. APT-037."}
+      changeInitiator: {range: ChangeInitiator, description: "Who initiated a reschedule or a cancellation. Required with replacesBookingId or a cancelled state. PRM-084."}
+      changeReason: {range: CodeValue, description: "APT-036."}
+
+  # ---- Conditions ----
+
+  ConditionClause:
+    description: "A reusable condition: its text, its reason, its legal basis and the body that maintains it. Versioned data of the issuing authority. PRM-050."
+    attributes:
+      code: {range: CodeValue, required: true}
+      version: {range: PermitSemanticVersion, required: true}
+      text: {range: MultilingualText, inlined: true, required: true}
+      reason: {range: MultilingualText, inlined: true, required: true, description: "Why the condition exists."}
+      legalBasisUri: {range: uri, description: "The provision that allows the condition, as a stable URI. DEC-031. A clause without one is flagged. PRM-052."}
+      maintainingBodyPartyId: {range: Organization, required: true}
+      status: {range: PermitTypeStatus, required: true}
+
+  PermitCondition:
+    is_a: Entity
+    description: >-
+      A clause attached to one permit, with the decision that imposed it, its kind, its trigger,
+      its due date, its scope, how it is verified, the security held, its state and its evidence,
+      and its effect on the permit. Its code is the code that the Condition of REG-057 shows to a
+      plain reader of the register. PRM-051 to PRM-057.
+    attributes:
+      entitlementId: {range: Uuid, required: true, description: "The permit. REG-057."}
+      code: {range: CodeValue, required: true, description: "The code of the condition, which Entitlement.conditions repeats. REG-057, PRM-051."}
+      clauseCode: {range: CodeValue, required: true, description: "PRM-050."}
+      clauseVersion: {range: PermitSemanticVersion, required: true}
+      legalBasisUri: {range: uri, description: "The provision behind this condition. PRM-052."}
+      legalBasisMissing: {range: boolean, required: true, description: "True when no legal basis is on record; the record and the public permit then flag the condition. PRM-052."}
+      imposedByDecisionId: {range: Uuid, required: true, description: "The decision record that imposed the condition. DEC-040, PRM-052."}
+      imposingAuthority: {range: DecidingAuthorityKind, required: true, description: "Who imposed it; a profile says who may. PRM-052."}
+      instrument: {range: CodeValue, description: "The instrument behind it, such as minor-variance."}
+      kind: {range: PermitConditionKind, required: true, description: "PRM-053."}
+      trigger: {range: ConditionTrigger, inlined: true, required: true, description: "PRM-053."}
+      dueOn: {range: CalendarDate, description: "The date by which the condition is due. Required unless the kind is ongoing. PRM-053."}
+      scope: {range: ConditionScope, required: true}
+      stageCode: {range: CodeValue, description: "The stage, when the scope is stage."}
+      verificationMethod: {range: ConditionVerificationMethod, required: true, description: "PRM-054."}
+      securityFeeOrderId: {range: Uuid, description: "The fee order of the security held, when there is one. FEE-040, PRM-054."}
+      state: {range: PermitConditionState, required: true, description: "PRM-055."}
+      stateHistory: {range: ConditionStateChange, multivalued: true, inlined_as_list: true, required: true, description: "Each change of state, with its actor and, for discharged, waived and not-met, its decision record. PRM-055."}
+      evidence: {range: ConditionEvidence, multivalued: true, inlined_as_list: true, description: "PRM-054."}
+      effect: {range: PermitConditionEffect, required: true, description: "PRM-056."}
+      acceptedAt: {range: Instant, description: "When the holder accepted the conditions. PRM-057."}
+      acceptedBy: {range: PermitActor, inlined: true, description: "The holder or the representative who accepted. Required with acceptedAt. PRM-057."}
+
+  ConditionTrigger:
+    description: "What starts the duty: an event code or a date. PRM-053."
+    attributes:
+      eventCode: {range: CodeValue, description: "Such as permit-issued or works-started."}
+      date: {range: CalendarDate}
+
+  ConditionStateChange:
+    description: "One change of state of a condition. PRM-055."
+    attributes:
+      state: {range: PermitConditionState, required: true}
+      at: {range: Instant, required: true}
+      actor: {range: PermitActor, inlined: true, required: true}
+      decisionId: {range: Uuid, description: "The decision record. Required for discharged, waived and not-met. PRM-055."}
+      reason: {range: CodeValue}
+
+  ConditionEvidence:
+    description: "Evidence that a condition is met: an attachment of the application or an exhibit of a case, by id and digest. APP-062, CAS-070, PRM-054."
+    attributes:
+      kind: {range: EvidenceKind, required: true}
+      id: {range: Uuid, required: true}
+      digest: {range: Digest, inlined: true, required: true, description: "SHA-256 only. APP-062."}
+      submittedAt: {range: Instant, required: true}
+
+  # ---- Inspections ----
+
+  InspectionStage:
+    description: "One stage of a stage list: its code, its labels, its kind, whether a law makes it mandatory, its source, its order and its prerequisites. Profile or permit-type data, never core. PRM-061."
+    attributes:
+      code: {range: CodeValue, required: true}
+      label: {range: MultilingualText, inlined: true, required: true}
+      kind: {range: InspectionStageKind, required: true}
+      mandatory: {range: boolean, required: true, description: "Whether the holder must give notice at this stage under the law of the profile."}
+      legalSourceId: {range: CodeValue, description: "The source of the profile. Required when mandatory is true."}
+      sourceVerified: {range: boolean, required: true, description: "False while the text that sets the stage was not read at its source."}
+      order: {range: integer, minimum_value: 1, required: true}
+      prerequisiteCodes: {range: CodeValue, multivalued: true, description: "The stages that must pass before this one. PRM-072."}
+
+  Inspection:
+    is_a: Entity
+    description: >-
+      One inspection: its stage and origin, who asked for it and when, its booking, who performed it
+      and how, the approved document set and the checklist it used, its result and its next step,
+      its deficiencies, the inspection it repeats, its attestation, its device time and its sealed
+      report. PRM-062 to PRM-069.
+    attributes:
+      entitlementId: {range: Uuid, description: "The permit. Required unless the origin is complaint or referral with a case. PRM-062."}
+      subjectId: {range: Uuid, description: "The place, when no permit exists."}
+      stageCode: {range: CodeValue, description: "The stage of the stage list. Required when the origin is permit-stage. PRM-061."}
+      origin: {range: InspectionOrigin, required: true, description: "PRM-063."}
+      caseId: {range: Uuid, description: "The case behind a complaint or referral inspection. Required for those origins. PRM-094."}
+      requestedBy: {range: PermitActor, inlined: true, description: "Who asked for the inspection. Required unless the origin is unrequested. PRM-063."}
+      requestedAt: {range: Instant, description: "When the holder gave notice of readiness or the body planned it. Required with requestedBy. PRM-063."}
+      bookingId: {range: Uuid, description: "The booking of the appointments specification. APT-038, PRM-062."}
+      clock: {range: ClockState, inlined: true, description: "The inspection clock, in the form of APP-054: started at the notice of readiness, suspended only by a change that the holder initiated. PRM-084."}
+      performedBy: {range: InspectionPerformer, required: true, description: "PRM-064."}
+      inspectorId: {range: PermitOpaqueId, required: true, description: "The inspector by an opaque id, never a name. IAM-057, PRM-064."}
+      mode: {range: InspectionMode, required: true, description: "PRM-064."}
+      priorNoticeGivenAt: {range: Instant, description: "When the body told the holder of the visit, where a profile asks for notice. PRM-064."}
+      performedAt: {range: Instant, required: true, description: "When the inspection took place, by the device of the inspector. PRM-068."}
+      recordedAt: {range: Instant, required: true, description: "When the result entered the record. PRM-068."}
+      lateEntry: {range: boolean, required: true, description: "True when recordedAt is more than one day after performedAt. PRM-068."}
+      approvedDocumentSet: {range: DocumentSetReference, inlined: true, description: "The approved plans that the inspection checked against. Required for a permit-stage inspection. PRM-065."}
+      checklist: {range: ChecklistInstance, inlined: true, description: "Required for a permit-stage inspection. PRM-065."}
+      result: {range: InspectionResult, required: true, description: "PRM-066."}
+      nextStep: {range: InspectionNextStep, description: "Required for a result other than passed. PRM-066."}
+      deficiencyIds: {range: Uuid, multivalued: true, description: "The deficiencies found. PRM-070."}
+      reinspectionOfId: {range: Uuid, description: "The inspection that this one repeats. PRM-067."}
+      attestationDigest: {range: Digest, inlined: true, description: "The attestation of a third party. Required when performedBy is not body-staff. PRM-064."}
+      supervisorSignOff: {range: SignOff, inlined: true, description: "A supervisor who confirmed the result before it became final. PRM-073."}
+      reportSealManifestId: {range: PermitOpaqueId, required: true, description: "The seal manifest of the inspection report. LOG-019, PRM-069."}
+      accessReason: {range: CodeValue, description: "Why an inspection took place on a permit that is not active, such as safety. Required then. PRM-062."}
+
+  DocumentSetReference:
+    description: "An approved document set, by version and digest. APP-064, PRM-065."
+    attributes:
+      version: {range: integer, minimum_value: 1, required: true, description: "The revision of the permit that approved the set."}
+      digest: {range: Digest, inlined: true, required: true}
+
+  ChecklistInstance:
+    description: "A checklist that an inspection filled: its template, its version and its items. PRM-065."
+    attributes:
+      templateCode: {range: CodeValue, required: true}
+      templateVersion: {range: PermitSemanticVersion, required: true}
+      items: {range: ChecklistItem, multivalued: true, inlined_as_list: true, required: true}
+
+  ChecklistItem:
+    description: "One item of a checklist, with a closed answer, a note and its evidence. PRM-065."
+    attributes:
+      code: {range: CodeValue, required: true}
+      answer: {range: ChecklistAnswer, required: true}
+      note: {pattern: "\\S"}
+      evidenceDigests: {range: Digest, multivalued: true, inlined_as_list: true}
+
+  SignOff:
+    description: "A confirmation by a supervisor. PRM-073."
+    attributes:
+      actor: {range: PermitActor, inlined: true, required: true}
+      at: {range: Instant, required: true}
+
+  Deficiency:
+    is_a: Entity
+    description: "A deficiency that an inspection found: its code, the provision, its severity, the date by which it must be corrected, and what cleared it. PRM-070, PRM-071."
+    attributes:
+      entitlementId: {range: Uuid, required: true}
+      inspectionId: {range: Uuid, required: true, description: "The inspection that found it."}
+      code: {range: CodeValue, required: true}
+      provisionUri: {range: uri, description: "The provision breached. DEC-031."}
+      severity: {range: DeficiencySeverity, required: true}
+      complyBy: {range: CalendarDate, required: true, description: "PRM-070."}
+      coveredBeforeInspection: {range: boolean, required: true, description: "Whether the work was covered before its mandatory inspection. PRM-071."}
+      state: {range: DeficiencyState, required: true}
+      clearedByInspectionId: {range: Uuid, description: "The inspection that found it corrected."}
+      clearedByDecisionId: {range: Uuid, description: "The decision record that waived or closed it."}
+      clearedAt: {range: Instant}
+      caseId: {range: Uuid, description: "The case opened on it, when one was. PRM-093."}
+
+  StageOverride:
+    is_a: Entity
+    description: "A supervisor's decision to pass a stage while a prerequisite stage is not passed, with the reason. PRM-072."
+    attributes:
+      inspectionId: {range: Uuid, required: true}
+      stageCode: {range: CodeValue, required: true}
+      prerequisiteCode: {range: CodeValue, required: true}
+      actor: {range: PermitActor, inlined: true, required: true, description: "An actor with the role supervisor."}
+      reason: {range: CodeValue, required: true}
+      note: {pattern: "\\S"}
+      at: {range: Instant, required: true}
+
+  InspectionPlan:
+    is_a: Entity
+    description: "The plan that the service derives at issue and after each amendment: required stages, their status, the next expected event and its date, anchored on the declared work period. PRM-074, PRM-075."
+    attributes:
+      entitlementId: {range: Uuid, required: true}
+      derivedAt: {range: Instant, required: true}
+      revision: {range: integer, minimum_value: 1, required: true, description: "The revision of the permit that the plan follows. PRM-035."}
+      permitTypeCode: {range: CodeValue, required: true}
+      permitTypeVersion: {range: PermitSemanticVersion, required: true}
+      stageListCode: {range: CodeValue, required: true}
+      approvedDocumentSet: {range: DocumentSetReference, inlined: true, required: true}
+      declaredWorkPeriod: {range: DateInterval, inlined: true, required: true, description: "The start and expected end that the holder declared. PRM-074."}
+      requiredStages: {range: PlanStage, multivalued: true, inlined_as_list: true, required: true}
+      outstandingRequiredCount: {range: integer, minimum_value: 0, required: true, description: "The number of required stages neither passed nor waived. PRM-075."}
+      nextExpectedEvent: {range: CodeValue, description: "The next stage or filing expected. Absent when nothing remains."}
+      nextExpectedBy: {range: CalendarDate, description: "When it is expected, from the declared work period."}
+      supersedesPlanId: {range: Uuid, description: "The plan that this one replaces after an amendment."}
+
+  PlanStage:
+    description: "One required stage of a plan and its status. PRM-074."
+    attributes:
+      stageCode: {range: CodeValue, required: true}
+      status: {range: PlanStageStatus, required: true}
+      inspectionId: {range: Uuid, description: "The inspection that passed it. Required when the status is passed."}
+      waivedByDecisionId: {range: Uuid, description: "The decision record that waived it. Required when the status is waived."}
+      expectedBy: {range: CalendarDate}
+
+  PermitFlag:
+    is_a: Entity
+    description: "A flag raised on a permit and later cleared: stalled, overdue for a stage, or expiry notice sent. PRM-076, PRM-033."
+    attributes:
+      entitlementId: {range: Uuid, required: true}
+      kind: {range: PermitFlagKind, required: true}
+      stageCode: {range: CodeValue, description: "The stage, for overdue."}
+      raisedAt: {range: Instant, required: true}
+      raisedBy: {range: PermitActor, inlined: true, required: true}
+      clearedAt: {range: Instant}
+      clearedBy: {range: PermitActor, inlined: true}
+      notificationId: {range: Uuid, description: "The notice sent to the holder, for expiry-notice. APP-087."}
+      ruleCode: {range: CodeValue, required: true, description: "The rule of the profile that sets the period."}
+
+  # ---- Public notices ----
+
+  PublicNotice:
+    is_a: Entity
+    description: "A public notice or a posting: its kind, its dates, its evidence and, where a profile defines one, the computed end of the third-party appeal window. PRM-090, PRM-091."
+    attributes:
+      entitlementId: {range: Uuid}
+      applicationFileId: {range: Uuid}
+      kind: {range: PublicNoticeKind, required: true}
+      from: {range: CalendarDate, required: true}
+      to: {range: CalendarDate}
+      evidenceKind: {range: NoticeEvidenceKind, required: true}
+      evidenceDigest: {range: Digest, inlined: true, required: true}
+      ruleCode: {range: CodeValue, required: true, description: "The public notice rule of the profile."}
+      thirdPartyAppealEndsOn: {range: CalendarDate, description: "Computed from the rule, when the profile defines a window."}
+      showsHolderName: {range: boolean, required: true, description: "Whether the notice shows the name of a natural person; false unless the rule of the profile says so. PRM-092."}
+
+  # ---- Public export and figures ----
+
+  ExportDeclaration:
+    description: "The declaration of a public export, under the pattern of SRQ-084 and REG-084. PRM-100."
+    attributes:
+      code: {range: CodeValue, required: true}
+      registerCode: {range: CodeValue, required: true}
+      licenseUri: {range: uri, required: true}
+      refresh: {range: Duration, required: true}
+      asOf: {range: Instant, required: true, description: "The instant that the rows reflect. REG-084."}
+      lastFilingSequence: {range: integer, minimum_value: 0, required: true, description: "The last filing reflected. REG-084."}
+      rowGrain: {range: ExportRowGrain, required: true}
+      geolocationMethods: {range: PointSource, multivalued: true, required: true, description: "The point sources that rows may carry."}
+      generalizationMethod: {range: CodeValue, required: true, description: "The method of a profile or of core, or none."}
+      groupingThreshold: {range: integer, minimum_value: 1, required: true, description: "Counts under this number are grouped. PRM-104."}
+      namePublicity: {range: NamePublicity, required: true, description: "PRM-102."}
+      namePublicityRuleCode: {range: CodeValue, description: "Required unless namePublicity is none."}
+      inspectionOutcomes: {range: InspectionOutcomePublication, required: true, description: "PRM-104."}
+      standardsMapped: {range: CodeValue, multivalued: true, description: "The outside standards that a profile maps the export to, such as blds. PRM-105."}
+      profileCode: {range: CodeValue, required: true}
+      profileVersion: {range: PermitSemanticVersion, required: true}
+
+  PermitExportRow:
+    description: "One row of a public export: one permit on one subject, optionally one filing. Every field is public under REG-070, and no field names a natural person. PRM-101 to PRM-103."
+    attributes:
+      exportCode: {range: CodeValue, required: true}
+      permitNumber: {pattern: "\\S", required: true}
+      revision: {range: integer, minimum_value: 1, required: true, description: "PRM-035."}
+      applicationReference: {range: ReferenceNumber}
+      filingType: {range: PermitFilingType, description: "Only in the grain permit-subject-filing."}
+      permitKind: {range: PermitKind, required: true}
+      permitKindLocal: {range: CodeValue, required: true, description: "The code of the permit type of the authority."}
+      workClass: {range: PermitWorkClass, required: true}
+      workClassLocal: {range: CodeValue}
+      description: {pattern: "\\S", required: true, description: "The description of the works, free of personal data."}
+      fileState: {range: FileState, required: true, description: "Axis 1. APP-030."}
+      decisionResultKind: {range: ResultKind, description: "Axis 2. DEC-024."}
+      decisionOutcome: {range: CodeValue, description: "Axis 2. DEC-024."}
+      lifecycleState: {range: PermitLifecycleState, description: "Axis 3, as of asOf. REG-045."}
+      inspectionProgress: {range: InspectionProgress, required: true, description: "Axis 4, derived from the plan. PRM-075."}
+      appliedOn: {range: CalendarDate, required: true}
+      completeOn: {range: CalendarDate}
+      decidedOn: {range: CalendarDate}
+      issuedOn: {range: CalendarDate}
+      worksStartedOn: {range: CalendarDate}
+      worksCompletedOn: {range: CalendarDate}
+      expiresOn: {range: CalendarDate}
+      closedOn: {range: CalendarDate}
+      closureReason: {range: PermitClosureReason}
+      subjectIdentifiers: {range: AssetIdentifier, multivalued: true, inlined_as_list: true, description: "Parcel, building and assessment identifiers. REG-051."}
+      addressText: {pattern: "\\S"}
+      point: {range: Point, inlined: true}
+      pointSource: {range: PointSource, description: "Required with a point. PRM-101."}
+      generalized: {range: boolean, required: true, description: "Whether the location was generalized. PRM-103."}
+      estimatedValue: {range: Money, inlined: true, description: "DAT-050."}
+      dwellingUnitsCreated: {range: integer, minimum_value: 0}
+      dwellingUnitsLost: {range: integer, minimum_value: 0}
+      outstandingRequiredInspections: {range: integer, minimum_value: 0, required: true}
+      occupancyCertificateOn: {range: CalendarDate}
+      instrumentsUsed: {range: CodeValue, multivalued: true, description: "The discretionary instruments behind the grant."}
+      holderOrganizationName: {pattern: "\\S", description: "Only under a name publicity rule of a profile, for an organization. PRM-102."}
+      holderLicenseNumber: {pattern: "\\S", description: "Only under a name publicity rule of a profile. PRM-102."}
+      flaggedConditionCount: {range: integer, minimum_value: 0, required: true, description: "The conditions with no legal basis on record. PRM-052."}
+      link: {range: uri, required: true, description: "The public page of the permit, on a domain of the body."}
+
+  PermitFigures:
+    description: "Published figures of one permit type for one period, computable from the export. PRM-085."
+    attributes:
+      permitTypeCode: {range: CodeValue, required: true}
+      issuingAuthorityPartyId: {range: Organization, required: true}
+      period: {range: DateInterval, inlined: true, required: true}
+      calendar: {range: CodeValue, required: true, description: "The calendar of the profile that the business days follow. APP-055."}
+      method: {range: CodeValue, required: true, description: "The measure method, such as receipt-to-issue-with-applicant-wait."}
+      received: {range: integer, minimum_value: 0, required: true}
+      decided: {range: integer, minimum_value: 0, required: true}
+      issued: {range: integer, minimum_value: 0, required: true}
+      closedByReason: {range: CountByCode, multivalued: true, inlined_as_list: true, required: true}
+      openAtEnd: {range: integer, minimum_value: 0, required: true, description: "Open files at the end of the period. PRM-085."}
+      openAgeMedianDays: {range: integer, minimum_value: 0, required: true}
+      excludesOpen: {range: boolean, required: true, description: "Always false: the figures count every open file. PRM-085."}
+      outstandingRequiredInspections: {range: integer, minimum_value: 0, required: true}
+      processingTimes: {range: ProcessingTimeFigure, multivalued: true, inlined_as_list: true, required: true, description: "Total elapsed, applicant wait and body processing, each as a median and two percentiles. PRM-085."}
+      asOfRightCount: {range: integer, minimum_value: 0, required: true}
+      discretionaryCount: {range: integer, minimum_value: 0, required: true}
+      withinStatutoryPeriodShare: {range: Percent, description: "Required where a profile has a statutory clock."}
+      withinStatutoryOrAgreedShare: {range: Percent, description: "Required where a profile has a statutory clock."}
+
+  CountByCode:
+    description: "A count for one code."
+    attributes:
+      code: {range: CodeValue, required: true}
+      count: {range: integer, minimum_value: 0, required: true}
+
+  ProcessingTimeFigure:
+    description: "The distribution of one measure, in business days of the calendar. PRM-085."
+    attributes:
+      measure: {range: ProcessingMeasure, required: true}
+      scope: {range: FiguresScope, required: true, description: "as-of-right, discretionary or all."}
+      medianDays: {range: integer, minimum_value: 0, required: true}
+      p80Days: {range: integer, minimum_value: 0, required: true}
+      p90Days: {range: integer, minimum_value: 0, required: true}
+      count: {range: integer, minimum_value: 0, required: true}
+
+  # ---- Jurisdiction profiles ----
+
+  PermitProfile:
+    description: "A jurisdiction profile of permits, released apart from the core rules. Every legal value lives here, with its source. PRM-010 to PRM-016."
+    attributes:
+      code: {range: CodeValue, required: true}
+      version: {range: PermitSemanticVersion, required: true}
+      title: {range: MultilingualText, inlined: true, required: true}
+      jurisdiction: {range: PermitJurisdictionCode, description: "Absent for core."}
+      comparisonOnly: {range: boolean, description: "True for a profile that serves a comparison fixture only."}
+      sources: {range: PermitSource, multivalued: true, inlined_as_list: true}
+      defaults: {range: PermitDefaults, inlined: true, description: "Only in core. PRM-014."}
+      calendars: {range: CalendarReference, multivalued: true, inlined_as_list: true, description: "By reference to a profile of the applications specification. CAS-012, PRM-012."}
+      registers: {range: RegisterDeclaration, multivalued: true, inlined_as_list: true, description: "The permit registers that the profile declares. REG-010."}
+      decisionRules: {range: DecisionRuleParameter, multivalued: true, inlined_as_list: true, description: "PRM-026."}
+      preconditions: {range: PreconditionRule, multivalued: true, inlined_as_list: true, description: "PRM-026."}
+      validityTerms: {range: ValidityTerm, multivalued: true, inlined_as_list: true, description: "PRM-032."}
+      lapseRules: {range: LapseRule, multivalued: true, inlined_as_list: true, description: "PRM-033."}
+      expiryNotices: {range: ExpiryNoticeRule, multivalued: true, inlined_as_list: true, description: "PRM-033."}
+      stageLists: {range: StageList, multivalued: true, inlined_as_list: true, description: "PRM-061."}
+      inspectionDeadlines: {range: InspectionDeadlineRule, multivalued: true, inlined_as_list: true, description: "PRM-084."}
+      entryPowers: {range: EntryPowerRule, multivalued: true, inlined_as_list: true, description: "PRM-064."}
+      conditionAuthorities: {range: ConditionAuthorityRule, multivalued: true, inlined_as_list: true, description: "PRM-052."}
+      adverseDecisionNotices: {range: AdverseDecisionNoticeRule, multivalued: true, inlined_as_list: true, description: "PRM-038."}
+      deemedDecisionRules: {range: DeemedDecisionRule, multivalued: true, inlined_as_list: true, description: "PRM-086."}
+      publicNoticeRules: {range: PublicNoticeRule, multivalued: true, inlined_as_list: true, description: "PRM-090."}
+      appealRoutes: {range: AppealRoute, multivalued: true, inlined_as_list: true, description: "PRM-095."}
+      namePublicityRules: {range: NamePublicityRule, multivalued: true, inlined_as_list: true, description: "PRM-102."}
+      feePreconditions: {range: FeePreconditionRule, multivalued: true, inlined_as_list: true, description: "PRM-026."}
+      transferMechanisms: {range: TransferMechanismRule, multivalued: true, inlined_as_list: true, description: "PRM-036."}
+      conformityWindows: {range: ConformityWindowRule, multivalued: true, inlined_as_list: true, description: "PRM-039."}
+      finalInspectionClocks: {range: FinalInspectionClockRule, multivalued: true, inlined_as_list: true, description: "PRM-039."}
+      stalledPeriods: {range: StalledPeriodRule, multivalued: true, inlined_as_list: true, description: "PRM-076."}
+      retentionRules: {range: PermitRetentionRule, multivalued: true, inlined_as_list: true, description: "PRM-113."}
+      publicRegisters: {range: PermitProfileRule, multivalued: true, inlined_as_list: true, description: "Registers that a law makes public. PRM-100."}
+      addressSchemes: {range: AddressSchemeRule, multivalued: true, inlined_as_list: true, description: "PRM-041."}
+      rules: {range: PermitProfileRule, multivalued: true, inlined_as_list: true, description: "The other legal rules of the profile, each with its sources. PRM-011."}
+
+  PermitSource:
+    description: "An outside source of a profile, with whether the research read it. The imported models each define ProfileSource with their own description, so this model names its own class (PRM-005). PRM-010."
+    attributes:
+      id: {range: CodeValue, required: true}
+      title: {required: true, pattern: "\\S"}
+      url: {range: uri, required: true}
+      version: {pattern: "\\S"}
+      date: {pattern: "\\S", description: "The date of the text in force. Required when verification is read."}
+      archive: {range: uri, description: "An archived copy."}
+      archiveOlderThanText: {range: boolean, description: "True when the archived copy predates the text read, so it is not a proof of that text."}
+      verification: {range: PermitVerification, required: true}
+
+  PermitDefaults:
+    description: "The defaults of the core profile, which hold no value of a law. PRM-014."
+    attributes:
+      namelessExport: {range: boolean, required: true}
+      groupingThreshold: {range: integer, minimum_value: 1, required: true}
+      figuresMethod: {range: CodeValue, required: true}
+      deemedDecisionEffect: {range: DeemedEffect, required: true}
+      postingDuty: {range: boolean, required: true}
+      inspectionOutcomes: {range: InspectionOutcomePublication, required: true}
+      dwellingGeneralizationForBuildingPermits: {range: boolean, required: true}
+      holderNamePublic: {range: boolean, required: true}
+      conformityWindowSupported: {range: boolean, required: true}
+      stalledAfter: {range: Duration, required: true, description: "A choice of this specification, not a value of a law."}
+      lateEntryAfter: {range: Duration, required: true, description: "A choice of this specification."}
+
+  DecisionRuleParameter:
+    description: "The decision rule of a permit kind in a jurisdiction, with its source. PRM-026."
+    attributes:
+      code: {range: CodeValue, required: true}
+      kinds: {range: PermitKind, multivalued: true, required: true}
+      rule: {range: DecisionRule, required: true}
+      issuer: {range: DecidingAuthorityKind, required: true, description: "Who decides as of right."}
+      sourceIds: {range: CodeValue, multivalued: true, required: true}
+
+  PreconditionRule:
+    description: "The preconditions of issue of a permit kind. PRM-026."
+    attributes:
+      code: {range: CodeValue, required: true}
+      kinds: {range: PermitKind, multivalued: true, required: true}
+      items: {range: CodeValue, multivalued: true, required: true, description: "Such as conformity, documents-complete, fee-paid."}
+      sourceIds: {range: CodeValue, multivalued: true, required: true}
+
+  ValidityTerm:
+    description: "A validity term, under REG-058. PRM-032."
+    attributes:
+      code: {range: CodeValue, required: true}
+      kinds: {range: PermitKind, multivalued: true, required: true}
+      term: {range: Duration, required: true}
+      countFrom: {range: CodeValue, required: true, description: "The filing type whose effective date starts the term, such as issue."}
+      exampleOnly: {range: boolean, required: true, description: "True when the value is a by-law of one body, given as an example."}
+      sourceIds: {range: CodeValue, multivalued: true, required: true}
+
+  LapseRule:
+    description: "An inactivity rule: not started within a period, or interrupted for more than a period, automatic or discretionary. PRM-033."
+    attributes:
+      code: {range: CodeValue, required: true}
+      kinds: {range: PermitKind, multivalued: true, required: true}
+      notStartedWithin: {range: Duration}
+      interruptedMoreThan: {range: Duration}
+      mode: {range: LapseMode, required: true, description: "automatic computes lapsed at query time; discretionary needs a revoke filing on a decision record."}
+      exampleOnly: {range: boolean, required: true}
+      sourceIds: {range: CodeValue, multivalued: true, required: true}
+
+  ExpiryNoticeRule:
+    description: "How long before expiry the holder is told. PRM-033."
+    attributes:
+      code: {range: CodeValue, required: true}
+      before: {range: Duration, required: true}
+      sourceIds: {range: CodeValue, multivalued: true, description: "Absent when the period is a practice of the body."}
+
+  StageList:
+    description: "A list of inspection stages for permit kinds, with its source and whether the text was read. PRM-061."
+    attributes:
+      code: {range: CodeValue, required: true}
+      kinds: {range: PermitKind, multivalued: true, required: true}
+      stages: {range: InspectionStage, multivalued: true, inlined_as_list: true, required: true}
+      verified: {range: boolean, required: true}
+      sourceIds: {range: CodeValue, multivalued: true, required: true}
+
+  InspectionDeadlineRule:
+    description: "The time within which the body inspects after a notice of readiness, and whether a remote inspection satisfies it. PRM-084."
+    attributes:
+      code: {range: CodeValue, required: true}
+      stageKinds: {range: InspectionStageKind, multivalued: true, required: true}
+      within: {range: Duration, required: true}
+      calendar: {range: CodeValue, required: true}
+      remoteAllowed: {range: boolean, required: true}
+      verified: {range: boolean, required: true}
+      sourceIds: {range: CodeValue, multivalued: true, required: true}
+
+  EntryPowerRule:
+    description: "The power of entry behind an inspection: hours, identity on request, notice for a dwelling. PRM-064."
+    attributes:
+      code: {range: CodeValue, required: true}
+      hours: {pattern: "\\S", required: true}
+      identityOnRequest: {range: boolean, required: true}
+      dwellingNotice: {range: Duration}
+      dwellingConsent: {range: boolean, required: true}
+      sourceIds: {range: CodeValue, multivalued: true, required: true}
+
+  ConditionAuthorityRule:
+    description: "Who may impose a condition on a permit kind, by which instrument. PRM-052."
+    attributes:
+      code: {range: CodeValue, required: true}
+      kinds: {range: PermitKind, multivalued: true, required: true}
+      authority: {range: DecidingAuthorityKind, required: true}
+      allowed: {range: boolean, required: true}
+      instruments: {range: CodeValue, multivalued: true}
+      sourceIds: {range: CodeValue, multivalued: true, required: true}
+
+  AdverseDecisionNoticeRule:
+    description: "Whether a notice of intent precedes a refusal, a suspension or a revocation, and the minimum time to respond. CAS-066, PRM-038."
+    attributes:
+      code: {range: CodeValue, required: true}
+      kinds: {range: PermitKind, multivalued: true, required: true}
+      appliesTo: {range: AdverseAct, multivalued: true, required: true}
+      noticeOfIntent: {range: boolean, required: true}
+      minimumResponse: {range: Duration}
+      sourceIds: {range: CodeValue, multivalued: true, required: true}
+
+  DeemedDecisionRule:
+    description: "What silence means at the end of the decision clock. CAS-065, PRM-086."
+    attributes:
+      code: {range: CodeValue, required: true}
+      kinds: {range: PermitKind, multivalued: true, required: true}
+      effect: {range: DeemedEffect, required: true}
+      certificateOnRequest: {range: boolean, required: true}
+      sourceIds: {range: CodeValue, multivalued: true, required: true}
+
+  PublicNoticeRule:
+    description: "A duty of public notice or posting, with its timing and the third-party appeal window it starts. PRM-090 to PRM-092."
+    attributes:
+      code: {range: CodeValue, required: true}
+      kinds: {range: PermitKind, multivalued: true, required: true}
+      noticeKind: {range: PublicNoticeKind, required: true}
+      within: {range: Duration, description: "How soon after the triggering event."}
+      forAtLeast: {range: Duration, description: "How long the notice stays."}
+      wholeWorks: {range: boolean, required: true}
+      thirdPartyAppealWindow: {range: Duration}
+      showsHolderName: {range: boolean, required: true}
+      atApplicantCost: {range: boolean, required: true}
+      sourceIds: {range: CodeValue, multivalued: true, required: true}
+
+  AppealRoute:
+    description: "A route of appeal or review, its forum and its window. PRM-095."
+    attributes:
+      code: {range: CodeValue, required: true}
+      kinds: {range: PermitKind, multivalued: true, required: true}
+      appliesTo: {range: AdverseAct, multivalued: true, required: true}
+      forum: {pattern: "\\S", required: true}
+      within: {range: Duration}
+      openTo: {range: AppealStanding, required: true}
+      sourceIds: {range: CodeValue, multivalued: true, required: true}
+
+  NamePublicityRule:
+    description: "Whether the name of a holder is public for a permit kind. PRM-102."
+    attributes:
+      code: {range: CodeValue, required: true}
+      kinds: {range: PermitKind, multivalued: true, required: true}
+      scope: {range: NamePublicity, required: true}
+      counselQuestion: {range: integer, description: "The question for counsel that the rule waits on, when one does."}
+      sourceIds: {range: CodeValue, multivalued: true, required: true}
+
+  FeePreconditionRule:
+    description: "Whether payment is a precondition of issue, and the refund rule on refusal. FEE-045, FEE-062, PRM-026."
+    attributes:
+      code: {range: CodeValue, required: true}
+      kinds: {range: PermitKind, multivalued: true, required: true}
+      paidBeforeIssue: {range: boolean, required: true}
+      refundOnRefusal: {range: CodeValue, description: "A refund reason of the fees profile, or none."}
+      exampleOnly: {range: boolean, required: true}
+      sourceIds: {range: CodeValue, multivalued: true, required: true}
+
+  TransferMechanismRule:
+    description: "How a permit passes to a new holder. REG-055, PRM-036."
+    attributes:
+      code: {range: CodeValue, required: true}
+      kinds: {range: PermitKind, multivalued: true, required: true}
+      mechanism: {range: TransferMechanism, required: true}
+      causes: {range: PermitTransferCause, multivalued: true, required: true}
+      counselQuestion: {range: integer}
+      sourceIds: {range: CodeValue, multivalued: true, required: true}
+
+  ConformityWindowRule:
+    description: "The window after a works-completed declaration within which the body may contest conformity, and the certificate it gives after. PRM-039."
+    attributes:
+      code: {range: CodeValue, required: true}
+      kinds: {range: PermitKind, multivalued: true, required: true}
+      window: {range: Duration, required: true}
+      extendedWindow: {range: Duration}
+      extendedWhen: {range: CodeValue, multivalued: true}
+      certificateWithin: {range: Duration}
+      sourceIds: {range: CodeValue, multivalued: true, required: true}
+
+  FinalInspectionClockRule:
+    description: "The time within which the body holds the final inspection after a works-completed declaration. PRM-039."
+    attributes:
+      code: {range: CodeValue, required: true}
+      kinds: {range: PermitKind, multivalued: true, required: true}
+      within: {range: Duration, required: true}
+      exampleOnly: {range: boolean, required: true}
+      sourceIds: {range: CodeValue, multivalued: true}
+
+  StalledPeriodRule:
+    description: "The period without an inspection or an act after which a started permit is stalled. PRM-076."
+    attributes:
+      code: {range: CodeValue, required: true}
+      kinds: {range: PermitKind, multivalued: true, required: true}
+      period: {range: Duration, required: true}
+      sourceIds: {range: CodeValue, multivalued: true}
+
+  PermitRetentionRule:
+    description: "How long one part of the permit record stays, with the rule of the schedule. OBS-102, REG-090, PRM-113."
+    attributes:
+      code: {range: CodeValue, required: true}
+      part: {range: PermitRecordPart, required: true}
+      period: {range: Duration, description: "Absent when the part is kept permanently."}
+      trigger: {range: CodeValue, required: true}
+      disposition: {range: CodeValue, required: true}
+      scheduleRule: {pattern: "\\S", required: true}
+      verified: {range: boolean, required: true}
+      sourceIds: {range: CodeValue, multivalued: true, required: true}
+
+  AddressSchemeRule:
+    description: "The address and geocoding reference of a profile. PRM-041."
+    attributes:
+      code: {range: CodeValue, required: true}
+      summary: {range: MultilingualText, inlined: true, required: true}
+      sourceIds: {range: CodeValue, multivalued: true, required: true}
+
+  PermitProfileRule:
+    description: "A legal rule of a profile, in a sentence, with its sources. PRM-011."
+    attributes:
+      code: {range: CodeValue, required: true}
+      summary: {range: MultilingualText, inlined: true, required: true}
+      toBeVerified: {range: boolean, description: "True when the text behind the rule was not read at its source."}
+      sourceIds: {range: CodeValue, multivalued: true, required: true}
+
+enums:
+  PermitActorRole:
+    description: "The role of an actor on a permit record. PRM-111."
+    permissible_values:
+      holder: {}
+      representative: {}
+      staff: {}
+      inspector: {}
+      supervisor: {}
+      service: {}
+      third-party: {description: "A registered agency or a professional who inspects."}
+  PermitTypeStatus:
+    description: "The status of a versioned artifact of the authority. CAS-020, PRM-020."
+    permissible_values:
+      draft: {}
+      active: {}
+      retired: {}
+  PermitKind:
+    description: "The first axis of a permit type: what it allows. An open seed; a profile or an authority may add kinds. The scheme maps to BLDS PermitTypeMapped where a value exists. PRM-023. Generated from release 0.1.0 of the concept scheme permit-kinds."
+    enum_uri: prm:PermitKind
+    see_also: [https://fpsot.org/vocabularies/permit-kinds]
+    permissible_values:
+      building: {meaning: prmkind:building}
+      demolition: {meaning: prmkind:demolition}
+      alteration: {meaning: prmkind:alteration}
+      change-of-use: {meaning: prmkind:change-of-use}
+      occupancy: {meaning: prmkind:occupancy}
+      subdivision: {meaning: prmkind:subdivision}
+      land-use: {meaning: prmkind:land-use}
+      sign: {meaning: prmkind:sign}
+      excavation-grading: {meaning: prmkind:excavation-grading}
+      pool: {meaning: prmkind:pool}
+      heritage: {meaning: prmkind:heritage}
+      environmental: {meaning: prmkind:environmental}
+      parks-land-use: {meaning: prmkind:parks-land-use}
+      drone-operation: {meaning: prmkind:drone-operation}
+      trade-business: {meaning: prmkind:trade-business}
+      public-domain-occupation: {meaning: prmkind:public-domain-occupation}
+      other: {meaning: prmkind:other}
+  PermitWorkClass:
+    description: "The second axis of a permit type: the class of work. An open seed. PRM-023. Generated from release 0.1.0 of the concept scheme permit-work-classes."
+    enum_uri: prm:PermitWorkClass
+    see_also: [https://fpsot.org/vocabularies/permit-work-classes]
+    permissible_values:
+      new: {meaning: prmwork:new}
+      addition: {meaning: prmwork:addition}
+      alteration: {meaning: prmwork:alteration}
+      repair: {meaning: prmwork:repair}
+      demolition: {meaning: prmwork:demolition}
+      change-of-use: {meaning: prmwork:change-of-use}
+      relocation: {meaning: prmwork:relocation}
+      installation: {meaning: prmwork:installation}
+      operation: {meaning: prmwork:operation}
+      other: {meaning: prmwork:other}
+  PermitFilingType:
+    description: "The filing types of the permit pack. Closed: the rules name each one. REG-021, PRM-025, PRM-034. Generated from release 0.1.0 of the concept scheme permit-filing-types."
+    enum_uri: prm:PermitFilingType
+    see_also: [https://fpsot.org/vocabularies/permit-filing-types]
+    permissible_values:
+      issue: {meaning: prmfiling:issue}
+      amend: {meaning: prmfiling:amend}
+      extend: {meaning: prmfiling:extend}
+      renew: {meaning: prmfiling:renew}
+      transfer: {meaning: prmfiling:transfer}
+      suspend: {meaning: prmfiling:suspend}
+      reinstate: {meaning: prmfiling:reinstate}
+      revoke: {meaning: prmfiling:revoke}
+      surrender: {meaning: prmfiling:surrender}
+      cancel: {meaning: prmfiling:cancel}
+      works-started: {meaning: prmfiling:works-started}
+      works-completed: {meaning: prmfiling:works-completed}
+      close-out: {meaning: prmfiling:close-out}
+      occupancy-issue: {meaning: prmfiling:occupancy-issue}
+      migrate: {meaning: prmfiling:migrate}
+      correct: {meaning: prmfiling:correct}
+      destroy: {meaning: prmfiling:destroy}
+  PermitLifecycleState:
+    description: "The lifecycle states of a permit: act-driven states that only a filing sets, and time-driven states that only dates set. Closed. REG-045, PRM-031, PRM-032. Generated from release 0.1.0 of the concept scheme permit-lifecycle-states."
+    enum_uri: prm:PermitLifecycleState
+    see_also: [https://fpsot.org/vocabularies/permit-lifecycle-states]
+    permissible_values:
+      issued: {meaning: prmstate:issued}
+      suspended: {meaning: prmstate:suspended}
+      revoked: {meaning: prmstate:revoked}
+      surrendered: {meaning: prmstate:surrendered}
+      cancelled: {meaning: prmstate:cancelled}
+      closed: {meaning: prmstate:closed}
+      not-yet-valid: {meaning: prmstate:not-yet-valid}
+      active: {meaning: prmstate:active}
+      expired: {meaning: prmstate:expired}
+      lapsed: {meaning: prmstate:lapsed}
+  PermitClosureReason:
+    description: "Why a permit closed. Closed. PRM-039. Generated from release 0.1.0 of the concept scheme permit-closure-reasons."
+    enum_uri: prm:PermitClosureReason
+    see_also: [https://fpsot.org/vocabularies/permit-closure-reasons]
+    permissible_values:
+      completed: {meaning: prmclose:completed}
+      expired: {meaning: prmclose:expired}
+      lapsed: {meaning: prmclose:lapsed}
+      revoked: {meaning: prmclose:revoked}
+      surrendered: {meaning: prmclose:surrendered}
+      withdrawn-by-holder: {meaning: prmclose:withdrawn-by-holder}
+      dormant: {meaning: prmclose:dormant}
+      superseded: {meaning: prmclose:superseded}
+      entered-in-error: {meaning: prmclose:entered-in-error}
+  PermitConditionKind:
+    description: "When a condition applies. Closed. PRM-053. Generated from release 0.1.0 of the concept scheme permit-condition-kinds."
+    enum_uri: prm:PermitConditionKind
+    see_also: [https://fpsot.org/vocabularies/permit-condition-kinds]
+    permissible_values:
+      precedent-to-issue: {meaning: prmcondkind:precedent-to-issue}
+      prior-to-commencement: {meaning: prmcondkind:prior-to-commencement}
+      during-works: {meaning: prmcondkind:during-works}
+      prior-to-occupancy: {meaning: prmcondkind:prior-to-occupancy}
+      ongoing: {meaning: prmcondkind:ongoing}
+      post-completion: {meaning: prmcondkind:post-completion}
+  PermitConditionState:
+    description: "The state of a condition. Closed. PRM-055. Generated from release 0.1.0 of the concept scheme permit-condition-states."
+    enum_uri: prm:PermitConditionState
+    see_also: [https://fpsot.org/vocabularies/permit-condition-states]
+    permissible_values:
+      open: {meaning: prmcondstate:open}
+      evidence-submitted: {meaning: prmcondstate:evidence-submitted}
+      discharged: {meaning: prmcondstate:discharged}
+      not-met: {meaning: prmcondstate:not-met}
+      waived: {meaning: prmcondstate:waived}
+      lapsed: {meaning: prmcondstate:lapsed}
+  PermitConditionEffect:
+    description: "What an open condition blocks. Closed. PRM-056. Generated from release 0.1.0 of the concept scheme permit-condition-effects."
+    enum_uri: prm:PermitConditionEffect
+    see_also: [https://fpsot.org/vocabularies/permit-condition-effects]
+    permissible_values:
+      blocks-issue: {meaning: prmcondeffect:blocks-issue}
+      blocks-stage: {meaning: prmcondeffect:blocks-stage}
+      blocks-occupancy: {meaning: prmcondeffect:blocks-occupancy}
+      blocks-close-out: {meaning: prmcondeffect:blocks-close-out}
+      notice-only: {meaning: prmcondeffect:notice-only}
+  InspectionStageKind:
+    description: "The family of an inspection stage. Closed. PRM-061. Generated from release 0.1.0 of the concept scheme inspection-stage-kinds."
+    enum_uri: prm:InspectionStageKind
+    see_also: [https://fpsot.org/vocabularies/inspection-stage-kinds]
+    permissible_values:
+      readiness: {meaning: prmstagekind:readiness}
+      completion-before-cover: {meaning: prmstagekind:completion-before-cover}
+      occupancy: {meaning: prmstagekind:occupancy}
+      final: {meaning: prmstagekind:final}
+  InspectionResult:
+    description: "The result of an inspection. Closed; in progress is not a result. PRM-066. Generated from release 0.1.0 of the concept scheme inspection-results."
+    enum_uri: prm:InspectionResult
+    see_also: [https://fpsot.org/vocabularies/inspection-results]
+    permissible_values:
+      passed: {meaning: prmresult:passed}
+      passed-with-deficiencies: {meaning: prmresult:passed-with-deficiencies}
+      not-passed: {meaning: prmresult:not-passed}
+      partial: {meaning: prmresult:partial}
+      not-ready: {meaning: prmresult:not-ready}
+      no-access: {meaning: prmresult:no-access}
+      cancelled-by-holder: {meaning: prmresult:cancelled-by-holder}
+      cancelled-by-body: {meaning: prmresult:cancelled-by-body}
+  InspectionOrigin:
+    description: "Why an inspection took place. Closed. PRM-063. Generated from release 0.1.0 of the concept scheme inspection-origins."
+    enum_uri: prm:InspectionOrigin
+    see_also: [https://fpsot.org/vocabularies/inspection-origins]
+    permissible_values:
+      permit-stage: {meaning: prmorigin:permit-stage}
+      complaint: {meaning: prmorigin:complaint}
+      proactive-programme: {meaning: prmorigin:proactive-programme}
+      referral: {meaning: prmorigin:referral}
+      unrequested: {meaning: prmorigin:unrequested}
+  InspectionMode:
+    description: "How an inspection took place. Closed. PRM-064. Generated from release 0.1.0 of the concept scheme inspection-modes."
+    enum_uri: prm:InspectionMode
+    see_also: [https://fpsot.org/vocabularies/inspection-modes]
+    permissible_values:
+      on-site: {meaning: prmmode:on-site}
+      remote: {meaning: prmmode:remote}
+      document-review: {meaning: prmmode:document-review}
+  InspectionPerformer:
+    description: "Who performed an inspection. Closed. PRM-064. Generated from release 0.1.0 of the concept scheme inspection-performers."
+    enum_uri: prm:InspectionPerformer
+    see_also: [https://fpsot.org/vocabularies/inspection-performers]
+    permissible_values:
+      body-staff: {meaning: prmperformer:body-staff}
+      registered-agency: {meaning: prmperformer:registered-agency}
+      professional: {meaning: prmperformer:professional}
+  DeficiencySeverity:
+    description: "The severity of a deficiency. Closed. PRM-070. Generated from release 0.1.0 of the concept scheme deficiency-severities."
+    enum_uri: prm:DeficiencySeverity
+    see_also: [https://fpsot.org/vocabularies/deficiency-severities]
+    permissible_values:
+      life-safety: {meaning: prmseverity:life-safety}
+      major: {meaning: prmseverity:major}
+      minor: {meaning: prmseverity:minor}
+  PointSource:
+    description: "How the point of a subject was obtained. Closed. PRM-042. Generated from release 0.1.0 of the concept scheme point-sources."
+    enum_uri: prm:PointSource
+    see_also: [https://fpsot.org/vocabularies/point-sources]
+    permissible_values:
+      parcel-centroid: {meaning: prmpoint:parcel-centroid}
+      address-point: {meaning: prmpoint:address-point}
+      street-segment: {meaning: prmpoint:street-segment}
+      building-footprint: {meaning: prmpoint:building-footprint}
+      staff-placed: {meaning: prmpoint:staff-placed}
+  PublicNoticeKind:
+    description: "The kind of a public notice or posting. Closed. PRM-090. Generated from release 0.1.0 of the concept scheme public-notice-kinds."
+    enum_uri: prm:PublicNoticeKind
+    see_also: [https://fpsot.org/vocabularies/public-notice-kinds]
+    permissible_values:
+      deposit-notice: {meaning: prmnotice:deposit-notice}
+      site-posting: {meaning: prmnotice:site-posting}
+      office-posting: {meaning: prmnotice:office-posting}
+      online-publication: {meaning: prmnotice:online-publication}
+      derogation-notice: {meaning: prmnotice:derogation-notice}
+  PermitTransferCause:
+    description: "Why a permit passes to a new holder. Closed. REG-055, PRM-036. Generated from release 0.1.0 of the concept scheme permit-transfer-causes."
+    enum_uri: prm:PermitTransferCause
+    see_also: [https://fpsot.org/vocabularies/permit-transfer-causes]
+    permissible_values:
+      sale: {meaning: prmtransfer:sale}
+      succession: {meaning: prmtransfer:succession}
+      corporate-reorganization: {meaning: prmtransfer:corporate-reorganization}
+      court-order: {meaning: prmtransfer:court-order}
+  PermitRevocationGround:
+    description: "Why a permit is revoked. An open seed, inferred from the texts the research read; each profile checks it against its law. PRM-038. Generated from release 0.1.0 of the concept scheme permit-revocation-grounds."
+    enum_uri: prm:PermitRevocationGround
+    see_also: [https://fpsot.org/vocabularies/permit-revocation-grounds]
+    permissible_values:
+      false-statement-in-application: {meaning: prmground:false-statement-in-application}
+      non-compliance-with-conditions: {meaning: prmground:non-compliance-with-conditions}
+      unsafe-work: {meaning: prmground:unsafe-work}
+      non-payment: {meaning: prmground:non-payment}
+      court-order: {meaning: prmground:court-order}
+      holder-request: {meaning: prmground:holder-request}
+      change-in-law: {meaning: prmground:change-in-law}
+      work-without-inspection: {meaning: prmground:work-without-inspection}
+      contractor-license-lost: {meaning: prmground:contractor-license-lost}
+      issued-in-error: {meaning: prmground:issued-in-error}
+      not-commenced: {meaning: prmground:not-commenced}
+      works-interrupted: {meaning: prmground:works-interrupted}
+      second-suspension: {meaning: prmground:second-suspension}
+      conviction: {meaning: prmground:conviction}
+  NoPointReason:
+    description: "Why a subject has no point. PRM-042."
+    permissible_values:
+      not-geocodable: {}
+      new-parcel: {}
+      pending: {}
+  ApplicationOrigin:
+    description: "PRM-094."
+    permissible_values:
+      standard: {}
+      regularization: {}
+  RequestClockEffect:
+    description: "The effect of a request for information on the decision clock. APP-050, PRM-081."
+    permissible_values:
+      suspends: {}
+      none: {}
+  DecidingAuthorityKind:
+    description: "Who decides or imposes a condition. PRM-026, PRM-052."
+    permissible_values:
+      officer: {}
+      council: {}
+      advisory-body: {}
+      minister: {}
+      body-head: {}
+      tribunal: {}
+      court: {}
+  InputFactKind:
+    description: "The kind of an input fact that a decision link names. DEC-042, PRM-086."
+    permissible_values:
+      application-set: {}
+      clock-expiry: {}
+      inspection: {}
+      deficiency: {}
+      condition: {}
+      notice-of-intent: {}
+      exhibit: {}
+      resolution: {}
+      other: {}
+  CasePurpose:
+    description: "What a case is about for the permit. PRM-093."
+    permissible_values:
+      enforcement: {}
+      stop-work: {}
+      revocation: {}
+      suspension: {}
+      derogation: {}
+      appeal: {}
+      review: {}
+      objection: {}
+  CaseClosureBasis:
+    description: "What closed an enforcement case. PRM-094."
+    permissible_values:
+      permit-issued-and-inspected: {}
+      statement-of-offense: {}
+      decision-not-to-pursue: {}
+      order-complied: {}
+      appeal-decided: {}
+  ChangeInitiator:
+    description: "Who initiated a change of a booking. PRM-084."
+    permissible_values:
+      holder: {}
+      body: {}
+  ConditionScope:
+    description: "PRM-053."
+    permissible_values:
+      whole-permit: {}
+      stage: {}
+  ConditionVerificationMethod:
+    description: "PRM-054."
+    permissible_values:
+      inspection: {}
+      document: {}
+      declaration: {}
+      payment: {}
+  EvidenceKind:
+    description: "PRM-054."
+    permissible_values:
+      attachment: {}
+      exhibit: {}
+  InspectionNextStep:
+    description: "What follows a result other than passed. PRM-066."
+    permissible_values:
+      re-inspection: {}
+      deficiency-list: {}
+      case: {}
+      none: {}
+  ChecklistAnswer:
+    description: "PRM-065."
+    permissible_values:
+      "yes": {}
+      "no": {}
+      not-applicable: {}
+  DeficiencyState:
+    description: "PRM-070."
+    permissible_values:
+      open: {}
+      cleared: {}
+  PlanStageStatus:
+    description: "PRM-074."
+    permissible_values:
+      outstanding: {}
+      passed: {}
+      waived: {}
+      not-required: {}
+  PermitFlagKind:
+    description: "PRM-076, PRM-033."
+    permissible_values:
+      stalled: {}
+      overdue: {}
+      expiry-notice: {}
+  NoticeEvidenceKind:
+    description: "PRM-091."
+    permissible_values:
+      photo: {}
+      statement: {}
+      screenshot: {}
+      receipt: {}
+  ExportRowGrain:
+    description: "PRM-100."
+    permissible_values:
+      permit-subject: {}
+      permit-subject-filing: {}
+  NamePublicity:
+    description: "PRM-102."
+    permissible_values:
+      none: {}
+      organizations: {}
+      organizations-and-professionals: {}
+  InspectionOutcomePublication:
+    description: "PRM-104."
+    permissible_values:
+      none: {}
+      counts-per-stage: {}
+      outcomes-per-stage: {}
+  InspectionProgress:
+    description: "The fourth axis, derived from the plan. PRM-075."
+    permissible_values:
+      not-applicable: {}
+      not-started: {}
+      in-progress: {}
+      complete: {}
+  ProcessingMeasure:
+    description: "PRM-085."
+    permissible_values:
+      total-elapsed: {}
+      applicant-wait: {}
+      body-processing: {}
+  FiguresScope:
+    description: "PRM-085."
+    permissible_values:
+      all: {}
+      as-of-right: {}
+      discretionary: {}
+  PermitVerification:
+    description: "Whether the research read a source at its origin. The imported models each define Verification with their own description, so this model names its own enumeration (PRM-005)."
+    permissible_values:
+      read: {}
+      to-be-verified: {}
+  DecisionRule:
+    description: "PRM-026."
+    permissible_values:
+      bound: {}
+      discretionary: {}
+      bound-with-tacit-grant: {}
+  LapseMode:
+    description: "PRM-033."
+    permissible_values:
+      automatic: {}
+      discretionary: {}
+  AdverseAct:
+    description: "PRM-038."
+    permissible_values:
+      refuse: {}
+      suspend: {}
+      revoke: {}
+      withdraw: {}
+  DeemedEffect:
+    description: "What silence means. The values follow the expiry effects of CAS-065. PRM-086."
+    permissible_values:
+      none: {}
+      deemed-acceptance: {}
+      deemed-rejection: {}
+  AppealStanding:
+    description: "PRM-095."
+    permissible_values:
+      applicant: {}
+      holder: {}
+      any-interested-person: {}
+      third-parties-directly-affected: {}
+  TransferMechanism:
+    description: "PRM-036."
+    permissible_values:
+      by-law: {}
+      order: {}
+      none: {}
+      unknown: {}
+  PermitRecordPart:
+    description: "PRM-113."
+    permissible_values:
+      register: {}
+      file: {}
+      inspection-report: {}

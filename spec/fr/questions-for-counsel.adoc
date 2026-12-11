@@ -1,0 +1,116 @@
+= Questions pour les conseillers juridiques
+include::_fpsot-terms.adoc[]
+
+Cette page est informative.
+Elle ne fixe aucune règle, et elle ne constitue pas un avis juridique.
+Elle énumère les questions juridiques que cette spécification soulève sans pouvoir y répondre.
+Un juriste doit répondre à chacune avant que la {abbr-fpsot-first} ou un organisme qui délivre des permis s’y fie.
+
+La recherche a lu les textes québécois dans LégisQuébec, à jour au 2026-10-15.
+Elle a lu les textes fédéraux dans le site Web de la législation, à jour au 2026-11-29.
+Elle a lu les textes ontariens dans les exportations Word de Lois-en-ligne, et les codes français seulement dans des reproductions.
+Le texte actuel du code du bâtiment de l’Ontario, qu’un document du 2026-10-01 modifie, n’est pas en ligne.
+Un point marqué _à vérifier_ repose sur une reproduction, un résumé ou un résultat de recherche.
+
+== Québec
+
+. *Le nom du titulaire.* Le nom d’une personne physique titulaire d’un permis de construction est-il un renseignement personnel?
+Une règle de la loi sur l’accès le rend-elle public?
+L’article 57 ne rend-il publics que le nom et l’établissement du titulaire d’un permis de commerce ou de métier?
+Le profil `ca-qc` le lit ainsi, selon PRM-102.
+
+. *Un délai contraignant.* Un règlement sur les permis peut-il fixer un délai contraignant pour que le fonctionnaire décide?
+Que se passe-t-il quand le fonctionnaire le dépasse?
+La décision liée de la loi sur l’aménagement crée-t-elle un droit qu’un tribunal peut faire respecter?
+
+. *Une dérogation mineure en attente.* Le devoir du fonctionnaire survit-il à une demande de dérogation mineure en attente?
+Ou le permis doit-il attendre la résolution du conseil?
+Selon PRM-095, le permis lié exige cette résolution.
+
+. *La nullité automatique.* Un règlement peut-il déclarer un permis nul quand les travaux ne commencent pas à temps?
+Peut-il le faire sans avis et sans décision?
+Un devoir d’équité procédurale s’applique-t-il, puisque la loi sur la justice administrative ne lie pas les municipalités?
+PRM-033 marque une telle règle `automatic`.
+
+. *Entrée, photographies et habitations.* Les pouvoirs d’entrée municipaux s’étendent-ils aux photographies?
+S’étendent-ils à une habitation sans consentement?
+Quelles limites la Charte fixe-t-elle à une inspection pour un permis?
+
+. *Une inspection à distance.* Une inspection par vidéo ou par photographies satisfait-elle une visite selon ces pouvoirs?
+PRM-064 consigne le mode et laisse la réponse au profil.
+
+. *L’attestation d’un tiers.* Quel poids juridique l’attestation de conformité de la loi de 2024 porte-t-elle?
+Peut-elle fermer un permis municipal?
+Le règlement sur les étapes clés n’est pas encore publié.
+
+. *Transfert.* Comment un permis municipal passe-t-il à un nouveau propriétaire, puisqu’aucun texte lu ne le régit?
+PRM-036 marque le mécanisme `unknown` dans `ca-qc`.
+
+. *Le dossier de permis.* Quelle règle du calendrier de conservation municipal s’applique au dossier de permis et aux rapports d’inspection?
+La recherche n’a trouvé que le registre permanent dans le texte.
+
+. *Noms des entrepreneurs.* Une municipalité peut-elle publier le nom commercial et le numéro de licence d’un entrepreneur avec un permis?
+Certaines villes le font.
+
+. *Ordonnances ouvertes par adresse.* Une municipalité peut-elle publier ses ordonnances ouvertes par adresse?
+La loi ontarienne sur le code du bâtiment le permet sur un site Web.
+
+. *Approbations dépendantes.* Quand un permis dépend d’une autorisation environnementale ou d’un consentement patrimonial, quel décompte régit?
+Le permis peut-il être délivré sous condition de l’autre approbation, comme le permis conditionnel ontarien?
+
+== Ontario
+
+. *Le texte actuel.* Où se trouve le texte actuel de la division C sur le délai de décision?
+Et sur les étapes d’avis?
+Les modifications du 2026-10-01 ont-elles changé les délais ou la liste?
+Chaque valeur ontarienne de cette spécification porte la marque `[unverified]` jusque-là.
+
+. *Avis avant révocation.* Le chef du service du bâtiment doit-il entendre le titulaire avant une révocation pour défaut de commencement?
+L’appel dans les 20 jours est-il le seul recours?
+
+. *Un signalement comme avis.* Un signalement au 311 de travaux sans permis fait-il naître un devoir du chef du service?
+Fait-il courir la prescription d’un an de l’infraction à compter de sa connaissance?
+
+== France
+
+. *Retrait.* Lors du retrait d’un permis dans les trois mois, la procédure contradictoire du code général s’applique-t-elle?
+Comment s’articule-t-elle avec le certificat de permis tacite?
+Les textes lus sont des reproductions.
+
+. *Le nom sur l’affichage.* L’affichage sur le terrain doit-il montrer le nom du bénéficiaire?
+Une commune peut-elle l’inclure quand elle publie l’extrait en ligne?
+Personne n’a lu l’arrêté sur l’affichage.
+
+. *Le canal électronique.* La téléprocédure d’une commune doit-elle accepter toute saisine électronique selon le code général?
+Ou peut-elle n’accepter que son propre portail?
+Les textes lus sont des reproductions.
+
+. *Transfert et modification.* La recherche a-t-elle bien lu les articles sur le transfert de permis et sur le permis modificatif?
+Personne n’a lu ni l’un ni l’autre, et les données de comparaison les marquent.
+
+== Fédéral
+
+. *Un délai manqué.* Quelle suite a un délai de 90 ou 60 jours manqué sur une autorisation d’habitat du poisson?
+L’ordonnance de décider est-elle la seule?
+Une remise selon la loi sur les frais de service s’applique-t-elle?
+
+. *Normes de service.* La norme de service d’un certificat d’opérations aériennes spécialisées est-elle une norme de rendement?
+La loi sur les frais de service en définit une.
+Une décision tardive déclenche-t-elle alors une remise?
+Les normes viennent de résultats de recherche seulement.
+
+== Toutes les juridictions
+
+. *Une parcelle et une adresse.* L’identifiant de parcelle et l’adresse civique d’une maison unifamiliale sont-ils des renseignements personnels?
+L’export les publie sans nom.
+PRM-103 publie les deux pour un permis de construction par défaut.
+
+. *Un signalement au 311.* Un signalement au 311 de travaux sans permis fait-il naître un devoir ou courir un délai?
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |Non publiée |Première version.
+|===

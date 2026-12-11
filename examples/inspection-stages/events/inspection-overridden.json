@@ -1,0 +1,21 @@
+{
+  "specversion": "1.0",
+  "id": "019b000e-0000-7000-8000-000307915359",
+  "source": "https://permis.saint-exemple.example/permits",
+  "type": "org.fpsot.permits.inspection.overridden",
+  "subject": "019b0008-0000-7000-8000-000000000013",
+  "time": "2026-06-10T15:00:00Z",
+  "datacontenttype": "application/json",
+  "data": {
+    "overrideId": "019b0011-0000-7000-8000-000000000001",
+    "inspectionId": "019b0008-0000-7000-8000-000000000013",
+    "stageCode": "framing",
+    "prerequisiteCode": "foundation",
+    "reason": "foundation-report-of-engineer-received",
+    "overriddenAt": "2026-06-10T15:00:00Z",
+    "actor": {
+      "actorId": "superviseur-0003",
+      "role": "supervisor"
+    }
+  }
+}

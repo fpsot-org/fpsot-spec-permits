@@ -1,0 +1,6 @@
+uri,code,labelEn,labelFr,definitionEn,definitionFr,broader,deprecated,replacedBy
+https://fpsot.org/vocabularies/public-notice-kinds/concepts/deposit-notice,deposit-notice,Deposit notice,Avis de dépôt,A notice that an application was filed.,Un avis qu’une demande a été déposée.,,false,
+https://fpsot.org/vocabularies/public-notice-kinds/concepts/derogation-notice,derogation-notice,Derogation notice,Avis de dérogation,A notice of a sitting at which a derogation will be heard.,Un avis d’une séance où une dérogation sera entendue.,,false,
+https://fpsot.org/vocabularies/public-notice-kinds/concepts/office-posting,office-posting,Office posting,Affichage au bureau,A notice posted at the office of the body.,Un avis affiché au bureau de l’organisme.,,false,
+https://fpsot.org/vocabularies/public-notice-kinds/concepts/online-publication,online-publication,Online publication,Publication en ligne,A notice published on the website of the body.,Un avis publié sur le site Web de l’organisme.,,false,
+https://fpsot.org/vocabularies/public-notice-kinds/concepts/site-posting,site-posting,Site posting,Affichage sur le chantier,A notice posted at the place of the works.,Un avis affiché sur les lieux des travaux.,,false,

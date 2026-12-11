@@ -1,0 +1,635 @@
+{
+  "@context": {
+    "dct": "http://purl.org/dc/terms/",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-kinds",
+      "@type": "skos:ConceptScheme",
+      "dct:license": {
+        "@id": "https://spdx.org/licenses/Community-Spec-1.0"
+      },
+      "dct:modified": {
+        "@type": "xsd:date",
+        "@value": "2026-12-11"
+      },
+      "dct:publisher": {
+        "@id": "https://fpsot.org/"
+      },
+      "owl:versionInfo": "0.1.0",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "What a permit allows: the first axis of a permit type (PRM-023). An open seed: a minor release or an issuing authority may add kinds."
+        },
+        {
+          "@language": "fr",
+          "@value": "Ce qu’un permis autorise : le premier axe d’un type de permis (PRM-023). Liste de départ ouverte : une version mineure ou une autorité émettrice peut ajouter des genres."
+        }
+      ],
+      "skos:hasTopConcept": [
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-kinds/concepts/alteration"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-kinds/concepts/building"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-kinds/concepts/change-of-use"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-kinds/concepts/demolition"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-kinds/concepts/drone-operation"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-kinds/concepts/environmental"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-kinds/concepts/excavation-grading"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-kinds/concepts/heritage"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-kinds/concepts/land-use"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-kinds/concepts/occupancy"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-kinds/concepts/other"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-kinds/concepts/parks-land-use"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-kinds/concepts/pool"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-kinds/concepts/public-domain-occupation"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-kinds/concepts/sign"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-kinds/concepts/subdivision"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-kinds/concepts/trade-business"
+        }
+      ],
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Permit kinds"
+        },
+        {
+          "@language": "fr",
+          "@value": "Genres de permis"
+        }
+      ],
+      "skos:scopeNote": [
+        {
+          "@language": "en",
+          "@value": "Open list: a minor release can add concepts, and an issuing authority may add its own in a scheme of its own that maps to this one."
+        },
+        {
+          "@language": "fr",
+          "@value": "Liste ouverte : une version mineure peut ajouter des concepts, et une autorité émettrice peut ajouter les siens dans un schéma à elle qui se lie à celui-ci."
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-kinds/concepts/alteration",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "Works on an existing building that change its structure, systems or layout."
+        },
+        {
+          "@language": "fr",
+          "@value": "Des travaux sur un bâtiment existant qui modifient sa structure, ses systèmes ou son aménagement."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-kinds"
+      },
+      "skos:notation": "alteration",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Alteration"
+        },
+        {
+          "@language": "fr",
+          "@value": "Transformation"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-kinds"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-kinds/concepts/building",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The erection of a building or a structure."
+        },
+        {
+          "@language": "fr",
+          "@value": "L’érection d’un bâtiment ou d’une construction."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-kinds"
+      },
+      "skos:notation": "building",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Building"
+        },
+        {
+          "@language": "fr",
+          "@value": "Construction"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-kinds"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-kinds/concepts/change-of-use",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A new use of a building or a land, without works or with them."
+        },
+        {
+          "@language": "fr",
+          "@value": "Un nouvel usage d’un bâtiment ou d’un terrain, avec ou sans travaux."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-kinds"
+      },
+      "skos:notation": "change-of-use",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Change of use"
+        },
+        {
+          "@language": "fr",
+          "@value": "Changement d’usage"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-kinds"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-kinds/concepts/demolition",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The demolition of all or part of a building."
+        },
+        {
+          "@language": "fr",
+          "@value": "La démolition de tout ou partie d’un bâtiment."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-kinds"
+      },
+      "skos:notation": "demolition",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Demolition"
+        },
+        {
+          "@language": "fr",
+          "@value": "Démolition"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-kinds"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-kinds/concepts/drone-operation",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "An operation of a remotely piloted aircraft at a place that needs a certificate."
+        },
+        {
+          "@language": "fr",
+          "@value": "Une exploitation d’aéronef télépiloté en un lieu qui exige un certificat."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-kinds"
+      },
+      "skos:notation": "drone-operation",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Drone operation"
+        },
+        {
+          "@language": "fr",
+          "@value": "Exploitation de drone"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-kinds"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-kinds/concepts/environmental",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "An activity that an environmental law authorizes at a place."
+        },
+        {
+          "@language": "fr",
+          "@value": "Une activité qu’une loi environnementale autorise en un lieu."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-kinds"
+      },
+      "skos:notation": "environmental",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Environmental"
+        },
+        {
+          "@language": "fr",
+          "@value": "Environnement"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-kinds"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-kinds/concepts/excavation-grading",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "Excavation, fill or a change of the level of a land."
+        },
+        {
+          "@language": "fr",
+          "@value": "Une excavation, un remblai ou un changement du niveau d’un terrain."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-kinds"
+      },
+      "skos:notation": "excavation-grading",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Excavation and grading"
+        },
+        {
+          "@language": "fr",
+          "@value": "Excavation et nivellement"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-kinds"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-kinds/concepts/heritage",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "Works on a protected heritage property or in a protected area."
+        },
+        {
+          "@language": "fr",
+          "@value": "Des travaux sur un bien patrimonial protégé ou dans une aire protégée."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-kinds"
+      },
+      "skos:notation": "heritage",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Heritage"
+        },
+        {
+          "@language": "fr",
+          "@value": "Patrimoine"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-kinds"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-kinds/concepts/land-use",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A use or an operation on land that a land-use by-law controls, other than the kinds above."
+        },
+        {
+          "@language": "fr",
+          "@value": "Un usage ou une opération sur un terrain que régit un règlement d’urbanisme, autre que les genres ci-dessus."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-kinds"
+      },
+      "skos:notation": "land-use",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Land use"
+        },
+        {
+          "@language": "fr",
+          "@value": "Usage du sol"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-kinds"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-kinds/concepts/occupancy",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The right to occupy a building or a part of it, as an occupancy certificate."
+        },
+        {
+          "@language": "fr",
+          "@value": "Le droit d’occuper un bâtiment ou une partie de celui-ci, comme certificat d’occupation."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-kinds"
+      },
+      "skos:notation": "occupancy",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Occupancy"
+        },
+        {
+          "@language": "fr",
+          "@value": "Occupation"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-kinds"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-kinds/concepts/other",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A place-bound permit of another kind that the authority names in its type."
+        },
+        {
+          "@language": "fr",
+          "@value": "Un permis lié à un lieu d’un autre genre, que l’autorité nomme dans son type."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-kinds"
+      },
+      "skos:notation": "other",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Other"
+        },
+        {
+          "@language": "fr",
+          "@value": "Autre"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-kinds"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-kinds/concepts/parks-land-use",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "Development or a use of land in a national or public park."
+        },
+        {
+          "@language": "fr",
+          "@value": "Un aménagement ou un usage d’un terrain dans un parc national ou public."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-kinds"
+      },
+      "skos:notation": "parks-land-use",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Parks land use"
+        },
+        {
+          "@language": "fr",
+          "@value": "Usage du sol dans un parc"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-kinds"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-kinds/concepts/pool",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The installation of a pool or a spa and its enclosure."
+        },
+        {
+          "@language": "fr",
+          "@value": "L’installation d’une piscine ou d’un spa et de son enceinte."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-kinds"
+      },
+      "skos:notation": "pool",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Pool"
+        },
+        {
+          "@language": "fr",
+          "@value": "Piscine"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-kinds"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-kinds/concepts/public-domain-occupation",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A temporary occupation of a street or a public place."
+        },
+        {
+          "@language": "fr",
+          "@value": "Une occupation temporaire d’une rue ou d’une place publique."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-kinds"
+      },
+      "skos:notation": "public-domain-occupation",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Occupation of the public domain"
+        },
+        {
+          "@language": "fr",
+          "@value": "Occupation du domaine public"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-kinds"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-kinds/concepts/sign",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The installation or the alteration of a sign."
+        },
+        {
+          "@language": "fr",
+          "@value": "L’installation ou la modification d’une enseigne."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-kinds"
+      },
+      "skos:notation": "sign",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Sign"
+        },
+        {
+          "@language": "fr",
+          "@value": "Enseigne"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-kinds"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-kinds/concepts/subdivision",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The division or the consolidation of lots."
+        },
+        {
+          "@language": "fr",
+          "@value": "La division ou le regroupement de lots."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-kinds"
+      },
+      "skos:notation": "subdivision",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Subdivision"
+        },
+        {
+          "@language": "fr",
+          "@value": "Lotissement"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-kinds"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-kinds/concepts/trade-business",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A license to carry on a trade or a business at an establishment."
+        },
+        {
+          "@language": "fr",
+          "@value": "Un permis pour exercer un commerce ou un métier dans un établissement."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-kinds"
+      },
+      "skos:notation": "trade-business",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Trade or business"
+        },
+        {
+          "@language": "fr",
+          "@value": "Commerce ou métier"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-kinds"
+      }
+    }
+  ]
+}
