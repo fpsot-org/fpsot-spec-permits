@@ -55,7 +55,7 @@ The permit never needs the cadastral shape, only the identifier.
 *PRM-044.* Each parcel, building and assessment identifier of a subject MUST be an `AssetIdentifier` in a scheme of the pack.
 It MUST keep the exact form of its issuer, with its search key, under REG-051 and DAT-066.
 The pack MUST declare each scheme as a concept, with its issuer, its uniqueness scope and its normalization steps.
-It MUST give a format only when the pack read it at the source.
+The pack MUST NOT give a format that nobody read at its issuer.
 A subject MAY hold any number of identifiers, in several schemes.
 
 The pack of this release declares `qc-cadastre-lot`, `qc-assessment-unit`, `on-pin`, `on-arn`, `fr-parcelle`, `fr-id-ban` and `building-id`.

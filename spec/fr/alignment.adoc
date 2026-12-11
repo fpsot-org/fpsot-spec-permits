@@ -3,7 +3,7 @@ include::_fpsot-terms.adoc[]
 
 Cette page est informative, et elle ne fixe aucune règle.
 Aucune norme neutre et maintenue ne couvre les permis d’un organisme public dans leur ensemble.
-Un brouillon de 2015 couvre l’export des permis de construction aux États-Unis.
+Un brouillon non daté, publié avec son site d’accueil en 2015, couvre l’exportation des permis de construction aux États-Unis.
 Une spécification en développement couvre les demandes de planification en Angleterre, et une base statistique nationale couvre les permis français.
 Chaque produit couvre son propre modèle.
 Cette spécification s’y met en correspondance, et ne revendique la conformité à aucune d’elles.
@@ -24,7 +24,7 @@ Cette spécification nomme ses noms de colonnes comme des faits et s’y met en 
 |`PermitNum`, `Description`, `AppliedDate`, `IssuedDate`, `CompletedDate`, `ExpiresDate`, `COIssuedDate` |Le numéro de permis, la description et les dates de PRM-101; la révision va dans `ExtraFields`
 |`PermitTypeMapped` (Building, Demolition, Electrical, Mechanical, Plumbing, Roof, Fence, Grading, Pool/Spa) |Les genres de `permit-kinds`, mis en correspondance quand une valeur existe; le type local dans `PermitType`
 |`WorkClassMapped` (New, Existing) |Les classes de `permit-work-classes`
-|`StatusCurrentMapped` (dix valeurs non définies, dont Occupancy et Appeal) |Une valeur dérivée des quatre axes selon les sens du fichier de correspondance; les quatre colonnes restent dans l’export; l’occupation et le recours ne sont jamais dérivés
+|`StatusCurrentMapped` (dix valeurs non définies, dont Occupancy et Appeal) |Une valeur dérivée des quatre axes selon les sens du fichier de correspondance; les quatre colonnes restent dans l’exportation; l’occupation et le recours ne sont jamais dérivés
 |`EstProjectCost`, un entier dans n’importe quelle monnaie |De l’argent selon DAT-050, avec sa monnaie dans `ExtraFields`
 |`Latitude`, `Longitude`, `PIN` |Le point de l’emplacement visé avec sa source, et le premier identifiant; les autres dans `ExtraFields`
 |`ContractorCompanyName`, `ContractorLicNum` |Vides à moins qu’une règle de publicité des noms d’un profil les ouvre, selon PRM-102
@@ -54,7 +54,7 @@ Elle ne consigne ni état de condition, ni échéance, ni inspection.
 |`decision-condition` avec `discharged-by` |`PermitCondition` selon PRM-051, plus le genre, le déclencheur, l’échéance, l’état, les preuves et l’effet, avec un enregistrement de décision pour chaque acquittement, levée ou non-respect
 |`decision` (grant, refuse) |Les issues de DEC-024
 |`permission-process-event` |Les événements datés de PRM-080 et les événements de PRM-111
-|Vue publique nationale : site avec UPRN et contour, avis de décision, conditions |L’export de PRM-101, avec les identifiants d’emplacement de PRM-044 et le contour de PRM-043
+|Vue publique nationale : site avec UPRN et contour, avis de décision, conditions |L’exportation de PRM-101, avec les identifiants d’emplacement de PRM-044 et le contour de PRM-043
 |===
 
 == Sitadel
@@ -70,6 +70,14 @@ Elle garde une liste non bornée de parcelles selon PRM-044, et aucun nom selon 
 
 Le schéma `fr-parcelle` tient la parcelle française dans la forme de son émetteur.
 Personne n’a lu sa forme à quatorze caractères à la source.
+
+== Flux statistiques
+
+Un flux vers un organisme de statistique ou une autorité d’évaluation est une exportation déclarée selon PRM-106.
+L’enquête sur les permis de bâtir de Statistique Canada en est un.
+La base Sitadel3 du service statistique français aussi.
+Les flux de l’organisme d’évaluation foncière des municipalités de l’Ontario le sont aussi.
+Cette version les nomme et ne met aucun champ en correspondance avec eux.
 
 == INSPIRE Cadastral Parcels
 
@@ -90,7 +98,7 @@ Un autre 24 pour cent se trouve sur un tronçon de rue.
 La Ville de Québec publie ses permis chaque semaine avec les lots, le genre et un point.
 Elle ne publie ni nom, ni état, ni date de demande.
 
-L’export de PRM-101 porte ce que les deux publient.
+L’exportation de PRM-101 porte ce que les deux publient.
 Il ajoute les quatre axes, la fermeture et les inspections en attente, et garde la source du point par ligne.
 L’exemple `public-export/` donne les champs de Montréal à partir des lignes.
 La paire projetée de Montréal se trouve dans `extensions` selon PRM-042.

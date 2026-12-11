@@ -22,7 +22,7 @@ The severities are `life-safety`, `major` and `minor`.
 
 A deficiency MUST NOT be free text alone, nor a request for a report with no date.
 While a deficiency of severity `life-safety` is open, the service MUST NOT issue an occupancy certificate.
-Nor MUST it close the permit as `completed`, under PRM-039.
+It MUST NOT close the permit as `completed` either, under PRM-039.
 
 [[PRM-071]]
 *PRM-071.* Only an inspection that found a deficiency corrected, or a decision record under DEC-040, MAY clear it.
@@ -49,7 +49,7 @@ The override keeps the exception and names who took it.
 The sign-off comes before a result becomes final.
 The service SHOULD record each sign-off with its actor and its instant.
 A service SHOULD sample inspections for a second visit.
-It records each sample as an inspection with the origin `proactive-programme`.
+It records each sample as an inspection with the origin `proactive-program`.
 A result MUST NOT become final by the system alone when such a rule applies.
 
 New York found results that the system finalized with no supervisory review.
@@ -83,14 +83,26 @@ The knowledge of what is still due rests on the system.
 [[PRM-076]]
 *PRM-076.* A started permit MUST carry the flag `stalled` once its stalled period passes with no inspection and no filing.
 The profile sets the period, and CAS-038 flags a case the same way.
+The period MUST be shorter than the interruption period of the lapse rule of the profile.
 A stage whose expected date passed with no inspection MUST raise the flag `overdue` on the permit, naming the stage.
 Raising and clearing a flag MUST each be an event under PRM-111.
 The service MUST clear a flag when its condition no longer holds.
+
+An issued permit with no works-started declaration and no inspection MUST carry the flag `not-started` after the period of `core`.
+A permit `expired` or `lapsed` under PRM-032 with no close-out MUST carry the flag `awaiting-close-out` after the period of `core`.
+The service MUST raise each flag within the period of `core` after its condition holds.
+The open flags MUST appear in the holder view of PRM-116 and in the export of PRM-101.
 A profile SHOULD rank the follow-up of stalled permits by risk, and the core gives no formula.
 
-The default period of six months is a choice of the `core` profile.
-The `ca-qc` profile gives 180 days from the by-law it reads as an example.
+The periods of `core` are six months to `stalled` and to `not-started`.
+They are 90 days to `awaiting-close-out` and seven days to raise a flag.
+Each is a choice of this specification.
+The `ca-qc` profile flags a permit stalled at 90 days.
+That is half of the 180 days after which the by-law it reads as an example declares the permit null.
+
 Toronto had 118,000 started permits with no inspection in a year.
+A holder who never declares the start of the works would otherwise appear in no list.
+Nor would a permit that expired with nobody to close it.
 A flag that a person must raise is never raised, so this one comes from the records.
 
 == References

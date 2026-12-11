@@ -60,8 +60,7 @@ preconditions:
 validityTerms:
   - {code: parks-permit-two-years, kinds: [parks-land-use, building], term: P2Y, countFrom: issue, exampleOnly: false, sourceIds: [parks-land-use-regulations]}
   - {code: parks-renewal-twelve-months, kinds: [parks-land-use, building], term: P1Y, countFrom: renew, exampleOnly: false, sourceIds: [parks-land-use-regulations]}
-expiryNotices:
-  - {code: federal-expiry-notice-practice, before: P30D}
+# No expiry notice period: no text read sets one, so the default of core applies (PRM-014).
 entryPowers:
   - {code: parks-s28-s30, hours: "any reasonable time", identityOnRequest: false, dwellingNotice: P1D, dwellingConsent: true, sourceIds: [parks-land-use-regulations]}
 conditionAuthorities:

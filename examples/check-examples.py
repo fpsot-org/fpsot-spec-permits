@@ -25,19 +25,31 @@ It runs three kinds of checks, and reports every failure with the rule it breaks
   entitlement, and the replay of the pack transitions gives the expected states and revisions;
   issue, suspension, revocation and cancellation rest on decision records, after the notice of
   intent that the profile asks for; close-out as completed needs every required stage passed or
-  waived, no open life-safety deficiency, no open blocking condition and no open order; a
+  waived, no open life-safety deficiency, no open blocking condition and no open order, and every
+  other close-out reason rests on the fact it names (a computed expiry or lapse, a revoke or
+  surrender filing, a holder actor, a successor, a decision record, a stalled flag that held and a
+  notice to the holder); an occupancy certificate names its permit and issues with no open blocking
+  condition or life-safety deficiency; a stop-work order holds until the filing that ends it and
+  blocks stages and close-out on the permit or its subject; a
   condition has a legal basis or is flagged, an allowed imposing authority, a due date and a
   decision record behind each discharge, waiver or not-met; an inspection has its origin, its
   requester, its approved document set, its checklist, its sealed report and, for a third party,
-  its attestation; results come from the closed list with a next step; a later stage passes only
-  after its prerequisites or with an override; a deficiency has a comply-by date; the plan counts
-  its outstanding stages and follows each revision; stalled and expiry flags are raised;
-  completeness is a dated event; a request for information suspends the clock only when every item
-  is on the required-document list; a body-initiated reschedule never suspends the inspection
-  clock; figures count open files and give three measures; the export is nameless, gives a point
-  source per point and no mixed status column; a deemed decision needs a profile rule and a clock
-  expiry among its inputs; notices follow a rule of a profile and compute the appeal end; events
-  name their actor and hold no personal value; the English and French features match.
+  its attestation; every inspection that names a stage holds the document set and the checklist, and
+  only such an inspection passes a stage; results come from the closed list with the next step that
+  the result allows; an inspection or a booking on a permit whose stored state is not issued or whose
+  computed state is not active records a reason; a later stage passes only after its prerequisites
+  or with an override; a deficiency has a comply-by date; the plan counts its outstanding stages and
+  follows each revision; the stalled, not-started, overdue, awaiting-close-out and expiry flags are
+  raised in time; completeness is a dated event; a request for information suspends the clock only
+  when every item is on the required-document list; each suspension of an inspection clock matches a
+  change that the holder initiated and nothing restarts the clock; figures count open files, give
+  three measures with ordered percentiles and split as-of-right and discretionary files; the export
+  is nameless, gives a point source per point, no mixed status column, a stored and a computed
+  lifecycle state that match the record, the open flags, and an organization name only on a row
+  whose permit type opens it under a rule of a profile for its kind; a deemed decision follows from
+  a clock expiry with an effect, under a profile rule; notices follow a rule of a profile and compute
+  the appeal end from the anchor that the rule names; events name their actor and hold no personal
+  value; the English and French features match.
 """
 import glob
 import json
@@ -69,8 +81,15 @@ LAW_KEYS = ("sources", "jurisdiction", "calendars", "registers", "decisionRules"
 CORE_DEFAULTS = {"namelessExport": True, "groupingThreshold": 10, "figuresMethod": "receipt-to-issue-with-applicant-wait",
                  "deemedDecisionEffect": "none", "postingDuty": False, "inspectionOutcomes": "counts-per-stage",
                  "dwellingGeneralizationForBuildingPermits": False, "holderNamePublic": False, "conformityWindowSupported": True,
-                 "stalledAfter": "P6M", "lateEntryAfter": "P1D"}
-DECIDED_FILINGS = {"issue", "amend", "extend", "renew", "suspend", "reinstate", "revoke", "cancel", "occupancy-issue"}
+                 "stalledAfter": "P6M", "lateEntryAfter": "P1D", "notStartedAfter": "P6M", "closeOutAfter": "P90D",
+                 "expiryNoticeBefore": "P30D", "flagWithin": "P7D"}
+DECIDED_FILINGS = {"issue", "amend", "extend", "renew", "suspend", "reinstate", "revoke", "cancel", "occupancy-issue", "stop-work"}
+# Close-out reasons that the body decides, so the filing names a decision record (PRM-034, PRM-039).
+BODY_DECIDED_CLOSE_OUTS = {"dormant", "superseded", "entered-in-error"}
+# The next step that each result other than passed may name (PRM-066).
+NEXT_STEPS = {"passed-with-deficiencies": {"deficiency-list", "case"}, "not-passed": {"deficiency-list", "case"}, "partial": {"deficiency-list", "case"},
+              "not-ready": {"re-inspection", "case"}, "no-access": {"re-inspection", "case"}, "cancelled-by-holder": {"none", "re-inspection"},
+              "cancelled-by-body": {"none", "re-inspection"}}
 ADVERSE_FILINGS = {"suspend": "suspend", "revoke": "revoke", "cancel": "revoke"}
 PASSED = {"passed", "passed-with-deficiencies"}
 OPEN_FILE_STATES = {"draft", "submitted", "in-review", "information-requested"}
@@ -325,20 +344,27 @@ def check_profile(model, p, where, fixture=False):
     for s in p.get("sources") or []:
         if s.get("verification") == "read" and not s.get("date"):
             fail(where, f"source {s.get('id')} is read, so it states the date of the text in force", "PRM-010")
-    for key in LAW_KEYS[4:]:
+    examples = {s.get("id") for s in p.get("sources") or [] if s.get("exampleOnly")}
+    for key in LAW_KEYS[4:] + ("stalledPeriods",):
         for r in p.get(key) or []:
             sids = r.get("sourceIds")
-            if key in ("expiryNotices", "finalInspectionClocks", "stalledPeriods") and not sids:
-                continue
             if not sids:
-                fail(where, f"{key} {r.get('code')} cites no source", "PRM-011")
+                fail(where, f"{key} {r.get('code')} cites no source: a period or a value with no source is a choice of core, not of a profile", "PRM-011, PRM-014")
             for sid in sids or []:
                 if sid not in ids:
                     fail(where, f"{key} {r.get('code')} cites {sid}, which is not a source of the profile", "PRM-011")
+            if sids and set(sids) <= examples and "exampleOnly" in r and not r["exampleOnly"]:
+                fail(where, f"{key} {r.get('code')} rests only on the by-law, audit or practice of one body and is not marked exampleOnly", "PRM-011")
+    for r in p.get("transferMechanisms") or []:
+        if r.get("mechanism") == "unknown" and not r.get("counselQuestion"):
+            fail(where, f"transferMechanisms {r.get('code')} is unknown and names no question for counsel", "PRM-036")
+    for r in p.get("publicNoticeRules") or []:
+        if r.get("thirdPartyAppealWindow") and not r.get("windowStartsAt"):
+            fail(where, f"publicNoticeRules {r.get('code')} opens an appeal window and does not say from which day it counts", "PRM-091")
     for r in p.get("stalledPeriods") or []:
-        for sid in r.get("sourceIds") or []:
-            if sid not in ids:
-                fail(where, f"stalledPeriods {r.get('code')} cites {sid}, which is not a source of the profile", "PRM-011")
+        for lr in p.get("lapseRules") or []:
+            if lr.get("interruptedMoreThan") and set(lr["kinds"]) & set(r["kinds"]) and duration(r["period"]) >= duration(lr["interruptedMoreThan"]):
+                fail(where, f"stalledPeriods {r['code']} is not shorter than the interruption period of the lapse rule {lr['code']}, so the flag would fire on the day of the lapse and warn nobody", "PRM-076")
     for sl in p.get("stageLists") or []:
         check_stages(sl.get("stages") or [], where, f"stage list {sl.get('code')}")
 
@@ -438,6 +464,14 @@ class Ctx:
         self.close_outs = {c["filingId"]: c for c in doc.get("closeOuts") or []}
         self.adverse = {a["filingId"]: a for a in doc.get("adverseActs") or []}
         self.encumbrances = doc.get("encumbrances") or []
+        self.occupancy_links = doc.get("occupancyLinks") or []
+        self.expiries = {}
+        for path in sorted(glob.glob(os.path.join(folder, "clock-expir*.json"))):
+            x = load(path)
+            for e in (x if isinstance(x, list) else [x]):
+                self.expiries[e["id"]] = e
+        self.defaults = dict(CORE_DEFAULTS)
+        self.defaults.update((profiles.get("core") or {}).get("defaults") or {})
         self.pack_types = {f["code"]: f for f in pack["filingTypes"]}
         self.pack_classes = {c["code"]: c for c in pack["entitlementClasses"]}
         self.person_names = {n["fullName"] for p in self.persons.values() for n in p.get("names") or []}
@@ -488,6 +522,99 @@ class Ctx:
             if ent_id in ids:
                 out.append(f)
         return out
+
+    def kind_of(self, ptype):
+        return (ptype or {}).get("kind")
+
+    def subjects_of(self, ent_id):
+        return set((self.ents.get(ent_id) or {}).get("assetIds") or [])
+
+    def issue_at(self, ent_id):
+        for f in self.filings_of(ent_id):
+            if f["filingType"] in ("issue", "occupancy-issue", "migrate") and f.get("processingStatus") == "completed":
+                return instant(f.get("effectiveAt") or f["completedAt"])
+        return None
+
+    def acts_of(self, ent_id):
+        """The instants of the completed filings and the inspections of a permit (PRM-033, PRM-076)."""
+        acts = [instant(f["completedAt"]) for f in self.filings_of(ent_id) if f.get("processingStatus") == "completed"]
+        acts += [instant(i["performedAt"]) for i in self.inspections.values() if i.get("entitlementId") == ent_id]
+        return sorted(acts)
+
+    def started_at(self, ent_id):
+        starts = [instant(f.get("effectiveAt") or f["completedAt"]) for f in self.filings_of(ent_id) if f["filingType"] == "works-started"]
+        starts += [instant(i["performedAt"]) for i in self.inspections.values() if i.get("entitlementId") == ent_id and i.get("stageCode")]
+        return min(starts) if starts else None
+
+    def lapse_rule_of(self, ptype):
+        for r in self.rules(ptype, "lapseRules", self.kind_of(ptype)):
+            if r["code"] == (ptype or {}).get("lapseRuleCode") and r["mode"] == "automatic":
+                return r
+        return None
+
+    def lapsed_at(self, ent_id):
+        """The instant at which the automatic inactivity rule of the profile was met, or None (PRM-033)."""
+        rule = self.lapse_rule_of(self.type_of_ent(ent_id))
+        issue = self.issue_at(ent_id)
+        if rule is None or issue is None:
+            return None
+        start = self.started_at(ent_id)
+        if rule.get("notStartedWithin") and start is None:
+            return issue + duration(rule["notStartedWithin"])
+        if rule.get("interruptedMoreThan") and start is not None and not any(f["filingType"] == "works-completed" for f in self.filings_of(ent_id)):
+            period = duration(rule["interruptedMoreThan"])
+            acts = [a for a in self.acts_of(ent_id) if a >= start]
+            for prev, nxt in zip(acts, acts[1:]):
+                if nxt - prev > period:
+                    return prev + period
+            return acts[-1] + period
+        return None
+
+    def validity_at(self, ent_id, at):
+        """The validity of the version of the entitlement current at an instant: a renewal or an extension opens a new term (REG-058)."""
+        v = None
+        for f in self.filings_of(ent_id):
+            if f.get("processingStatus") == "completed" and instant(f["completedAt"]) <= at:
+                for e in ((f.get("changes") or {}).get("opens") or {}).get("entitlements") or []:
+                    if e["id"] == ent_id and e.get("validity"):
+                        v = e["validity"]
+        return v or (self.ents.get(ent_id) or {}).get("validity") or {}
+
+    def time_state_at(self, ent_id, at):
+        """The time-driven state at an instant: not-yet-valid, active, expired or lapsed (PRM-032)."""
+        v = self.validity_at(ent_id, at)
+        if v.get("start") and at < day(v["start"]):
+            return "not-yet-valid"
+        ends = [(t, name) for t, name in ((self.lapsed_at(ent_id), "lapsed"), (day(v["end"]) if v.get("end") else None, "expired")) if t is not None and t <= at]
+        return min(ends)[1] if ends else "active"
+
+    def stop_work_at(self, ent_id, at):
+        """The stop-work encumbrances that hold on the permit or on its subject at an instant (PRM-037)."""
+        subjects = self.subjects_of(ent_id)
+        out = []
+        for e in self.encumbrances:
+            if e.get("encumbranceType") != "stop-work" or not (e.get("entitlementId") == ent_id or e.get("assetId") in subjects):
+                continue
+            opened = [instant(f["completedAt"]) for f in self.filings if f.get("processingStatus") == "completed"
+                      and any(x["id"] == e["id"] for x in ((f.get("changes") or {}).get("opens") or {}).get("encumbrances") or [])]
+            ended = [instant(f["completedAt"]) for f in self.filings if f.get("processingStatus") == "completed"
+                     and any(r["kind"] == "encumbrance" and r["entityId"] == e["id"] for r in (f.get("changes") or {}).get("ends") or [])]
+            start = min(opened) if opened else (day(e["term"]["start"]) if (e.get("term") or {}).get("start") else None)
+            if start is not None and start > at:
+                continue
+            if ended and min(ended) <= at:
+                continue
+            if (e.get("term") or {}).get("end") and day(e["term"]["end"]) <= at:
+                continue
+            out.append(e)
+        return out
+
+    def open_flags_at(self, ent_id, at):
+        return sorted({fl["kind"] for fl in self.flags if fl["entitlementId"] == ent_id and instant(fl["raisedAt"]) <= at and not (fl.get("clearedAt") and instant(fl["clearedAt"]) <= at)})
+
+    def stalled_period(self, ptype):
+        periods = [duration(r["period"]) for r in self.rules(ptype, "stalledPeriods", self.kind_of(ptype))]
+        return min(periods) if periods else duration(self.defaults["stalledAfter"])
 
     def act_state_at(self, ent_id, at):
         state = None
@@ -618,12 +745,78 @@ def check_adverse(c, f, act):
         fail(c.where, f"{w} completed and the entitlement is not revoked", "PRM-031")
 
 
+def stage_inspection(i):
+    """An inspection that may pass a stage: it names the stage, the approved document set and the checklist (PRM-065)."""
+    return bool(i.get("stageCode") and i.get("approvedDocumentSet") and i.get("checklist"))
+
+
+def open_deficiencies(c, ent_id, at, severity="life-safety"):
+    out = []
+    for d in c.deficiencies.values():
+        if d["entitlementId"] != ent_id or d["severity"] != severity:
+            continue
+        found = c.inspections.get(d["inspectionId"])
+        if found and instant(found["performedAt"]) > at:
+            continue
+        if d["state"] == "open" or (d.get("clearedAt") and instant(d["clearedAt"]) > at):
+            out.append(d)
+    return out
+
+
+def condition_state_at(x, at):
+    states = [h["state"] for h in x["stateHistory"] if instant(h["at"]) <= at]
+    return states[-1] if states else None
+
+
+def open_enforcement_cases(c, ent_id):
+    subjects = c.subjects_of(ent_id)
+    return [k for k in c.cases.values() if k["purpose"] in ENFORCEMENT_PURPOSES and k["state"] != "closed"
+            and (k.get("entitlementId") == ent_id or (not k.get("entitlementId") and k.get("subjectId") in subjects))]
+
+
 def check_close_out(c, f, co):
     w = f"close-out of {c.ents.get(co['entitlementId'], {}).get('number', {}).get('value', co['entitlementId'])}"
     ent_id = co["entitlementId"]
-    if co["reason"] != "completed":
-        return
+    at = instant(co["at"])
+    reason = co["reason"]
     ptype = c.type_of_ent(ent_id)
+    stored = c.act_state_at(ent_id, at - timedelta(seconds=1))
+    computed = c.time_state_at(ent_id, at)
+    # Every reason other than completed rests on the fact that it names (PRM-039).
+    if reason in BODY_DECIDED_CLOSE_OUTS and not (co.get("decisionId") in c.decisions and co.get("decisionId") in (f.get("decisionIds") or [])):
+        fail(c.where, f"{w} as {reason} is a close-out that the body decides and rests on no decision record named by its filing", "PRM-034, PRM-039")
+    if reason == "expired" and computed != "expired":
+        fail(c.where, f"{w} as expired while the computed state at {co['at']} is {computed}: the validity had not ended", "PRM-032, PRM-039")
+    if reason == "lapsed":
+        rule = c.lapse_rule_of(ptype)
+        if rule is None or rule["code"] != co.get("lapseRuleCode"):
+            fail(c.where, f"{w} as lapsed names no automatic inactivity rule of a profile of the permit type", "PRM-033, PRM-039")
+        elif computed != "lapsed":
+            fail(c.where, f"{w} as lapsed while the rule {rule['code']} was not met at {co['at']}: the computed state is {computed}", "PRM-033, PRM-039")
+    if reason in ("revoked", "surrendered") and stored != reason:
+        fail(c.where, f"{w} as {reason} while the stored state before it is {stored}: no {'revoke' if reason == 'revoked' else 'surrender'} filing ended the permit", "PRM-038, PRM-039")
+    if reason == "withdrawn-by-holder" and co["actor"]["role"] not in ("holder", "representative"):
+        fail(c.where, f"{w} as withdrawn-by-holder by an actor in the role {co['actor']['role']}, not the holder or the representative", "PRM-039")
+    if reason == "superseded":
+        succ = c.ents.get(co.get("supersededByEntitlementId") or "")
+        if succ is None or succ["id"] == ent_id:
+            fail(c.where, f"{w} as superseded names no other entitlement of the example that replaces it", "PRM-039")
+    if reason == "dormant":
+        flags = [fl for fl in c.flags if fl["id"] == co.get("stalledFlagId") and fl["entitlementId"] == ent_id and fl["kind"] == "stalled"]
+        if not flags:
+            fail(c.where, f"{w} as dormant names no stalled flag of the permit", "PRM-039, PRM-076")
+        elif instant(flags[0]["raisedAt"]) + c.stalled_period(ptype) > at:
+            fail(c.where, f"{w} as dormant before the stalled flag held for the period of the profile", "PRM-039, PRM-076")
+        if not co.get("holderNoticeNotificationId"):
+            fail(c.where, f"{w} as dormant names no notice to the holder", "PRM-039, APP-084")
+        for d in open_deficiencies(c, ent_id, at):
+            fail(c.where, f"{w} as dormant while the life-safety deficiency {d['code']} is open", "PRM-039, PRM-070")
+        if c.stop_work_at(ent_id, at):
+            fail(c.where, f"{w} as dormant while a stop-work encumbrance holds", "PRM-037, PRM-039")
+        for k in open_enforcement_cases(c, ent_id):
+            fail(c.where, f"{w} as dormant while the order case {k['reference']} is open", "PRM-039, PRM-094")
+    if reason != "completed":
+        return
     stages = c.stages_of(ptype)
     plan_ = c.plans.get(co.get("planId") or "")
     if plan_ is None or plan_["entitlementId"] != ent_id:
@@ -633,27 +826,49 @@ def check_close_out(c, f, co):
     for s in stages:
         if not s.get("mandatory"):
             continue
-        passed = any(i.get("entitlementId") == ent_id and i.get("stageCode") == s["code"] and i["result"] in PASSED for i in c.inspections.values())
+        passed = [i for i in c.inspections.values() if i.get("entitlementId") == ent_id and i.get("stageCode") == s["code"] and i["result"] in PASSED]
         waived = plan_ is not None and any(ps["stageCode"] == s["code"] and ps["status"] == "waived" and ps.get("waivedByDecisionId") in c.decisions for ps in plan_["requiredStages"])
         if not passed and not waived:
             fail(c.where, f"{w} as completed while the required stage {s['code']} neither passed nor was waived by a decision record", "PRM-039")
+        elif passed and not waived and not any(stage_inspection(i) for i in passed):
+            fail(c.where, f"{w} as completed while the required stage {s['code']} was passed by an inspection with no approved document set or no checklist", "PRM-039, PRM-065")
     final = c.inspections.get(co.get("finalInspectionId") or "")
     kinds = {s["code"]: s["kind"] for s in stages}
-    if final is None or final["result"] not in PASSED or kinds.get(final.get("stageCode")) not in ("final", "occupancy"):
+    if final is None or final["result"] not in PASSED or kinds.get(final.get("stageCode")) not in ("final", "occupancy") or not stage_inspection(final):
         if not (plan_ and any(kinds.get(ps["stageCode"]) in ("final", "occupancy") and ps["status"] == "waived" for ps in plan_["requiredStages"])):
-            fail(c.where, f"{w} as completed names no passed final inspection", "PRM-039")
-    for d in c.deficiencies.values():
-        if d["entitlementId"] == ent_id and d["severity"] == "life-safety" and d["state"] == "open":
-            fail(c.where, f"{w} as completed while the life-safety deficiency {d['code']} is open", "PRM-039, PRM-070")
+            fail(c.where, f"{w} as completed names no passed final inspection with its document set and checklist", "PRM-039, PRM-065")
+    for d in open_deficiencies(c, ent_id, at):
+        fail(c.where, f"{w} as completed while the life-safety deficiency {d['code']} is open", "PRM-039, PRM-070")
     for x in c.conditions.values():
         if x["entitlementId"] == ent_id and x["effect"] == "blocks-close-out" and x["state"] in ("open", "evidence-submitted", "not-met"):
             fail(c.where, f"{w} as completed while the condition {x['code']} that blocks close-out is {x['state']}", "PRM-039, PRM-056")
-    for k in c.cases.values():
-        if k.get("entitlementId") == ent_id and k["purpose"] in ENFORCEMENT_PURPOSES and k["state"] != "closed":
-            fail(c.where, f"{w} as completed while the order case {k['reference']} is open", "PRM-039, PRM-094")
-    for e in c.encumbrances:
-        if e.get("entitlementId") == ent_id and e.get("encumbranceType") == "stop-work" and not (e.get("term") or {}).get("end"):
-            fail(c.where, f"{w} as completed while a stop-work encumbrance holds", "PRM-037, PRM-039")
+    for k in open_enforcement_cases(c, ent_id):
+        fail(c.where, f"{w} as completed while the order case {k['reference']} is open", "PRM-039, PRM-094")
+    if c.stop_work_at(ent_id, at):
+        fail(c.where, f"{w} as completed while a stop-work encumbrance holds on the permit or on its subject", "PRM-037, PRM-039")
+
+
+def check_occupancy(c):
+    """An occupancy certificate names its permit and issues with no open blocking condition or life-safety deficiency (PRM-039, PRM-056, PRM-070)."""
+    for f in c.filings:
+        if f["filingType"] != "occupancy-issue" or f.get("processingStatus") != "completed":
+            continue
+        at = instant(f["completedAt"])
+        for e in ((f.get("changes") or {}).get("opens") or {}).get("entitlements") or []:
+            w = f"occupancy certificate {e['number']['value']}"
+            link = next((l for l in c.occupancy_links if l["certificateEntitlementId"] == e["id"]), None)
+            permit = c.ents.get((link or {}).get("permitEntitlementId") or "")
+            if link is None or permit is None or permit.get("entitlementClass") != "permit":
+                fail(c.where, f"{w} names no permit of the example: the certificate is linked to its permit by id, never through the subject alone", "PRM-039")
+                continue
+            if link["filingId"] != f["id"]:
+                fail(c.where, f"{w} names the filing {link['filingId'][-4:]}, not the occupancy-issue filing that opened it", "PRM-039")
+            for x in c.conditions.values():
+                state = condition_state_at(x, at)
+                if x["entitlementId"] == permit["id"] and x["effect"] == "blocks-occupancy" and state in ("open", "evidence-submitted", "not-met"):
+                    fail(c.where, f"{w} issued while the condition {x['code']} that blocks occupancy was {state}", "PRM-039, PRM-056")
+            for d in open_deficiencies(c, permit["id"], at):
+                fail(c.where, f"{w} issued while the life-safety deficiency {d['code']} was open", "PRM-039, PRM-070")
 
 
 def check_conditions(c):
@@ -700,10 +915,13 @@ def check_inspections(c):
         if i["origin"] == "permit-stage":
             if not ent_id:
                 fail(c.where, f"{w} has the origin permit-stage and no permit", "PRM-062")
-            if i.get("stageCode") not in stages:
-                fail(c.where, f"{w} names the stage {i.get('stageCode')}, which is not a stage of its permit type", "PRM-061")
+            if not i.get("stageCode"):
+                fail(c.where, f"{w} has the origin permit-stage and names no stage", "PRM-061")
+        if i.get("stageCode"):
+            if i["stageCode"] not in stages:
+                fail(c.where, f"{w} names the stage {i['stageCode']}, which is not a stage of its permit type", "PRM-061")
             if not i.get("approvedDocumentSet") or not i.get("checklist"):
-                fail(c.where, f"{w} records no approved document set or no checklist", "PRM-065")
+                fail(c.where, f"{w} names a stage and records no approved document set or no checklist, whatever its origin", "PRM-065")
         if i["origin"] in ("complaint", "referral") and i.get("caseId") not in c.cases:
             fail(c.where, f"{w} has the origin {i['origin']} and names no case of the example", "PRM-094")
         if i["origin"] != "unrequested" and (not i.get("requestedBy") or not i.get("requestedAt")):
@@ -712,8 +930,20 @@ def check_inspections(c):
             fail(c.where, f"{w} was performed by a {i['performedBy']} and carries no attestation", "PRM-064")
         if " " in i["inspectorId"] or any(n.split()[0] in i["inspectorId"] for n in c.person_names):
             fail(c.where, f"{w} names its inspector by a name, not an opaque id", "PRM-064")
-        if i["result"] not in PASSED and i["result"] != "passed" and not i.get("nextStep"):
-            fail(c.where, f"{w} has the result {i['result']} and names no next step", "PRM-066")
+        if i["result"] != "passed":
+            allowed = NEXT_STEPS.get(i["result"], set())
+            if not i.get("nextStep"):
+                fail(c.where, f"{w} has the result {i['result']} and names no next step", "PRM-066")
+            elif i["nextStep"] not in allowed:
+                fail(c.where, f"{w} has the result {i['result']} and names the next step {i['nextStep']}, which that result does not allow: a result other than passed ends in a re-inspection, a deficiency list or a case", "PRM-066")
+            elif i["nextStep"] == "deficiency-list" and not i.get("deficiencyIds"):
+                fail(c.where, f"{w} names a deficiency list as its next step and records no deficiency", "PRM-066, PRM-070")
+            elif i["nextStep"] == "case" and i.get("caseId") not in c.cases:
+                fail(c.where, f"{w} names a case as its next step and names no case of the example", "PRM-066, PRM-093")
+        if i.get("dwelling"):
+            unverified = [r for r in c.rules(ptype, "entryPowers") if r.get("toBeVerified") and not r.get("dwellingConsent")]
+            if unverified and i.get("dwellingEntryBasis") not in ("occupant-consent", "warrant"):
+                fail(c.where, f"{w} entered a dwelling while the entry power {unverified[0]['code']} of the profile is to be verified on dwellings, and records neither the consent of the occupant nor a warrant", "PRM-064")
         if i.get("reinspectionOfId"):
             prev = c.inspections.get(i["reinspectionOfId"])
             if prev is None or prev.get("stageCode") != i.get("stageCode"):
@@ -725,7 +955,7 @@ def check_inspections(c):
             if d not in c.deficiencies or c.deficiencies[d]["inspectionId"] != i["id"]:
                 fail(c.where, f"{w} names the deficiency {d[-4:]}, which the example does not hold for it", "PRM-070")
         # Stage order (PRM-072).
-        if i["origin"] == "permit-stage" and i["result"] in PASSED and i.get("stageCode") in stages:
+        if i["result"] in PASSED and i.get("stageCode") in stages:
             for pre in stages[i["stageCode"]].get("prerequisiteCodes") or []:
                 before = any(x.get("entitlementId") == ent_id and x.get("stageCode") == pre and x["result"] in PASSED and instant(x["performedAt"]) <= instant(i["performedAt"]) for x in c.inspections.values())
                 waived = any(ps["stageCode"] == pre and ps["status"] == "waived" for p in c.plans.values() if p["entitlementId"] == ent_id for ps in p["requiredStages"])
@@ -735,31 +965,37 @@ def check_inspections(c):
                 for o in over:
                     if o["actor"]["role"] != "supervisor":
                         fail(c.where, f"{w} was overridden by an actor who is not a supervisor", "PRM-072")
-        # An inspection on a permit that is not active needs a reason (PRM-062).
-        if ent_id and i["origin"] in ("permit-stage", "proactive-programme"):
-            state = c.act_state_at(ent_id, instant(i["performedAt"]))
-            if state not in (None, "issued") and not i.get("accessReason"):
-                fail(c.where, f"{w} took place while the permit was {state}, with no recorded reason", "PRM-062")
+        # A stage passes only while no stop-work order holds (PRM-037).
+        if ent_id and i["result"] in PASSED and i.get("stageCode") and c.stop_work_at(ent_id, instant(i["performedAt"])):
+            fail(c.where, f"{w} passed while a stop-work encumbrance held on the permit or on its subject", "PRM-037")
         # Clock and bookings (PRM-084).
         links = [b for b in c.bookings if b["inspectionId"] == i["id"]]
-        holder_change = any(b.get("changeInitiator") == "holder" for b in links)
         for b in links:
             if (b.get("replacesBookingId") or b["state"].startswith("cancelled")) and not b.get("changeInitiator"):
                 fail(c.where, f"{w}: the booking {b['bookingId'][-4:]} was changed and does not say who initiated it", "PRM-084")
+            if b.get("changeInitiator") and not b.get("changedAt"):
+                fail(c.where, f"{w}: the booking {b['bookingId'][-4:]} was changed and does not say when", "PRM-084")
+        holder_changes = {b["changedAt"] for b in links if b.get("changeInitiator") == "holder" and b.get("changedAt")}
         if i.get("clock"):
-            suspended = [ch for ch in i["clock"]["changes"] if ch["change"] == "suspended"]
-            if suspended and not holder_change:
-                fail(c.where, f"{w}: its clock was suspended while no change of the holder is on record; a body-initiated reschedule never suspends", "PRM-084")
+            changes = i["clock"]["changes"]
+            for ch in changes:
+                if ch["change"] == "suspended" and ch["at"] not in holder_changes:
+                    fail(c.where, f"{w}: its clock was suspended at {ch['at']} while no change of the holder is on record at that instant; a body-initiated reschedule never suspends", "PRM-084")
+            if sum(1 for ch in changes if ch["change"] == "started") > 1:
+                fail(c.where, f"{w}: its clock started twice; nothing restarts an inspection clock", "PRM-084")
+        # An inspection or a booking on a permit whose stored state is not issued or whose computed state is not active needs a reason (PRM-062).
+        if ent_id and not (i["origin"] in ("complaint", "referral") and i.get("caseId") in c.cases):
+            for label, at in [("took place", instant(i["performedAt"]))] + [("was booked", instant(b["startAt"])) for b in links]:
+                stored, computed = c.act_state_at(ent_id, at), c.time_state_at(ent_id, at)
+                if (stored not in (None, "issued") or computed != "active") and not i.get("accessReason"):
+                    fail(c.where, f"{w} {label} while the permit was {stored if stored not in (None, 'issued') else computed}, with no recorded reason", "PRM-062")
+                    break
     for d in c.deficiencies.values():
         w = f"deficiency {d['code']}"
         if d["inspectionId"] not in c.inspections:
             fail(c.where, f"{w} names no inspection of the example", "PRM-070")
         if d["state"] == "cleared" and not (d.get("clearedByInspectionId") in c.inspections or d.get("clearedByDecisionId") in c.decisions):
             fail(c.where, f"{w} is cleared with no inspection or decision record that cleared it", "PRM-071")
-        if d["state"] == "open" and d["severity"] == "life-safety":
-            for f in c.filings:
-                if f["filingType"] == "occupancy-issue" and d["entitlementId"] in {x["id"] for x in c.ents.values()}:
-                    fail(c.where, f"{w} is open and an occupancy certificate issued", "PRM-039")
 
 
 def check_plans_and_flags(c):
@@ -779,6 +1015,8 @@ def check_plans_and_flags(c):
                 i = c.inspections.get(ps.get("inspectionId") or "")
                 if i is None or i.get("stageCode") != ps["stageCode"] or i["result"] not in PASSED:
                     fail(c.where, f"{w} marks {ps['stageCode']} passed with no passed inspection of that stage", "PRM-074")
+                elif not stage_inspection(i):
+                    fail(c.where, f"{w} marks {ps['stageCode']} passed by an inspection with no approved document set or no checklist", "PRM-074, PRM-065")
             if ps["status"] == "waived" and ps.get("waivedByDecisionId") not in c.decisions:
                 fail(c.where, f"{w} marks {ps['stageCode']} waived with no decision record", "PRM-074")
         rev = 1 + sum(1 for f in c.filings_of(p["entitlementId"]) if f["filingType"] == "amend" and instant(f["completedAt"]) <= instant(p["derivedAt"]))
@@ -798,22 +1036,43 @@ def check_plans_and_flags(c):
         for f in mine:
             if f["filingType"] == "amend" and not any(p["entitlementId"] == ent_id and p.get("supersedesPlanId") and instant(p["derivedAt"]) >= instant(f["completedAt"]) for p in c.plans.values()):
                 fail(c.where, f"{w} was amended and its plan was not derived again", "PRM-035")
-        # Stalled (PRM-076).
-        started = [f for f in mine if f["filingType"] == "works-started"]
-        if started and ent["lifecycleState"] == "issued":
-            acts = [instant(f["completedAt"]) for f in mine] + [instant(i["performedAt"]) for i in c.inspections.values() if i.get("entitlementId") == ent_id]
-            last = max(acts)
-            periods = [duration(r["period"]) for r in c.rules(ptype, "stalledPeriods", (ptype or {}).get("kind")) if r.get("sourceIds")] or [duration(r["period"]) for r in c.rules(ptype, "stalledPeriods", (ptype or {}).get("kind"))]
-            period = min(periods) if periods else duration(CORE_DEFAULTS["stalledAfter"])
-            if c.exported - last > period:
-                flags = [fl for fl in c.flags if fl["entitlementId"] == ent_id and fl["kind"] == "stalled" and not fl.get("clearedAt")]
-                if not flags:
-                    fail(c.where, f"{w} had no inspection and no act since {last.date()} and carries no stalled flag", "PRM-076")
-                elif instant(flags[0]["raisedAt"]) > last + period + timedelta(days=7):
-                    fail(c.where, f"{w} was flagged stalled late, on {flags[0]['raisedAt']}", "PRM-076")
+        within = duration(c.defaults["flagWithin"])
+        stored = ent["lifecycleState"]
+        computed = c.time_state_at(ent_id, c.exported)
+
+        def flag_due(kind, since, period, why, stage=None):
+            """The flag of the kind is open once the period after since passed, and was raised within the period of core (PRM-076)."""
+            if c.exported - since <= period:
+                return
+            flags = [fl for fl in c.flags if fl["entitlementId"] == ent_id and fl["kind"] == kind and not fl.get("clearedAt") and (stage is None or fl.get("stageCode") == stage)]
+            if not flags:
+                fail(c.where, f"{w} {why} and carries no {kind} flag" + (f" for the stage {stage}" if stage else ""), "PRM-076")
+            elif instant(flags[0]["raisedAt"]) > since + period + within:
+                fail(c.where, f"{w} was flagged {kind} late, on {flags[0]['raisedAt']}", "PRM-076")
+
+        started = c.started_at(ent_id)
+        if stored == "issued" and computed == "active":
+            # Stalled (PRM-076).
+            if started is not None:
+                last = max(c.acts_of(ent_id))
+                flag_due("stalled", last, c.stalled_period(ptype), f"had no inspection and no act since {last.date()}")
+            # Not started (PRM-076).
+            else:
+                flag_due("not-started", c.issue_at(ent_id), duration(c.defaults["notStartedAfter"]), "has no works-started declaration and no inspection since its issue")
+            # Overdue stages (PRM-076).
+            plans = [p for p in c.plans.values() if p["entitlementId"] == ent_id]
+            if plans:
+                latest = max(plans, key=lambda p: p["derivedAt"])
+                for ps in latest["requiredStages"]:
+                    if ps["status"] == "outstanding" and ps.get("expectedBy"):
+                        flag_due("overdue", day(ps["expectedBy"]), timedelta(0), f"expected the stage {ps['stageCode']} by {ps['expectedBy']}", stage=ps["stageCode"])
+        # Awaiting close-out (PRM-076): the computed state is expired or lapsed and no close-out followed.
+        if stored == "issued" and computed in ("expired", "lapsed"):
+            since = c.lapsed_at(ent_id) if computed == "lapsed" else day(ent["validity"]["end"])
+            flag_due("awaiting-close-out", since, duration(c.defaults["closeOutAfter"]), f"is {computed} since {since.date()} with no close-out")
         # Expiry notice (PRM-033).
-        if ent["lifecycleState"] == "issued":
-            befores = [duration(r["before"]) for r in c.rules(ptype, "expiryNotices")] or [timedelta(days=30)]
+        if stored == "issued":
+            befores = [duration(r["before"]) for r in c.rules(ptype, "expiryNotices")] or [duration(c.defaults["expiryNoticeBefore"])]
             end = day(ent["validity"]["end"]) if ent["validity"].get("end") else None
             if end and end - max(befores) <= c.exported:
                 if not any(fl["entitlementId"] == ent_id and fl["kind"] == "expiry-notice" and fl.get("notificationId") for fl in c.flags):
@@ -823,6 +1082,8 @@ def check_plans_and_flags(c):
             fail(c.where, f"flag {fl['kind']} names no permit of the example", "PRM-076")
         if fl["kind"] == "expiry-notice" and not fl.get("notificationId"):
             fail(c.where, f"the expiry notice flag of {fl['entitlementId'][-4:]} names no notification", "PRM-033")
+        if fl["kind"] == "overdue" and not fl.get("stageCode"):
+            fail(c.where, f"the overdue flag of {fl['entitlementId'][-4:]} names no stage", "PRM-076")
 
 
 def check_applications_and_clocks(c):
@@ -867,6 +1128,9 @@ def check_applications_and_clocks(c):
                 fail(c.where, f"{w}: the consultation {k['taskId'][-4:]} names no body of the example", "PRM-083")
     for d in c.decisions.values():
         w = f"decision {d['id'][-4:]} ({d['decisionType']})"
+        expiries = [c.expiries.get(ref["id"]) for ref in d.get("inputFactRefs") or [] if ref["kind"] == "clock-expiry"]
+        if d.get("applicationFileId") and any(x and x.get("effect") not in (None, "none") for x in expiries) and not d.get("deemed"):
+            fail(c.where, f"{w} decides a file and names a clock expiry whose effect is {next(x['effect'] for x in expiries if x and x.get('effect') not in (None, 'none'))} among its input facts, and is not marked deemed: the mark follows from the facts", "PRM-086")
         if d.get("deemed"):
             a = c.apps.get(d.get("applicationFileId") or "")
             ptype = c.types.get((a or {}).get("permitTypeCode") or "") or (list(c.types.values()) or [None])[0]
@@ -903,6 +1167,14 @@ def check_figures_and_export(c):
         measures = {t["measure"] for t in g["processingTimes"]}
         if measures != {"total-elapsed", "applicant-wait", "body-processing"}:
             fail(c.where, f"{w} give {sorted(measures)} and not the three measures", "PRM-085")
+        for t in g["processingTimes"]:
+            if not t["medianDays"] <= t["p80Days"] <= t["p90Days"]:
+                fail(c.where, f"{w} give the measure {t['measure']} ({t['scope']}) with a median of {t['medianDays']}, an 80th percentile of {t['p80Days']} and a 90th percentile of {t['p90Days']}, which are not in order", "PRM-085")
+        if g["discretionaryCount"] > 0:
+            for m in ("total-elapsed", "applicant-wait", "body-processing"):
+                scopes = {t["scope"] for t in g["processingTimes"] if t["measure"] == m}
+                if not {"as-of-right", "discretionary"} <= scopes:
+                    fail(c.where, f"{w} hold {g['discretionaryCount']} discretionary files and give the measure {m} for the scopes {sorted(scopes)}: as-of-right and discretionary files are given apart", "PRM-085")
         if g["method"] != (c.profiles["core"].get("defaults") or {}).get("figuresMethod"):
             fail(c.where, f"{w} follow the method {g['method']}, not the method of the core profile", "PRM-085")
     decls = {d["code"]: d for d in c.doc.get("exportDeclarations") or []}
@@ -932,19 +1204,46 @@ def check_figures_and_export(c):
         for n in c.person_names:
             if n in text:
                 fail(c.where, f"{w} names a natural person", "PRM-101")
-        if (r.get("holderOrganizationName") or r.get("holderLicenseNumber")) and d["namePublicity"] == "none":
-            fail(c.where, f"{w} gives a holder name or license number while the export opens none", "PRM-102")
+        if r.get("holderOrganizationName") or r.get("holderLicenseNumber"):
+            if d["namePublicity"] == "none":
+                fail(c.where, f"{w} gives a holder name or license number while the export opens none", "PRM-102")
+            ptype = c.types.get(r["permitKindLocal"])
+            rules = [x for x in c.rules(ptype, "namePublicityRules", (ptype or {}).get("kind")) if x["code"] == (ptype or {}).get("namePublicityRuleCode") and x["scope"] != "none"]
+            if ptype is None or not ptype.get("holderNamePublic") or not rules:
+                fail(c.where, f"{w} gives a holder name or license number while its permit type {r['permitKindLocal']} opens none under a rule of a profile for its kind", "PRM-102")
+            elif rules[0]["code"] != d.get("namePublicityRuleCode"):
+                fail(c.where, f"{w} gives a holder name under the rule {rules[0]['code']} while the declaration names {d.get('namePublicityRuleCode')}", "PRM-102")
         key = (r["permitNumber"], json.dumps(r.get("subjectIdentifiers"), sort_keys=True), r.get("filingType"))
         if key in seen:
             fail(c.where, f"{w} appears twice for the same subject", "PRM-100")
         seen.add(key)
         ent = next((e for e in c.ents.values() if e["number"]["value"] == r["permitNumber"]), None)
         if ent:
-            plans = [p for p in c.plans.values() if p["entitlementId"] == ent["id"]]
+            as_of = instant(d["asOf"])
+            # The four axes of the row against the record at asOf (PRM-030, PRM-101).
+            stored, computed = c.act_state_at(ent["id"], as_of), c.time_state_at(ent["id"], as_of)
+            if r["storedState"] != stored:
+                fail(c.where, f"{w} gives the stored state {r['storedState']} while the replay of the filings at {d['asOf']} gives {stored}", "PRM-031, PRM-101")
+            if r["computedState"] != computed:
+                fail(c.where, f"{w} gives the computed state {r['computedState']} while the dates and the lapse rules at {d['asOf']} give {computed}", "PRM-032, PRM-101")
+            app = next((a for a in c.apps.values() if a.get("entitlementId") == ent["id"]), None)
+            if app and r["fileState"] != app["state"]:
+                fail(c.where, f"{w} gives the file state {r['fileState']} while the application is {app['state']}", "PRM-030, PRM-101")
+            dec = c.decisions.get((app or {}).get("decisionId") or "")
+            if dec and (r.get("decisionResultKind"), r.get("decisionOutcome")) != (dec["resultKind"], dec.get("outcome")):
+                fail(c.where, f"{w} gives the decision {r.get('decisionResultKind')}/{r.get('decisionOutcome')} while the record gives {dec['resultKind']}/{dec.get('outcome')}", "PRM-030, PRM-101")
+            flags = c.open_flags_at(ent["id"], as_of)
+            if sorted(r.get("openFlags") or []) != flags:
+                fail(c.where, f"{w} gives the open flags {r.get('openFlags')} while the record holds {flags} at {d['asOf']}", "PRM-076, PRM-101")
+            plans = [p for p in c.plans.values() if p["entitlementId"] == ent["id"] and instant(p["derivedAt"]) <= as_of]
             if plans:
                 latest = max(plans, key=lambda p: p["derivedAt"])
                 if latest["outstandingRequiredCount"] != r["outstandingRequiredInspections"]:
                     fail(c.where, f"{w} counts {r['outstandingRequiredInspections']} outstanding inspections while the plan counts {latest['outstandingRequiredCount']}", "PRM-075, PRM-101")
+                statuses = [ps["status"] for ps in latest["requiredStages"]]
+                progress = "complete" if latest["outstandingRequiredCount"] == 0 else "not-started" if all(s_ == "outstanding" for s_ in statuses) else "in-progress"
+                if r["inspectionProgress"] != progress:
+                    fail(c.where, f"{w} gives the inspection progress {r['inspectionProgress']} while the plan gives {progress}", "PRM-075, PRM-101")
             flagged = sum(1 for x in c.conditions.values() if x["entitlementId"] == ent["id"] and x["legalBasisMissing"])
             if flagged != r["flaggedConditionCount"]:
                 fail(c.where, f"{w} counts {r['flaggedConditionCount']} flagged conditions while the record holds {flagged}", "PRM-052")
@@ -957,10 +1256,26 @@ def check_figures_and_export(c):
             continue
         rule = rules[0]
         if rule.get("thirdPartyAppealWindow"):
+            anchor = rule.get("windowStartsAt")
+            start = None
+            if anchor == "first-day":
+                start = day(n["from"])
+            elif anchor == "continuous-posting-start":
+                if not n.get("continuousPosting"):
+                    fail(c.where, f"{w} is not recorded as a continuous posting, so the rule {rule['code']} gives no appeal end to compute", "PRM-091")
+                    continue
+                start = day(n["from"])
+            elif anchor == "publication" and n.get("publishedOn"):
+                start = day(n["publishedOn"])
+            elif anchor == "decision-notice" and n.get("decisionNotifiedOn"):
+                start = day(n["decisionNotifiedOn"])
+            if start is None:
+                fail(c.where, f"{w} holds no date for the anchor {anchor} of the rule {rule['code']}", "PRM-091")
+                continue
             m = re.fullmatch(r"P(\d+)M", rule["thirdPartyAppealWindow"])
-            expected = add_months(day(n["from"]), int(m.group(1))) if m else day(n["from"]) + duration(rule["thirdPartyAppealWindow"])
+            expected = add_months(start, int(m.group(1))) if m else start + duration(rule["thirdPartyAppealWindow"])
             if not n.get("thirdPartyAppealEndsOn") or day(n["thirdPartyAppealEndsOn"]) != expected:
-                fail(c.where, f"{w} computes the appeal end {n.get('thirdPartyAppealEndsOn')} while the rule gives {expected.date()}", "PRM-091")
+                fail(c.where, f"{w} computes the appeal end {n.get('thirdPartyAppealEndsOn')} while the rule gives {expected.date()} from its anchor {anchor}", "PRM-091")
         if n.get("showsHolderName") and not rule.get("showsHolderName"):
             fail(c.where, f"{w} shows the name of the holder while the rule does not", "PRM-092")
 
@@ -1092,6 +1407,7 @@ def main():
         check_permit_types(c)
         check_subjects(c)
         check_filings_and_states(c)
+        check_occupancy(c)
         check_conditions(c)
         check_inspections(c)
         check_plans_and_flags(c)

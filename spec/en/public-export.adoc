@@ -35,7 +35,9 @@ An export frozen at the issue of each permit MUST say so through its `asOf` and 
 
 * The permit number and its revision, and the reference of the application.
 * The kind and the work class as mapped codes and as the local code, and the description.
-* The four axes of PRM-030, as four columns.
+* The four axes of PRM-030, as separate columns.
+The lifecycle axis takes two: the stored state of PRM-031 and the computed state of PRM-032 at `asOf`.
+* The flags open at `asOf`, under PRM-076.
 * The dates of the application, of its completeness, of the decision and of the issue.
 * The dates of works started, of works completed, of expiry and of close-out, and the closure reason.
 * The identifiers of the subject, its address, its point and its source.
@@ -44,6 +46,9 @@ An export frozen at the issue of each permit MUST say so through its `asOf` and 
 * The instruments used and a link to the public page.
 
 A row with a point MUST carry its point source.
+Each column MUST match the record at `asOf`.
+The file state, the decision, the replay, the dates, the lapse rules, the flags and the plan give the values.
+
 A row MUST NOT hold a mixed status column.
 It MUST NOT hold the name, the address or the contact of a natural person.
 Its description MUST NOT name one.
@@ -52,6 +57,8 @@ A reader can then recompute the figures of PRM-085 from the rows.
 
 An export that ends at the issue hides every permit that nobody closed.
 The dates and the outstanding count make the open permits visible.
+A suspended permit past its term, or a revoked one, has two lifecycle facts.
+One column cannot hold both.
 
 == Names
 
@@ -59,14 +66,17 @@ The dates and the outstanding count make the open permits visible.
 *PRM-102.* The export MUST name no natural person, by default and under every profile.
 A profile MAY open the name and the license number of an organization holder, per permit kind.
 It MUST then cite a legal source.
-It MAY do the same for a licensed professional.
 The permit type MUST then set `holderNamePublic` with the code of that rule.
+
+A row MUST give a name only when its own permit type sets `holderNamePublic`.
+That type MUST name a rule of one of its profiles for its kind, with a scope other than `none`.
 An export that gives a name with no such rule is non-conformant.
 
 The `ca-qc` profile names the public character of a trade or business license holder's name and establishment.
 It keeps the owner of a building permit out.
-The first question for counsel asks whether that reading holds.
-Whether licensed professionals may appear is a choice that this release leaves to a profile.
+Question 1 for counsel asks whether that reading holds.
+Whether licensed professionals may appear is a choice that this release leaves open.
+No profile opens it before a later release decides.
 
 == Generalization and grouping
 
@@ -80,8 +90,9 @@ The point source of each row MUST be one of the sources that the declaration lis
 [[PRM-104]]
 *PRM-104.* A figure of the export whose count falls under the grouping threshold of the profile MUST merge with another.
 The threshold MUST appear in the declaration, and the threshold of `core` is ten.
-The export MUST publish inspection outcomes as counts per stage, as the `core` profile sets, or as the declaration says.
-A row MUST NOT publish the result of an individual inspection unless a profile opens it.
+The export MUST publish inspection outcomes as counts per stage only, as the `core` profile sets.
+A row MUST NOT publish the result of an individual inspection.
+Whether a later release opens outcomes per stage is a choice that this release leaves open.
 
 == Mappings
 
@@ -96,7 +107,8 @@ A mapping MUST NOT remove a field of PRM-101 from the export.
 It MUST carry the fields that the outside specification lacks in its extra fields.
 It MUST NOT claim conformance to that specification.
 
-The Building and Land Development Specification is a draft of 2015 with no normative artifact and no maintenance.
+The Building and Land Development Specification is an undated draft, published with its landing site in 2015.
+It has no normative artifact and no maintenance.
 Its landing site had three commits in ten years.
 This specification maps names and values to it, and nothing more.
 

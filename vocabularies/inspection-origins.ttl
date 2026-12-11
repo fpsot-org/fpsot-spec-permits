@@ -24,12 +24,12 @@
         "Étape du permis"@fr ;
     skos:topConceptOf <https://fpsot.org/vocabularies/inspection-origins> .
 
-<https://fpsot.org/vocabularies/inspection-origins/concepts/proactive-programme> a skos:Concept ;
-    skos:definition "A programme of the body, such as a sweep of pools."@en,
+<https://fpsot.org/vocabularies/inspection-origins/concepts/proactive-program> a skos:Concept ;
+    skos:definition "A program of the body, such as a sweep of pools."@en,
         "Un programme de l’organisme, comme une tournée des piscines."@fr ;
     skos:inScheme <https://fpsot.org/vocabularies/inspection-origins> ;
-    skos:notation "proactive-programme" ;
-    skos:prefLabel "Proactive programme"@en,
+    skos:notation "proactive-program" ;
+    skos:prefLabel "Proactive program"@en,
         "Programme proactif"@fr ;
     skos:topConceptOf <https://fpsot.org/vocabularies/inspection-origins> .
 
@@ -60,7 +60,7 @@
         "Pourquoi une inspection a eu lieu (PRM-063). Liste fermée."@fr ;
     skos:hasTopConcept <https://fpsot.org/vocabularies/inspection-origins/concepts/complaint>,
         <https://fpsot.org/vocabularies/inspection-origins/concepts/permit-stage>,
-        <https://fpsot.org/vocabularies/inspection-origins/concepts/proactive-programme>,
+        <https://fpsot.org/vocabularies/inspection-origins/concepts/proactive-program>,
         <https://fpsot.org/vocabularies/inspection-origins/concepts/referral>,
         <https://fpsot.org/vocabularies/inspection-origins/concepts/unrequested> ;
     skos:prefLabel "Inspection origins"@en,

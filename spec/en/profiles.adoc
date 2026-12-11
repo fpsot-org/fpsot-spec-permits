@@ -3,10 +3,10 @@ include::_fpsot-terms.adoc[]
 
 The jurisdictions that the research compared share the mechanics of a permit and split on every legal value.
 Québec makes the municipal permit a bound decision with no statutory clock, and lets by-laws set validity and lapse.
-Ontario sets a clock of 10 to 30 business days.
+Ontario sets a clock of 10 to 30 business days [unverified].
 It lets the official revoke a permit after six months without serious commencement.
-France grants a permit tacitly when the body stays silent.
-It gives third parties two months from a continuous site posting.
+France grants a permit tacitly when the body stays silent [unverified].
+It gives third parties two months from a continuous site posting [unverified].
 
 A federal park permit expires at two years.
 The head of the agency reviews a refusal within 30 days.
@@ -111,6 +111,10 @@ Each permit type MUST name `core` among its profiles.
 * A building permit keeps its exact location, under PRM-103.
 * The service supports the conformity window after a works-completed declaration, and a profile gives its duration, under PRM-039.
 * A started permit is `stalled` after six months with no inspection and no act, under PRM-076.
+* An issued permit with no works-started declaration and no inspection is `not-started` after six months, under PRM-076.
+* A permit expired or lapsed with no close-out is `awaiting-close-out` after 90 days, under PRM-076.
+* The service raises a flag within seven days of its condition, under PRM-076.
+* The service tells the holder 30 days before the validity ends, where no profile gives a period, under PRM-033.
 * An inspection recorded more than one day after it took place is a late entry, under PRM-068.
 
 The `core` profile holds no source, no decision rule, no term and no stage list.

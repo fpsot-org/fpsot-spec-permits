@@ -45,8 +45,8 @@ Elle vient d’un profil par renvoi, ou du type lui-même.
 * Ses normes de service, sous la forme de CAS-024.
 * Le barème de frais de la spécification sur les frais, avec sa version, selon FEE-020.
 * Les sanctions que le document de permis imprime, selon PRM-027.
-* Si le nom d’un titulaire organisation est public, selon PRM-102.
-* Si l’export généralise son emplacement, selon PRM-103.
+* Si le nom d’une organisation titulaire est public, selon PRM-102.
+* Si l’exportation généralise son emplacement, selon PRM-103.
 * Les profils dont la loi s’applique, avec leurs versions.
 
 Des frais sur la valeur déclarée ou la superficie DOIVENT être un élément de frais à base autre que `flat`.

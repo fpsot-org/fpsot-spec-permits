@@ -30,8 +30,14 @@ L’avis nomme l’immeuble et aucune personne.
 *PRM-091.* Chaque avis DOIT tenir sa preuve par une empreinte SHA-256.
 La preuve est une photographie, un constat, une capture d’écran ou un reçu.
 Quand la règle du profil ouvre une fenêtre de recours pour les tiers, le service DOIT en calculer la fin.
-La fin se compte du premier jour de l’avis, et le dossier la tient.
+Le dossier tient la fin.
 Une publication en ligne NE DOIT PAS remplacer un affichage sur le chantier qu’un profil exige.
+
+La fin se compte du jour que la règle nomme.
+Ce jour est le premier jour de l’avis ou d’un affichage continu.
+Ce peut aussi être la publication ou la notification de la décision.
+Quand la règle nomme un affichage continu, l’avis DOIT consigner que sa preuve montre un affichage sans interruption.
+Sinon le service ne calcule aucune fin.
 
 [[PRM-092]]
 *PRM-092.* Un avis NE DOIT PAS montrer le nom d’une personne physique.
@@ -87,7 +93,7 @@ Le dossier remis au recours DOIT tenir l’ensemble scellé de la demande, l’e
 
 Chaque voie de recours ou de révision DOIT être une donnée d’un profil.
 Le profil donne son forum, sa fenêtre et qui peut l’exercer.
-Une dérogation que le conseil entend DOIT être une décision de sa propre affaire.
+Une dérogation mineure que le conseil entend DOIT être une décision de sa propre affaire.
 Sa résolution devient alors une exigence du permis lié selon PRM-026.
 
 Le Canada n’entend des objections que sur les décisions discrétionnaires.

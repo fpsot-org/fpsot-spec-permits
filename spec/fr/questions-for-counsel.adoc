@@ -10,31 +10,38 @@ La recherche a lu les textes québécois dans LégisQuébec, à jour au 2026-10-
 Elle a lu les textes fédéraux dans le site Web de la législation, à jour au 2026-11-29.
 Elle a lu les textes ontariens dans les exportations Word de Lois-en-ligne, et les codes français seulement dans des reproductions.
 Le texte actuel du code du bâtiment de l’Ontario, qu’un document du 2026-10-01 modifie, n’est pas en ligne.
-Un point marqué _à vérifier_ repose sur une reproduction, un résumé ou un résultat de recherche.
+Un point marqué _[unverified]_ repose sur une reproduction, un résumé ou un résultat de recherche.
+
+Les questions portent les numéros 1 à 22 d’une section à l’autre, et les profils les nomment par ce numéro.
+Les Références énumèrent les dispositions derrière chaque question, avec la version lue et une copie archivée.
 
 == Québec
 
-. *Le nom du titulaire.* Le nom d’une personne physique titulaire d’un permis de construction est-il un renseignement personnel?
+. *Le nom du titulaire.* Le nom d’une personne physique avec un permis de construction est-il un renseignement personnel?
 Une règle de la loi sur l’accès le rend-elle public?
-L’article 57 ne rend-il publics que le nom et l’établissement du titulaire d’un permis de commerce ou de métier?
-Le profil `ca-qc` le lit ainsi, selon PRM-102.
+L’article 57 ne rend-il publics que le nom et l’adresse de l’établissement du titulaire d’un permis de commerce?
+Le profil `ca-qc` le lit ainsi, selon PRM-102, et n’ouvre aucun autre nom.
 
-. *Un délai contraignant.* Un règlement sur les permis peut-il fixer un délai contraignant pour que le fonctionnaire décide?
-Que se passe-t-il quand le fonctionnaire le dépasse?
-La décision liée de la loi sur l’aménagement crée-t-elle un droit qu’un tribunal peut faire respecter?
+. *Un délai contraignant.* Un règlement sur les permis peut-il fixer un délai contraignant au fonctionnaire selon la loi sur l’aménagement?
+La décision liée de l’article 120 crée-t-elle un droit qu’un tribunal peut faire respecter?
+Les textes lus ne donnent aucun recours contre le refus, la suspension ou la révocation d’un permis municipal.
+Le recours en cessation de l’article 227 vise les travaux non conformes, non la décision.
+Quel recours vise la décision elle-même?
 
-. *Une dérogation mineure en attente.* Le devoir du fonctionnaire survit-il à une demande de dérogation mineure en attente?
+. *Une dérogation mineure en attente.* Le devoir du fonctionnaire survit-il à une dérogation mineure selon les articles 145.1 à 145.8?
 Ou le permis doit-il attendre la résolution du conseil?
 Selon PRM-095, le permis lié exige cette résolution.
 
 . *La nullité automatique.* Un règlement peut-il déclarer un permis nul quand les travaux ne commencent pas à temps?
 Peut-il le faire sans avis et sans décision?
 Un devoir d’équité procédurale s’applique-t-il, puisque la loi sur la justice administrative ne lie pas les municipalités?
-PRM-033 marque une telle règle `automatic`.
+PRM-033 marque une telle règle `automatic`, et le règlement d’exemple donne 90 et 180 jours.
 
-. *Entrée, photographies et habitations.* Les pouvoirs d’entrée municipaux s’étendent-ils aux photographies?
-S’étendent-ils à une habitation sans consentement?
-Quelles limites la Charte fixe-t-elle à une inspection pour un permis?
+. *Entrée, photographies et habitations.* L’article 411 de la Loi sur les cités et villes permet-il de photographier?
+Et l’article 492 du Code municipal?
+S’étendent-ils à une habitation sans le consentement de l’occupant, et quelles limites la Charte fixe-t-elle?
+Le profil `ca-qc` marque sa lecture des deux articles sur les habitations [unverified].
+Jusqu’à la réponse, un inspecteur qui entre dans une habitation consigne le consentement de l’occupant ou un mandat, selon PRM-064.
 
 . *Une inspection à distance.* Une inspection par vidéo ou par photographies satisfait-elle une visite selon ces pouvoirs?
 PRM-064 consigne le mode et laisse la réponse au profil.
@@ -44,7 +51,7 @@ Peut-elle fermer un permis municipal?
 Le règlement sur les étapes clés n’est pas encore publié.
 
 . *Transfert.* Comment un permis municipal passe-t-il à un nouveau propriétaire, puisqu’aucun texte lu ne le régit?
-PRM-036 marque le mécanisme `unknown` dans `ca-qc`.
+PRM-036 marque le mécanisme `unknown` dans `ca-qc`, et la règle du profil nomme cette question.
 
 . *Le dossier de permis.* Quelle règle du calendrier de conservation municipal s’applique au dossier de permis et aux rapports d’inspection?
 La recherche n’a trouvé que le registre permanent dans le texte.
@@ -55,33 +62,43 @@ Certaines villes le font.
 . *Ordonnances ouvertes par adresse.* Une municipalité peut-elle publier ses ordonnances ouvertes par adresse?
 La loi ontarienne sur le code du bâtiment le permet sur un site Web.
 
-. *Approbations dépendantes.* Quand un permis dépend d’une autorisation environnementale ou d’un consentement patrimonial, quel décompte régit?
+. *Approbations dépendantes.* Un permis peut dépendre d’une autorisation environnementale ou d’un consentement patrimonial selon les lois du Québec.
+Quel décompte régit alors?
 Le permis peut-il être délivré sous condition de l’autre approbation, comme le permis conditionnel ontarien?
 
 == Ontario
 
-. *Le texte actuel.* Où se trouve le texte actuel de la division C sur le délai de décision?
-Et sur les étapes d’avis?
+[start=13]
+. *Le texte actuel.* Où se trouve le texte actuel de la division C sur le délai et les étapes d’avis?
 Les modifications du 2026-10-01 ont-elles changé les délais ou la liste?
 Chaque valeur ontarienne de cette spécification porte la marque `[unverified]` jusque-là.
+Les 10 à 30 jours ouvrables du décompte de décision la portent aussi.
 
-. *Avis avant révocation.* Le chef du service du bâtiment doit-il entendre le titulaire avant une révocation pour défaut de commencement?
-L’appel dans les 20 jours est-il le seul recours?
+. *Avis avant révocation.* L’article 8 de la loi sur le code du bâtiment permet de révoquer un permis non commencé.
+Le chef du service du bâtiment doit-il d’abord entendre le titulaire?
+L’appel dans les 20 jours selon l’article 25 est-il le seul recours?
 
-. *Un signalement comme avis.* Un signalement au 311 de travaux sans permis fait-il naître un devoir du chef du service?
-Fait-il courir la prescription d’un an de l’infraction à compter de sa connaissance?
+. *Un signalement comme avis.* Un signalement au 311 de travaux sans permis fait-il naître un devoir de l’organisme?
+En Ontario, le paragraphe 8 de l’article 36 compte un an à partir de la connaissance du chef du service.
+Le signalement fait-il courir cette année?
+En France, joue-t-il sur la prescription de l’article L480-1 du code de l’urbanisme [unverified]?
+Au Québec, fait-il courir quoi que ce soit?
 
 == France
 
-. *Retrait.* Lors du retrait d’un permis dans les trois mois, la procédure contradictoire du code général s’applique-t-elle?
+[start=16]
+. *Retrait.* L’article L424-5 du code de l’urbanisme permet à l’autorité de retirer un permis dans les trois mois.
+La procédure contradictoire de l’article L121-1 du code des relations entre le public et l’administration s’applique-t-elle?
 Comment s’articule-t-elle avec le certificat de permis tacite?
 Les textes lus sont des reproductions.
 
-. *Le nom sur l’affichage.* L’affichage sur le terrain doit-il montrer le nom du bénéficiaire?
+. *Le nom sur l’affichage.* L’affichage sur le terrain selon l’article R*424-15 doit-il montrer le nom du bénéficiaire?
 Une commune peut-elle l’inclure quand elle publie l’extrait en ligne?
 Personne n’a lu l’arrêté sur l’affichage.
+Le profil de comparaison compte la fenêtre de l’article R*600-2 du premier jour d’un affichage continu [unverified].
 
-. *Le canal électronique.* La téléprocédure d’une commune doit-elle accepter toute saisine électronique selon le code général?
+. *Le canal électronique.* L’article L423-3 fixe la téléprocédure d’une commune.
+Doit-elle accepter toute saisine électronique selon le code des relations entre le public et l’administration?
 Ou peut-elle n’accepter que son propre portail?
 Les textes lus sont des reproductions.
 
@@ -90,22 +107,44 @@ Personne n’a lu ni l’un ni l’autre, et les données de comparaison les mar
 
 == Fédéral
 
-. *Un délai manqué.* Quelle suite a un délai de 90 ou 60 jours manqué sur une autorisation d’habitat du poisson?
+[start=20]
+. *Un délai manqué.* Le règlement sur l’habitat du poisson fixe des délais de 90 et de 60 jours.
+Un délai manqué a-t-il une suite?
 L’ordonnance de décider est-elle la seule?
 Une remise selon la loi sur les frais de service s’applique-t-elle?
 
-. *Normes de service.* La norme de service d’un certificat d’opérations aériennes spécialisées est-elle une norme de rendement?
-La loi sur les frais de service en définit une.
+. *Normes de service.* L’article 903.03 du règlement de l’aviation fixe le certificat d’opérations aériennes spécialisées.
+Sa norme de service est-elle une norme de rendement selon la loi sur les frais de service?
 Une décision tardive déclenche-t-elle alors une remise?
 Les normes viennent de résultats de recherche seulement.
 
 == Toutes les juridictions
 
+[start=22]
 . *Une parcelle et une adresse.* L’identifiant de parcelle et l’adresse civique d’une maison unifamiliale sont-ils des renseignements personnels?
-L’export les publie sans nom.
+L’exportation les publie sans nom.
 PRM-103 publie les deux pour un permis de construction par défaut.
 
-. *Un signalement au 311.* Un signalement au 311 de travaux sans permis fait-il naître un devoir ou courir un délai?
+== Références
+
+=== Références informatives
+
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-19.1[Loi sur l'aménagement et l'urbanisme, RLRQ, chapitre A-19.1, articles 119 à 122, 145.1 à 145.8, 148.0.23 et 227], Québec, à jour au 2026-10-15. link:https://web.archive.org/web/20261118202657/https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-19.1[Copie archivée]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-19[Loi sur les cités et villes, RLRQ, chapitre C-19, article 411], Québec, à jour au 2026-10-15. link:https://web.archive.org/web/20261204124842/https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-19[Copie archivée]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-27.1[Code municipal du Québec, RLRQ, chapitre C-27.1, article 492], Québec, à jour au 2026-10-15. link:https://web.archive.org/web/20260314003040/https://www.legisquebec.gouv.qc.ca/fr/document/lc/c-27.1[Copie archivée du 2026-03-14, antérieure au texte lu]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/B-1.1[Loi sur le bâtiment, RLRQ, chapitre B-1.1, articles 86.14 et 112], Québec, à jour au 2026-10-15. link:https://web.archive.org/web/20261119022549/https://www.legisquebec.gouv.qc.ca/fr/document/lc/B-1.1[Copie archivée]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1[Loi sur l'accès aux documents des organismes publics et sur la protection des renseignements personnels, RLRQ, chapitre A-2.1, articles 9, 54, 56 et 57], Québec, à jour au 2026-10-15. link:https://web.archive.org/web/20261007185511/https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1[Copie archivée du 2026-10-07, antérieure au texte lu]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/Q-2[Loi sur la qualité de l'environnement, RLRQ, chapitre Q-2, articles 22, 25 et 31.0.3], Québec, à jour au 2026-10-15. link:https://web.archive.org/web/20260330175405/https://www.legisquebec.gouv.qc.ca/fr/document/lc/q-2[Copie archivée du 2026-03-30, antérieure au texte lu]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/P-9.002[Loi sur le patrimoine culturel, RLRQ, chapitre P-9.002, articles 48, 49, 51, 64 et 141], Québec, à jour au 2026-10-15. link:https://web.archive.org/web/20260420162931/https://www.legisquebec.gouv.qc.ca/fr/document/lc/p-9.002[Copie archivée du 2026-04-20, antérieure au texte lu]
+* link:https://www.rbq.gouv.qc.ca/salle-de-presse/les-nouvelles/nouvelles-detail/item/2025-04-29-communique-surveillance-des-chantiers-au-quebec-un-comite-dexperts-reuni-pour-elaborer-un-guide-de-bonnes-pratiques/[Surveillance des chantiers au Québec, un comité d’experts réuni pour élaborer un guide de bonnes pratiques], Régie du bâtiment du Québec, 2025-04-29, sur la loi de 2024, chapitre 35, dont le règlement n’est pas publié [unverified]. link:https://web.archive.org/web/20260721111646/https://www.rbq.gouv.qc.ca/salle-de-presse/les-nouvelles/nouvelles-detail/item/2025-04-29-communique-surveillance-des-chantiers-au-quebec-un-comite-dexperts-reuni-pour-elaborer-un-guide-de-bonnes-pratiques/[Copie archivée]
+* link:https://www.banq.qc.ca/sites/default/files/2025-10/Recueil_Municipal_2025_vf2.docx[Recueil des règles de conservation des documents des organismes municipaux], Bibliothèque et Archives nationales du Québec, version 2025. link:https://web.archive.org/web/20260123110205/https://www.banq.qc.ca/sites/default/files/2025-10/Recueil_Municipal_2025_vf2.docx[Copie archivée]
+* link:https://www.ontario.ca/laws/statute/92b23[Loi de 1992 sur le code du bâtiment, L.O. 1992, chap. 23, articles 8, 12, 25 et 36], Ontario, codification du 2026-06-02, lue dans l’exportation Word de Lois-en-ligne. link:https://web.archive.org/web/20261211034325/https://www.ontario.ca/laws/docs/92b23_e.doc[Copie archivée de l’exportation Word]
+* link:https://www.ontario.ca/laws/regulation/120332[Règl. de l’Ont. 332/12, Code du bâtiment, division C, articles 1.3.1.3, 1.3.5.1 et 1.3.5.3], Ontario, tel qu’il se lisait avant son abrogation pour les nouveaux travaux le 2025-01-01, lu dans l’exportation Word de Lois-en-ligne; le texte actuel sous le Règl. de l’Ont. 163/24 n’est pas en ligne [unverified]. link:https://web.archive.org/web/20260602180449/https://www.ontario.ca/laws/docs/120332_e.doc[Copie archivée de l’exportation Word]
+* link:https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006074075/[Code de l'urbanisme, articles L423-3, L424-5, L480-1, R*424-15 et R*600-2], France, lu dans une reproduction du 2026-11-26 [unverified]. link:https://web.archive.org/web/20251109200647/https://codes.droit.org/PDF/Code%20de%20l%27urbanisme.pdf[Copie archivée d’une reproduction antérieure]
+* link:https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000031366350/[Code des relations entre le public et l'administration, article L121-1], France, lu dans une reproduction [unverified]. link:https://web.archive.org/web/20251226184302/https://codes.droit.org/PDF/Code%20des%20relations%20entre%20le%20public%20et%20l%27administration.pdf[Copie archivée de la reproduction]
+* link:https://laws-lois.justice.gc.ca/fra/reglements/DORS-2019-286/TexteComplet.html[Règlement sur les autorisations relatives à la protection du poisson et de son habitat, DORS/2019-286, articles 4 à 9], Canada, à jour au 2026-11-29. link:https://web.archive.org/web/20260815105028/https://laws-lois.justice.gc.ca/eng/regulations/SOR-2019-286/FullText.html[Copie archivée du texte anglais, 2026-08-15, antérieure au texte lu]
+* link:https://laws-lois.justice.gc.ca/fra/reglements/DORS-96-433/section-903.03.html[Règlement de l’aviation canadien, DORS/96-433, article 903.03], Canada, à jour au 2026-11-29. link:https://web.archive.org/web/20261109071548/https://laws-lois.justice.gc.ca/eng/regulations/SOR-96-433/FullText.html[Copie archivée du texte complet anglais, 2026-11-09, antérieure au texte lu]
+* link:https://laws-lois.justice.gc.ca/fra/lois/S-8.4/[Loi sur les frais de service, L.C. 2017, ch. 20, art. 451], Canada, non lue à la source [unverified]. link:https://web.archive.org/web/20260813074935/https://laws-lois.justice.gc.ca/eng/acts/S-8.4/[Copie archivée du texte anglais, 2026-08-13]
 
 == Historique du document
 

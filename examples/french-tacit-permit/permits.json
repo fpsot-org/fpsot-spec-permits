@@ -364,7 +364,8 @@
       },
       "ruleCode": "fr-site-posting",
       "thirdPartyAppealEndsOn": "2026-08-22",
-      "showsHolderName": false
+      "showsHolderName": false,
+      "continuousPosting": true
     },
     {
       "id": "019b0015-0000-7000-8000-000000000002",

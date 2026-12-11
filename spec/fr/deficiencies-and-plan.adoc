@@ -51,7 +51,7 @@ La dérogation garde l’exception et nomme qui l’a prise.
 La contresignature précède le moment où un résultat devient définitif.
 Le service DEVRAIT consigner chaque contresignature avec son acteur et son instant.
 Un service DEVRAIT échantillonner des inspections pour une deuxième visite.
-Il consigne chaque échantillon comme inspection à l’origine `proactive-programme`.
+Il consigne chaque échantillon comme inspection à l’origine `proactive-program`.
 Un résultat NE DOIT PAS devenir définitif par le système seul quand une telle règle s’applique.
 
 New York a trouvé des résultats que le système rendait définitifs sans révision par un superviseur.
@@ -75,7 +75,7 @@ Il DOIT donner le prochain événement attendu et la date à laquelle l’organi
 L’avancement des inspections de PRM-030 DOIT venir du plan : `not-started`, `in-progress`, `complete` ou `not-applicable`.
 Le plan et la liste des étapes en retard DOIVENT être une sortie de base du service.
 Le personnel DOIT les obtenir sans configuration.
-Le nombre DOIT figurer dans la vue du titulaire de PRM-116 et dans l’export de PRM-101.
+Le nombre DOIT figurer dans la vue du titulaire de PRM-116 et dans l’exportation de PRM-101.
 
 La charge de demander les inspections peut incomber au titulaire selon la loi.
 La connaissance de ce qui reste dû incombe au système.
@@ -85,14 +85,26 @@ La connaissance de ce qui reste dû incombe au système.
 [[PRM-076]]
 *PRM-076.* Un permis commencé DOIT porter l’indicateur `stalled` une fois sa période de souffrance écoulée sans inspection ni déclaration.
 Le profil fixe la période, et CAS-038 marque une affaire de la même façon.
+La période DOIT être plus courte que la période d’interruption de la règle de caducité du profil.
 Une étape dont la date prévue est passée sans inspection DOIT lever l’indicateur `overdue` sur le permis, en nommant l’étape.
 Lever et retirer un indicateur DOIVENT chacun être un événement selon PRM-111.
 Le service DOIT retirer un indicateur quand sa condition ne tient plus.
+
+Un permis délivré sans début des travaux déclaré et sans inspection DOIT porter l’indicateur `not-started` après la période de `core`.
+Un permis `expired` ou `lapsed` selon PRM-032 sans fermeture DOIT porter l’indicateur `awaiting-close-out` après la période de `core`.
+Le service DOIT lever chaque indicateur dans la période de `core` après que sa condition tient.
+Les indicateurs ouverts DOIVENT figurer dans la vue du titulaire de PRM-116 et dans l’exportation de PRM-101.
 Un profil DEVRAIT classer le suivi des permis en souffrance par risque, et le noyau ne donne aucune formule.
 
-La période par défaut de six mois est un choix du profil `core`.
-Le profil `ca-qc` donne 180 jours à partir du règlement qu’il lit en exemple.
+Les périodes de `core` sont six mois vers `stalled` et vers `not-started`.
+Elles sont 90 jours vers `awaiting-close-out` et sept jours pour lever un indicateur.
+Chacune est un choix de cette spécification.
+Le profil `ca-qc` marque un permis en souffrance à 90 jours.
+C’est la moitié des 180 jours après lesquels le règlement qu’il lit en exemple déclare le permis nul.
+
 Toronto avait 118 000 permis commencés sans inspection en un an.
+Un titulaire qui ne déclare jamais le début des travaux ne figurerait autrement dans aucune liste.
+Un permis expiré que personne ne ferme non plus.
 Un indicateur qu’une personne doit lever n’est jamais levé, alors celui-ci vient des enregistrements.
 
 == Références

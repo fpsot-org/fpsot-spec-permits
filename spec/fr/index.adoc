@@ -11,7 +11,7 @@ Le permis est un droit d’un registre, et sa demande un dossier de demande.
 Son exécution forcée est une affaire, ses frais une demande de paiement et sa visite d’inspection un rendez-vous.
 
 Cette spécification possède ce qu’aucune autre ne possède.
-Elle possède la condition structurée, la fiche d’inspection, l’emplacement visé géolocalisé, le module de domaine des permis et l’export public.
+Elle possède la condition structurée, la fiche d’inspection, l’emplacement visé géolocalisé, le module de domaine des permis et l’exportation publique.
 
 Les vérificateurs de Toronto, d’Ottawa et de Chicago ont constaté les mêmes défaillances.
 La Commission municipale du Québec et la Cour des comptes de France aussi.
@@ -22,7 +22,7 @@ Des non-conformités n’avaient pas d’échéance, et des conditions n’avaie
 
 Les décomptes repartaient quand l’organisme lui-même déplaçait une inspection.
 Les chiffres publiés ne comptaient pas les dossiers ouverts.
-Les exports mélangeaient quatre choses dans une seule colonne d’état : la demande, la décision, le permis et les inspections.
+Les exportations mélangeaient quatre choses dans une seule colonne d’état : la demande, la décision, le permis et les inspections.
 
 Les règles reposent donc sur quelques enregistrements qui fonctionnent sous toute loi.
 
@@ -32,7 +32,7 @@ Les règles reposent donc sur quelques enregistrements qui fonctionnent sous tou
 * La condition : un libellé rattaché à un permis, avec son fondement juridique, son échéance, son état et son effet.
 * L’inspection : son étape, son origine, son demandeur, sa liste de vérification, son résultat d’une liste fermée et son rapport scellé.
 * Le plan : dérivé à la délivrance et après chaque modification, avec les étapes en attente et les indicateurs.
-* L’export : des lignes sans nom sous une déclaration, avec les quatre axes séparés et une source du point par ligne.
+* L’exportation : des lignes sans nom sous une déclaration, avec les quatre axes séparés et une source du point par ligne.
 
 La réception relève de la spécification sur les demandes, et les décisions de la spécification sur les décisions.
 L’exécution forcée et les recours relèvent de la spécification sur les affaires.
@@ -46,7 +46,7 @@ Les règles réutilisent les autres spécifications de la {abbr-fpsot-first} et 
 *PRM-001.* Ces règles s’appliquent aux logiciels qui délivrent et suivent les permis d’un organisme public pour un lieu.
 Elles s’appliquent par tout canal.
 Un système DOIT les appliquer à chaque type de permis, permis, emplacement visé et condition qu’il tient.
-Il DOIT aussi les appliquer à chaque inspection, non-conformité, plan, avis et export.
+Il DOIT aussi les appliquer à chaque inspection, non-conformité, plan, avis et exportation.
 
 Les permis et certificats de construction, de démolition, de transformation et de changement d’usage sont visés.
 Ceux de lotissement et d’usage du sol le sont aussi.
@@ -79,7 +79,7 @@ Elle NE DOIT PAS redéfinir les types de résultat ni les issues de DEC-024.
 Elle NE DOIT PAS redéfinir la mécanique du cycle de vie de REG-045 ni les décomptes de CAS-060 à CAS-065.
 
 Elle possède le type de permis, l’emplacement visé, la condition et l’inspection.
-Elle possède aussi la non-conformité, le plan, les indicateurs, l’avis et l’export.
+Elle possède aussi la non-conformité, le plan, les indicateurs, l’avis et l’exportation.
 Chaque autre élément vient d’une règle citée.
 
 == Rôles et classes de conformité
@@ -93,7 +93,7 @@ Une partie peut en revendiquer plus d’une.
 |Classe |Qui la revendique |Règles
 |`permit-service` |Un service qui tient les types de permis, les permis, les emplacements visés, les conditions, les plans, les indicateurs et les avis |Les règles de chaque page, sauf celles qui ne lient qu’une autre classe
 |`inspection-service` |Un service qui reçoit les avis de préparation et consigne les inspections, les non-conformités et les dérogations |PRM-060 à PRM-076 et PRM-084
-|`export-publisher` |Un service qui publie l’export public et les chiffres |PRM-085, PRM-087 et PRM-100 à PRM-106
+|`export-publisher` |Un service qui publie l’exportation publique et les chiffres |PRM-085, PRM-087 et PRM-100 à PRM-106
 |`front-end` |Un formulaire Web, une application mobile, un écran du personnel ou un appareil de terrain |PRM-068 et PRM-116
 |`profile` |L’auteur d’un profil juridictionnel ou d’un type de permis |PRM-010 à PRM-016 et PRM-020 à PRM-027
 |`operator` |Un {term-deploying-body} qui délivre des permis pour son territoire |PRM-004, PRM-085, PRM-100, PRM-113 et PRM-115
@@ -167,7 +167,7 @@ Elle PEUT suivre une version ultérieure de la même norme quand les parties qu�
 *PRM-007.* Une suite de conformité de cette spécification DOIT vérifier la sortie d’une implémentation, selon TST-044.
 La sortie, ce sont les types de permis et les permis avec leurs déclarations.
 Ce sont aussi les emplacements visés, les conditions et les inspections.
-Elle tient aussi les non-conformités, les plans, les indicateurs, les avis, l’export, les chiffres, les événements et les profils.
+Elle tient aussi les non-conformités, les plans, les indicateurs, les avis, l’exportation, les chiffres, les événements et les profils.
 La suite NE DOIT PAS exiger le code source de l’implémentation.
 
 Les dossiers `model/`, `packs/`, `profiles/`, `vocabularies/`, `registry/` et `examples/` tiennent les premières données d’essai.
@@ -186,7 +186,7 @@ Les règles viennent en douze parties, et deux pages informatives les suivent.
 * xref:deficiencies-and-plan.adoc[Non-conformités, dérogations et plan] fixe la non-conformité, la dérogation, le plan dérivé et les indicateurs.
 * xref:clocks-and-figures.adoc[Décomptes, chiffres et décisions réputées] fixe les événements datés, ce qui suspend un décompte, les chiffres et les décisions réputées.
 * xref:notices-and-enforcement.adoc[Avis, exécution forcée et parties] fixe les avis publics, les affaires, les travaux sans permis, les recours et les parties.
-* xref:public-export.adoc[Export public] fixe la déclaration, les lignes sans nom, la publicité des noms, la généralisation et les correspondances.
+* xref:public-export.adoc[Exportation publique] fixe la déclaration, les lignes sans nom, la publicité des noms, la généralisation et les correspondances.
 * xref:conformance.adoc[Interfaces, événements et conformité] fixe les interfaces, les événements, l’historique, la migration, les données d’essai et la vue du titulaire.
 * xref:alignment.adoc[Alignement avec d’autres normes] est informative, et met le modèle en correspondance avec BLDS, schema.org et d’autres systèmes.
 * xref:questions-for-counsel.adoc[Questions pour les conseillers juridiques] est informative, et énumère les points juridiques qu’un juriste doit régler.
@@ -208,7 +208,7 @@ Elle fixe le préavis selon CAS-066.
 Elle fixe l’état de celle-ci selon FEE-045.
 * La spécification sur les rendez-vous fixe le rendez-vous selon APT-035 et sa clé selon APT-038.
 * La spécification sur les décisions fixe le résultat selon DEC-024, la source juridique selon DEC-031 et l’enregistrement selon DEC-040.
-* La spécification sur les requêtes de service fixe la transmission selon SRQ-038 et la déclaration d’export selon SRQ-084.
+* La spécification sur les requêtes de service fixe la transmission selon SRQ-038 et la déclaration d’exportation selon SRQ-084.
 * La spécification sur les vocabulaires fixe les schémas de concepts selon VOC-001 à VOC-005.
 Elle fixe leurs correspondances selon VOC-041 et VOC-042.
 * La spécification sur les API REST fixe l’idempotence selon API-060, et les événements selon API-100 à API-104.
@@ -238,7 +238,7 @@ Il se termine par un certificat d’occupation et une fermeture pour `completed`
 * `inspection-stages/` tient les étapes ontariennes comme donnée de comparaison.
 Il tient une dérogation du superviseur, une non-conformité de sécurité et une réinspection.
 * `key-stage-attestation/` tient une inspection par un professionnel avec son attestation.
-* `stalled-and-expiry/` tient un permis commencé sans inspection, marqué `stalled`, dont le service calcule et annonce l’expiration.
+* `stalled-and-expiry/` tient un permis commencé sans inspection, marqué `stalled`, puis caduc selon le règlement d’exemple et marqué `awaiting-close-out`.
 * `renewal-amendment-transfer/` tient un seul permis à travers une modification, un transfert avec sa cause et un renouvellement.
 * `work-without-permit/` tient un signalement au 311 transmis à une affaire, une inspection sur plainte, une régularisation et l’affaire fermée.
 * `clock-and-measure/` tient une demande sur la liste, une hors liste, un décompte de resoumission, deux déplacements et les chiffres.

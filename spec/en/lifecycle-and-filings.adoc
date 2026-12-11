@@ -44,8 +44,10 @@ A replay of the filings of a permit MUST give its stored state.
 [[PRM-032]]
 *PRM-032.* The states `not-yet-valid`, `active`, `expired` and `lapsed` MUST follow from the dates at query time, under REG-045.
 A filing MUST NOT store or set one of them.
-The validity of a permit MUST equal the term of a profile in force at its issue, under REG-058.
+The validity that a filing opens MUST equal the term of a profile in force at that filing, under REG-058.
+An issue, an extension and a renewal each open one.
 The term MUST be data of the profile, with its source.
+
 A view MUST give the time-driven state beside the stored state.
 It MUST name the instant at which it computed it.
 
@@ -74,7 +76,7 @@ It MUST act on the same entitlement.
 An issue, an amendment, an extension, a renewal and a transfer MUST each name their decision record, under REG-026.
 So MUST a suspension, a reinstatement, a revocation, a cancellation and an occupancy issue.
 A renewal, an extension, a reinstatement, an amendment or a transfer MUST NOT create a new permit number.
-Nor MUST it create a new entitlement.
+It MUST NOT create a new entitlement either.
 
 The works-started and works-completed declarations of the holder MUST be filings too.
 Their effective instant MUST be the date that the holder declares.
@@ -96,7 +98,7 @@ The new plan MUST name the one that it replaces.
 *PRM-036.* A transfer filing MUST state its cause from the scheme `permit-transfer-causes`, under REG-055.
 The causes are `sale`, `succession`, `corporate-reorganization` and `court-order`.
 The mechanism of a transfer MUST be data of a profile.
-It is a by-law, an order of the authority or none.
+It is a by-law, an order of the authority or none, or `unknown` where a question for counsel names it.
 A transfer MUST name the former holder and the new holder as parties of the filing, under REG-025 and REG-061.
 
 Ontario lets a by-law provide for transfers.
@@ -109,8 +111,10 @@ No Québec text read regulates them, which the questions for counsel record.
 It bears on the permit or on its subject.
 A filing MUST open it and a filing MUST end it.
 It MUST have a term when the law gives one.
+The order holds from the filing that opens it.
+It ends with the filing that ends it, or with its term, whichever comes first.
 
-While it holds, the service MUST NOT record a stage as passed.
+While it holds on the permit or on its subject, the service MUST NOT record a stage as passed.
 It MUST NOT close the permit as `completed` either, under PRM-039.
 A stop-work order MUST NOT be a lifecycle state.
 
@@ -138,11 +142,34 @@ The reasons are `completed`, `expired`, `lapsed`, `revoked`, `surrendered`, `wit
 A close-out as `completed` MUST meet all of these.
 
 * Every required stage of the plan passed, or a decision record waived it.
+* Only an inspection with its stage, document set and checklist under PRM-065 passes a stage, whatever its origin.
 * The plan counts no outstanding stage, under PRM-075.
 * A final inspection passed, or a decision record waived the final stage.
 * No deficiency of severity `life-safety` is open, under PRM-070.
 * Every condition with the effect `blocks-close-out` is `discharged` or `waived`, under PRM-056.
-* No enforcement case is open and no stop-work encumbrance holds, under PRM-037 and PRM-094.
+* No enforcement case is open on the permit or on its subject, under PRM-094.
+* No stop-work encumbrance holds on the permit or on its subject, under PRM-037.
+
+Every other reason MUST rest on a recorded fact, and the `PermitCloseOut` MUST hold it.
+
+* `expired`: the computed state of PRM-032 is `expired` at the instant of the close-out.
+* `lapsed`: the dates meet an `automatic` rule of a profile under PRM-033 at that instant.
+The record names the rule.
+* `revoked` and `surrendered`: the stored state is that state, set by the filing of PRM-038 or by the surrender filing.
+* `withdrawn-by-holder`: the actor of the close-out is the holder or the representative.
+* `superseded`: the record names the entitlement that replaces the permit.
+* `entered-in-error`: the filing names a decision record.
+* `dormant`: the flag `stalled` of PRM-076 held for the period of the profile.
+The body notified the holder under APP-084 to APP-087, and the filing names a decision record.
+
+A close-out as `dormant`, `superseded` or `entered-in-error` is a decision of the body.
+Its filing MUST name its decision record under PRM-034.
+The service MUST NOT close a permit as `dormant` while an enforcement case is open.
+The same holds while a life-safety deficiency or a stop-work encumbrance is open.
+The open deficiencies, conditions and stages of a closed permit stay in the record.
+
+A reason that nothing supports turns a backlog of open permits into a backlog of closed ones.
+Each reason therefore names its proof.
 
 A works-completed declaration MUST start the final-inspection clock of the profile, under APP-054, where the profile gives one.
 Where a profile gives a conformity window, the service MUST compute its end from the receipt of the declaration.
@@ -150,7 +177,9 @@ It MUST then give the certificate that the profile names on request, within its 
 
 An occupancy certificate MUST be a separate entitlement in the class `occupancy-certificate`.
 An `occupancy-issue` filing on a decision record opens it.
-It MUST NOT issue while a condition with the effect `blocks-occupancy` or a life-safety deficiency is open.
+The certificate MUST name its permit by id in an `OccupancyCertificateLink`, since one subject serves several permits over time.
+The service MUST NOT issue the certificate while a `blocks-occupancy` condition of that permit is open.
+The same holds while a life-safety deficiency of that permit is open.
 Close-out MUST NOT be a time-driven state.
 
 Toronto found permits open for years with the buildings occupied.

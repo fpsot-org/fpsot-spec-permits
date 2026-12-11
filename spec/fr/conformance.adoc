@@ -10,16 +10,18 @@ Ottawa a remplacé son système en 2024, et le système de Toronto date de 1999.
 Cette page fixe l’interface native, les événements, l’historique et le scellement.
 Elle fixe aussi la migration, les données d’essai et la vue du titulaire.
 
-image::../../diagrams/composition-fr.svg["Composition de la spécification sur les permis : le permis est un droit du registre, sa demande un dossier de la spécification sur les demandes, son exécution forcée et ses recours des affaires, ses frais une demande de paiement, ses visites des rendez-vous, son octroi et ses acquittements des enregistrements de décision, et un signalement de travaux sans permis un problème signalé; la spécification sur les permis possède le type de permis, l’emplacement visé, la condition, l’inspection, la non-conformité, le plan, l’avis et l’export."]
+image::../../diagrams/composition-fr.svg["Composition de la spécification sur les permis : le permis est un droit du registre, sa demande un dossier de la spécification sur les demandes, son exécution forcée et ses recours des affaires, ses frais une demande de paiement, ses visites des rendez-vous, son octroi et ses acquittements des enregistrements de décision, et un signalement de travaux sans permis un problème signalé; la spécification sur les permis possède le type de permis, l’emplacement visé, la condition, l’inspection, la non-conformité, le plan, l’avis et l’exportation."]
 
 == Interfaces
 
 [[PRM-110]]
 *PRM-110.* Une interface native DOIT créer chaque déclaration, inspection et non-conformité par `POST`.
-Il en va de même pour chaque dérogation, changement de condition, avis et export.
+Il en va de même pour chaque dérogation, changement de condition, avis et exportation.
 Elle les sert sous le chemin de base `/permits` d’API-019.
 Elle DOIT accepter un en-tête `Idempotency-Key` sur chacun, selon API-060.
-Un enregistrement NE DOIT PAS changer en place, et rien NE DOIT le supprimer.
+
+Un enregistrement NE DOIT PAS changer en place.
+Un service NE DOIT PAS supprimer un enregistrement, sauf par une déclaration `destroy` selon REG-093.
 Une correction est un nouvel enregistrement qui nomme l’ancien.
 
 Une recherche sur un titulaire ou un inspecteur DOIT employer `POST`, selon API-049.
@@ -51,7 +53,7 @@ Il en va de même pour les demandes de paiement et les enregistrements de décis
 |`org.fpsot.permits.plan.changed` |Le plan est dérivé ou dérivé de nouveau, selon PRM-074.
 |`org.fpsot.permits.permit.flagged` |Un indicateur est levé ou retiré : en souffrance, en retard ou avis d’expiration, selon PRM-033 et PRM-076.
 |`org.fpsot.permits.notice.recorded` |Un avis public ou un affichage est consigné, selon PRM-090.
-|`org.fpsot.permits.export.published` |Un export public est publié, selon PRM-100.
+|`org.fpsot.permits.export.published` |Une exportation publique est publié, selon PRM-100.
 |===
 
 == Historique et scellement
@@ -74,13 +76,13 @@ Le cachet et le journal de transparence de la spécification sur les enregistrem
 
 [[PRM-113]]
 *PRM-113.* La durée de conservation du registre, du dossier de permis et des rapports d’inspection DOIT venir d’un profil.
-Chaque partie nomme la règle du calendrier selon OBS-102 et REG-090.
-Rien NE DOIT purger le registre là où le calendrier le garde en permanence.
+Chaque partie nomme la règle du calendrier selon REG-090.
+Un service NE DOIT PAS purger le registre là où le calendrier le garde en permanence.
 
 Un organisme qui passe à un autre produit DOIT migrer chaque permis ouvert par une déclaration de migration selon REG-046.
 Le permis vient avec ses déclarations, ses inspections, ses non-conformités, ses conditions, son plan et ses affaires ouvertes.
 Les états, les indicateurs et les plans des permis déplacés DOIVENT continuer de changer après le passage.
-Ils changent dans chaque interface et dans l’export.
+Ils changent dans chaque interface et dans l’exportation.
 Un produit qui en remplace un autre DOIT réussir la même suite, selon TST-045.
 
 == Données d’essai
@@ -89,7 +91,7 @@ Un produit qui en remplace un autre DOIT réussir la même suite, selon TST-045.
 *PRM-114.* Une suite de conformité DOIT tenir des types de permis et des permis avec leurs déclarations ordonnées.
 Elle DOIT tenir les états et les révisions attendus après chaque déclaration.
 Elle DOIT tenir des emplacements visés, des conditions, des inspections et des non-conformités.
-Elle DOIT tenir les dérogations, les plans, les indicateurs et les avis, avec un export et des chiffres.
+Elle DOIT tenir les dérogations, les plans, les indicateurs et les avis, avec une exportation et des chiffres.
 
 Elle DOIT tenir des scénarios en anglais et en français, selon TST-020 à TST-029.
 Les deux versions portent les mêmes étiquettes et les mêmes valeurs citées.

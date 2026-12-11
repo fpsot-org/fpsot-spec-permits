@@ -8,9 +8,13 @@
 # method of the published figures; no deemed decision; no posting duty; inspection outcomes
 # published as counts per stage; no dwelling-tied generalization for a building permit; no holder
 # name; the conformity window supported as an optional mechanic whose duration a profile gives; a
-# permit stalled after six months of works with no inspection and no act; and a late entry after one
-# day. The six months, the ten and the one day are choices of this specification, not values of a
-# law (PRM-014).
+# permit stalled after six months of works with no inspection and no act; a permit flagged not
+# started after six months with no works-started declaration and no inspection; a permit flagged
+# awaiting its close-out 90 days after its computed expiry or lapse; an expiry notice 30 days before
+# the validity ends when no profile gives a period; a flag raised within seven days of its
+# condition; and a late entry after one day. Each period and the ten are choices of this
+# specification, not values of a law (PRM-014). The core holds no stalled period of its own: the
+# default stalledAfter applies when no profile of the permit type gives one.
 code: core
 version: 0.1.0
 title: {en: Core profile, fr: Profil de base}
@@ -26,7 +30,7 @@ defaults:
   conformityWindowSupported: true
   stalledAfter: P6M
   lateEntryAfter: P1D
-stalledPeriods:
-  - code: core-stalled
-    kinds: [building, demolition, alteration, change-of-use, subdivision, land-use, sign, excavation-grading, pool, heritage, environmental, parks-land-use, drone-operation, trade-business, public-domain-occupation, other, occupancy]
-    period: P6M
+  notStartedAfter: P6M
+  closeOutAfter: P90D
+  expiryNoticeBefore: P30D
+  flagWithin: P7D

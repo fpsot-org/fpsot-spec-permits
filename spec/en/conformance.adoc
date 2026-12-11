@@ -17,7 +17,9 @@ image::../../diagrams/composition-en.svg["Composition of the permits specificati
 The same holds for each override, condition change, notice and export.
 It serves them under the base path `/permits` of API-019.
 It MUST accept an `Idempotency-Key` on each, under API-060.
-A record MUST NOT change in place, and nothing MUST delete it.
+
+A record MUST NOT change in place.
+A service MUST NOT delete a record, except by a `destroy` filing under REG-093.
 A correction is a new record that names the old one.
 
 A search on a holder or an inspector MUST use `POST`, under API-049.
@@ -73,8 +75,8 @@ The seal and the transparency log of the signed records specification serve.
 
 [[PRM-113]]
 *PRM-113.* How long the permit register, the permit file and the inspection reports stay MUST be data of a profile.
-Each part names the rule of the schedule under OBS-102 and REG-090.
-Nothing MUST purge the register where the schedule keeps it permanently.
+Each part names the rule of the schedule under REG-090.
+A service MUST NOT purge the register where the schedule keeps it permanently.
 
 A body that moves to another product MUST bring each open permit through a migration filing under REG-046.
 The permit comes with its filings, its inspections, its deficiencies, its conditions, its plan and its open cases.

@@ -67,6 +67,8 @@ publicNoticeRules:
   noticeKind: site-posting
   wholeWorks: true
   thirdPartyAppealWindow: P2M
+  # The window counts from the first day of a continuous posting, as the reproduction read says; to be verified at Légifrance.
+  windowStartsAt: continuous-posting-start
   showsHolderName: false
   atApplicantCost: true
   sourceIds:
@@ -87,7 +89,7 @@ namePublicityRules:
   kinds:
   - building
   scope: none
-  counselQuestion: 9
+  counselQuestion: 17
   sourceIds:
   - code-urbanisme
 rules:

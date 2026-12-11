@@ -18,7 +18,7 @@
 # and the values below from one by-law are examples. The power of entry rests on the Cities and
 # Towns Act or the Municipal Code. The name of the owner on a building permit stays out of the public
 # export; the access act makes public the name and establishment of the holder of a license that a law
-# requires to carry on a trade or a business, which the first question for counsel asks about.
+# requires to carry on a trade or a business, which question 1 for counsel asks about.
 code: ca-qc
 version: 0.1.0
 title: {en: Québec municipal profile, fr: Profil municipal québécois}
@@ -89,6 +89,7 @@ sources:
     url: "https://www.st-amable.qc.ca/wp-content/uploads/2025/06/saint-amable-reglement-permis-certificat-699-10-2025-codification.pdf"
     archive: "https://web.archive.org/web/20260514042900/https://www.st-amable.qc.ca/wp-content/uploads/2025/06/saint-amable-reglement-permis-certificat-699-10-2025-codification.pdf"
     date: "2025-05-09"
+    exampleOnly: true
     verification: read
   # An audit, not a law: the targets that the auditor recommended to one city, given as examples.
   - id: mont-royal-audit
@@ -96,6 +97,7 @@ sources:
     url: "https://www.cmq.gouv.qc.ca/contentFiles/files/Verif/Ville%20Mont-Royal%202021-12-31%20Rapport%20V%C3%A9rification%20-%20Final.pdf"
     archive: "https://web.archive.org/web/20251109023434/https://www.cmq.gouv.qc.ca/contentFiles/files/Verif/Ville%20Mont-Royal%202021-12-31%20Rapport%20V%C3%A9rification%20-%20Final.pdf"
     date: "2021-12-31"
+    exampleOnly: true
     verification: read
   - id: banq-municipal-schedule
     title: "Recueil des règles de conservation des documents des organismes municipaux, BAnQ, version 2025: the register of construction, demolition and renovation permits is kept permanently; the rule for permit files was not located in the text"
@@ -175,15 +177,17 @@ lapseRules:
   - {code: saint-amable-subdivision-lapse, kinds: [subdivision], notStartedWithin: P180D, mode: automatic, exampleOnly: true, sourceIds: [saint-amable-by-law]}
   - {code: qc-heritage-lapse, kinds: [heritage], notStartedWithin: P1Y, interruptedMoreThan: P1Y, mode: automatic, exampleOnly: false, sourceIds: [cultural-heritage-act]}
   - {code: qc-environmental-cessation, kinds: [environmental], interruptedMoreThan: P2Y, mode: automatic, exampleOnly: false, sourceIds: [environment-quality-act]}
-expiryNotices:
-  - {code: qc-expiry-notice-practice, before: P30D}
+# No expiry notice period: no text read sets one, so the default of core applies (PRM-014).
 # No stage list: the regulation under the law of 2024 (chapter 35) was not published, so the slot is
 # named and empty (PRM-061). An authority fills it in its permit types from its by-law.
+# Whether these powers reach a dwelling without consent, and what the Charter allows, is question 5
+# for counsel: dwellingConsent is marked to be verified, so an inspection of a dwelling records the
+# consent of the occupant or a warrant until counsel answers (PRM-064).
 entryPowers:
-  - {code: lcv-411, hours: "any reasonable hour", identityOnRequest: true, dwellingConsent: false, sourceIds: [cities-towns-act]}
-  - {code: cm-492, hours: "07:00 to 19:00", identityOnRequest: true, dwellingConsent: false, sourceIds: [municipal-code]}
-  - {code: lau-148-0-23-demolition, hours: "any reasonable hour", identityOnRequest: true, dwellingConsent: false, sourceIds: [lau]}
-  - {code: rbq-b-1-1-112, hours: "any suitable hour", identityOnRequest: true, dwellingConsent: false, sourceIds: [building-act]}
+  - {code: lcv-411, hours: "any reasonable hour", identityOnRequest: true, dwellingConsent: false, toBeVerified: true, counselQuestion: 5, sourceIds: [cities-towns-act]}
+  - {code: cm-492, hours: "07:00 to 19:00", identityOnRequest: true, dwellingConsent: false, toBeVerified: true, counselQuestion: 5, sourceIds: [municipal-code]}
+  - {code: lau-148-0-23-demolition, hours: "any reasonable hour", identityOnRequest: true, dwellingConsent: false, toBeVerified: true, counselQuestion: 5, sourceIds: [lau]}
+  - {code: rbq-b-1-1-112, hours: "any suitable hour", identityOnRequest: true, dwellingConsent: false, toBeVerified: true, counselQuestion: 5, sourceIds: [building-act]}
 conditionAuthorities:
   - {code: qc-officer-none, kinds: [building, demolition, alteration, change-of-use, occupancy, subdivision, land-use, sign, excavation-grading, pool], authority: officer, allowed: false, sourceIds: [lau, quebec-permits-guide]}
   - {code: qc-council-derogation, kinds: [building, alteration, land-use, subdivision], authority: council, allowed: true, instruments: [minor-variance, piia, conditional-use, ppcmoi], sourceIds: [lau]}
@@ -199,20 +203,27 @@ deemedDecisionRules:
 publicNoticeRules:
   - {code: qc-derogation-notice, kinds: [building, alteration, land-use, subdivision], noticeKind: derogation-notice, within: P15D, wholeWorks: false, showsHolderName: false, atApplicantCost: true, sourceIds: [lau]}
   - {code: qc-demolition-certificate-on-site, kinds: [demolition], noticeKind: site-posting, wholeWorks: true, showsHolderName: false, atApplicantCost: false, sourceIds: [lau]}
+# No route of appeal against a refusal, a revocation or a suspension of a municipal permit was read
+# in a statute; question 2 for counsel asks what remedy follows. The cessation remedy of the planning
+# act is an enforcement remedy, listed under rules (superior-court-cessation), not a route of appeal.
 appealRoutes:
-  - {code: qc-superior-court-cessation, kinds: [building, alteration, land-use, demolition], appliesTo: [refuse, revoke, suspend, withdraw], forum: "Cour supérieure, on the application of any interested person, for the cessation of a non-conforming use or construction", openTo: any-interested-person, sourceIds: [lau]}
   - {code: qc-mrc-disavowal, kinds: [building, alteration, land-use], appliesTo: [refuse], forum: "Regional county municipality, disavowal of a minor variance resolution on a listed site", within: P90D, openTo: any-interested-person, sourceIds: [lau]}
 namePublicityRules:
   - {code: qc-building-permit-no-name, kinds: [building, demolition, alteration, change-of-use, occupancy, subdivision, land-use, sign, excavation-grading, pool, heritage, environmental], scope: none, counselQuestion: 1, sourceIds: [access-act]}
   - {code: qc-trade-license-establishment, kinds: [trade-business], scope: organizations, counselQuestion: 1, sourceIds: [access-act]}
 feePreconditions:
-  - {code: qc-fee-before-issue, kinds: [building, demolition, alteration, change-of-use, occupancy, subdivision, land-use, sign, excavation-grading, pool], paidBeforeIssue: true, refundOnRefusal: none, exampleOnly: false, sourceIds: [lau, saint-amable-by-law]}
+  - {code: qc-fee-before-issue, kinds: [building, demolition, alteration, change-of-use, occupancy, subdivision, land-use, sign, excavation-grading, pool], paidBeforeIssue: true, exampleOnly: false, sourceIds: [lau]}
+  # The refund rule comes from one by-law only, so it is an example, not the law of Québec.
+  - {code: saint-amable-no-refund-on-refusal, kinds: [building, demolition, alteration, change-of-use, occupancy, subdivision, land-use, sign, excavation-grading, pool], paidBeforeIssue: true, refundOnRefusal: none, exampleOnly: true, sourceIds: [saint-amable-by-law]}
 transferMechanisms:
-  - {code: qc-transfer-not-statutory, kinds: [building, alteration, demolition], mechanism: unknown, causes: [sale, succession, corporate-reorganization, court-order], counselQuestion: 19, sourceIds: [lau]}
+  - {code: qc-transfer-not-statutory, kinds: [building, alteration, demolition], mechanism: unknown, causes: [sale, succession, corporate-reorganization, court-order], counselQuestion: 8, sourceIds: [lau]}
 finalInspectionClocks:
   - {code: mont-royal-final-inspection-30-days, kinds: [building, alteration, demolition, pool], within: P30D, exampleOnly: true, sourceIds: [mont-royal-audit]}
+# The example by-law declares the permit null after 180 days of interruption; a stalled flag that
+# fires on that day warns nobody, so this profile flags the permit at half that period. The 90 days
+# are a choice of this profile built on the example by-law, not a value of the by-law.
 stalledPeriods:
-  - {code: saint-amable-interruption, kinds: [building, alteration, demolition, pool, sign], period: P180D, sourceIds: [saint-amable-by-law]}
+  - {code: saint-amable-stalled-before-lapse, kinds: [building, alteration, demolition, pool, sign], period: P90D, exampleOnly: true, sourceIds: [saint-amable-by-law]}
 retentionRules:
   - {code: banq-permit-register-permanent, part: register, trigger: never, disposition: keep, scheduleRule: "BAnQ Recueil municipal 2025, registre des permis de construction, de démolition et de rénovation", verified: true, sourceIds: [banq-municipal-schedule]}
   - {code: banq-permit-file-not-located, part: file, trigger: permit-closed, disposition: per-schedule, scheduleRule: "BAnQ Recueil municipal 2025, series on the management of the territory, rule not located in the text read", verified: false, sourceIds: [banq-municipal-schedule]}
@@ -234,6 +245,9 @@ rules:
   - code: by-law-lapse
     summary: {en: "A by-law may declare a permit null when the works do not start within a period, stop for more than a period, rest on false documents, depart from the by-laws or the conditions, or change without the approval of the officer; the example by-law gives 90 and 180 days. Whether such a nullity needs a notice is question 4 for counsel.", fr: "Un règlement peut déclarer un permis nul quand les travaux ne commencent pas dans un délai, s’interrompent plus qu’un délai, reposent sur de faux documents, s’écartent des règlements ou des conditions, ou changent sans l’approbation du fonctionnaire; le règlement d’exemple donne 90 et 180 jours. La question 4 pour les conseillers juridiques demande si une telle nullité exige un avis."}
     sourceIds: [saint-amable-by-law]
+  - code: superior-court-cessation
+    summary: {en: "On the application of the municipality or of any interested person, the Superior Court may order the cessation of a use or of a construction that does not conform to the by-laws; the texts read give no route of appeal against the refusal, the suspension or the revocation of a municipal permit, which question 2 for counsel asks about.", fr: "À la demande de la municipalité ou de toute personne intéressée, la Cour supérieure peut ordonner la cessation d’un usage ou d’une construction non conforme aux règlements; les textes lus ne donnent aucune voie de recours contre le refus, la suspension ou la révocation d’un permis municipal, ce que la question 2 pour les conseillers juridiques soulève."}
+    sourceIds: [lau]
   - code: entry-power
     summary: {en: "A by-law under the Cities and Towns Act lets officers visit and examine any property at any reasonable hour to check compliance and to verify what a permit decision needs, and obliges owners and occupants to let them in; under the Municipal Code the hours are 07:00 to 19:00; officers show their certificate on request. Photographs and dwellings are question 5 for counsel.", fr: "Un règlement pris en vertu de la Loi sur les cités et villes permet aux fonctionnaires de visiter et d’examiner toute propriété à toute heure raisonnable pour vérifier la conformité et constater ce qu’exige la délivrance d’un permis, et oblige les propriétaires et occupants à les laisser entrer; sous le Code municipal, les heures vont de 7 h à 19 h; les fonctionnaires exhibent leur certificat sur demande. Les photographies et les habitations font l’objet de la question 5 pour les conseillers juridiques."}
     sourceIds: [cities-towns-act, municipal-code]

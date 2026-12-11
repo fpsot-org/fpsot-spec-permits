@@ -30,8 +30,14 @@ The notice names the property and no person.
 *PRM-091.* Each notice MUST hold its evidence by a SHA-256 digest.
 The evidence is a photograph, a statement, a screenshot or a receipt.
 Where the rule of the profile starts a window of appeal for third parties, the service MUST compute its end.
-The end counts from the first day of the notice, and the record holds it.
+The record holds the end.
 An online publication MUST NOT replace a site posting that a profile asks for.
+
+The end counts from the day that the rule names.
+That day is the first day of the notice or of a continuous posting.
+It can also be the publication or the notice of the decision.
+Where the rule names a continuous posting, the notice MUST record that its evidence shows no interruption.
+Otherwise the service computes no end.
 
 [[PRM-092]]
 *PRM-092.* A notice MUST NOT show the name of a natural person.
@@ -39,6 +45,8 @@ The only exception is a rule of the profile that says that it does.
 A notice MAY name the property by its address or its parcel identifier.
 
 Whether the French posting must show the name of the beneficiary is a question for counsel.
+The comparison profile reads the French window as counting from the first day of a continuous posting.
+Nobody read that article at the source, so the comparison data marks it [unverified].
 
 == Non-compliance
 

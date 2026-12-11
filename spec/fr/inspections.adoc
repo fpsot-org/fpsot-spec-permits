@@ -53,6 +53,8 @@ Sa clé est le numéro de référence de la demande selon APT-038.
 L’inspecteur est une ressource du rendez-vous selon APT-021, au point de service de terrain de l’unité selon APT-020.
 Le rendez-vous n’est pas l’inspection : la fiche d’inspection tient ce que la visite a constaté.
 Une inspection sur un permis qui n’est pas `issued` à cet instant DOIT consigner pourquoi elle a eu lieu.
+Il en va de même quand l’état calculé de PRM-032 n’est pas `active`, et pour le rendez-vous de la visite.
+Seule une inspection à l’origine `complaint` ou `referral` qui nomme son affaire n’a pas besoin d’un tel motif.
 
 Un rendez-vous de la spécification sur les rendez-vous tient un moment et un lieu.
 Son absence vise une personne qui ne vient pas, non un site sans accès.
@@ -60,7 +62,7 @@ La fiche d’inspection garde les deux à part.
 
 [[PRM-063]]
 *PRM-063.* Chaque inspection DOIT énoncer son origine du schéma `inspection-origins`.
-Les origines sont `permit-stage`, `complaint`, `proactive-programme`, `referral` et `unrequested`.
+Les origines sont `permit-stage`, `complaint`, `proactive-program`, `referral` et `unrequested`.
 Une inspection à l’origine `complaint` ou `referral` DOIT nommer son affaire, selon PRM-094.
 Une inspection que personne n’a demandée DOIT quand même entrer au dossier, avec l’origine `unrequested`.
 Chaque autre inspection DOIT consigner qui l’a demandée et quand.
@@ -71,19 +73,25 @@ Un ensemble d’inspections qui en omet le tiers ne répond à aucune question.
 
 [[PRM-064]]
 *PRM-064.* Chaque inspection DOIT énoncer son auteur du schéma `inspection-performers` : `body-staff`, `registered-agency` ou `professional`.
-Elle DOIT nommer son inspecteur par un identifiant opaque selon IAM-057, jamais par un nom.
+Elle DOIT nommer son inspecteur par un identifiant opaque selon OBS-092, jamais par un nom.
 Une inspection dont l’auteur n’est pas l’organisme DOIT porter l’empreinte SHA-256 de l’attestation que l’auteur a donnée.
 Elle DOIT énoncer son mode du schéma `inspection-modes` : `on-site`, `remote` ou `document-review`.
 Quand un profil exige un préavis au titulaire avant une visite, l’inspection DOIT consigner son instant.
 Le pouvoir d’entrée, ses heures et le préavis pour une habitation sont des données du profil.
 
+Un profil peut marquer à vérifier sa lecture du pouvoir d’entrée dans une habitation, en attendant les conseillers juridiques.
+Jusqu’à cette réponse, un inspecteur qui entre dans une habitation DOIT consigner le consentement de l’occupant ou un mandat.
+
 == Documents approuvés et liste de vérification
 
 [[PRM-065]]
-*PRM-065.* Une inspection d’étape DOIT nommer l’ensemble de documents approuvés contre lequel elle a vérifié.
+*PRM-065.* Une inspection qui nomme une étape DOIT nommer l’ensemble de documents approuvés contre lequel elle a vérifié.
+Son origine n’y change rien.
 Elle nomme l’ensemble par sa version et son empreinte SHA-256, selon APP-062 et APP-064.
 Elle DOIT tenir une instance de liste de vérification.
 Celle-ci porte le code et la version de son gabarit, et ses éléments.
+
+Seule une telle inspection réussit une étape, selon PRM-039 et PRM-074.
 
 Chaque élément DOIT tenir un code et une réponse parmi `yes`, `no` ou `not-applicable`.
 Un élément PEUT tenir une note et les empreintes de ses preuves.
@@ -98,8 +106,15 @@ Une liste de vérification versionnée dit ce que l’inspecteur a vérifié, et
 *PRM-066.* Le résultat d’une inspection DOIT venir du schéma `inspection-results`.
 Les résultats sont `passed`, `passed-with-deficiencies`, `not-passed`, `partial`, `not-ready`, `no-access`, `cancelled-by-holder` et `cancelled-by-body`.
 « En cours » n’est pas un résultat.
-Un résultat autre que `passed` DOIT nommer son étape suivante : `re-inspection`, `deficiency-list`, `case` ou `none`.
+
+Un résultat autre que `passed` DOIT nommer son étape suivante.
+`passed-with-deficiencies`, `not-passed` et `partial` DOIVENT nommer une `deficiency-list` ou une `case`.
+`not-ready` et `no-access` DOIVENT nommer une `re-inspection` ou une `case`.
+Seuls `cancelled-by-holder` et `cancelled-by-body` PEUVENT nommer `none`.
 Un résultat NE DOIT PAS modifier l’état du cycle de vie du permis par lui-même, selon PRM-038.
+
+Soixante-dix pour cent des ordonnances ouvertes de Toronto n’ont eu aucun suivi en un an.
+Un résultat qui ne mène à rien suit ce schéma, alors chacun nomme ce qui vient ensuite.
 
 [[PRM-067]]
 *PRM-067.* Une réinspection DOIT nommer l’inspection qu’elle répète, de la même étape, dans `reinspectionOfId`.

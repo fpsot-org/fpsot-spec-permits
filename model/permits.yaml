@@ -131,6 +131,7 @@ classes:
       encumbrances: {range: Encumbrance, multivalued: true, inlined_as_list: true, description: "Stop-work orders and other encumbrances on a permit or a subject. REG-059, PRM-037."}
       closeOuts: {range: PermitCloseOut, multivalued: true, inlined_as_list: true, description: "The reason and the gates of each close-out filing. PRM-039."}
       adverseActs: {range: PermitAdverseAct, multivalued: true, inlined_as_list: true, description: "The ground, the decision and the notice behind each suspension, revocation or cancellation filing. PRM-038."}
+      occupancyLinks: {range: OccupancyCertificateLink, multivalued: true, inlined_as_list: true, description: "The permit behind each occupancy certificate. PRM-039."}
       applications: {range: PermitApplicationLink, multivalued: true, inlined_as_list: true, description: "Links to the application files. PRM-080."}
       decisions: {range: PermitDecisionLink, multivalued: true, inlined_as_list: true, description: "Links to the decision records. PRM-033."}
       cases: {range: PermitCaseLink, multivalued: true, inlined_as_list: true, description: "Links to the cases. PRM-093."}
@@ -243,6 +244,11 @@ classes:
       finalInspectionId: {range: Uuid, description: "The final inspection that passed. Required for completed, unless a decision record waived the final stage."}
       waiverDecisionIds: {range: Uuid, multivalued: true, description: "The decision records that waived required stages. PRM-039."}
       planId: {range: Uuid, description: "The plan whose outstanding count was zero. Required for completed."}
+      lapseRuleCode: {range: CodeValue, description: "The automatic inactivity rule of a profile that was met at the close-out. Required for lapsed. PRM-033, PRM-039."}
+      supersededByEntitlementId: {range: Uuid, description: "The entitlement that replaces this permit. Required for superseded. PRM-039."}
+      decisionId: {range: Uuid, description: "The decision record behind a close-out that the body decides. Required for dormant, superseded and entered-in-error. DEC-040, PRM-039."}
+      stalledFlagId: {range: Uuid, description: "The stalled flag that held for the period of the profile before the close-out. Required for dormant. PRM-039, PRM-076."}
+      holderNoticeNotificationId: {range: Uuid, description: "The notice sent to the holder before the close-out, under APP-084 to APP-087. Required for dormant. PRM-039."}
 
   PermitAdverseAct:
     is_a: Entity
@@ -256,6 +262,14 @@ classes:
       caseId: {range: Uuid, description: "The case whose decision it is."}
       noticeOfIntentId: {range: Uuid, description: "The notice of intent that preceded the decision, where the profile asks for one. CAS-066."}
       at: {range: Instant, required: true}
+
+  OccupancyCertificateLink:
+    is_a: Entity
+    description: "The permit that an occupancy certificate rests on, and the filing that opened the certificate. One subject may serve several permits over time, so the certificate names its permit by id, never through the subject alone. PRM-039."
+    attributes:
+      certificateEntitlementId: {range: Uuid, required: true, description: "The entitlement of the class occupancy-certificate."}
+      permitEntitlementId: {range: Uuid, required: true, description: "The permit whose works the certificate covers."}
+      filingId: {range: Uuid, required: true, description: "The occupancy-issue filing. PRM-034."}
 
   # ---- Links to the records that other specifications own ----
 
@@ -399,6 +413,7 @@ classes:
       resourceIds: {range: Uuid, multivalued: true, required: true, description: "The inspector as a resource. APT-021."}
       replacesBookingId: {range: Uuid, description: "The booking that a reschedule replaced. APT-037."}
       changeInitiator: {range: ChangeInitiator, description: "Who initiated a reschedule or a cancellation. Required with replacesBookingId or a cancelled state. PRM-084."}
+      changedAt: {range: Instant, description: "When the reschedule or the cancellation was recorded; a suspension of the inspection clock matches this instant. Required with changeInitiator. PRM-084."}
       changeReason: {range: CodeValue, description: "APT-036."}
 
   # ---- Conditions ----
@@ -515,7 +530,9 @@ classes:
       attestationDigest: {range: Digest, inlined: true, description: "The attestation of a third party. Required when performedBy is not body-staff. PRM-064."}
       supervisorSignOff: {range: SignOff, inlined: true, description: "A supervisor who confirmed the result before it became final. PRM-073."}
       reportSealManifestId: {range: PermitOpaqueId, required: true, description: "The seal manifest of the inspection report. LOG-019, PRM-069."}
-      accessReason: {range: CodeValue, description: "Why an inspection took place on a permit that is not active, such as safety. Required then. PRM-062."}
+      accessReason: {range: CodeValue, description: "Why an inspection took place on a permit whose stored state is not issued or whose computed state is not active, such as safety. Required then. PRM-062."}
+      dwelling: {range: boolean, description: "True when the inspector entered a dwelling. PRM-064."}
+      dwellingEntryBasis: {range: DwellingEntryBasis, description: "What let the inspector enter the dwelling. Required when dwelling is true and the entry power of the profile is marked to be verified on dwellings. PRM-064."}
 
   DocumentSetReference:
     description: "An approved document set, by version and digest. APP-064, PRM-065."
@@ -602,7 +619,7 @@ classes:
 
   PermitFlag:
     is_a: Entity
-    description: "A flag raised on a permit and later cleared: stalled, overdue for a stage, or expiry notice sent. PRM-076, PRM-033."
+    description: "A flag raised on a permit and later cleared: stalled, not started, overdue for a stage, awaiting its close-out, or expiry notice sent. PRM-076, PRM-033."
     attributes:
       entitlementId: {range: Uuid, required: true}
       kind: {range: PermitFlagKind, required: true}
@@ -628,7 +645,10 @@ classes:
       evidenceKind: {range: NoticeEvidenceKind, required: true}
       evidenceDigest: {range: Digest, inlined: true, required: true}
       ruleCode: {range: CodeValue, required: true, description: "The public notice rule of the profile."}
-      thirdPartyAppealEndsOn: {range: CalendarDate, description: "Computed from the rule, when the profile defines a window."}
+      thirdPartyAppealEndsOn: {range: CalendarDate, description: "Computed from the anchor that the rule names and the evidence of the notice, when the profile defines a window. PRM-091."}
+      continuousPosting: {range: boolean, description: "True when the evidence shows the posting held without interruption; required when the rule anchors the window on a continuous posting. PRM-091."}
+      publishedOn: {range: CalendarDate, description: "The day of publication, when the rule anchors the window on it. PRM-091."}
+      decisionNotifiedOn: {range: CalendarDate, description: "The day the decision was notified, when the rule anchors the window on it. PRM-091."}
       showsHolderName: {range: boolean, required: true, description: "Whether the notice shows the name of a natural person; false unless the rule of the profile says so. PRM-092."}
 
   # ---- Public export and figures ----
@@ -669,7 +689,9 @@ classes:
       fileState: {range: FileState, required: true, description: "Axis 1. APP-030."}
       decisionResultKind: {range: ResultKind, description: "Axis 2. DEC-024."}
       decisionOutcome: {range: CodeValue, description: "Axis 2. DEC-024."}
-      lifecycleState: {range: PermitLifecycleState, description: "Axis 3, as of asOf. REG-045."}
+      storedState: {range: PermitLifecycleState, required: true, description: "Axis 3, the act-driven state that the last filing set, as of asOf. REG-045, PRM-031."}
+      computedState: {range: PermitLifecycleState, required: true, description: "Axis 3, the time-driven state computed from the dates and the lapse rules at asOf: not-yet-valid, active, expired or lapsed. REG-045, PRM-032."}
+      openFlags: {range: PermitFlagKind, multivalued: true, description: "The flags open on the permit at asOf. Absent when none is open. PRM-076."}
       inspectionProgress: {range: InspectionProgress, required: true, description: "Axis 4, derived from the plan. PRM-075."}
       appliedOn: {range: CalendarDate, required: true}
       completeOn: {range: CalendarDate}
@@ -782,6 +804,7 @@ classes:
       date: {pattern: "\\S", description: "The date of the text in force. Required when verification is read."}
       archive: {range: uri, description: "An archived copy."}
       archiveOlderThanText: {range: boolean, description: "True when the archived copy predates the text read, so it is not a proof of that text."}
+      exampleOnly: {range: boolean, description: "True for a by-law, an audit or a practice of one body, read as a worked example: a value that cites only such sources is an example, never the law of the jurisdiction. PRM-011."}
       verification: {range: PermitVerification, required: true}
 
   PermitDefaults:
@@ -798,6 +821,10 @@ classes:
       conformityWindowSupported: {range: boolean, required: true}
       stalledAfter: {range: Duration, required: true, description: "A choice of this specification, not a value of a law."}
       lateEntryAfter: {range: Duration, required: true, description: "A choice of this specification."}
+      notStartedAfter: {range: Duration, required: true, description: "The period after issue with no works-started declaration and no inspection after which the flag not-started is raised. A choice of this specification. PRM-076."}
+      closeOutAfter: {range: Duration, required: true, description: "The period after the computed expiry or lapse with no close-out after which the flag awaiting-close-out is raised. A choice of this specification. PRM-076."}
+      expiryNoticeBefore: {range: Duration, required: true, description: "How long before the validity ends the holder is told, when no profile gives a period. A choice of this specification. PRM-033."}
+      flagWithin: {range: Duration, required: true, description: "How soon after its condition holds a flag is raised. A choice of this specification. PRM-076."}
 
   DecisionRuleParameter:
     description: "The decision rule of a permit kind in a jurisdiction, with its source. PRM-026."
@@ -842,7 +869,7 @@ classes:
     attributes:
       code: {range: CodeValue, required: true}
       before: {range: Duration, required: true}
-      sourceIds: {range: CodeValue, multivalued: true, description: "Absent when the period is a practice of the body."}
+      sourceIds: {range: CodeValue, multivalued: true, required: true, description: "A period with no source is a choice of core, not a value of a profile. PRM-011, PRM-014."}
 
   StageList:
     description: "A list of inspection stages for permit kinds, with its source and whether the text was read. PRM-061."
@@ -871,7 +898,9 @@ classes:
       hours: {pattern: "\\S", required: true}
       identityOnRequest: {range: boolean, required: true}
       dwellingNotice: {range: Duration}
-      dwellingConsent: {range: boolean, required: true}
+      dwellingConsent: {range: boolean, required: true, description: "Whether entry to a dwelling needs the consent of the occupant under the text read."}
+      toBeVerified: {range: boolean, description: "True while the reading of the text on dwellings waits on counsel; an inspection of a dwelling then records consent or a warrant. PRM-064."}
+      counselQuestion: {range: integer, description: "The question for counsel that the rule waits on, when one does."}
       sourceIds: {range: CodeValue, multivalued: true, required: true}
 
   ConditionAuthorityRule:
@@ -913,6 +942,7 @@ classes:
       forAtLeast: {range: Duration, description: "How long the notice stays."}
       wholeWorks: {range: boolean, required: true}
       thirdPartyAppealWindow: {range: Duration}
+      windowStartsAt: {range: AppealWindowAnchor, description: "The day from which the window counts. Required with thirdPartyAppealWindow. PRM-091."}
       showsHolderName: {range: boolean, required: true}
       atApplicantCost: {range: boolean, required: true}
       sourceIds: {range: CodeValue, multivalued: true, required: true}
@@ -975,15 +1005,16 @@ classes:
       kinds: {range: PermitKind, multivalued: true, required: true}
       within: {range: Duration, required: true}
       exampleOnly: {range: boolean, required: true}
-      sourceIds: {range: CodeValue, multivalued: true}
+      sourceIds: {range: CodeValue, multivalued: true, required: true}
 
   StalledPeriodRule:
-    description: "The period without an inspection or an act after which a started permit is stalled. PRM-076."
+    description: "The period without an inspection or an act after which a started permit is stalled; shorter than the interruption period of the lapse rule of the same kinds, so the flag warns before the lapse. PRM-076."
     attributes:
       code: {range: CodeValue, required: true}
       kinds: {range: PermitKind, multivalued: true, required: true}
       period: {range: Duration, required: true}
-      sourceIds: {range: CodeValue, multivalued: true}
+      exampleOnly: {range: boolean, required: true}
+      sourceIds: {range: CodeValue, multivalued: true, required: true}
 
   PermitRetentionRule:
     description: "How long one part of the permit record stays, with the rule of the schedule. OBS-102, REG-090, PRM-113."
@@ -1178,7 +1209,7 @@ enums:
     permissible_values:
       permit-stage: {meaning: prmorigin:permit-stage}
       complaint: {meaning: prmorigin:complaint}
-      proactive-programme: {meaning: prmorigin:proactive-programme}
+      proactive-program: {meaning: prmorigin:proactive-program}
       referral: {meaning: prmorigin:referral}
       unrequested: {meaning: prmorigin:unrequested}
   InspectionMode:
@@ -1360,9 +1391,11 @@ enums:
   PermitFlagKind:
     description: "PRM-076, PRM-033."
     permissible_values:
-      stalled: {}
-      overdue: {}
-      expiry-notice: {}
+      stalled: {description: "Works started and nothing moved the permit for the period of the profile."}
+      not-started: {description: "Issued, and no works-started declaration and no inspection within the period of core."}
+      overdue: {description: "A stage whose expected date passed with no inspection; names the stage."}
+      awaiting-close-out: {description: "Computed state expired or lapsed, and no close-out within the period of core."}
+      expiry-notice: {description: "The notice before expiry was sent; names the notification."}
   NoticeEvidenceKind:
     description: "PRM-091."
     permissible_values:
@@ -1379,14 +1412,12 @@ enums:
     description: "PRM-102."
     permissible_values:
       none: {}
-      organizations: {}
-      organizations-and-professionals: {}
+      organizations: {description: "Organization holders only, under a rule of a profile with its legal source; whether licensed professionals may appear is a choice that this release leaves open."}
   InspectionOutcomePublication:
     description: "PRM-104."
     permissible_values:
       none: {}
-      counts-per-stage: {}
-      outcomes-per-stage: {}
+      counts-per-stage: {description: "The only publication of inspection outcomes in this release."}
   InspectionProgress:
     description: "The fourth axis, derived from the plan. PRM-075."
     permissible_values:
@@ -1448,7 +1479,19 @@ enums:
       by-law: {}
       order: {}
       none: {}
-      unknown: {}
+      unknown: {description: "No text read regulates the transfer; the rule names the question for counsel. PRM-036."}
+  AppealWindowAnchor:
+    description: "The day from which a third-party appeal window counts; which one applies is a value of the profile. PRM-091."
+    permissible_values:
+      first-day: {description: "The first day of the notice."}
+      continuous-posting-start: {description: "The first day of a posting that the evidence shows as continuous."}
+      publication: {description: "The day of publication."}
+      decision-notice: {description: "The day the decision was notified."}
+  DwellingEntryBasis:
+    description: "What let an inspector enter a dwelling. PRM-064."
+    permissible_values:
+      occupant-consent: {}
+      warrant: {}
   PermitRecordPart:
     description: "PRM-113."
     permissible_values:

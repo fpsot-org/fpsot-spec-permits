@@ -33,7 +33,7 @@
       "enum": [
         "permit-stage",
         "complaint",
-        "proactive-programme",
+        "proactive-program",
         "referral",
         "unrequested"
       ],

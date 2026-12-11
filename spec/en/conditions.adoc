@@ -49,7 +49,7 @@ Who may impose a condition, and by which instrument, MUST be data of a profile.
 A condition that an authority imposed outside the rule of the profile for the kind is non-conformant.
 In Québec the officer may impose none.
 Conditions come from a council resolution on a minor variance, a site planning program or a provincial authorization.
-In a federal park the superintendent attaches the conditions that he considers fit.
+In a federal park the superintendent attaches the conditions that the superintendent considers fit.
 The core knows only the record.
 
 == Kind, trigger, due date and scope
@@ -89,7 +89,7 @@ This specification asks for the same record for the three outcomes.
 The effects are `blocks-issue`, `blocks-stage`, `blocks-occupancy`, `blocks-close-out` and `notice-only`.
 A service MUST apply the effect while the condition is `open`, `evidence-submitted` or `not-met`.
 As the effect says, it MUST NOT issue the permit or pass the named stage.
-Nor MUST it issue the occupancy certificate or close the permit as `completed`.
+It MUST NOT issue the occupancy certificate or close the permit as `completed` either.
 
 A condition on a parcel that outlives one permit MUST be an encumbrance on the subject, under REG-059.
 The next permit on the same place then sees it.
@@ -107,7 +107,8 @@ Its adverse decision leads to a suspend or revoke filing under PRM-038.
 A missed due date MUST NOT suspend the permit without such a decision.
 
 When the holder or the representative accepts the conditions, the record MUST carry the actor and the instant.
-The service SHOULD NOT issue the permit before it.
+The service MUST NOT issue a permit with a `precedent-to-issue` condition before that acceptance.
+It SHOULD NOT issue any other permit before it.
 
 No text read lets a body suspend a permit on a missed date with no decision.
 The audit of Westmount found applications that someone signed without a mandate.

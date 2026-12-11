@@ -30,7 +30,7 @@ The term base already holds *entitlement* (« droit »), *filing* (« déclarati
 20. **geolocation method → « méthode de géolocalisation »**, the field of the open data of Montréal; the model says `pointSource`. To confirm.
 21. **parcel identifier → « identifiant de parcelle »**; Québec says « numéro de lot », kept in the labels of the scheme `qc-cadastre-lot`. To confirm.
 22. **supervisor override → « dérogation du superviseur »**, the recorded decision to pass a stage before its prerequisite (PRM-072). *Dérogation* also names the *dérogation mineure* of the planning act; the pages say « dérogation du superviseur » in full where both appear. The lead may prefer « passer outre ». To confirm.
-23. **flag → « indicateur »**, as the service requests specification already decided for `stale` and `overdue`; the flags here are `stalled`, `overdue` and `expiry-notice`.
+23. **flag → « indicateur »**, as the service requests specification already decided for `stale` and `overdue`; the flags here are `stalled`, `not-started`, `overdue`, `awaiting-close-out` and `expiry-notice`.
 24. **conformity window → « fenêtre de conformité »**, the period after the works-completed declaration within which the body may contest conformity (PRM-039), after the French *délai de récolement*. To confirm.
 25. **permit type → « type de permis »** and **permit kind → « genre de permis »**, the first axis; **work class → « classe de travaux »**, the second axis (PRM-023). To confirm.
 26. **holder view → « vue du titulaire »** and **holder → « titulaire »**. To confirm.
@@ -38,7 +38,12 @@ The term base already holds *entitlement* (« droit »), *filing* (« déclarati
 28. **Class names.** The model names its profile `PermitProfile`, its source `PermitSource`, its verification `PermitVerification`, its version `PermitSemanticVersion`, its jurisdiction code `PermitJurisdictionCode` and its opaque id `PermitOpaqueId`, since the imported models define `Profile`, `ProfileSource`, `Verification`, `SemanticVersion`, `JurisdictionCode` and `OpaqueId` differently. It never defines `Condition`, `Deadline` or `Notice`.
 29. **Concept scheme dates.** The Turtle sources of the eighteen schemes carry `dct:modified` 2026-12-11 and `dct:publisher` <https://fpsot.org/>, which VOC-035 and VOC-053 ask for; the release should set the date of the tag. `permit-kinds`, `permit-work-classes` and `permit-revocation-grounds` are open seeds; the fifteen others are closed lists, since the rules name each code (VOC-037).
 30. **Ontario and France.** The comparison data puts Ontario in `jurisdictions/ca/on.yaml` and France in `jurisdictions/fr.yaml`; the fixtures `inspection-stages/` and `french-tacit-permit/` carry comparison-only profile files, since neither jurisdiction has a profile.
-31. **US spelling of codes.** The codes say `license` (`contractor-license-lost`, `holderLicenseNumber`) and `canceled` nowhere; the state is `cancelled` in the pack and the schemes because the registry specification already uses that spelling for its act-driven states and the fixtures replay its transitions. The lead may prefer to align both.
+31. **US spelling of codes.** The codes say `license` (`contractor-license-lost`, `holderLicenseNumber`), `proactive-program` and `canceled` nowhere; the state is `cancelled` in the pack and the schemes because the registry specification already uses that spelling for its act-driven states and the fixtures replay its transitions. The lead may prefer to align both.
+32. **export → « exportation »**, as the registry and service requests specifications write it and as the Office recommends; the French pages say « exportation » throughout, and « export » appears only in code identifiers.
+33. **discharge of a condition → « acquittement »** is the current French form of the pages for a condition moved to `discharged` (PRM-055), after the English *discharged-by* of the planning data of England. « Acquittement » also reads as a payment or an acquittal; « exécution » or « levée » are the candidates. « Levée » already names a waiver (`waived`) on the pages, so « exécution d’une condition » is the candidate that clashes with nothing. To decide.
+34. **occupancy certificate link → « lien de certificat d’occupation »**, the record that names the permit behind a certificate (`OccupancyCertificateLink`, PRM-039). To confirm.
+35. **appeal window anchor → « point de départ de la fenêtre de recours »**, the day from which a third-party appeal window counts (`windowStartsAt`, PRM-091): first day of the notice, first day of a continuous posting, publication or notice of the decision. To confirm.
+36. **dwelling entry basis → « fondement de l’entrée dans une habitation »**, the consent of the occupant or a warrant that an inspection of a dwelling records while the entry power of the profile is to be verified (PRM-064). To confirm.
 
 ```yaml
   - id: permit
@@ -89,12 +94,12 @@ The term base already holds *entitlement* (« droit »), *filing* (« déclarati
   - id: works-started-declaration
     kind: term
     en: {full: "works-started declaration", definition: "The filing by which the holder declares the date on which the works started."}
-    fr: {full: "déclaration de début des travaux", definition: "Déclaration par laquelle le titulaire déclare la date à laquelle les travaux ont commencé."}
+    fr: {full: "déclaration de début des travaux", definition: "Acte par lequel le titulaire indique la date à laquelle les travaux ont commencé."}
     source: {name: "FPSOT permits specification, PRM-034; after the French déclaration d’ouverture de chantier, read in a reproduction, to be verified; see decision 9", url: "https://github.com/fpsot-org/fpsot-spec-permits", checked: "2026-12-11"}
   - id: works-completed-declaration
     kind: term
     en: {full: "works-completed declaration", definition: "The filing by which the holder declares that the works are complete, which starts the final-inspection clock and the conformity window of the profile."}
-    fr: {full: "déclaration d’achèvement des travaux", definition: "Déclaration par laquelle le titulaire déclare que les travaux sont achevés, qui fait courir le décompte de l’inspection finale et la fenêtre de conformité du profil."}
+    fr: {full: "déclaration d’achèvement des travaux", definition: "Acte par lequel le titulaire indique que les travaux sont achevés, qui fait courir le décompte de l’inspection finale et la fenêtre de conformité du profil."}
     source: {name: "FPSOT permits specification, PRM-034 and PRM-039; after the French déclaration attestant l’achèvement et la conformité des travaux, read in a reproduction, to be verified; see decision 9", url: "https://github.com/fpsot-org/fpsot-spec-permits", checked: "2026-12-11"}
   - id: close-out
     kind: term
@@ -103,14 +108,24 @@ The term base already holds *entitlement* (« droit »), *filing* (« déclarati
     source: {name: "FPSOT permits specification, PRM-039; French form to confirm, see decision 10", url: "https://github.com/fpsot-org/fpsot-spec-permits", checked: "2026-12-11"}
   - id: occupancy-certificate
     kind: term
-    en: {full: "occupancy certificate", definition: "A separate entitlement that lets a building or a part of it be occupied, linked to its permit through the subject and never a state of the permit."}
-    fr: {full: "certificat d’occupation", definition: "Droit distinct qui permet d’occuper un bâtiment ou une partie de celui-ci, lié à son permis par l’emplacement visé et jamais un état du permis."}
+    en: {full: "occupancy certificate", definition: "A separate entitlement that lets a building or a part of it be occupied, linked to its permit by id and never a state of the permit."}
+    fr: {full: "certificat d’occupation", definition: "Droit distinct qui permet d’occuper un bâtiment ou une partie de celui-ci, lié à son permis par son identifiant et jamais un état du permis."}
     source: {name: "Loi sur l'aménagement et l'urbanisme, RLRQ, c. A-19.1, article 119, paragraphe 3; FPSOT permits specification, PRM-039", url: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-19.1", checked: "2026-12-10"}
   - id: stalled-permit
     kind: term
-    en: {full: "stalled permit", definition: "A permit whose works started and that had no inspection and no filing for the period of its profile."}
-    fr: {full: "permis en souffrance", definition: "Permis dont les travaux ont commencé et qui n’a eu ni inspection ni déclaration pendant la période de son profil."}
+    en: {full: "stalled permit", definition: "A permit whose works started and that had no inspection and no filing for the period of its profile, which is shorter than the interruption period of its lapse rule."}
+    fr: {full: "permis en souffrance", definition: "Permis dont les travaux ont commencé et qui n’a eu ni inspection ni déclaration pendant la période de son profil, plus courte que la période d’interruption de sa règle de caducité."}
     source: {name: "FPSOT permits specification, PRM-076, after the stalled case of CAS-038 (affaire en souffrance)", url: "https://github.com/fpsot-org/fpsot-spec-permits", checked: "2026-12-11"}
+  - id: occupancy-certificate-link
+    kind: term
+    en: {full: "occupancy certificate link", definition: "The record that names the permit behind an occupancy certificate and the filing that opened the certificate, since one subject serves several permits over time."}
+    fr: {full: "lien de certificat d’occupation", definition: "Enregistrement qui nomme le permis derrière un certificat d’occupation et la déclaration qui a ouvert le certificat, puisqu’un emplacement visé sert à plusieurs permis au fil du temps."}
+    source: {name: "FPSOT permits specification, PRM-039; French form to confirm, see decision 34", url: "https://github.com/fpsot-org/fpsot-spec-permits", checked: "2026-12-11"}
+  - id: appeal-window-anchor
+    kind: term
+    en: {full: "appeal window anchor", definition: "The day from which a third-party appeal window counts under a rule of a profile: the first day of the notice, the first day of a continuous posting, the publication or the notice of the decision."}
+    fr: {full: "point de départ de la fenêtre de recours", definition: "Jour à partir duquel une fenêtre de recours des tiers se compte selon une règle d’un profil : le premier jour de l’avis, le premier jour d’un affichage continu, la publication ou la notification de la décision."}
+    source: {name: "FPSOT permits specification, PRM-091; French form to confirm, see decision 35", url: "https://github.com/fpsot-org/fpsot-spec-permits", checked: "2026-12-11"}
   - id: lapse
     kind: term
     en: {full: "lapse", definition: "The time-driven end of a permit under an automatic inactivity rule of a profile, computed at query time."}

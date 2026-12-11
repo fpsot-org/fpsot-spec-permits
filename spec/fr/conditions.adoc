@@ -38,7 +38,7 @@ Le titulaire DOIT accepter les conditions par un consentement consigné, avec l�
 [[PRM-052]]
 *PRM-052.* Chaque condition DOIT nommer la disposition qui l’autorise comme URI stable, ou porter l’indicateur `legalBasisMissing`.
 Une condition marquée DOIT montrer son indicateur dans le dossier, dans la vue du titulaire et sur le permis public.
-L’export DOIT compter les conditions marquées de chaque permis.
+L’exportation DOIT compter les conditions marquées de chaque permis.
 Chaque condition DOIT nommer l’enregistrement de décision qui l’a imposée, selon DEC-040.
 Elle DOIT nommer l’autorité qui a décidé.
 
@@ -106,7 +106,8 @@ Sa décision défavorable mène à une déclaration de suspension ou de révocat
 Une échéance manquée NE DOIT PAS suspendre le permis sans une telle décision.
 
 Quand le titulaire ou le représentant accepte les conditions, le dossier DOIT porter l’acteur et l’instant.
-Le service NE DEVRAIT PAS délivrer le permis avant.
+Le service NE DOIT PAS délivrer un permis assorti d’une condition `precedent-to-issue` avant cette acceptation.
+Il NE DEVRAIT PAS délivrer tout autre permis avant elle.
 
 Aucun texte lu ne permet à un organisme de suspendre un permis sur une échéance manquée sans décision.
 L’audit de Westmount a trouvé des demandes signées par quelqu’un sans mandat.

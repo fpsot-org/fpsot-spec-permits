@@ -1,8 +1,9 @@
 # SPDX-License-Identifier: Community-Spec-1.0
 # Informative export mapping of the FPSOT permits specification (PRM-105): how the fields of a
 # PermitExportRow map to the column names of the Building and Land Development Specification (BLDS),
-# version 0.8, a draft, as the landing site of permitdata.org at commit
-# 1ca8dc05e65d6b652df7777982f9b7ce821f923f and the specification document it links describe it.
+# version 0.8, an undated draft published with its landing site in 2015, as the landing site of
+# permitdata.org at commit 1ca8dc05e65d6b652df7777982f9b7ce821f923f and the specification document it
+# links describe it.
 # BLDS has no normative artifact and no maintenance process, so this file maps names and values only;
 # a body that publishes these columns conforms to this specification, not to BLDS. BLDS gives its
 # status values no definition; this specification defines the meaning of each mapped value itself,
@@ -30,7 +31,7 @@ columns:
   - {column: PermitTypeMapped, fromField: permitKind, values: permitKindMapped}
   - {column: WorkClass, fromField: workClassLocal}
   - {column: WorkClassMapped, fromField: workClass, values: workClassMapped}
-  - {column: StatusCurrentMapped, fromField: "fileState, decisionOutcome, lifecycleState, inspectionProgress", values: statusMapped, note: "One BLDS value derived from the four axes; the four columns stay in the export beside it."}
+  - {column: StatusCurrentMapped, fromField: "fileState, decisionOutcome, storedState, computedState, inspectionProgress", values: statusMapped, note: "One BLDS value derived from the four axes, the third as its stored and its computed state; the five columns stay in the export beside it."}
   - {column: StatusDate, fromField: "the date of the last of the four axes that changed"}
   - {column: EstProjectCost, fromField: estimatedValue.amount, note: "BLDS asks for an integer in any currency; the export keeps the money object and gives the amount with its currency in ExtraFields."}
   - {column: "Housing Units", fromField: "dwellingUnitsCreated minus dwellingUnitsLost"}
@@ -40,7 +41,7 @@ columns:
   - {column: Link, fromField: link}
   - {column: ContractorCompanyName, fromField: holderOrganizationName, note: "Only under a name publicity rule of a profile (PRM-102); empty otherwise."}
   - {column: ContractorLicNum, fromField: holderLicenseNumber, note: "Only under a name publicity rule of a profile (PRM-102); empty otherwise."}
-  - {column: ExtraFields, fromField: "revision, pointSource, generalized, decisionResultKind, outstandingRequiredInspections, flaggedConditionCount, instrumentsUsed, the other subjectIdentifiers, estimatedValue.currency", note: "A JSON object, as BLDS allows."}
+  - {column: ExtraFields, fromField: "revision, pointSource, generalized, decisionResultKind, storedState, computedState, openFlags, outstandingRequiredInspections, flaggedConditionCount, instrumentsUsed, the other subjectIdentifiers, estimatedValue.currency", note: "A JSON object, as BLDS allows; storedState and computedState keep the two lifecycle facts that one BLDS value cannot hold, and a value Permit Expired that BLDS lacks is given here for an expired or lapsed permit."}
 # BLDS PermitTypeMapped: Building, Demolition, Electrical, Mechanical, Plumbing, Roof, Fence, Grading,
 # Pool/Spa. Kinds with no BLDS value map to no value.
 permitKindMapped:
@@ -68,11 +69,16 @@ statusMapped:
   - {value: "Application Accepted", when: "fileState is submitted"}
   - {value: "Fees/Payment", when: "fileState is in-review and the fee order of the file is awaiting-payment"}
   - {value: "In Review", when: "fileState is in-review or information-requested"}
-  - {value: "Permit Issued", when: "lifecycleState is active and inspectionProgress is not-started"}
-  - {value: "Inspection Phase", when: "lifecycleState is active and inspectionProgress is in-progress"}
+  - {value: "Permit Issued", when: "storedState is issued, computedState is active and inspectionProgress is not-started"}
+  - {value: "Inspection Phase", when: "storedState is issued, computedState is active and inspectionProgress is in-progress"}
   - {value: "Permit Finaled", when: "closureReason is completed and flaggedConditionCount is 0 and no condition is open"}
   - {value: "Permit Finaled with Conditions", when: "closureReason is completed and a condition of kind post-completion or ongoing stays open"}
-  - {value: "Permit Cancelled", when: "lifecycleState is cancelled, revoked, surrendered, expired or lapsed, or fileState is withdrawn"}
+  - {value: "Permit Cancelled", when: "storedState is cancelled, revoked or surrendered, or fileState is withdrawn"}
+  # BLDS has no value for a suspended, an expired or a lapsed permit. A suspended permit maps to no
+  # value, and ExtraFields carries storedState suspended. An expired or lapsed permit maps to no BLDS
+  # value either; ExtraFields carries computedState and the value Permit Expired, which this
+  # specification adds, so that a reader never takes a lapse for a cancellation.
+  - {value: "", when: "storedState is suspended, or computedState is expired or lapsed while storedState is issued: no BLDS value fits; see ExtraFields"}
 inspectionResultMapped:
   passed: Passed
   passed-with-deficiencies: Passed

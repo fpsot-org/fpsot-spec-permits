@@ -615,5 +615,34 @@
       "nextExpectedEvent": "framing",
       "nextExpectedBy": "2026-08-15"
     }
+  ],
+  "flags": [
+    {
+      "id": "019b0012-0000-7000-8000-000000000041",
+      "createdAt": "2026-08-16T05:00:00Z",
+      "updatedAt": "2026-08-16T05:00:00Z",
+      "entitlementId": "019b0003-0000-7000-8000-000000000004",
+      "kind": "overdue",
+      "raisedAt": "2026-08-16T05:00:00Z",
+      "raisedBy": {
+        "actorId": "service-permis",
+        "role": "service"
+      },
+      "ruleCode": "core-defaults",
+      "stageCode": "framing"
+    },
+    {
+      "id": "019b0012-0000-7000-8000-000000000042",
+      "createdAt": "2026-09-14T05:00:00Z",
+      "updatedAt": "2026-09-14T05:00:00Z",
+      "entitlementId": "019b0003-0000-7000-8000-000000000004",
+      "kind": "stalled",
+      "raisedAt": "2026-09-14T05:00:00Z",
+      "raisedBy": {
+        "actorId": "service-permis",
+        "role": "service"
+      },
+      "ruleCode": "saint-amable-stalled-before-lapse"
+    }
   ]
 }

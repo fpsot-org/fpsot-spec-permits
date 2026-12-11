@@ -49,7 +49,10 @@ The inspection MUST record that notice as its requester and its request instant.
 A visit MUST be a booking under APT-035, whose key is the reference of the application under APT-038.
 The inspector is a resource of the booking under APT-021, at the field service point of the unit under APT-020.
 The booking is not the inspection: the inspection record holds what the visit found.
+
 An inspection on a permit that is not `issued` at that instant MUST record why it took place.
+The same holds when the computed state of PRM-032 is not `active`, and for the booking of the visit.
+Only an inspection with the origin `complaint` or `referral` that names its case needs no such reason.
 
 A booking of the appointments specification holds a time and a place.
 Its no-show is about a person who does not come, not a site with no access.
@@ -57,7 +60,7 @@ The inspection record keeps those apart.
 
 [[PRM-063]]
 *PRM-063.* Each inspection MUST state its origin from the scheme `inspection-origins`.
-The origins are `permit-stage`, `complaint`, `proactive-programme`, `referral` and `unrequested`.
+The origins are `permit-stage`, `complaint`, `proactive-program`, `referral` and `unrequested`.
 An inspection with the origin `complaint` or `referral` MUST name its case, under PRM-094.
 An inspection that nobody asked for MUST still enter the record, with the origin `unrequested`.
 Every other inspection MUST record who asked for it and when.
@@ -68,18 +71,23 @@ A set of inspections that leaves out a third of them answers no question.
 
 [[PRM-064]]
 *PRM-064.* Each inspection MUST state its performer from the scheme `inspection-performers`: `body-staff`, `registered-agency` or `professional`.
-It MUST name its inspector by an opaque id under IAM-057, never by a name.
+It MUST name its inspector by an opaque id under OBS-092, never by a name.
 An inspection whose performer is not the body MUST carry the SHA-256 digest of the attestation that the performer gave.
 It MUST state its mode from the scheme `inspection-modes`: `on-site`, `remote` or `document-review`.
 Where a profile asks for a notice to the holder before a visit, the inspection MUST record its instant.
 The power of entry, its hours and the notice for a dwelling are data of the profile.
 
+A profile may mark its reading of the entry power on dwellings [unverified] while counsel answers.
+Until then, an inspector who enters a dwelling MUST record the consent of the occupant or a warrant.
+
 == Approved documents and checklist
 
 [[PRM-065]]
-*PRM-065.* A stage inspection MUST name the approved document set that it checked against.
+*PRM-065.* An inspection that names a stage MUST name the approved document set that it checked against, whatever its origin.
 It names the set by its version and its SHA-256 digest, under APP-062 and APP-064.
 It MUST hold a checklist instance, with the code and the version of its template and its items.
+
+Only such an inspection passes a stage, under PRM-039 and PRM-074.
 Each item MUST hold a code and an answer from `yes`, `no` or `not-applicable`.
 An item MAY hold a note and the digests of its evidence.
 A service MUST NOT record a stage result as free text alone.
@@ -93,8 +101,15 @@ A checklist with a version says what the inspector checked, and survives the tur
 *PRM-066.* The result of an inspection MUST come from the scheme `inspection-results`.
 The results are `passed`, `passed-with-deficiencies`, `not-passed`, `partial`, `not-ready`, `no-access`, `cancelled-by-holder` and `cancelled-by-body`.
 "In progress" is not a result.
-A result other than `passed` MUST name its next step: `re-inspection`, `deficiency-list`, `case` or `none`.
+
+A result other than `passed` MUST name its next step.
+`passed-with-deficiencies`, `not-passed` and `partial` MUST name a `deficiency-list` or a `case`.
+`not-ready` and `no-access` MUST name a `re-inspection` or a `case`.
+Only `cancelled-by-holder` and `cancelled-by-body` MAY name `none`.
 A result MUST NOT alter the lifecycle state of the permit by itself, under PRM-038.
+
+Seventy percent of the open orders of Toronto saw no follow-up in a year.
+A result that ends in nothing is that pattern, so each one names what comes next.
 
 [[PRM-067]]
 *PRM-067.* A re-inspection MUST name the inspection that it repeats, of the same stage, in `reinspectionOfId`.

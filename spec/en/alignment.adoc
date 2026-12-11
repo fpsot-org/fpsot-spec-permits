@@ -3,7 +3,7 @@ include::_fpsot-terms.adoc[]
 
 This page is informative, and it sets no rule.
 No neutral and maintained standard covers the permits of a public body as a whole.
-A draft of 2015 covers the export of building permits in the United States.
+An undated draft, published with its landing site in 2015, covers the export of building permits in the United States.
 A specification in development covers planning applications in England, and a national statistics base covers French permits.
 Each product covers its own model.
 This specification maps to them, and claims conformance to none of them.
@@ -68,6 +68,13 @@ It keeps an unbounded list of parcels under PRM-044, and no name under PRM-102.
 
 The scheme `fr-parcelle` holds the French parcel in the form of its issuer.
 Nobody read its fourteen-character form at the source.
+
+== Statistics feeds
+
+A feed to a statistics agency or to an assessment authority is a declared export under PRM-106.
+The building permits survey of Statistics Canada and the Sitadel3 base of the French statistics service are such feeds.
+The feeds of the municipal assessment body of Ontario are another.
+This release names them and maps no field to them.
 
 == INSPIRE Cadastral Parcels
 

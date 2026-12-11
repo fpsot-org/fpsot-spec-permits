@@ -47,9 +47,11 @@ Take non-compliance to a case, never to the permit itself, under PRM-057 and PRM
 Take the stage list from your profile or your type, under PRM-061.
 Record each inspection with its origin, its requester, its performer, its document set and its checklist, under PRM-062 to PRM-065.
 Record a result from the closed list with its next step, under PRM-066.
+
 Give each deficiency a severity and a date, under PRM-070.
 Pass a later stage only after its prerequisites, or with a supervisor override, under PRM-072.
-Derive the plan at issue and after each amendment, and raise the `stalled` and `overdue` flags, under PRM-074 to PRM-076.
+Derive the plan at issue and after each amendment, under PRM-074.
+Raise the `stalled`, `not-started`, `overdue` and `awaiting-close-out` flags, under PRM-076.
 
 == Run honest clocks
 
@@ -62,13 +64,14 @@ Publish medians and percentiles that count open files, under PRM-085.
 
 Close the permit with a `close-out` filing and one reason, under PRM-039.
 Close it as `completed` only when every required stage passed and no order runs.
+Give every other reason its proof.
 No life-safety deficiency and no blocking condition may stay open.
 Issue the occupancy certificate as a separate entitlement.
 
 == Publish and prove
 
 Publish a nameless export under a declaration, with a point source per row, under PRM-100 to PRM-103.
-Open organization names only under a rule of your profile, under PRM-102.
+Open an organization name only where a rule of your profile covers the kind of the permit type, under PRM-102.
 Send the events of PRM-111, keep an append-only history, under PRM-112, and give holders their view, under PRM-116.
 Run `bash examples/test-examples.sh` on your own fixtures, under PRM-114.
 

@@ -179,13 +179,55 @@
   ],
   "filings": [
     {
+      "id": "019b000d-0000-7000-8000-000000000050",
+      "createdAt": "2026-03-20T16:00:00Z",
+      "updatedAt": "2026-03-20T16:00:00Z",
+      "registerCode": "saint-exemple-permits",
+      "filingType": "stop-work",
+      "category": "change",
+      "sequence": 1,
+      "submittedAt": "2026-03-20T16:00:00Z",
+      "effectiveAt": "2026-03-20T16:00:00Z",
+      "completedAt": "2026-03-20T16:00:00Z",
+      "processingStatus": "completed",
+      "paymentStatus": "not-required",
+      "reviewStatus": "approved",
+      "actorId": "agent-permis-0042",
+      "authority": {
+        "kind": "statutory-power",
+        "legalSource": {
+          "uri": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-19.1#se:227"
+        }
+      },
+      "decisionIds": [
+        "019b0005-0000-7000-8000-000000000019"
+      ],
+      "changes": {
+        "opens": {
+          "encumbrances": [
+            {
+              "id": "019b0017-0000-7000-8000-000000000001",
+              "createdAt": "2026-03-20T16:00:00Z",
+              "updatedAt": "2026-03-20T16:00:00Z",
+              "encumbranceType": "stop-work",
+              "assetId": "019b0002-0000-7000-8000-000000000006",
+              "term": {
+                "start": "2026-03-20"
+              }
+            }
+          ]
+        }
+      },
+      "onBehalfOfPartyId": "019b0001-0000-7000-8000-000000000011"
+    },
+    {
       "id": "019b000d-0000-7000-8000-000000000051",
       "createdAt": "2026-06-15T14:00:00Z",
       "updatedAt": "2026-06-15T14:00:00Z",
       "registerCode": "saint-exemple-permits",
       "filingType": "issue",
       "category": "change",
-      "sequence": 1,
+      "sequence": 2,
       "submittedAt": "2026-06-15T14:00:00Z",
       "effectiveAt": "2026-06-15T14:00:00Z",
       "completedAt": "2026-06-15T14:00:00Z",
@@ -269,13 +311,47 @@
       }
     },
     {
+      "id": "019b000d-0000-7000-8000-000000000054",
+      "createdAt": "2026-06-15T14:30:00Z",
+      "updatedAt": "2026-06-15T14:30:00Z",
+      "registerCode": "saint-exemple-permits",
+      "filingType": "stop-work",
+      "category": "change",
+      "sequence": 3,
+      "submittedAt": "2026-06-15T14:30:00Z",
+      "effectiveAt": "2026-06-15T14:30:00Z",
+      "completedAt": "2026-06-15T14:30:00Z",
+      "processingStatus": "completed",
+      "paymentStatus": "not-required",
+      "reviewStatus": "approved",
+      "actorId": "agent-permis-0042",
+      "authority": {
+        "kind": "statutory-power",
+        "legalSource": {
+          "uri": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-19.1#se:227"
+        }
+      },
+      "decisionIds": [
+        "019b0005-0000-7000-8000-000000000019"
+      ],
+      "changes": {
+        "ends": [
+          {
+            "kind": "encumbrance",
+            "entityId": "019b0017-0000-7000-8000-000000000001"
+          }
+        ]
+      },
+      "onBehalfOfPartyId": "019b0001-0000-7000-8000-000000000011"
+    },
+    {
       "id": "019b000d-0000-7000-8000-000000000052",
       "createdAt": "2026-09-02T13:00:00Z",
       "updatedAt": "2026-09-02T13:00:00Z",
       "registerCode": "saint-exemple-permits",
       "filingType": "works-completed",
       "category": "change",
-      "sequence": 2,
+      "sequence": 4,
       "submittedAt": "2026-09-02T13:00:00Z",
       "effectiveAt": "2026-09-02T13:00:00Z",
       "completedAt": "2026-09-02T13:00:00Z",
@@ -330,7 +406,7 @@
       "registerCode": "saint-exemple-permits",
       "filingType": "close-out",
       "category": "change",
-      "sequence": 3,
+      "sequence": 5,
       "submittedAt": "2026-09-18T15:30:00Z",
       "effectiveAt": "2026-09-18T15:30:00Z",
       "completedAt": "2026-09-18T15:30:00Z",
@@ -379,6 +455,18 @@
             }
           ]
         }
+      }
+    }
+  ],
+  "encumbrances": [
+    {
+      "id": "019b0017-0000-7000-8000-000000000001",
+      "createdAt": "2026-03-20T16:00:00Z",
+      "updatedAt": "2026-03-20T16:00:00Z",
+      "encumbranceType": "stop-work",
+      "assetId": "019b0002-0000-7000-8000-000000000006",
+      "term": {
+        "start": "2026-03-20"
       }
     }
   ],
@@ -456,6 +544,25 @@
         "https://permis.saint-exemple.example/reglements/699/article-53"
       ],
       "applicationFileId": "019b0004-0000-7000-8000-000000000006"
+    },
+    {
+      "id": "019b0005-0000-7000-8000-000000000019",
+      "decisionType": "stop-work-order",
+      "resultKind": "decided",
+      "outcome": "ordered",
+      "decidedAt": "2026-03-20T15:30:00Z",
+      "authorityKind": "officer",
+      "deemed": false,
+      "legalAuthorityUris": [
+        "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-19.1#se:227"
+      ],
+      "caseId": "019b0013-0000-7000-8000-000000000001",
+      "inputFactRefs": [
+        {
+          "kind": "inspection",
+          "id": "019b0008-0000-7000-8000-000000000041"
+        }
+      ]
     }
   ],
   "cases": [
@@ -473,7 +580,10 @@
       "applicationFileId": "019b0004-0000-7000-8000-000000000006",
       "issuePublicId": "0b0c0d0e-5a1e-4a01-9061-000000000061",
       "firstStepDueAt": "2026-04-21T15:00:00Z",
-      "closureBasis": "permit-issued-and-inspected"
+      "closureBasis": "permit-issued-and-inspected",
+      "decisionIds": [
+        "019b0005-0000-7000-8000-000000000019"
+      ]
     }
   ],
   "feeInputs": [

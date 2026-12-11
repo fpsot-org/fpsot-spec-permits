@@ -220,7 +220,7 @@ Every person, number, body, lot and address in it is fictional, except the texts
 It ends with an occupancy certificate and a close-out as `completed`.
 * `inspection-stages/` holds the Ontario stages as a comparison fixture, with a supervisor override, a life-safety deficiency and a re-inspection.
 * `key-stage-attestation/` holds an inspection by a professional with its attestation.
-* `stalled-and-expiry/` holds a started permit with no inspection, flagged `stalled`, whose expiry the service computes and announces.
+* `stalled-and-expiry/` holds a started permit with no inspection, flagged `stalled`, then lapsed under the example by-law and flagged `awaiting-close-out`.
 * `renewal-amendment-transfer/` holds one permit through an amendment, a transfer with its cause and a renewal.
 * `work-without-permit/` holds a 311 report handed off to a case, a complaint inspection, a regularization and the closed case.
 * `clock-and-measure/` holds a request on the list, one off the list, a resubmission clock, two reschedules and the figures.

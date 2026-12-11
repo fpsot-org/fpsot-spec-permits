@@ -37,7 +37,7 @@ Un emplacement visé sans point DOIT dire pourquoi : `not-geocodable`, `new-parc
 
 Une paire de coordonnées projetées, comme une grille provinciale, PEUT figurer seulement dans `extensions`, selon DMO-053.
 Elle DOIT alors nommer son système de référence.
-Un lecteur d’un export qui voit un point sur un tronçon de rue sait que ce n’est pas la parcelle.
+Un lecteur d’une exportation qui voit un point sur un tronçon de rue sait que ce n’est pas la parcelle.
 Une géométrie nulle sans motif ne dit rien.
 
 [[PRM-043]]
@@ -56,7 +56,7 @@ Le permis n’a jamais besoin de la forme cadastrale, seulement de l’identifia
 Son schéma vient du module.
 Il DOIT garder la forme exacte de son émetteur, avec sa clé de recherche, selon REG-051 et DAT-066.
 Le module DOIT déclarer chaque schéma comme concept, avec son émetteur, sa portée d’unicité et ses étapes de normalisation.
-Il DOIT donner un format seulement quand le module l’a lu à la source.
+Le module NE DOIT PAS donner un format que personne n’a lu chez son émetteur.
 Un emplacement visé PEUT tenir un nombre quelconque d’identifiants, dans plusieurs schémas.
 
 Le module de cette version déclare `qc-cadastre-lot`, `qc-assessment-unit`, `on-pin`, `on-arn`, `fr-parcelle`, `fr-id-ban` et `building-id`.

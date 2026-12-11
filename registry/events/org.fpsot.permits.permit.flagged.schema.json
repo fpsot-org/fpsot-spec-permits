@@ -3,7 +3,7 @@
   "$id": "https://fpsot.org/schemas/permits/events/org.fpsot.permits.permit.flagged.schema.json",
   "$comment": "SPDX-License-Identifier: Community-Spec-1.0. FPSOT permits event data (PRM-111). The data holds identifiers, codes and instants only, never a name, an address, an amount, a description or the value of an identifier (REG-103). A consumer reads the record by its id, with its own authority. The CloudEvents attributes follow API-101.",
   "title": "org.fpsot.permits.permit.flagged",
-  "description": "A flag of a permit was raised or cleared: stalled, overdue or expiry notice (PRM-076, PRM-033).",
+  "description": "A flag of a permit was raised or cleared: stalled, not started, overdue, awaiting close-out or expiry notice (PRM-076, PRM-033).",
   "type": "object",
   "required": [
     "flagId",
@@ -28,7 +28,9 @@
       "type": "string",
       "enum": [
         "stalled",
+        "not-started",
         "overdue",
+        "awaiting-close-out",
         "expiry-notice"
       ],
       "description": "PRM-076."

@@ -69,8 +69,10 @@ It MUST NOT hide in the processing of the body.
 [[PRM-084]]
 *PRM-084.* The inspection clock of a profile MUST run from the notice of readiness of the holder.
 It is a `ClockState` on the inspection.
-Only a reschedule or a cancellation that the holder initiated MAY suspend or restart it.
-A change that the body initiated MUST NOT.
+A reschedule or a cancellation that the holder initiated MAY suspend it.
+Each suspension MUST match such a change at its instant.
+A change that the body initiated MUST NOT suspend it.
+Nothing restarts the clock: a clock that stopped MUST NOT start again.
 
 Each change of a booking MUST record who initiated it, under APT-036 and APT-037.
 The service MUST emit the event `org.fpsot.permits.inspection.changed` with the initiator.
@@ -90,7 +92,11 @@ The first is the total elapsed time from receipt to issue.
 The second is the applicant wait, while the file waited for a payment, information or a correction.
 The third is the body processing, which is the first less the second.
 The figures MUST count every open file, and MUST state their calendar.
+
 They MUST give as-of-right and discretionary files apart, by the instruments of PRM-026.
+When a period holds a discretionary file, each measure MUST appear apart for each of the two populations.
+It MAY appear for all files together.
+The median MUST NOT exceed the 80th percentile, and the 80th MUST NOT exceed the 90th.
 
 Where a profile has a statutory clock, the figures MUST give two shares.
 The first is the share decided within the statutory period.
@@ -105,9 +111,13 @@ Two cities published figures that third parties could not recompute, and their o
 
 [[PRM-086]]
 *PRM-086.* Where a profile rule gives silence an effect, the clock expiry MUST state it under CAS-065.
-The body MUST then record the deemed decision as a decision record under DEC-040, marked `deemed`.
+The body MUST then record the deemed decision as a decision record under DEC-040.
 That record MUST name the clock expiry and the sealed application set among its input facts under DEC-042.
 A permit service MUST NOT write the decision itself.
+
+The `PermitDecisionLink` of that record MUST set `deemed`, since the decisions specification has no such mark.
+A decision link that decides a file and names a clock expiry with an effect MUST set `deemed`.
+The mark follows from the facts, never from a declaration alone.
 The holder MUST be able to obtain a certificate of the deemed decision where the profile gives one.
 A deemed decision under a profile whose rule gives silence no effect is non-conformant.
 

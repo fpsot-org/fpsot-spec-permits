@@ -25,7 +25,7 @@ Le décompte de décision d’un permis DOIT être un décompte du dossier selon
 La norme de service du type DOIT nommer ce départ.
 
 La décision, la délivrance, les deux déclarations du titulaire et la fermeture DOIVENT chacune porter leur instant.
-L’export de PRM-101 les montre.
+L’exportation de PRM-101 les montre.
 Cette spécification ne définit aucune classe de décompte.
 Un décompte de permis est un `ClockState` de la spécification sur les demandes ou un décompte d’affaire selon CAS-060.
 
@@ -70,8 +70,10 @@ Il NE DOIT PAS se cacher dans le traitement de l’organisme.
 [[PRM-084]]
 *PRM-084.* Le décompte d’inspection d’un profil DOIT courir dès l’avis de préparation du titulaire.
 C’est un `ClockState` sur l’inspection.
-Seul un déplacement ou une annulation que le titulaire a demandé PEUT le suspendre ou le relancer.
-Un changement que l’organisme a demandé NE DOIT PAS le faire.
+Un déplacement ou une annulation que le titulaire a demandé PEUT le suspendre.
+Chaque suspension DOIT correspondre à un tel changement à son instant.
+Un changement que l’organisme a demandé NE DOIT PAS le suspendre.
+Rien ne relance le décompte : un décompte arrêté NE DOIT PAS repartir.
 
 Chaque changement d’un rendez-vous DOIT consigner qui l’a demandé, selon APT-036 et APT-037.
 Le service DOIT émettre l’événement `org.fpsot.permits.inspection.changed` avec l’initiateur.
@@ -91,13 +93,18 @@ La première est le temps global de la réception à la délivrance.
 La deuxième est le temps d’attente du demandeur, pendant que le dossier attendait un paiement, une information ou une correction.
 La troisième est le délai de traitement de l’organisme, soit la première moins la deuxième.
 Les chiffres DOIVENT compter chaque dossier ouvert, et DOIVENT indiquer leur calendrier.
+
 Ils DOIVENT donner à part les dossiers de plein droit et les dossiers discrétionnaires, par les instruments de PRM-026.
+Quand une période tient un dossier discrétionnaire, chaque mesure DOIT paraître à part pour chacune des deux populations.
+Elle PEUT aussi paraître pour tous les dossiers ensemble.
+La médiane NE DOIT PAS dépasser le 80^e^ centile.
+Le 80^e^ NE DOIT PAS dépasser le 90^e^.
 
 Quand un profil a un décompte légal, les chiffres DOIVENT donner deux parts.
 La première est la part décidée dans le délai légal.
 La deuxième est la part décidée dans ce délai ou dans une prolongation convenue.
 Une prolongation convenue DOIT être un événement consigné, avec qui l’a proposée, qui l’a acceptée et la nouvelle date.
-Les chiffres DOIVENT être calculables à partir de l’export de PRM-101.
+Les chiffres DOIVENT être calculables à partir de l’exportation de PRM-101.
 
 Montréal publie les trois mesures chaque trimestre, et l’Angleterre publie les deux parts.
 Deux villes ont publié des chiffres que des tiers ne pouvaient pas recalculer, et leurs propres échantillons les contredisaient.
@@ -106,9 +113,13 @@ Deux villes ont publié des chiffres que des tiers ne pouvaient pas recalculer, 
 
 [[PRM-086]]
 *PRM-086.* Quand une règle d’un profil donne un effet au silence, l’expiration du décompte DOIT l’énoncer selon CAS-065.
-L’organisme DOIT alors consigner la décision réputée comme enregistrement de décision selon DEC-040, marqué `deemed`.
+L’organisme DOIT alors consigner la décision réputée comme enregistrement de décision selon DEC-040.
 Cet enregistrement DOIT nommer l’expiration du décompte et l’ensemble scellé de la demande parmi ses intrants selon DEC-042.
 Un service de permis NE DOIT PAS écrire la décision lui-même.
+
+Le `PermitDecisionLink` de cet enregistrement DOIT fixer `deemed`, puisque la spécification sur les décisions n’a aucune marque de ce genre.
+Un lien de décision qui décide d’un dossier et nomme une expiration de décompte avec un effet DOIT fixer `deemed`.
+La marque découle des faits, jamais d’une seule déclaration.
 Le titulaire DOIT pouvoir obtenir un certificat de la décision réputée quand le profil en donne un.
 Une décision réputée sous un profil dont la règle ne donne aucun effet au silence est non conforme.
 

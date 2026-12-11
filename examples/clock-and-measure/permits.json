@@ -553,7 +553,8 @@
       ],
       "replacesBookingId": "019b000a-0000-7000-8000-000000000011",
       "changeInitiator": "holder",
-      "changeReason": "site-not-ready"
+      "changeReason": "site-not-ready",
+      "changedAt": "2026-06-02T13:00:00Z"
     },
     {
       "bookingId": "019b000a-0000-7000-8000-000000000013",
@@ -582,7 +583,8 @@
       ],
       "replacesBookingId": "019b000a-0000-7000-8000-000000000013",
       "changeInitiator": "body",
-      "changeReason": "inspector-unavailable"
+      "changeReason": "inspector-unavailable",
+      "changedAt": "2026-07-02T15:00:00Z"
     }
   ],
   "inspections": [
@@ -754,6 +756,35 @@
       "outstandingRequiredCount": 2,
       "nextExpectedEvent": "framing",
       "nextExpectedBy": "2026-10-15"
+    }
+  ],
+  "flags": [
+    {
+      "id": "019b0012-0000-7000-8000-000000000031",
+      "createdAt": "2026-10-06T05:00:00Z",
+      "updatedAt": "2026-10-06T05:00:00Z",
+      "entitlementId": "019b0003-0000-7000-8000-000000000008",
+      "kind": "stalled",
+      "raisedAt": "2026-10-06T05:00:00Z",
+      "raisedBy": {
+        "actorId": "service-permis",
+        "role": "service"
+      },
+      "ruleCode": "saint-amable-stalled-before-lapse"
+    },
+    {
+      "id": "019b0012-0000-7000-8000-000000000032",
+      "createdAt": "2026-10-16T05:00:00Z",
+      "updatedAt": "2026-10-16T05:00:00Z",
+      "entitlementId": "019b0003-0000-7000-8000-000000000008",
+      "kind": "overdue",
+      "raisedAt": "2026-10-16T05:00:00Z",
+      "raisedBy": {
+        "actorId": "service-permis",
+        "role": "service"
+      },
+      "ruleCode": "core-defaults",
+      "stageCode": "framing"
     }
   ],
   "figures": [

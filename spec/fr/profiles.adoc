@@ -4,11 +4,11 @@ include::_fpsot-terms.adoc[]
 Les juridictions que la recherche a comparées partagent la mécanique d’un permis et divergent sur chaque valeur juridique.
 Le Québec fait du permis municipal une décision liée sans décompte légal.
 Il laisse les règlements fixer la validité et la caducité.
-L’Ontario fixe un décompte de 10 à 30 jours ouvrables.
+L’Ontario fixe un décompte de 10 à 30 jours ouvrables [unverified].
 Il permet au chef du service du bâtiment de révoquer un permis après six mois sans commencement sérieux.
 
-La France accorde un permis tacitement quand l’organisme reste silencieux.
-Elle donne aux tiers deux mois à compter d’un affichage continu sur le chantier.
+La France accorde un permis tacitement quand l’organisme reste silencieux [unverified].
+Elle donne aux tiers deux mois à compter d’un affichage continu sur le chantier [unverified].
 
 Un permis de parc fédéral expire à deux ans.
 Le directeur général de l’agence révise un refus dans les 30 jours.
@@ -108,17 +108,21 @@ Une autorité du Québec remplit l’emplacement dans ses types de permis à par
 *PRM-014.* Chaque service de permis DOIT aussi suivre le profil `core`, qui fixe ces valeurs par défaut.
 Chaque type de permis DOIT nommer `core` parmi ses profils.
 
-* L’export ne nomme aucune personne ni aucune organisation, selon PRM-102.
+* L’exportation ne nomme aucune personne ni aucune organisation, selon PRM-102.
 * Les chiffres regroupent les décomptes sous dix, selon PRM-104.
 * Les chiffres publiés suivent la mesure harmonisée de Montréal, selon PRM-085.
 Elle donne le temps global, le temps d’attente du demandeur et le délai de traitement.
 * Le silence n’a aucun effet sur une décision, selon PRM-086.
 * Aucune obligation d’avis public ou d’affichage sur le chantier n’existe, selon PRM-090.
-* L’export donne les résultats d’inspection en nombres par étape, selon PRM-104.
+* L’exportation donne les résultats d’inspection en nombres par étape, selon PRM-104.
 * Un permis de construction garde son emplacement exact, selon PRM-103.
 * Le service prend en charge la fenêtre de conformité après l’achèvement des travaux, selon PRM-039.
 Un profil donne sa durée.
 * Un permis commencé est `stalled` après six mois sans inspection ni acte, selon PRM-076.
+* Un permis délivré sans déclaration de début des travaux et sans inspection est `not-started` après six mois, selon PRM-076.
+* Un permis expiré ou caduc sans fermeture est `awaiting-close-out` après 90 jours, selon PRM-076.
+* Un indicateur est levé dans les sept jours de sa condition, selon PRM-076.
+* Le service avise le titulaire 30 jours avant la fin de la validité, sauf délai d’un profil, selon PRM-033.
 * Une inspection consignée plus d’un jour après sa tenue est une saisie tardive, selon PRM-068.
 
 Le profil `core` ne tient aucune source, aucune règle de décision, aucun terme et aucune liste d’étapes.

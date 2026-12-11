@@ -748,6 +748,35 @@
       "nextExpectedBy": "2027-05-01"
     }
   ],
+  "flags": [
+    {
+      "id": "019b0012-0000-7000-8000-000000000011",
+      "createdAt": "2026-07-16T05:00:00Z",
+      "updatedAt": "2026-07-16T05:00:00Z",
+      "entitlementId": "019b0003-0000-7000-8000-000000000009",
+      "kind": "overdue",
+      "raisedAt": "2026-07-16T05:00:00Z",
+      "raisedBy": {
+        "actorId": "service-permis",
+        "role": "service"
+      },
+      "ruleCode": "core-defaults",
+      "stageCode": "foundation"
+    },
+    {
+      "id": "019b0012-0000-7000-8000-000000000012",
+      "createdAt": "2026-07-30T05:00:00Z",
+      "updatedAt": "2026-07-30T05:00:00Z",
+      "entitlementId": "019b0003-0000-7000-8000-000000000009",
+      "kind": "stalled",
+      "raisedAt": "2026-07-30T05:00:00Z",
+      "raisedBy": {
+        "actorId": "service-permis",
+        "role": "service"
+      },
+      "ruleCode": "saint-amable-stalled-before-lapse"
+    }
+  ],
   "exportDeclarations": [
     {
       "code": "saint-exemple-permits-open-data",
@@ -787,7 +816,8 @@
       "fileState": "decided",
       "decisionResultKind": "decided",
       "decisionOutcome": "granted",
-      "lifecycleState": "active",
+      "storedState": "issued",
+      "computedState": "active",
       "inspectionProgress": "in-progress",
       "appliedOn": "2026-02-10",
       "completeOn": "2026-02-17",
@@ -825,7 +855,11 @@
           46.86
         ]
       },
-      "pointSource": "parcel-centroid"
+      "pointSource": "parcel-centroid",
+      "openFlags": [
+        "overdue",
+        "stalled"
+      ]
     },
     {
       "exportCode": "saint-exemple-permits-open-data",
@@ -839,7 +873,8 @@
       "fileState": "decided",
       "decisionResultKind": "decided",
       "decisionOutcome": "granted",
-      "lifecycleState": "active",
+      "storedState": "issued",
+      "computedState": "active",
       "inspectionProgress": "in-progress",
       "appliedOn": "2026-02-10",
       "completeOn": "2026-02-17",
@@ -872,7 +907,11 @@
           46.861
         ]
       },
-      "pointSource": "street-segment"
+      "pointSource": "street-segment",
+      "openFlags": [
+        "overdue",
+        "stalled"
+      ]
     },
     {
       "exportCode": "saint-exemple-permits-open-data",
@@ -886,7 +925,8 @@
       "fileState": "decided",
       "decisionResultKind": "decided",
       "decisionOutcome": "granted",
-      "lifecycleState": "active",
+      "storedState": "issued",
+      "computedState": "active",
       "inspectionProgress": "not-started",
       "appliedOn": "2026-05-11",
       "completeOn": "2026-05-18",

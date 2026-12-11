@@ -22,7 +22,7 @@ Le premier est l’état de son dossier de demande selon APP-030.
 Le deuxième est le type de résultat et l’issue de sa décision selon DEC-024.
 Le troisième est l’état du cycle de vie de son droit selon REG-045.
 Le quatrième est l’avancement de ses inspections selon PRM-075.
-Un enregistrement, une vue ou un export NE DOIT PAS tenir un champ qui en mélange deux.
+Un enregistrement, une vue ou une exportation NE DOIT PAS tenir un champ qui en mélange deux.
 
 Cinq choses ne sont pas des états du cycle de vie.
 Ce sont un examen des plans, des frais dus, une modification en attente, un recours et une occupation.
@@ -48,8 +48,10 @@ Un rejeu des déclarations d’un permis DOIT donner son état enregistré.
 [[PRM-032]]
 *PRM-032.* Les états `not-yet-valid`, `active`, `expired` et `lapsed` DOIVENT découler des dates au moment de la consultation, selon REG-045.
 Une déclaration NE DOIT PAS en enregistrer ni en fixer un.
-La validité d’un permis DOIT égaler le terme d’un profil en vigueur à sa délivrance, selon REG-058.
+La validité qu’ouvre une déclaration DOIT égaler le terme d’un profil en vigueur à cette déclaration, selon REG-058.
+Une délivrance, une prolongation et un renouvellement en ouvrent chacun une.
 Le terme DOIT être une donnée du profil, avec sa source.
+
 Une vue DOIT donner l’état par le temps à côté de l’état enregistré.
 Elle DOIT nommer l’instant auquel elle l’a calculé.
 
@@ -92,7 +94,7 @@ Cette spécification les garde pour chaque profil.
 
 [[PRM-035]]
 *PRM-035.* La révision d’un permis DOIT être un plus le nombre de ses déclarations de modification complétées.
-Elle DOIT figurer dans l’export selon PRM-101.
+Elle DOIT figurer dans l’exportation selon PRM-101.
 Une modification DOIT ouvrir un nouvel ensemble de documents approuvés, selon APP-062 et APP-064.
 L’ensemble est nommé par sa version et son empreinte SHA-256.
 Après chaque modification, le service DOIT dériver de nouveau le plan d’inspection, selon PRM-074.
@@ -102,7 +104,7 @@ Le nouveau plan DOIT nommer celui qu’il remplace.
 *PRM-036.* Une déclaration de transfert DOIT énoncer sa cause du schéma `permit-transfer-causes`, selon REG-055.
 Les causes sont `sale`, `succession`, `corporate-reorganization` et `court-order`.
 Le mécanisme d’un transfert DOIT être une donnée d’un profil.
-C’est un règlement, une ordonnance de l’autorité ou rien.
+C’est un règlement, une ordonnance de l’autorité ou rien, ou `unknown` quand une question pour les conseillers juridiques le nomme.
 Un transfert DOIT nommer l’ancien titulaire et le nouveau comme parties de la déclaration, selon REG-025 et REG-061.
 
 L’Ontario permet à un règlement de prévoir les transferts.
@@ -115,8 +117,10 @@ Aucun texte québécois lu ne les régit, ce que les questions pour les conseill
 Elle porte sur le permis ou sur son emplacement visé.
 Une déclaration DOIT l’ouvrir et une déclaration DOIT y mettre fin.
 Elle DOIT avoir un terme quand la loi en donne un.
+L’ordonnance s’applique dès la déclaration qui l’ouvre.
+Elle prend fin par la déclaration qui y met fin, ou par son terme, selon la première échéance.
 
-Tant qu’elle s’applique, le service NE DOIT PAS consigner une étape comme réussie.
+Tant qu’elle s’applique au permis ou à son emplacement visé, le service NE DOIT PAS consigner une étape comme réussie.
 Il NE DOIT PAS non plus fermer le permis pour `completed`, selon PRM-039.
 Une ordonnance d’arrêt des travaux NE DOIT PAS être un état du cycle de vie.
 
@@ -147,11 +151,33 @@ Les motifs sont `completed`, `expired`, `lapsed`, `revoked`, `surrendered`, `wit
 Une fermeture pour `completed` DOIT respecter tout ce qui suit.
 
 * Chaque étape requise du plan a été réussie, ou un enregistrement de décision l’a levée.
+* Seule une inspection avec étape, ensemble de documents et liste de vérification selon PRM-065 réussit une étape.
 * Le plan ne compte aucune étape en attente, selon PRM-075.
 * Une inspection finale a été réussie, ou un enregistrement de décision a levé l’étape finale.
 * Aucune non-conformité de gravité `life-safety` n’est ouverte, selon PRM-070.
 * Chaque condition à l’effet `blocks-close-out` est `discharged` ou `waived`, selon PRM-056.
-* Aucune affaire d’exécution forcée n’est ouverte et aucune charge d’arrêt des travaux ne s’applique, selon PRM-037 et PRM-094.
+* Aucune affaire d’exécution forcée n’est ouverte sur le permis ou sur son emplacement visé, selon PRM-094.
+* Aucune charge d’arrêt des travaux ne s’applique à l’un ou à l’autre, selon PRM-037.
+
+Chaque autre motif DOIT reposer sur le fait qu’il nomme, et le `PermitCloseOut` DOIT tenir ce fait.
+
+* `expired` : l’état calculé de PRM-032 est `expired` à l’instant de la fermeture.
+* `lapsed` : une règle `automatic` d’un profil selon PRM-033 est remplie à cet instant, et le dossier nomme la règle.
+* `revoked` et `surrendered` : l’état enregistré est cet état, fixé par la déclaration de PRM-038 ou par la déclaration de renonciation.
+* `withdrawn-by-holder` : l’acteur de la fermeture est le titulaire ou le représentant.
+* `superseded` : le dossier nomme le droit qui remplace le permis.
+* `entered-in-error` : la déclaration nomme un enregistrement de décision.
+* `dormant` : l’indicateur `stalled` de PRM-076 a tenu pendant la période du profil.
+L’organisme a avisé le titulaire selon APP-084 à APP-087, et la déclaration nomme un enregistrement de décision.
+
+Une fermeture pour `dormant`, `superseded` ou `entered-in-error` est une décision de l’organisme.
+Sa déclaration DOIT donc nommer son enregistrement de décision selon PRM-034.
+Le service NE DOIT PAS fermer un permis pour `dormant` tant qu’une affaire d’exécution forcée est ouverte.
+Il en va de même d’une non-conformité de sécurité ou d’une charge d’arrêt des travaux ouverte.
+Les non-conformités, les conditions et les étapes ouvertes d’un permis fermé restent au dossier.
+
+Un motif que rien n’appuie change un arriéré de permis ouverts en arriéré de permis fermés.
+Chaque motif nomme donc sa preuve.
 
 Une déclaration d’achèvement des travaux DOIT faire courir le décompte de l’inspection finale, selon APP-054.
 Cela vaut quand le profil en donne un.
@@ -161,7 +187,11 @@ Il DOIT alors délivrer sur demande le certificat que le profil nomme, dans son 
 
 Un certificat d’occupation DOIT être un droit distinct dans la classe `occupancy-certificate`.
 Une déclaration `occupancy-issue` sur un enregistrement de décision l’ouvre.
-Il NE DOIT PAS être délivré tant qu’une condition à l’effet `blocks-occupancy` ou une non-conformité de sécurité est ouverte.
+Le certificat DOIT nommer son permis par son identifiant dans un `OccupancyCertificateLink`.
+Un emplacement visé sert à plusieurs permis au fil du temps.
+
+Le service NE DOIT PAS délivrer le certificat tant qu’une condition `blocks-occupancy` de ce permis est ouverte.
+Il en va de même d’une non-conformité de sécurité ouverte de ce permis.
 La fermeture NE DOIT PAS être un état par le temps.
 
 Toronto a trouvé des permis ouverts depuis des années avec les bâtiments occupés.

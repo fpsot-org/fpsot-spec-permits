@@ -474,21 +474,21 @@
         "actorId": "service-permis",
         "role": "service"
       },
-      "ruleCode": "core-stalled",
+      "ruleCode": "core-defaults",
       "stageCode": "footings"
     },
     {
       "id": "019b0012-0000-7000-8000-000000000002",
-      "createdAt": "2026-05-30T05:00:00Z",
-      "updatedAt": "2026-05-30T05:00:00Z",
+      "createdAt": "2026-03-02T05:00:00Z",
+      "updatedAt": "2026-03-02T05:00:00Z",
       "entitlementId": "019b0003-0000-7000-8000-000000000005",
       "kind": "stalled",
-      "raisedAt": "2026-05-30T05:00:00Z",
+      "raisedAt": "2026-03-02T05:00:00Z",
       "raisedBy": {
         "actorId": "service-permis",
         "role": "service"
       },
-      "ruleCode": "saint-amable-interruption"
+      "ruleCode": "saint-amable-stalled-before-lapse"
     },
     {
       "id": "019b0012-0000-7000-8000-000000000003",
@@ -501,8 +501,21 @@
         "actorId": "service-permis",
         "role": "service"
       },
-      "ruleCode": "qc-expiry-notice-practice",
+      "ruleCode": "core-defaults",
       "notificationId": "019b0009-0000-7000-8000-000000000032"
+    },
+    {
+      "id": "019b0012-0000-7000-8000-000000000004",
+      "createdAt": "2026-08-28T05:00:00Z",
+      "updatedAt": "2026-08-28T05:00:00Z",
+      "entitlementId": "019b0003-0000-7000-8000-000000000005",
+      "kind": "awaiting-close-out",
+      "raisedAt": "2026-08-28T05:00:00Z",
+      "raisedBy": {
+        "actorId": "service-permis",
+        "role": "service"
+      },
+      "ruleCode": "core-defaults"
     }
   ]
 }

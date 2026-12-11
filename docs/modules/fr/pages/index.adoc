@@ -53,7 +53,7 @@ Consignez un résultat de la liste fermée avec son étape suivante, selon PRM-0
 Donnez à chaque non-conformité une gravité et une échéance, selon PRM-070.
 Réussissez une étape ultérieure seulement après ses préalables, ou avec une dérogation du superviseur, selon PRM-072.
 Dérivez le plan à la délivrance et après chaque modification, selon PRM-074 et PRM-075.
-Levez les indicateurs `stalled` et `overdue`, selon PRM-076.
+Levez les indicateurs `stalled`, `not-started`, `overdue` et `awaiting-close-out`, selon PRM-076.
 
 == Faire courir des décomptes honnêtes
 
@@ -66,13 +66,14 @@ Publiez des médianes et des centiles qui comptent les dossiers ouverts, selon P
 
 Fermez le permis par une déclaration `close-out` et un seul motif, selon PRM-039.
 Fermez-le pour `completed` seulement quand chaque étape requise est réussie et qu’aucune ordonnance ne court.
+Donnez à chaque autre motif sa preuve.
 Aucune non-conformité de sécurité ni condition bloquante ne peut rester ouverte.
 Délivrez le certificat d’occupation comme droit distinct.
 
 == Publier et prouver
 
-Publiez un export sans nom sous une déclaration, avec une source du point par ligne, selon PRM-100 à PRM-103.
-N’ouvrez les noms d’organisations que selon une règle de votre profil, selon PRM-102.
+Publiez une exportation sans nom sous une déclaration, avec une source du point par ligne, selon PRM-100 à PRM-103.
+N’ouvrez un nom d’organisation que là où une règle de votre profil couvre le genre du type, selon PRM-102.
 Envoyez les événements de PRM-111 et gardez un historique en ajout seulement, selon PRM-112.
 Donnez aux titulaires leur vue, selon PRM-116.
 Exécutez `bash examples/test-examples.sh` sur vos propres données d’essai, selon PRM-114.
