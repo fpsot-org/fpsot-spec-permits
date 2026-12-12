@@ -1,0 +1,38 @@
+[
+  {
+    "no_demande": "8PK2-Z4VQ-R",
+    "id_permis": "PC-2026-0005",
+    "date_debut": "2026-02-10",
+    "date_emission": "2026-04-01",
+    "emplacement": "5 rue de l’Exemple",
+    "code_type_base_demande": "CO",
+    "nb_logements": 1,
+    "longitude": -71.65,
+    "latitude": 46.86,
+    "methode_geolocalisation": "parcel-centroid"
+  },
+  {
+    "no_demande": "8PK2-Z4VQ-R",
+    "id_permis": "PC-2026-0005",
+    "date_debut": "2026-02-10",
+    "date_emission": "2026-04-01",
+    "emplacement": "9 rue de l’Exemple",
+    "code_type_base_demande": "CO",
+    "nb_logements": 1,
+    "longitude": -71.651,
+    "latitude": 46.861,
+    "methode_geolocalisation": "street-segment"
+  },
+  {
+    "no_demande": "1QW9-D3FR-9",
+    "id_permis": "PC-2026-0009",
+    "date_debut": "2026-05-11",
+    "date_emission": "2026-07-06",
+    "emplacement": "9 rue de l’Exemple",
+    "code_type_base_demande": "CO",
+    "nb_logements": 1,
+    "longitude": -71.651,
+    "latitude": 46.861,
+    "methode_geolocalisation": "street-segment"
+  }
+]

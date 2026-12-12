@@ -1,0 +1,120 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+# Concept scheme permit-work-classes of the FPSOT permits specification, release 0.1.0 (VOC-050, VOC-051).
+# This Turtle file is the source; permit-work-classes.jsonld and permit-work-classes.csv are generated from it with check-scheme.py.
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://fpsot.org/vocabularies/permit-work-classes/concepts/addition> a skos:Concept ;
+    skos:definition "An addition to an existing building."@en,
+        "Un agrandissement d’un bâtiment existant."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-work-classes> ;
+    skos:notation "addition" ;
+    skos:prefLabel "Addition"@en,
+        "Agrandissement"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-work-classes> .
+
+<https://fpsot.org/vocabularies/permit-work-classes/concepts/alteration> a skos:Concept ;
+    skos:definition "A change to an existing building or installation."@en,
+        "Une modification d’un bâtiment ou d’une installation existants."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-work-classes> ;
+    skos:notation "alteration" ;
+    skos:prefLabel "Alteration"@en,
+        "Modification"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-work-classes> .
+
+<https://fpsot.org/vocabularies/permit-work-classes/concepts/change-of-use> a skos:Concept ;
+    skos:definition "A change of use without works, or with minor ones."@en,
+        "Un changement d’usage sans travaux, ou avec des travaux mineurs."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-work-classes> ;
+    skos:notation "change-of-use" ;
+    skos:prefLabel "Change of use"@en,
+        "Changement d’usage"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-work-classes> .
+
+<https://fpsot.org/vocabularies/permit-work-classes/concepts/demolition> a skos:Concept ;
+    skos:definition "The removal of all or part of a building."@en,
+        "L’enlèvement de tout ou partie d’un bâtiment."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-work-classes> ;
+    skos:notation "demolition" ;
+    skos:prefLabel "Demolition"@en,
+        "Démolition"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-work-classes> .
+
+<https://fpsot.org/vocabularies/permit-work-classes/concepts/installation> a skos:Concept ;
+    skos:definition "The installation of equipment, a sign, a pool or a system."@en,
+        "L’installation d’un équipement, d’une enseigne, d’une piscine ou d’un système."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-work-classes> ;
+    skos:notation "installation" ;
+    skos:prefLabel "Installation"@en,
+        "Installation"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-work-classes> .
+
+<https://fpsot.org/vocabularies/permit-work-classes/concepts/new> a skos:Concept ;
+    skos:definition "A new building, structure or installation."@en,
+        "Un bâtiment, une construction ou une installation neufs."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-work-classes> ;
+    skos:notation "new" ;
+    skos:prefLabel "New"@en,
+        "Neuf"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-work-classes> .
+
+<https://fpsot.org/vocabularies/permit-work-classes/concepts/operation> a skos:Concept ;
+    skos:definition "The operation of an activity at a place, with no works."@en,
+        "L’exploitation d’une activité en un lieu, sans travaux."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-work-classes> ;
+    skos:notation "operation" ;
+    skos:prefLabel "Operation"@en,
+        "Exploitation"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-work-classes> .
+
+<https://fpsot.org/vocabularies/permit-work-classes/concepts/other> a skos:Concept ;
+    skos:definition "A class of work that the authority names in its type."@en,
+        "Une classe de travaux que l’autorité nomme dans son type."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-work-classes> ;
+    skos:notation "other" ;
+    skos:prefLabel "Other"@en,
+        "Autre"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-work-classes> .
+
+<https://fpsot.org/vocabularies/permit-work-classes/concepts/relocation> a skos:Concept ;
+    skos:definition "The moving of a building to another place."@en,
+        "Le déplacement d’un bâtiment vers un autre lieu."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-work-classes> ;
+    skos:notation "relocation" ;
+    skos:prefLabel "Relocation"@en,
+        "Déplacement"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-work-classes> .
+
+<https://fpsot.org/vocabularies/permit-work-classes/concepts/repair> a skos:Concept ;
+    skos:definition "A repair that restores an existing building or installation."@en,
+        "Une réparation qui remet en état un bâtiment ou une installation existants."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-work-classes> ;
+    skos:notation "repair" ;
+    skos:prefLabel "Repair"@en,
+        "Réparation"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-work-classes> .
+
+<https://fpsot.org/vocabularies/permit-work-classes> a skos:ConceptScheme ;
+    dct:license <https://spdx.org/licenses/Community-Spec-1.0> ;
+    dct:modified "2026-12-11"^^xsd:date ;
+    dct:publisher <https://fpsot.org/> ;
+    owl:versionInfo "0.1.0" ;
+    skos:definition "The class of work that a permit type covers: the second axis of a permit type (PRM-023). An open seed."@en,
+        "La classe de travaux que couvre un type de permis : le deuxième axe d’un type de permis (PRM-023). Liste de départ ouverte."@fr ;
+    skos:hasTopConcept <https://fpsot.org/vocabularies/permit-work-classes/concepts/addition>,
+        <https://fpsot.org/vocabularies/permit-work-classes/concepts/alteration>,
+        <https://fpsot.org/vocabularies/permit-work-classes/concepts/change-of-use>,
+        <https://fpsot.org/vocabularies/permit-work-classes/concepts/demolition>,
+        <https://fpsot.org/vocabularies/permit-work-classes/concepts/installation>,
+        <https://fpsot.org/vocabularies/permit-work-classes/concepts/new>,
+        <https://fpsot.org/vocabularies/permit-work-classes/concepts/operation>,
+        <https://fpsot.org/vocabularies/permit-work-classes/concepts/other>,
+        <https://fpsot.org/vocabularies/permit-work-classes/concepts/relocation>,
+        <https://fpsot.org/vocabularies/permit-work-classes/concepts/repair> ;
+    skos:prefLabel "Permit work classes"@en,
+        "Classes de travaux des permis"@fr ;
+    skos:scopeNote "Open list: a minor release can add concepts, and an issuing authority may add its own in a scheme of its own that maps to this one."@en,
+        "Liste ouverte : une version mineure peut ajouter des concepts, et une autorité émettrice peut ajouter les siens dans un schéma à elle qui se lie à celui-ci."@fr .
+

@@ -1,0 +1,92 @@
+= L’emplacement visé géolocalisé
+include::_fpsot-terms.adoc[]
+
+Montréal géolocalise 73 pour cent de ses permis au centroïde de l’unité d’évaluation.
+Elle en place 24 pour cent sur le tronçon de rue le plus proche, et 3 pour cent nulle part.
+Vancouver publie une géométrie nulle quand le géocodage échoue.
+La base statistique française garde au plus trois parcelles pour un site qui peut en couvrir bien plus.
+Toronto publie un identifiant d’adresse de la ville et aucune parcelle, et la Ville de Québec publie les lots.
+Le cadastre de l’Ontario n’est pas ouvert.
+
+Cette page fixe l’emplacement visé d’un permis comme bien du registre.
+L’emplacement visé porte ses identifiants dans les schémas du module, un point avec sa source et un contour facultatif.
+
+== L’emplacement visé
+
+[[PRM-040]]
+*PRM-040.* Le lieu qu’un permis vise DOIT être un `PermitSubject` de `model/permits.yaml`.
+Cette classe est une sous-classe de l’`Asset` de REG-050, avec le genre de bien `permit-subject`.
+Un emplacement visé DOIT tenir au moins un identifiant ou son adresse en texte.
+Il DOIT tenir un point ou un motif pour son absence.
+Un permis DOIT nommer ses emplacements visés dans `assetIds`, selon REG-057.
+Un emplacement visé PEUT servir plusieurs permis au fil du temps.
+
+[[PRM-041]]
+*PRM-041.* Un emplacement visé DOIT tenir son adresse civique en une ligne de texte, dans sa langue d’origine selon LOC-055.
+Il PEUT tenir l’adresse structurée du schéma de son profil, en champs séparés selon LOC-053.
+Le schéma d’adresse et le référentiel de géocodage DOIVENT être des données du profil.
+Un produit NE DOIT PAS traduire un nom de rue ou de municipalité.
+
+[[PRM-042]]
+*PRM-042.* Un emplacement visé avec un point DOIT le tenir comme point GeoJSON en WGS 84, selon DAT-080 à DAT-082.
+La longitude vient en premier, et chaque coordonnée a au plus six décimales.
+L’emplacement visé DOIT énoncer la source du point à partir du schéma `point-sources`.
+Les sources sont `parcel-centroid`, `address-point`, `street-segment`, `building-footprint` et `staff-placed`.
+Il DEVRAIT énoncer la méthode ou les données de référence derrière le point.
+Un emplacement visé sans point DOIT dire pourquoi : `not-geocodable`, `new-parcel` ou `pending`.
+
+Une paire de coordonnées projetées, comme une grille provinciale, PEUT figurer seulement dans `extensions`, selon DMO-053.
+Elle DOIT alors nommer son système de référence.
+Un lecteur d’une exportation qui voit un point sur un tronçon de rue sait que ce n’est pas la parcelle.
+Une géométrie nulle sans motif ne dit rien.
+
+[[PRM-043]]
+*PRM-043.* Un emplacement visé PEUT tenir le contour du site comme polygone GeoJSON publié, nommé par son adresse.
+Le contour est le plan d’implantation des travaux, et NE DOIT PAS être le polygone cadastral.
+Un service NE DOIT PAS exiger un polygone de parcelle.
+
+Les cadastres diffèrent par leur ouverture.
+Les plans du Québec et de la France sont ouverts, et l’Ontario concède son cadastre sous licence.
+Le permis n’a jamais besoin de la forme cadastrale, seulement de l’identifiant.
+
+== Identifiants
+
+[[PRM-044]]
+*PRM-044.* Chaque identifiant de parcelle, de bâtiment ou d’évaluation d’un emplacement visé DOIT être un `AssetIdentifier`.
+Son schéma vient du module.
+Il DOIT garder la forme exacte de son émetteur, avec sa clé de recherche, selon REG-051 et DAT-066.
+Le module DOIT déclarer chaque schéma comme concept, avec son émetteur, sa portée d’unicité et ses étapes de normalisation.
+Le module NE DOIT PAS donner un format que personne n’a lu chez son émetteur.
+Un emplacement visé PEUT tenir un nombre quelconque d’identifiants, dans plusieurs schémas.
+
+Le module de cette version déclare `qc-cadastre-lot`, `qc-assessment-unit`, `on-pin`, `on-arn`, `fr-parcelle`, `fr-id-ban` et `building-id`.
+Il ne donne aucun format, puisque personne n’en a lu un chez son émetteur.
+Chaque schéma porte la marque.
+
+== Ce que l’emplacement visé ne juge jamais
+
+[[PRM-045]]
+*PRM-045.* Un service de permis NE DOIT PAS juger la conformité d’un projet à un règlement ou à un code.
+Il DOIT consigner la liste de vérification et les versions de règles qu’un examen a employées, selon PRM-065.
+Il DOIT consigner l’instrument derrière un octroi discrétionnaire, comme une dérogation mineure, selon PRM-026.
+Le contenu du code, du règlement et du plan reste hors de cette spécification.
+
+== Références
+
+=== Références informatives
+
+* link:https://donnees.montreal.ca/api/3/action/package_show?id=permis-construction[Permis de construction, transformation et démolition], Ville de Montréal, données ouvertes, métadonnées lues le 2026-12-10. link:https://web.archive.org/web/20261211034134/https://donnees.montreal.ca/api/3/action/package_show?id=permis-construction[Copie archivée]
+* link:https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/issued-building-permits[Issued building permits, fiche de catalogue], City of Vancouver, données ouvertes, lues le 2026-12-10. link:https://web.archive.org/web/20260810162320/https://opendata.vancouver.ca/explore/dataset/issued-building-permits/information/[Copie archivée de la page du jeu de données, 2026-08-10, antérieure à la fiche lue]
+* link:https://www.statistiques.developpement-durable.gouv.fr/sites/default/files/2022-05/dictionnaire_variables%20logements_permis_construire_20220531.xls[Dictionnaire des variables, logements, Sitadel], Service des données et études statistiques, 2022-05-31. link:https://web.archive.org/web/20261020182001/https://www.statistiques.developpement-durable.gouv.fr/sites/default/files/2022-05/dictionnaire_variables%20logements_permis_construire_20220531.xls[Copie archivée]
+* link:https://www.donneesquebec.ca/recherche/api/3/action/package_show?id=permis-delivres-ville-de-quebec[Permis délivrés, Ville de Québec], Données Québec, lus le 2026-12-10. link:https://web.archive.org/web/20261122233934/https://www.donneesquebec.ca/recherche/dataset/permis-delivres-ville-de-quebec[Copie archivée de la page du jeu de données, 2026-11-22, antérieure à la fiche lue]
+* link:https://www.teranet.ca/ontario-parcel/[Ontario Parcel], Teranet, lue le 2026-12-10. link:https://web.archive.org/web/20220127183829/https://www.teranet.ca/ontario-parcel/[Copie archivée du 2022-01-27, antérieure à la page lue]
+* link:https://www.quebec.ca/habitation-territoire/information-fonciere/cadastre/consulter-cadastre[Consulter le cadastre], Gouvernement du Québec, page mise à jour le 2026-11-27. link:https://web.archive.org/web/20261029173644/https://www.quebec.ca/habitation-territoire/information-fonciere/cadastre/consulter-cadastre[Copie archivée du 2026-10-29, antérieure à la page lue]
+* link:https://inspire-mif.github.io/technical-guidelines/data/cp/dataspecification_cp.html[INSPIRE Data Specification on Cadastral Parcels, Technical Guidelines], version 3.1.1, 2024-07-31. link:https://web.archive.org/web/20260217120027/https://inspire-mif.github.io/technical-guidelines/data/cp/dataspecification_cp.html[Copie archivée]
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |2026-12-11 |Première version.
+|===

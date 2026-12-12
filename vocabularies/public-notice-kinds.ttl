@@ -1,0 +1,70 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+# Concept scheme public-notice-kinds of the FPSOT permits specification, release 0.1.0 (VOC-050, VOC-051).
+# This Turtle file is the source; public-notice-kinds.jsonld and public-notice-kinds.csv are generated from it with check-scheme.py.
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://fpsot.org/vocabularies/public-notice-kinds/concepts/deposit-notice> a skos:Concept ;
+    skos:definition "A notice that an application was filed."@en,
+        "Un avis qu’une demande a été déposée."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/public-notice-kinds> ;
+    skos:notation "deposit-notice" ;
+    skos:prefLabel "Deposit notice"@en,
+        "Avis de dépôt"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/public-notice-kinds> .
+
+<https://fpsot.org/vocabularies/public-notice-kinds/concepts/derogation-notice> a skos:Concept ;
+    skos:definition "A notice of a sitting at which a derogation will be heard."@en,
+        "Un avis d’une séance où une dérogation sera entendue."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/public-notice-kinds> ;
+    skos:notation "derogation-notice" ;
+    skos:prefLabel "Derogation notice"@en,
+        "Avis de dérogation"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/public-notice-kinds> .
+
+<https://fpsot.org/vocabularies/public-notice-kinds/concepts/office-posting> a skos:Concept ;
+    skos:definition "A notice posted at the office of the body."@en,
+        "Un avis affiché au bureau de l’organisme."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/public-notice-kinds> ;
+    skos:notation "office-posting" ;
+    skos:prefLabel "Office posting"@en,
+        "Affichage au bureau"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/public-notice-kinds> .
+
+<https://fpsot.org/vocabularies/public-notice-kinds/concepts/online-publication> a skos:Concept ;
+    skos:definition "A notice published on the website of the body."@en,
+        "Un avis publié sur le site Web de l’organisme."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/public-notice-kinds> ;
+    skos:notation "online-publication" ;
+    skos:prefLabel "Online publication"@en,
+        "Publication en ligne"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/public-notice-kinds> .
+
+<https://fpsot.org/vocabularies/public-notice-kinds/concepts/site-posting> a skos:Concept ;
+    skos:definition "A notice posted at the place of the works."@en,
+        "Un avis affiché sur les lieux des travaux."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/public-notice-kinds> ;
+    skos:notation "site-posting" ;
+    skos:prefLabel "Site posting"@en,
+        "Affichage sur le chantier"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/public-notice-kinds> .
+
+<https://fpsot.org/vocabularies/public-notice-kinds> a skos:ConceptScheme ;
+    dct:license <https://spdx.org/licenses/Community-Spec-1.0> ;
+    dct:modified "2026-12-11"^^xsd:date ;
+    dct:publisher <https://fpsot.org/> ;
+    owl:versionInfo "0.1.0" ;
+    skos:definition "The kind of a public notice or posting about a permit (PRM-090). Closed list."@en,
+        "Le genre d’un avis public ou d’un affichage relatif à un permis (PRM-090). Liste fermée."@fr ;
+    skos:hasTopConcept <https://fpsot.org/vocabularies/public-notice-kinds/concepts/deposit-notice>,
+        <https://fpsot.org/vocabularies/public-notice-kinds/concepts/derogation-notice>,
+        <https://fpsot.org/vocabularies/public-notice-kinds/concepts/office-posting>,
+        <https://fpsot.org/vocabularies/public-notice-kinds/concepts/online-publication>,
+        <https://fpsot.org/vocabularies/public-notice-kinds/concepts/site-posting> ;
+    skos:prefLabel "Public notice kinds"@en,
+        "Genres d’avis public"@fr ;
+    skos:scopeNote "Closed list: a minor release cannot add concepts, since the rules of the permits specification name each one."@en,
+        "Liste fermée : une version mineure ne peut pas ajouter de concepts, puisque les règles de la spécification sur les permis nomment chacun d’eux."@fr .
+

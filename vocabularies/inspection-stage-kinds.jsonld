@@ -1,0 +1,193 @@
+{
+  "@context": {
+    "dct": "http://purl.org/dc/terms/",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "https://fpsot.org/vocabularies/inspection-stage-kinds",
+      "@type": "skos:ConceptScheme",
+      "dct:license": {
+        "@id": "https://spdx.org/licenses/Community-Spec-1.0"
+      },
+      "dct:modified": {
+        "@type": "xsd:date",
+        "@value": "2026-12-11"
+      },
+      "dct:publisher": {
+        "@id": "https://fpsot.org/"
+      },
+      "owl:versionInfo": "0.1.0",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The family of an inspection stage (PRM-061). Closed list; the stages themselves are data of a profile or a permit type."
+        },
+        {
+          "@language": "fr",
+          "@value": "La famille d’une étape d’inspection (PRM-061). Liste fermée; les étapes elles-mêmes sont des données d’un profil ou d’un type de permis."
+        }
+      ],
+      "skos:hasTopConcept": [
+        {
+          "@id": "https://fpsot.org/vocabularies/inspection-stage-kinds/concepts/completion-before-cover"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/inspection-stage-kinds/concepts/final"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/inspection-stage-kinds/concepts/occupancy"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/inspection-stage-kinds/concepts/readiness"
+        }
+      ],
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Inspection stage kinds"
+        },
+        {
+          "@language": "fr",
+          "@value": "Genres d’étape d’inspection"
+        }
+      ],
+      "skos:scopeNote": [
+        {
+          "@language": "en",
+          "@value": "Closed list: a minor release cannot add concepts, since the rules of the permits specification name each one."
+        },
+        {
+          "@language": "fr",
+          "@value": "Liste fermée : une version mineure ne peut pas ajouter de concepts, puisque les règles de la spécification sur les permis nomment chacun d’eux."
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/inspection-stage-kinds/concepts/completion-before-cover",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "After a step is done and before it is covered or backfilled."
+        },
+        {
+          "@language": "fr",
+          "@value": "Après qu’une étape est faite et avant qu’elle soit recouverte ou remblayée."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/inspection-stage-kinds"
+      },
+      "skos:notation": "completion-before-cover",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Completion before cover"
+        },
+        {
+          "@language": "fr",
+          "@value": "Achèvement avant recouvrement"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/inspection-stage-kinds"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/inspection-stage-kinds/concepts/final",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The last inspection, after which the permit can close as completed."
+        },
+        {
+          "@language": "fr",
+          "@value": "La dernière inspection, après laquelle le permis peut être fermé pour travaux achevés."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/inspection-stage-kinds"
+      },
+      "skos:notation": "final",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Final"
+        },
+        {
+          "@language": "fr",
+          "@value": "Finale"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/inspection-stage-kinds"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/inspection-stage-kinds/concepts/occupancy",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The components needed before a building may be occupied."
+        },
+        {
+          "@language": "fr",
+          "@value": "Les éléments requis avant que le bâtiment puisse être occupé."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/inspection-stage-kinds"
+      },
+      "skos:notation": "occupancy",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Occupancy"
+        },
+        {
+          "@language": "fr",
+          "@value": "Occupation"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/inspection-stage-kinds"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/inspection-stage-kinds/concepts/readiness",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "Before a step of the works starts, such as before footings are poured."
+        },
+        {
+          "@language": "fr",
+          "@value": "Avant qu’une étape des travaux commence, comme avant la coulée des semelles."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/inspection-stage-kinds"
+      },
+      "skos:notation": "readiness",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Readiness"
+        },
+        {
+          "@language": "fr",
+          "@value": "Préparation"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/inspection-stage-kinds"
+      }
+    }
+  ]
+}

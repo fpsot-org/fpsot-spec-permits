@@ -1,0 +1,1268 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+id: https://fpsot.org/model/case
+name: case
+title: FPSOT case model
+description: >-
+  LinkML model of the FPSOT case specification: the case type that a deploying
+  body publishes; the case with its states, its owner, its flags, its
+  milestones, its closures, its clocks, its references to the clocks of its
+  application file and its links to decision records; the
+  participant, the recusal and the record of a refused assignment; the notice
+  of intent; the exhibit with its versions, its renditions, its provenance,
+  its disclosures and its exclusion; the working note; the task; the hearing
+  with its sessions, its attendance, its interpretation and its adjournments;
+  the confidentiality order; the accommodation request; the link between
+  cases; the hold; the batch review; the status projection of a case that no
+  application opened; the access event; and the jurisdiction profile of
+  cases. Instants, dates, durations, intervals and multilingual text come from
+  the data types specification (DAT-004 to DAT-006, DAT-010, DAT-014, DAT-015,
+  DAT-020 to DAT-024, DAT-030 to DAT-034), parties from the Party
+  model of the data models specification (DMO-040), legal sources, profile
+  references and decision records from the decisions specification (DEC-010,
+  DEC-031, DEC-040), the clock classes, the acting party, the digest, the
+  media type, the channel, the request for information, the attachment, the
+  application file, the status projection, the profile source and the profile
+  rule from the applications specification (APP-010, APP-011, APP-050,
+  APP-054, APP-055, APP-062, APP-071, APP-080, APP-091), and the
+  booking from the appointments specification (APT-035); this model
+  redefines none of them. Each element cites its requirement IDs. The model
+  says nothing about storage (DMO-003). The case, the participant, the
+  recusal, the notice of intent, the exhibit, the working note, the task, the
+  hearing, the confidentiality order, the accommodation request, the case
+  link, the hold, the batch review and the access event are entities under
+  DMO-021, each with its id. A case type and a profile are published
+  versioned artifacts, identified by code and version, so they have no id.
+version: 0.1.0
+license: Community-Spec-1.0
+prefixes:
+  linkml: https://w3id.org/linkml/
+  dat: https://fpsot.org/model/data-types/
+  decisions: https://fpsot.org/model/decisions/
+  party: https://fpsot.org/model/party/
+  applications: https://fpsot.org/model/applications/
+  appointments: https://fpsot.org/model/appointments/
+  case: https://fpsot.org/model/case/
+  casrole: https://fpsot.org/vocabularies/case-participant-roles/concepts/
+  casclose: https://fpsot.org/vocabularies/case-closure-reasons/concepts/
+  cassusp: https://fpsot.org/vocabularies/case-suspension-reasons/concepts/
+  caslink: https://fpsot.org/vocabularies/case-link-kinds/concepts/
+  casexp: https://fpsot.org/vocabularies/case-expiry-effects/concepts/
+  casfmt: https://fpsot.org/vocabularies/case-hearing-formats/concepts/
+  casorder: https://fpsot.org/vocabularies/case-confidentiality-order-kinds/concepts/
+  casredact: https://fpsot.org/vocabularies/case-redaction-bases/concepts/
+default_prefix: case
+default_range: string
+imports:
+  - linkml:types
+  # A copy of model/data-types.yaml, release v0.1.2 of the FPSOT data types specification (DMO-012).
+  - imports/data-types
+  # A copy of model/decisions.yaml, release v0.2.0 of the FPSOT decisions specification, with no
+  # change (DMO-012). LinkML resolves its own import, imports/data-types, from its folder, so
+  # model/imports/imports/ holds a second copy of the same data types file.
+  - imports/decisions
+  # A copy of model/party.yaml, release v0.1.1 of the FPSOT data models specification, with no
+  # change (DMO-012).
+  - imports/party
+  # A copy of model/applications.yaml, release v0.1.1 of the FPSOT applications specification, with
+  # no change. Its own imports resolve from model/imports/imports/. Release v0.2.0 of the
+  # applications specification adds the handoff kind case (APP-101); this copy moves to it together
+  # with the appointments model, which imports v0.1.1 too.
+  - imports/applications
+  # A copy of model/appointments.yaml, release v0.1.0 of the FPSOT appointments specification, with
+  # no change. Its imports resolve from model/imports/imports/, which holds unchanged copies of the
+  # files that model/imports/ of the appointments specification holds at that release.
+  - imports/appointments
+
+types:
+  ExhibitNumber:
+    typeof: string
+    description: "The number of an exhibit, unique within its case, such as E-12. CAS-070."
+    pattern: "^[A-Z]{1,3}-[0-9]{1,4}$"
+  Percent:
+    typeof: integer
+    description: "A whole percentage from 1 to 100. CAS-024."
+    minimum_value: 1
+    maximum_value: 100
+
+classes:
+  CaseContainer:
+    tree_root: true
+    description: >-
+      A container that carries records of this model in one document, one list per class, such as
+      for a fixture or a bulk export. It is not an entity. DMO-014.
+    attributes:
+      exportedAt: {range: Instant, description: "The instant at which the records were read; the stalled flag of CAS-038 is judged at that instant. CAS-038."}
+      caseTypes: {range: CaseType, multivalued: true, inlined_as_list: true, description: "Case types. CAS-020."}
+      cases: {range: Case, multivalued: true, inlined_as_list: true, description: "Cases. CAS-030."}
+      participants: {range: CaseParticipant, multivalued: true, inlined_as_list: true, description: "Participants. CAS-050."}
+      recusals: {range: Recusal, multivalued: true, inlined_as_list: true, description: "Recusals. CAS-054."}
+      noticesOfIntent: {range: NoticeOfIntent, multivalued: true, inlined_as_list: true, description: "Notices of intent. CAS-066."}
+      exhibits: {range: Exhibit, multivalued: true, inlined_as_list: true, description: "Exhibits. CAS-070."}
+      notes: {range: WorkingNote, multivalued: true, inlined_as_list: true, description: "Working notes. CAS-077."}
+      tasks: {range: CaseTask, multivalued: true, inlined_as_list: true, description: "Tasks. CAS-080."}
+      hearings: {range: Hearing, multivalued: true, inlined_as_list: true, description: "Hearings. CAS-090."}
+      confidentialityOrders: {range: ConfidentialityOrder, multivalued: true, inlined_as_list: true, description: "Confidentiality orders. CAS-094."}
+      accommodationRequests: {range: AccommodationRequest, multivalued: true, inlined_as_list: true, description: "Accommodation requests. CAS-057."}
+      caseLinks: {range: CaseLink, multivalued: true, inlined_as_list: true, description: "Links between cases. CAS-100."}
+      holds: {range: Hold, multivalued: true, inlined_as_list: true, description: "Holds. CAS-115."}
+      batchReviews: {range: BatchReview, multivalued: true, inlined_as_list: true, description: "Batch reviews. CAS-106."}
+      statusProjections: {range: CaseStatusProjection, multivalued: true, inlined_as_list: true, description: "What a party sees of a case that no application opened. CAS-041."}
+      accessEvents: {range: AccessEvent, multivalued: true, inlined_as_list: true, description: "Access events of staff reads. CAS-111."}
+      informationRequests: {range: InformationRequest, multivalued: true, inlined_as_list: true, description: "Requests for information on the application file that opened a case, under APP-050 to APP-053. CAS-040."}
+      applicationStatus: {range: StatusProjection, multivalued: true, inlined_as_list: true, description: "What the applicant sees of the application file that opened a case, under APP-080 to APP-083. CAS-040."}
+
+  # Case types (CAS-020 to CAS-024)
+
+  CaseType:
+    description: >-
+      A kind of case that one deploying body handles, published as a versioned artifact. A case keeps
+      the version on which it opened. CAS-020 to CAS-024.
+    attributes:
+      code: {range: CodeValue, required: true, description: "CAS-020."}
+      version: {range: SemanticVersion, required: true, description: "CAS-020, CAS-023."}
+      status: {range: CaseTypeStatus, required: true, description: "draft, active or retired. CAS-020."}
+      title: {range: MultilingualText, inlined: true, required: true, description: "DAT-005."}
+      deployingBodyPartyId: {range: Organization, required: true, description: "The body that publishes and handles it. CAS-020, DMO-040."}
+      profiles: {range: ProfileReference, multivalued: true, inlined_as_list: true, required: true, description: "The profiles whose law applies, with their releases. CAS-020."}
+      regime: {range: ProceduralRegime, required: true, description: "administrative or adjudicative. CAS-022."}
+      regimeRule: {range: CodeValue, required: true, description: "The code of the regime rule of a profile that sets the participatory steps. CAS-022."}
+      subStates: {range: SubStateDefinition, multivalued: true, inlined_as_list: true, description: "The sub-states that the case type adds under the core states. CAS-021, CAS-031."}
+      moves: {range: MoveDefinition, multivalued: true, inlined_as_list: true, description: "The moves of CAS-032 that the case type allows; all of them when absent. CAS-021."}
+      roles: {range: ParticipantRole, multivalued: true, required: true, description: "The participant roles that its cases use. CAS-021, CAS-051."}
+      exhibitKinds: {range: CodeValue, multivalued: true, required: true, description: "The kinds of exhibit that its cases hold. CAS-021, CAS-070."}
+      taskTypes: {range: TaskTypeDefinition, multivalued: true, inlined_as_list: true, description: "The task types, with the discretionary ones. CAS-021, CAS-082."}
+      clocks: {range: CaseClockDefinition, multivalued: true, inlined_as_list: true, description: "The clocks of its cases. CAS-021, CAS-060."}
+      decisionTypes: {range: DecisionTypeReference, multivalued: true, inlined_as_list: true, required: true, description: "The decision types under DEC-010 that may decide its cases. CAS-021."}
+      hearingPolicy: {range: CodeValue, description: "The code of a hearing policy of a profile, when its cases may have hearings. CAS-021, CAS-092."}
+      redactionBases: {range: RedactionBasis, multivalued: true, description: "The redaction bases of its profiles that its exhibits may use. CAS-074."}
+      orderGrounds: {range: CodeValue, multivalued: true, description: "The codes of the grounds of confidentiality orders of its profiles. CAS-094."}
+      representationRule: {range: CodeValue, description: "The code of the representation rule of a profile that says who may act for a party. CAS-052."}
+      designatedRepresentativeRule: {range: CodeValue, description: "The code of the rule of a profile that requires a designated representative. CAS-053."}
+      confidentialityLevel: {range: CodeValue, required: true, description: "The default confidentiality level of its cases, from the scheme of its profiles. CAS-113."}
+      retentionClass: {range: CodeValue, required: true, description: "CAS-021, CAS-114."}
+      retentionScheduleRef: {pattern: "\\S", required: true, description: "The rule of the retention schedule of the body. CAS-114, OBS-102."}
+      serviceStandards: {range: ServiceStandard, multivalued: true, inlined_as_list: true, description: "CAS-024."}
+      stallAfter: {range: Duration, description: "How long a case may stay with no recorded act before it is flagged stalled. CAS-038, DAT-020."}
+      restrictedRoles: {range: ParticipantRole, multivalued: true, description: "The roles that may receive an exhibit of the class restricted, under REG-070; none when absent. CAS-073."}
+
+  SubStateDefinition:
+    description: "A sub-state that a case type adds under one core state. CAS-031."
+    attributes:
+      code: {range: CodeValue, required: true, description: "CAS-031."}
+      under: {range: CoreCaseState, required: true, description: "The core state that holds it. CAS-031."}
+      label: {range: MultilingualText, inlined: true, required: true, description: "DAT-005."}
+
+  MoveDefinition:
+    description: "One move between core states that a case type allows. CAS-021, CAS-032."
+    attributes:
+      from: {range: CoreCaseState, description: "Absent for the opening of a case. CAS-032."}
+      to: {range: CoreCaseState, required: true, description: "CAS-032."}
+
+  TaskTypeDefinition:
+    description: "A task type of a case type. CAS-021, CAS-080, CAS-082."
+    attributes:
+      code: {range: CodeValue, required: true, description: "CAS-080."}
+      discretionary: {range: boolean, required: true, description: "True when staff may add it at any time. CAS-082."}
+      consultation: {range: boolean, description: "True when it asks another unit or an expert for an opinion. CAS-083."}
+      informationRequest: {range: boolean, description: "True when it asks a participant for information in a case that no application opened. CAS-083."}
+
+  CaseClockDefinition:
+    description: >-
+      A clock of a case type. It adds to the clock of APP-054 its scope, who owes it, its legal basis,
+      its start and stop events, its calendar and its expiry effect. CAS-060.
+    attributes:
+      code: {range: CodeValue, required: true, description: "CAS-060."}
+      kind: {range: ClockKind, required: true, description: "service-standard or statutory, as in APP-054. CAS-060."}
+      scope: {range: ClockScope, required: true, description: "case, task or hearing. CAS-060."}
+      owedBy: {range: ObligedParty, required: true, description: "body, or a participant. CAS-060."}
+      owedByRole: {range: ParticipantRole, description: "Required when a participant owes it. CAS-060."}
+      periodDays: {range: integer, minimum_value: 1, description: "The period in days, when the law counts in days. CAS-060, APP-055."}
+      period: {range: Duration, description: "The period, when the law counts in months or years; a person then sets the date under CAS-013. CAS-060, DAT-020."}
+      startEvent: {range: CodeValue, required: true, description: "The event that starts it. CAS-060."}
+      stopEvent: {range: CodeValue, required: true, description: "The event that stops it. CAS-060."}
+      legalSource: {range: LegalSource, inlined: true, description: "Required for a statutory clock. CAS-060, DEC-031."}
+      calendar: {range: CodeValue, description: "The code of a calendar reference of its profiles; absent when they give none, and a person then sets each deadline under CAS-013. CAS-061."}
+      expiryEffectRule: {range: CodeValue, required: true, description: "The code of an expiry effect rule of its profiles. CAS-065."}
+      suspensionAllowed: {range: boolean, required: true, description: "CAS-021, CAS-062."}
+      extensionAllowed: {range: boolean, required: true, description: "CAS-021, CAS-063."}
+      maxExtensionDays: {range: integer, minimum_value: 1, description: "The longest extension, in days, when extension is allowed. CAS-063."}
+      extensionRule: {range: CodeValue, description: "The code of the extension rule of a profile, required when extension is allowed. CAS-063."}
+      suspensionEffect: {range: SuspensionEffect, description: "pause or restart, required when suspension is allowed. CAS-064."}
+      deemedDecisionType: {range: CodeValue, description: "The decision type of the deemed decision, required when the expiry effect rule gives deemed-acceptance or deemed-rejection. CAS-065."}
+      onApplicationFile: {range: boolean, description: "True when the application file holds this clock as its record under APP-054; a case that a file opened then references it and holds no copy. CAS-040."}
+
+  DecisionTypeReference:
+    description: "A decision type of the decisions specification, by code and release. CAS-021, DEC-010."
+    attributes:
+      code: {range: CodeValue, required: true, description: "DEC-010."}
+      version: {range: SemanticVersion, required: true, description: "DEC-010."}
+      fullGrantOutcomes: {range: CodeValue, multivalued: true, description: "The outcome codes of the decision type that grant in full what the party asked, as in APP-032. Every other result is adverse. CAS-066."}
+
+  ServiceStandard:
+    description: "A service standard of a case type: a start event, a stop event and a target. CAS-024, CAS-123."
+    attributes:
+      code: {range: CodeValue, required: true, description: "CAS-024."}
+      startEvent: {range: CodeValue, required: true, description: "CAS-024."}
+      stopEvent: {range: CodeValue, required: true, description: "CAS-024."}
+      target: {range: Duration, required: true, description: "CAS-024, DAT-020."}
+      targetPercent: {range: Percent, required: true, description: "The share of cases that should meet the target. CAS-024."}
+
+  # Cases (CAS-030 to CAS-042)
+
+  Case:
+    description: "One matter that a body handles for one or more named parties, from its opening to its closure. CAS-030."
+    attributes:
+      id: {identifier: true, range: Uuid, description: "DMO-021."}
+      reference: {range: ReferenceNumber, required: true, description: "The case reference under APP-045, with no prefix. CAS-036."}
+      caseType: {range: CodeValue, required: true, description: "CAS-030."}
+      caseTypeVersion: {range: SemanticVersion, required: true, description: "The version on which the case opened, or the one of a recorded migration. CAS-023."}
+      handlingBodyPartyId: {range: Organization, required: true, description: "CAS-030."}
+      subjectPartyIds: {range: Party, multivalued: true, required: true, description: "The named parties whose matter it is. CAS-030, CAS-105."}
+      openingCause: {range: OpeningCause, required: true, description: "CAS-030."}
+      applicationFileId: {range: ApplicationFile, description: "Required when an application opened it. CAS-040."}
+      applicationReference: {range: ReferenceNumber, description: "The reference of that application, as a link. CAS-036."}
+      openedAt: {range: Instant, required: true, description: "CAS-030."}
+      state: {range: CoreCaseState, required: true, description: "CAS-031."}
+      subState: {range: CodeValue, description: "A sub-state of its case type under its state. CAS-031."}
+      stateHistory: {range: CaseStateChange, multivalued: true, inlined_as_list: true, required: true, description: "Every move, in order. CAS-032."}
+      typeMigrations: {range: CaseTypeMigration, multivalued: true, inlined_as_list: true, description: "CAS-023."}
+      owner: {range: CaseOwner, inlined: true, description: "Required unless closed. CAS-037."}
+      ownerHistory: {range: OwnerChange, multivalued: true, inlined_as_list: true, required: true, description: "Every owner, in order. CAS-037."}
+      flags: {range: CaseFlag, multivalued: true, inlined_as_list: true, description: "CAS-038."}
+      milestones: {range: Milestone, multivalued: true, inlined_as_list: true, description: "CAS-039."}
+      firstActionAt: {range: Instant, description: "The first act of staff on the case. CAS-039."}
+      closures: {range: Closure, multivalued: true, inlined_as_list: true, description: "Every closure, kept across reopenings. CAS-034, CAS-035."}
+      confidentialityLevel: {range: CodeValue, required: true, description: "CAS-113."}
+      clocks: {range: CaseClock, multivalued: true, inlined_as_list: true, description: "CAS-060."}
+      decisionLinks: {range: DecisionLink, multivalued: true, inlined_as_list: true, description: "CAS-033."}
+      fileClocks: {range: FileClockReference, multivalued: true, inlined_as_list: true, description: "The clocks of the application file that the case runs on, by reference. CAS-040, APP-054."}
+      refusedAssignments: {range: AssignmentRefusal, multivalued: true, inlined_as_list: true, description: "CAS-055, CAS-056."}
+      externalIdentifiers: {range: ExternalIdentifier, multivalued: true, inlined_as_list: true, description: "CAS-102, DAT-066."}
+      possibleDuplicateOf: {range: Case, description: "Another open case of the same type for the same party and subject, flagged for staff. CAS-104."}
+      retention: {range: CaseRetention, inlined: true, required: true, description: "CAS-114."}
+      createdAt: {range: Instant, required: true, description: "DMO-050."}
+      updatedAt: {range: Instant, required: true, description: "DMO-050."}
+
+  CaseStateChange:
+    description: "One move of a case. CAS-032."
+    attributes:
+      state: {range: CoreCaseState, required: true, description: "The new state. CAS-032."}
+      subState: {range: CodeValue, description: "CAS-031."}
+      at: {range: Instant, required: true, description: "DAT-010."}
+      actor: {range: ActingParty, inlined: true, required: true, description: "APP-071."}
+      reason: {range: CodeValue, required: true, description: "CAS-032."}
+      decisionRecordId: {range: DecisionRecord, description: "Required for a move to decided. CAS-033."}
+      resultKind: {range: ResultKind, description: "Copied from the decision record, required for a move to decided; never referred. CAS-033, DEC-024."}
+      outcome: {range: CodeValue, description: "Copied from the decision record. CAS-033."}
+      closureReason: {range: ClosureReason, description: "Required for a move to closed. CAS-034."}
+      noticeExhibitId: {range: Exhibit, description: "The notice to the parties, required for a move to closed or to suspended. CAS-034, CAS-062."}
+      suspensionIds: {range: Uuid, multivalued: true, description: "The suspensions of clocks that a move to suspended records. CAS-062."}
+
+  CaseTypeMigration:
+    description: "A recorded move of an open case to another version of its case type. CAS-023."
+    attributes:
+      fromVersion: {range: SemanticVersion, required: true, description: "CAS-023."}
+      toVersion: {range: SemanticVersion, required: true, description: "CAS-023."}
+      at: {range: Instant, required: true, description: "CAS-023."}
+      actor: {range: ActingParty, inlined: true, required: true, description: "CAS-023."}
+      reason: {range: CodeValue, required: true, description: "CAS-023."}
+
+  CaseOwner:
+    description: "The one accountable owner of an open case: a named person, or a named queue of a named unit. CAS-037."
+    attributes:
+      kind: {range: OwnerKind, required: true, description: "person or queue. CAS-037."}
+      actorId: {range: OpaqueId, description: "Required for a person. CAS-037, IAM-057."}
+      queueCode: {range: CodeValue, description: "Required for a queue. CAS-037."}
+      unitPartyId: {range: Organization, description: "The unit, required for a queue. CAS-037."}
+
+  OwnerChange:
+    description: "One owner of a case, from an instant. CAS-037."
+    attributes:
+      owner: {range: CaseOwner, inlined: true, required: true, description: "CAS-037."}
+      at: {range: Instant, required: true, description: "CAS-037."}
+      actor: {range: ActingParty, inlined: true, required: true, description: "CAS-037."}
+      reason: {range: CodeValue, required: true, description: "CAS-037."}
+
+  CaseFlag:
+    description: "A flag of a case, such as stalled, with when it was raised and cleared. CAS-038."
+    attributes:
+      kind: {range: CaseFlagKind, required: true, description: "CAS-038."}
+      raisedAt: {range: Instant, required: true, description: "CAS-038."}
+      clearedAt: {range: Instant, description: "CAS-038."}
+      reason: {range: CodeValue, description: "Required for urgent. CAS-038."}
+
+  Milestone:
+    description: "A dated fact of a case, apart from its state, such as file-complete or hearing-held. CAS-039."
+    attributes:
+      code: {range: CodeValue, required: true, description: "CAS-039."}
+      at: {range: Instant, required: true, description: "CAS-039."}
+
+  Closure:
+    description: "One closure of a case, kept when the case reopens. CAS-034, CAS-035."
+    attributes:
+      at: {range: Instant, required: true, description: "CAS-034."}
+      reason: {range: ClosureReason, required: true, description: "CAS-034."}
+      noticeExhibitId: {range: Exhibit, description: "The notice to the parties; required unless entered-in-error. CAS-034."}
+      decisionRecordId: {range: DecisionRecord, description: "Required for the reason decided. CAS-034."}
+      mergedIntoCaseId: {range: Case, description: "Required for the reason merged. CAS-103."}
+      reopenedAt: {range: Instant, description: "When a reopening ended it. CAS-035."}
+      reopenReason: {range: CodeValue, description: "Required with reopenedAt. CAS-035."}
+
+  DecisionLink:
+    description: "A decision record under DEC-040 that decides the case or a step of it. CAS holds its id, never its result or its reasons. CAS-033."
+    attributes:
+      decisionRecordId: {range: DecisionRecord, required: true, description: "DEC-040."}
+      decisionType: {range: CodeValue, required: true, description: "One of the decision types of the case type. CAS-021."}
+      linkedAt: {range: Instant, required: true, description: "CAS-033."}
+      linkedBy: {range: ActingParty, inlined: true, required: true, description: "APP-071."}
+      resultKind: {range: ResultKind, required: true, description: "Copied from the record. DEC-024."}
+      outcome: {range: CodeValue, description: "Copied from the record. CAS-033."}
+      reliedOnExhibitIds: {range: Exhibit, multivalued: true, description: "The exhibits that the decision relies on, read from the input facts of the record under DEC-042. CAS-075."}
+      recourseDeadline: {range: CalendarDate, description: "Copied from the notice of the record, never computed. CAS-065, DEC-057."}
+
+  FileClockReference:
+    description: "A clock of the application file that opened a case. The file keeps it as the record under APP-054; the case holds no copy. CAS-040."
+    attributes:
+      fileId: {range: ApplicationFile, required: true, description: "APP-030."}
+      clockCode: {range: CodeValue, required: true, description: "A clock of the program under APP-054. CAS-040."}
+
+  AssignmentRefusal:
+    description: "An assignment that the service refused, with its ground. CAS-055, CAS-056."
+    attributes:
+      actorId: {range: OpaqueId, required: true, description: "CAS-055."}
+      role: {range: ParticipantRole, required: true, description: "CAS-055."}
+      at: {range: Instant, required: true, description: "CAS-055."}
+      ground: {range: RefusalGround, required: true, description: "recused or took-part-in-decision-under-review. CAS-055, CAS-056."}
+      sourceCaseId: {range: Case, description: "The case of the decision under review, for that ground. CAS-056."}
+
+  ExternalIdentifier:
+    description: "An identifier that another body gives, such as a court file number or an ECLI, kept as written. CAS-102, DAT-066."
+    attributes:
+      scheme: {range: CodeValue, required: true, description: "CAS-102."}
+      value: {pattern: "\\S", required: true, description: "DAT-066."}
+
+  CaseRetention:
+    description: "The retention data of a case, as references; the service computes no schedule. CAS-114 to CAS-116."
+    attributes:
+      retentionClass: {range: CodeValue, required: true, description: "CAS-114."}
+      scheduleRef: {pattern: "\\S", required: true, description: "The rule of the retention schedule. CAS-114, OBS-102."}
+      closedAt: {range: Instant, description: "The last closure. CAS-114."}
+      lastDocumentDate: {range: CalendarDate, description: "The date of the most recent exhibit. CAS-114."}
+      finalDisposition: {range: FinalDisposition, description: "destroy, transfer or keep. CAS-114."}
+      eligibleOn: {range: CalendarDate, description: "The first day on which the schedule allows disposal. CAS-114."}
+      disposedAt: {range: Instant, description: "CAS-116."}
+      tombstoneAt: {range: Instant, description: "Required with disposedAt. CAS-116."}
+
+  # Status (CAS-040 to CAS-042)
+
+  CaseStatusProjection:
+    description: >-
+      What a party sees of a case that no application opened: a label of a closed list, as in
+      APP-080 to APP-083. It holds no queue, sub-state, flag, owner, staff name or outcome. CAS-041.
+    attributes:
+      caseId: {range: Case, required: true, description: "CAS-041."}
+      reference: {range: ReferenceNumber, required: true, description: "CAS-036, CAS-041."}
+      label: {range: CaseStatusLabel, required: true, description: "CAS-041."}
+      since: {range: Instant, required: true, description: "CAS-041."}
+      handlingBodyPartyId: {range: Organization, required: true, description: "CAS-041."}
+      partyDeadlines: {range: PartyDeadline, multivalued: true, inlined_as_list: true, description: "What the party owes, and by when. CAS-041, CAS-042."}
+      updatedAt: {range: Instant, required: true, description: "CAS-041."}
+
+  PartyDeadline:
+    description: "A deadline that a party owes, as shown to that party. CAS-041."
+    attributes:
+      clockCode: {range: CodeValue, required: true, description: "CAS-041."}
+      date: {range: CalendarDate, required: true, description: "CAS-041."}
+      howToRespond: {range: uri, required: true, description: "CAS-041."}
+
+  # Participants (CAS-050 to CAS-057)
+
+  CaseParticipant:
+    description: "One role of a party or of a staff member in one case, for a period. CAS-050, DMO-043."
+    attributes:
+      id: {identifier: true, range: Uuid, description: "DMO-021."}
+      caseId: {range: Case, required: true, description: "CAS-050."}
+      role: {range: ParticipantRole, required: true, description: "CAS-051."}
+      partyId: {range: Party, description: "The party, required unless the participant is staff. CAS-050, DMO-040."}
+      actorId: {range: OpaqueId, description: "The account, required for staff. CAS-050, IAM-057."}
+      validity: {range: InstantInterval, inlined: true, required: true, description: "DMO-023, DAT-023."}
+      principalParticipantId: {range: CaseParticipant, description: "For a representative or a designated representative, the participant it acts for. CAS-052."}
+      representation: {range: RepresentationBasis, inlined: true, description: "Required for a representative and a designated representative. CAS-052, CAS-053."}
+      assurance: {range: Assurance, description: "verified, or self-declared under APP-072. CAS-050."}
+      language: {range: LanguageTag, description: "The language of the participant in the case. CAS-095."}
+      contactPreference: {range: NotificationChannel, description: "CAS-057."}
+      needsDesignatedRepresentative: {range: CodeValue, description: "A ground of the rule of CAS-053, such as minor. CAS-053."}
+      createdAt: {range: Instant, required: true, description: "DMO-050."}
+      updatedAt: {range: Instant, required: true, description: "DMO-050."}
+
+  RepresentationBasis:
+    description: "What a representative acts under. CAS-052, CAS-053."
+    attributes:
+      kind: {range: RepresentationKind, required: true, description: "iam-representation, statutory or appointment. CAS-052."}
+      representationId: {range: OpaqueId, description: "The representation of IAM-061, required for iam-representation. CAS-052."}
+      legalSource: {range: LegalSource, inlined: true, description: "Required for statutory and appointment. CAS-052, DEC-031."}
+      category: {range: RepresentativeCategory, required: true, description: "CAS-052."}
+      scope: {range: RepresentationScope, multivalued: true, required: true, description: "CAS-052."}
+      paid: {range: boolean, description: "CAS-052."}
+      credentialCheckedAt: {range: Instant, description: "CAS-052."}
+      mandateExhibitId: {range: Exhibit, description: "CAS-052."}
+
+  Recusal:
+    description: "A recusal that a person declares or that a party requests, with its ground and its outcome. CAS-054."
+    attributes:
+      id: {identifier: true, range: Uuid, description: "DMO-021."}
+      caseId: {range: Case, required: true, description: "CAS-054."}
+      actorId: {range: OpaqueId, required: true, description: "The person concerned. CAS-054."}
+      participantId: {range: CaseParticipant, description: "CAS-054."}
+      kind: {range: RecusalKind, required: true, description: "declared or requested. CAS-054."}
+      ground: {range: CodeValue, required: true, description: "CAS-054."}
+      at: {range: Instant, required: true, description: "CAS-054."}
+      requestedByParticipantId: {range: CaseParticipant, description: "Required when requested. CAS-054."}
+      outcome: {range: RecusalOutcome, required: true, description: "upheld, dismissed, withdrawn or pending; upheld for a declaration. CAS-054."}
+      decidedAt: {range: Instant, description: "Required unless pending. CAS-054."}
+      decidedBy: {range: ActingParty, inlined: true, description: "Required for a request that is not pending. CAS-054."}
+      declarationExhibitId: {range: Exhibit, description: "The written declaration on the file. CAS-054."}
+      createdAt: {range: Instant, required: true, description: "DMO-050."}
+      updatedAt: {range: Instant, required: true, description: "DMO-050."}
+
+  AccommodationRequest:
+    description: "A request of a participant for an accommodation, with no diagnosis. CAS-057."
+    attributes:
+      id: {identifier: true, range: Uuid, description: "DMO-021."}
+      caseId: {range: Case, required: true, description: "CAS-057."}
+      participantId: {range: CaseParticipant, required: true, description: "CAS-057."}
+      needCategory: {range: CodeValue, required: true, description: "The category of need, never a condition. CAS-057."}
+      measure: {range: CodeValue, required: true, description: "CAS-057."}
+      requestedAt: {range: Instant, required: true, description: "CAS-057."}
+      outcome: {range: AccommodationOutcome, required: true, description: "CAS-057."}
+      reason: {range: CodeValue, description: "Required for refused and partly-granted. CAS-057."}
+      decidedAt: {range: Instant, description: "Required unless pending. CAS-057."}
+      decidedBy: {range: ActingParty, inlined: true, description: "Required unless pending. CAS-057."}
+      affectedClockCodes: {range: CodeValue, multivalued: true, description: "CAS-057."}
+      createdAt: {range: Instant, required: true, description: "DMO-050."}
+      updatedAt: {range: Instant, required: true, description: "DMO-050."}
+
+  # Clocks (CAS-060 to CAS-067)
+
+  CaseClock:
+    description: >-
+      One clock of a case, of a task or of a hearing. Its history is a ClockState of APP-054, and its
+      deadlines come from a calendar of a profile, under APP-055. CAS-060 to CAS-065.
+    attributes:
+      code: {range: CodeValue, required: true, description: "A clock of the case type. CAS-060."}
+      scope: {range: ClockScope, required: true, description: "CAS-060."}
+      scopeId: {range: Uuid, description: "The task or the hearing, for those scopes. CAS-060."}
+      owedBy: {range: ObligedParty, required: true, description: "CAS-060."}
+      owedByParticipantId: {range: CaseParticipant, description: "Required when a participant owes it. CAS-060."}
+      expiryEffect: {range: ExpiryEffect, required: true, description: "The effect of the rule of its profile. CAS-065."}
+      history: {range: ClockState, inlined: true, required: true, description: "APP-054."}
+      deadline: {range: ClockDeadline, inlined: true, required: true, description: "The current deadline. CAS-061."}
+      deadlineHistory: {range: ClockDeadline, multivalued: true, inlined_as_list: true, description: "Earlier deadlines, in order. CAS-061, CAS-064."}
+      suspensions: {range: Suspension, multivalued: true, inlined_as_list: true, description: "CAS-062."}
+      extensions: {range: Extension, multivalued: true, inlined_as_list: true, description: "CAS-063."}
+      dependsOn: {range: ClockDependency, multivalued: true, inlined_as_list: true, description: "CAS-067."}
+      expiry: {range: ClockExpiry, inlined: true, description: "CAS-065."}
+
+  ClockDeadline:
+    description: >-
+      A deadline of a clock: the computation of APP-055 on a calendar of a profile, or, when a value
+      is missing, the date that a person set after a referral under CAS-013. CAS-061.
+    attributes:
+      date: {range: CalendarDate, required: true, description: "CAS-061."}
+      recordedAt: {range: Instant, required: true, description: "CAS-061."}
+      computation: {range: DeadlineComputation, inlined: true, description: "APP-055."}
+      referral: {range: MissingValueReferral, inlined: true, description: "CAS-013."}
+      extensionId: {range: Uuid, description: "The extension that set it. CAS-063."}
+      afterSuspensionIds: {range: Uuid, multivalued: true, description: "The suspensions that it accounts for. CAS-064."}
+
+  MissingValueReferral:
+    description: "A deadline that the service could not compute, referred to a person who set it. CAS-013, APP-013."
+    attributes:
+      code: {range: MissingValueCode, required: true, description: "CAS-013."}
+      referredAt: {range: Instant, required: true, description: "CAS-013."}
+      setBy: {range: ActingParty, inlined: true, required: true, description: "A staff member. CAS-013."}
+      setAt: {range: Instant, required: true, description: "CAS-013."}
+
+  Suspension:
+    description: "A stop of a clock with its reason, its cause and the notice sent. No clock stops in silence. CAS-062."
+    attributes:
+      id: {range: Uuid, required: true, description: "CAS-062."}
+      reason: {range: SuspensionReason, required: true, description: "CAS-062."}
+      cause: {range: SuspensionCause, required: true, description: "CAS-062."}
+      causeId: {range: Uuid, required: true, description: "The request, task, hearing, order, accommodation or link. CAS-062."}
+      startedAt: {range: Instant, required: true, description: "CAS-062."}
+      endedAt: {range: Instant, description: "CAS-062."}
+      actor: {range: ActingParty, inlined: true, required: true, description: "APP-071."}
+      noticeExhibitId: {range: Exhibit, required: true, description: "The notice to the participants. CAS-062."}
+      noticeSentAt: {range: Instant, required: true, description: "CAS-062."}
+      ending: {range: SuspensionEnding, description: "resumed, or clock-stopped when the clock stops at the end of the suspension; required with endedAt. CAS-064."}
+      endCause: {range: CodeValue, description: "Why the clock stopped, such as case-closed; required for clock-stopped. CAS-064."}
+
+  Extension:
+    description: "A longer period for a clock, with its legal source, who decided it, the new date and the notice. CAS-063."
+    attributes:
+      id: {range: Uuid, required: true, description: "CAS-063."}
+      legalSource: {range: LegalSource, inlined: true, required: true, description: "DEC-031."}
+      reason: {range: CodeValue, required: true, description: "CAS-063."}
+      decidedBy: {range: ActingParty, inlined: true, required: true, description: "CAS-063."}
+      decidedAt: {range: Instant, required: true, description: "CAS-063."}
+      previousDate: {range: CalendarDate, required: true, description: "CAS-063."}
+      newDate: {range: CalendarDate, required: true, description: "CAS-063."}
+      noticeExhibitId: {range: Exhibit, description: "Required when the extension rule of the profile asks for notice. CAS-063."}
+      noticeSentAt: {range: Instant, description: "Required with noticeExhibitId. CAS-063."}
+      decisionRecordId: {range: DecisionRecord, description: "Required when the extension rule says that the extension is a decision. CAS-063."}
+
+  ClockDependency:
+    description: "An event in a linked case that starts, suspends or stops this clock. CAS-067."
+    attributes:
+      caseLinkId: {range: CaseLink, required: true, description: "CAS-067."}
+      event: {range: CodeValue, required: true, description: "CAS-067."}
+      effect: {range: ClockChangeKind, required: true, description: "CAS-067."}
+
+  ClockExpiry:
+    description: "The expiry of a clock and the effect that its event stated. An expiry never holds a decision. CAS-065."
+    attributes:
+      at: {range: Instant, required: true, description: "CAS-065."}
+      effect: {range: ExpiryEffect, required: true, description: "CAS-065."}
+      eventId: {range: Uuid, required: true, description: "The id of the clock.expired event. CAS-065, CAS-121."}
+
+  NoticeOfIntent:
+    description: >-
+      A notice that tells a party, before an adverse decision, of the intended decision, its grounds
+      and the complaints against it, with a time to respond. CAS-066.
+    attributes:
+      id: {identifier: true, range: Uuid, description: "DMO-021."}
+      caseId: {range: Case, required: true, description: "CAS-066."}
+      addresseeParticipantIds: {range: CaseParticipant, multivalued: true, required: true, description: "CAS-066."}
+      grounds: {range: CodeValue, multivalued: true, required: true, description: "CAS-066."}
+      noticeExhibitId: {range: Exhibit, required: true, description: "The notice as sent. CAS-066."}
+      complaintExhibitIds: {range: Exhibit, multivalued: true, description: "The complaints and oppositions disclosed with it. CAS-066."}
+      sentAt: {range: Instant, required: true, description: "CAS-066."}
+      responseClockCode: {range: CodeValue, required: true, description: "A clock of the case, owed by the addressee. CAS-066."}
+      responseExhibitIds: {range: Exhibit, multivalued: true, description: "The responses received. CAS-066, CAS-076."}
+      waivedAt: {range: Instant, description: "When the addressee said in a recorded submission that it has nothing to add. CAS-066."}
+      regimeRule: {range: CodeValue, required: true, description: "CAS-066."}
+      createdAt: {range: Instant, required: true, description: "DMO-050."}
+      updatedAt: {range: Instant, required: true, description: "DMO-050."}
+
+  # Exhibits (CAS-070 to CAS-078)
+
+  Exhibit:
+    description: >-
+      A reference to a document of a case, with its versions, its renditions, its provenance, its
+      visibility and its disclosures. The case service holds references, not the bytes. CAS-070.
+    attributes:
+      id: {identifier: true, range: Uuid, description: "DMO-021."}
+      caseId: {range: Case, required: true, description: "CAS-070."}
+      number: {range: ExhibitNumber, required: true, description: "CAS-070."}
+      kind: {range: CodeValue, required: true, description: "One of the exhibit kinds of the case type. CAS-070."}
+      versions: {range: ExhibitVersion, multivalued: true, inlined_as_list: true, required: true, description: "Versions that never change. CAS-070."}
+      renditions: {range: Rendition, multivalued: true, inlined_as_list: true, description: "CAS-074."}
+      provenance: {range: Provenance, inlined: true, required: true, description: "CAS-071."}
+      applicationAttachment: {range: AttachmentReference, inlined: true, description: "Required when it comes from an application. CAS-072."}
+      visibility: {range: VisibilityClass, required: true, description: "CAS-073, REG-070."}
+      disclosures: {range: Disclosure, multivalued: true, inlined_as_list: true, description: "CAS-073."}
+      exclusion: {range: ExhibitExclusion, inlined: true, description: "CAS-078."}
+      promotedFromNoteId: {range: WorkingNote, description: "The working note that became this exhibit. CAS-077."}
+      createdAt: {range: Instant, required: true, description: "DMO-050."}
+      updatedAt: {range: Instant, required: true, description: "DMO-050."}
+
+  ExhibitVersion:
+    description: "One version of an exhibit, by reference, which never changes. CAS-070, APP-064."
+    attributes:
+      version: {range: integer, minimum_value: 1, required: true, description: "CAS-070."}
+      documentUri: {range: uri, required: true, description: "The address of the bytes in the document store. CAS-070."}
+      digest: {range: Digest, inlined: true, required: true, description: "SHA-256. APP-062."}
+      mediaType: {range: MediaType, required: true, description: "APP-061."}
+      registeredAt: {range: Instant, required: true, description: "CAS-070."}
+
+  Rendition:
+    description: "A copy of a version of an exhibit, such as a redacted copy, with its own digest. It never replaces the version. CAS-074."
+    attributes:
+      id: {range: Uuid, required: true, description: "CAS-074."}
+      ofVersion: {range: integer, minimum_value: 1, required: true, description: "CAS-074."}
+      kind: {range: RenditionKind, required: true, description: "CAS-074."}
+      documentUri: {range: uri, required: true, description: "CAS-074."}
+      digest: {range: Digest, inlined: true, required: true, description: "APP-062."}
+      mediaType: {range: MediaType, required: true, description: "APP-061."}
+      createdAt: {range: Instant, required: true, description: "CAS-074."}
+      redactions: {range: Redaction, multivalued: true, inlined_as_list: true, description: "Required for a redacted rendition. CAS-074."}
+      visibility: {range: VisibilityClass, description: "The class of the rendition under REG-070, when a redaction makes it wider than that of the exhibit. CAS-073, CAS-074."}
+
+  Redaction:
+    description: "One part removed from a rendition, with its basis and its author. CAS-074."
+    attributes:
+      basis: {range: RedactionBasis, required: true, description: "CAS-074."}
+      location: {pattern: "\\S", required: true, description: "Where the part was, such as page 2, lines 4 to 9. CAS-074."}
+      author: {range: ActingParty, inlined: true, required: true, description: "CAS-074."}
+      at: {range: Instant, required: true, description: "CAS-074."}
+
+  Provenance:
+    description: "Who supplied an exhibit, through which channel and when, and the system that produced it when a machine did. CAS-071."
+    attributes:
+      producedBy: {range: Producer, required: true, description: "person or system. CAS-071."}
+      suppliedBy: {range: ActingParty, inlined: true, required: true, description: "APP-071."}
+      suppliedByParticipantId: {range: CaseParticipant, description: "CAS-071."}
+      channel: {range: Channel, required: true, description: "APP-091."}
+      receivedAt: {range: Instant, required: true, description: "CAS-071, CAS-076."}
+      system: {pattern: "\\S", description: "Required when a system produced it. CAS-071."}
+      systemVersion: {pattern: "\\S", description: "Required when a system produced it. CAS-071."}
+      knownIssuesRef: {range: uri, description: "The list of known defects of that version that applied. CAS-071."}
+
+  AttachmentReference:
+    description: "The attachment of an application that an exhibit stands for, by version and digest. CAS-072."
+    attributes:
+      attachmentId: {range: Attachment, required: true, description: "APP-060."}
+      version: {range: integer, minimum_value: 1, required: true, description: "APP-064."}
+      digest: {range: Digest, inlined: true, required: true, description: "APP-062."}
+
+  Disclosure:
+    description: "One disclosure of an exhibit to one participant. CAS-073."
+    attributes:
+      participantId: {range: CaseParticipant, required: true, description: "CAS-073."}
+      at: {range: Instant, required: true, description: "CAS-073."}
+      channel: {range: Channel, required: true, description: "CAS-073."}
+      renditionId: {range: Uuid, description: "The rendition disclosed, when it is not the latest version. CAS-073, CAS-074."}
+      allowedByDecisionRecordId: {range: DecisionRecord, description: "The decision on record, such as a decision on an access request, that lets a rendition reach a participant whom its class does not reach. CAS-073."}
+      by: {range: ActingParty, inlined: true, required: true, description: "CAS-073."}
+
+  ExhibitExclusion:
+    description: "A ruling that an exhibit is excluded; the exhibit stays in the record. CAS-078."
+    attributes:
+      at: {range: Instant, required: true, description: "CAS-078."}
+      by: {range: ActingParty, inlined: true, required: true, description: "CAS-078."}
+      reason: {range: CodeValue, required: true, description: "CAS-078."}
+      decisionRecordId: {range: DecisionRecord, description: "CAS-078."}
+
+  WorkingNote:
+    description: "A note of staff on a case, which is not an exhibit unless promoted. CAS-077."
+    attributes:
+      id: {identifier: true, range: Uuid, description: "DMO-021."}
+      caseId: {range: Case, required: true, description: "CAS-077."}
+      author: {range: ActingParty, inlined: true, required: true, description: "CAS-077."}
+      documentUri: {range: uri, required: true, description: "CAS-077."}
+      promotedToExhibitId: {range: Exhibit, description: "CAS-077."}
+      promotedAt: {range: Instant, description: "Required with promotedToExhibitId. CAS-077."}
+      createdAt: {range: Instant, required: true, description: "DMO-050."}
+      updatedAt: {range: Instant, required: true, description: "DMO-050."}
+
+  # Tasks (CAS-080 to CAS-084)
+
+  CaseTask:
+    description: "Work assigned on a case. A task never decides. CAS-080."
+    attributes:
+      id: {identifier: true, range: Uuid, description: "DMO-021."}
+      caseId: {range: Case, required: true, description: "CAS-080."}
+      type: {range: CodeValue, required: true, description: "A task type of the case type. CAS-080."}
+      assigneeRole: {range: ParticipantRole, description: "CAS-080."}
+      assigneeActorId: {range: OpaqueId, description: "CAS-080."}
+      dueClockCode: {range: CodeValue, description: "A clock of the case, of scope task. CAS-080."}
+      state: {range: TaskState, required: true, description: "CAS-080."}
+      stateHistory: {range: TaskStateChange, multivalued: true, inlined_as_list: true, required: true, description: "CAS-080."}
+      outcome: {range: CodeValue, description: "Required when completed. CAS-080."}
+      responseExhibitId: {range: Exhibit, description: "The opinion received, for a consultation, or the reply, for a request for information. CAS-083."}
+      requestExhibitId: {range: Exhibit, description: "The request as sent, required for a request for information. CAS-083."}
+      externalRef: {range: ExternalIdentifier, inlined: true, description: "A task of a workflow engine. CAS-084."}
+      addedBy: {range: ActingParty, inlined: true, required: true, description: "CAS-082."}
+      batchReviewId: {range: BatchReview, description: "CAS-106."}
+      createdAt: {range: Instant, required: true, description: "DMO-050."}
+      updatedAt: {range: Instant, required: true, description: "DMO-050."}
+
+  TaskStateChange:
+    description: "One move of a task. CAS-080."
+    attributes:
+      state: {range: TaskState, required: true, description: "CAS-080."}
+      at: {range: Instant, required: true, description: "CAS-080."}
+      actor: {range: ActingParty, inlined: true, required: true, description: "APP-071."}
+      reason: {range: CodeValue, required: true, description: "CAS-080."}
+
+  # Hearings (CAS-090 to CAS-098)
+
+  Hearing:
+    description: "The substance of a hearing of one or more cases; its time and place are bookings of the appointments specification. CAS-090."
+    attributes:
+      id: {identifier: true, range: Uuid, description: "DMO-021."}
+      caseIds: {range: Case, multivalued: true, required: true, description: "CAS-090."}
+      kind: {range: CodeValue, required: true, description: "CAS-090."}
+      status: {range: HearingStatus, required: true, description: "CAS-090."}
+      format: {range: HearingFormat, required: true, description: "CAS-092."}
+      formatChosenByParticipantId: {range: CaseParticipant, description: "Absent when the body chose. CAS-092."}
+      formatOverride: {range: FormatOverride, inlined: true, description: "CAS-092."}
+      publicity: {range: HearingPublicity, required: true, description: "CAS-093."}
+      publicityOrderId: {range: ConfidentialityOrder, description: "The order that makes it other than the default of its policy. CAS-093."}
+      publicityDecisionRecordId: {range: DecisionRecord, description: "A decision that opens a hearing that is private by default. CAS-093."}
+      sessions: {range: HearingSession, multivalued: true, inlined_as_list: true, required: true, description: "CAS-091."}
+      languages: {range: LanguageTag, multivalued: true, required: true, description: "CAS-095."}
+      interpretation: {range: Interpretation, multivalued: true, inlined_as_list: true, description: "CAS-095."}
+      adjournments: {range: Adjournment, multivalued: true, inlined_as_list: true, description: "CAS-097."}
+      recordingExhibitIds: {range: Exhibit, multivalued: true, description: "CAS-098."}
+      minutesExhibitId: {range: Exhibit, description: "CAS-098."}
+      noticeExhibitId: {range: Exhibit, description: "The notice of hearing. CAS-090."}
+      createdAt: {range: Instant, required: true, description: "DMO-050."}
+      updatedAt: {range: Instant, required: true, description: "DMO-050."}
+
+  FormatOverride:
+    description: "A format that the body set instead of the choice of a participant, with its reason. CAS-092."
+    attributes:
+      reason: {range: CodeValue, required: true, description: "CAS-092."}
+      by: {range: ActingParty, inlined: true, required: true, description: "CAS-092."}
+      at: {range: Instant, required: true, description: "CAS-092."}
+
+  HearingSession:
+    description: "One sitting of a hearing. Its time and place are an appointment booking. CAS-091."
+    attributes:
+      id: {range: Uuid, required: true, description: "CAS-091."}
+      bookingId: {range: Booking, description: "Required unless the format is written. CAS-091, APT-035."}
+      startAt: {range: Instant, description: "Copied from the booking. CAS-091, APT-027."}
+      status: {range: SessionStatus, required: true, description: "CAS-091."}
+      panelParticipantIds: {range: CaseParticipant, multivalued: true, description: "CAS-090."}
+      attendance: {range: Attendance, multivalued: true, inlined_as_list: true, description: "Required once held. CAS-096."}
+
+  Attendance:
+    description: "Whether one participant attended one session. An absence has no effect of its own. CAS-096."
+    attributes:
+      participantId: {range: CaseParticipant, required: true, description: "CAS-096."}
+      status: {range: AttendanceStatus, required: true, description: "present, absent or excused. CAS-096."}
+      format: {range: HearingFormat, description: "How the participant joined. CAS-096."}
+      representedByParticipantId: {range: CaseParticipant, description: "CAS-096."}
+
+  Interpretation:
+    description: "Interpretation for one participant. CAS-095."
+    attributes:
+      participantId: {range: CaseParticipant, required: true, description: "CAS-095."}
+      fromLanguage: {range: LanguageTag, required: true, description: "CAS-095."}
+      toLanguage: {range: LanguageTag, required: true, description: "CAS-095."}
+      requestedAt: {range: Instant, required: true, description: "CAS-095."}
+      provided: {range: boolean, required: true, description: "CAS-095."}
+      interpreterParticipantId: {range: CaseParticipant, description: "Required when provided. CAS-095."}
+
+  Adjournment:
+    description: "A postponement or an adjournment of a session, with who asked and why. CAS-097."
+    attributes:
+      sessionId: {range: Uuid, required: true, description: "CAS-097."}
+      at: {range: Instant, required: true, description: "CAS-097."}
+      requestedByParticipantId: {range: CaseParticipant, description: "Absent when the body asked. CAS-097."}
+      reason: {range: CodeValue, required: true, description: "CAS-097."}
+      decidedBy: {range: ActingParty, inlined: true, required: true, description: "CAS-097."}
+      newSessionId: {range: Uuid, description: "CAS-097."}
+
+  ConfidentialityOrder:
+    description: "An order that restricts the publicity of a hearing, of a record or of an identity, with its grounds. CAS-094."
+    attributes:
+      id: {identifier: true, range: Uuid, description: "DMO-021."}
+      caseId: {range: Case, required: true, description: "CAS-094."}
+      kind: {range: ConfidentialityOrderKind, required: true, description: "CAS-094."}
+      scope: {range: OrderScope, required: true, description: "CAS-094."}
+      scopeIds: {range: Uuid, multivalued: true, description: "The hearings, exhibits or participants it covers; none for the whole case. CAS-094."}
+      ground: {range: CodeValue, required: true, description: "A ground of the profile. CAS-094."}
+      orderedBy: {range: ActingParty, inlined: true, required: true, description: "CAS-094."}
+      orderedAt: {range: Instant, required: true, description: "CAS-094."}
+      endsAt: {range: Instant, description: "Absent until a further order. CAS-094."}
+      statedInDecisionRecordId: {range: DecisionRecord, description: "The decision that states it, when the hearing policy asks. CAS-094."}
+      createdAt: {range: Instant, required: true, description: "DMO-050."}
+      updatedAt: {range: Instant, required: true, description: "DMO-050."}
+
+  # Links (CAS-100 to CAS-106)
+
+  CaseLink:
+    description: "A typed, append-only link from one case to another case, here or at another body. CAS-100."
+    attributes:
+      id: {identifier: true, range: Uuid, description: "DMO-021."}
+      fromCaseId: {range: Case, required: true, description: "CAS-100."}
+      toCaseId: {range: Case, description: "The other case, when this body keeps it. CAS-100."}
+      toExternal: {range: ExternalIdentifier, inlined: true, description: "The other case at another body. CAS-102."}
+      kind: {range: CaseLinkKind, required: true, description: "CAS-100."}
+      decisionRecordId: {range: DecisionRecord, description: "The decision under challenge, for a review, an appeal or a revision. CAS-101."}
+      challengedDecisionActorIds: {range: OpaqueId, multivalued: true, description: "The account of each person that the decision record under challenge names in its decision activity and its review steps, read from that record under DEC-040 and DEC-062. CAS-056."}
+      reason: {range: CodeValue, description: "CAS-100."}
+      createdAt: {range: Instant, required: true, description: "DMO-050."}
+      createdBy: {range: ActingParty, inlined: true, required: true, description: "CAS-100."}
+      endedByLinkId: {range: CaseLink, description: "A later link that ends this one; a link is never deleted. CAS-100."}
+      updatedAt: {range: Instant, required: true, description: "DMO-050."}
+
+  BatchReview:
+    description: >-
+      A search for every case that a rule version, a decision type or a defect touched, and the review
+      task that it opened for each: on the case itself while it is not decided, or on a new linked
+      review case. CAS-106.
+    attributes:
+      id: {identifier: true, range: Uuid, description: "DMO-021."}
+      trigger: {range: BatchTrigger, required: true, description: "CAS-106."}
+      triggerRef: {pattern: "\\S", required: true, description: "The rule version, decision type or defect. CAS-106."}
+      openedAt: {range: Instant, required: true, description: "CAS-106."}
+      openedBy: {range: ActingParty, inlined: true, required: true, description: "CAS-106."}
+      caseIds: {range: Case, multivalued: true, required: true, description: "Every case found. CAS-106."}
+      reviewCaseIds: {range: Case, multivalued: true, description: "The new review cases, one for each case found that a decision record decided. CAS-101, CAS-106."}
+      taskIds: {range: CaseTask, multivalued: true, required: true, description: "One review task per case found. CAS-105, CAS-106."}
+      createdAt: {range: Instant, required: true, description: "DMO-050."}
+      updatedAt: {range: Instant, required: true, description: "DMO-050."}
+
+  # Access, confidentiality and retention (CAS-110 to CAS-116)
+
+  Hold:
+    description: "A hold that blocks the disposal of a case and of its exhibits. CAS-115, OBS-103."
+    attributes:
+      id: {identifier: true, range: Uuid, description: "DMO-021."}
+      caseId: {range: Case, required: true, description: "CAS-115."}
+      kind: {range: HoldKind, required: true, description: "CAS-115."}
+      sourceRef: {pattern: "\\S", required: true, description: "The request, proceeding, investigation or order. CAS-115."}
+      placedAt: {range: Instant, required: true, description: "CAS-115."}
+      placedBy: {range: ActingParty, inlined: true, required: true, description: "CAS-115."}
+      releasedAt: {range: Instant, description: "CAS-115."}
+      releasedBy: {range: ActingParty, inlined: true, description: "Required with releasedAt. CAS-115."}
+      createdAt: {range: Instant, required: true, description: "DMO-050."}
+      updatedAt: {range: Instant, required: true, description: "DMO-050."}
+
+  AccessEvent:
+    description: "A read of a case or of an exhibit by staff, under OBS-042. CAS-111."
+    attributes:
+      id: {identifier: true, range: Uuid, description: "DMO-021."}
+      caseId: {range: Case, required: true, description: "CAS-111."}
+      exhibitId: {range: Exhibit, description: "CAS-111."}
+      actorId: {range: OpaqueId, required: true, description: "IAM-091."}
+      at: {range: Instant, required: true, description: "CAS-111."}
+      purpose: {range: CodeValue, required: true, description: "OBS-042, OBS-095."}
+      holdsRoleOnCase: {range: boolean, required: true, description: "CAS-111."}
+
+  # Profiles (CAS-010 to CAS-014)
+
+  CaseProfile:
+    description: "A jurisdiction profile of cases, released apart from the core rules. CAS-010, CAS-011."
+    attributes:
+      code: {range: CodeValue, required: true, description: "CAS-010."}
+      version: {range: SemanticVersion, required: true, description: "CAS-011."}
+      title: {range: MultilingualText, inlined: true, required: true, description: "DAT-005."}
+      jurisdiction: {range: JurisdictionCode, description: "Absent for core. CAS-010."}
+      comparisonOnly: {range: boolean, description: "True for a profile that serves a comparison fixture only, never a body. CAS-010."}
+      sources: {range: ProfileSource, multivalued: true, inlined_as_list: true, description: "CAS-010."}
+      calendars: {range: CalendarReference, multivalued: true, inlined_as_list: true, description: "CAS-012, CAS-061."}
+      regimes: {range: RegimeRule, multivalued: true, inlined_as_list: true, description: "CAS-022."}
+      expiryEffects: {range: ExpiryEffectRule, multivalued: true, inlined_as_list: true, required: true, description: "CAS-065."}
+      extensionRules: {range: ExtensionNoticeRule, multivalued: true, inlined_as_list: true, description: "CAS-063."}
+      representationRules: {range: RepresentationRule, multivalued: true, inlined_as_list: true, description: "CAS-052."}
+      designatedRepresentativeRules: {range: DesignatedRepresentativeRule, multivalued: true, inlined_as_list: true, description: "CAS-053."}
+      hearingPolicies: {range: HearingPolicy, multivalued: true, inlined_as_list: true, description: "CAS-092, CAS-093."}
+      confidentialityLevels: {range: ConfidentialityLevel, multivalued: true, inlined_as_list: true, description: "CAS-113."}
+      redactionBases: {range: ProfileRedactionBasis, multivalued: true, inlined_as_list: true, description: "CAS-074."}
+      orderGrounds: {range: ProfileCode, multivalued: true, inlined_as_list: true, description: "CAS-094."}
+      rules: {range: ProfileRule, multivalued: true, inlined_as_list: true, description: "The other legal rules of the profile, each with its sources. CAS-011."}
+      defaults: {range: CaseDefaults, inlined: true, description: "Only in core. CAS-014."}
+
+  CalendarReference:
+    description: >-
+      A calendar of a profile of the applications specification, by reference. The holidays stay in
+      that profile; this record repeats only what a check needs. CAS-012, CAS-061.
+    attributes:
+      code: {range: CodeValue, required: true, description: "The code of the CalendarRule. APP-055."}
+      applicationsProfile: {range: CodeValue, required: true, description: "APP-010."}
+      applicationsProfileVersion: {range: SemanticVersion, required: true, description: "APP-011."}
+      url: {range: uri, required: true, description: "The profile file, pinned to a commit. CAS-012."}
+      complete: {range: boolean, required: true, description: "As that profile marks it. APP-055, CAS-013."}
+      validity: {range: DateInterval, inlined: true, required: true, description: "As that profile gives it. APP-055."}
+      timeZone: {range: TimeZoneName, required: true, description: "DAT-030."}
+
+  RegimeRule:
+    description: "A procedural regime of a profile and the steps that it asks for, with its sources. CAS-022."
+    attributes:
+      code: {range: CodeValue, required: true, description: "CAS-022."}
+      regime: {range: ProceduralRegime, required: true, description: "CAS-022."}
+      noticeOfIntent: {range: boolean, required: true, description: "CAS-066."}
+      independentReview: {range: boolean, required: true, description: "CAS-056."}
+      commentOpportunity: {range: boolean, description: "True when the law of the profile lets a decision rely only on evidence that each affected party could answer. CAS-075."}
+      sourceIds: {range: CodeValue, multivalued: true, required: true, description: "CAS-011."}
+
+  ExpiryEffectRule:
+    description: "What the law of a profile says follows the expiry of a kind of clock. CAS-065."
+    attributes:
+      code: {range: CodeValue, required: true, description: "CAS-065."}
+      effect: {range: ExpiryEffect, required: true, description: "CAS-065."}
+      sourceIds: {range: CodeValue, multivalued: true, description: "Required outside core. CAS-011."}
+
+  ExtensionNoticeRule:
+    description: "Whether an extension of a kind of clock needs a notice or a decision, under the law of a profile. CAS-063."
+    attributes:
+      code: {range: CodeValue, required: true, description: "CAS-063."}
+      noticeRequired: {range: boolean, required: true, description: "CAS-063."}
+      decisionRequired: {range: boolean, required: true, description: "CAS-063."}
+      sourceIds: {range: CodeValue, multivalued: true, required: true, description: "CAS-011."}
+
+  RepresentationRule:
+    description: "Who may act for a party, and who may do so for pay, under the law of a profile. CAS-052."
+    attributes:
+      code: {range: CodeValue, required: true, description: "CAS-052."}
+      categories: {range: RepresentativeCategory, multivalued: true, required: true, description: "CAS-052."}
+      paidCategories: {range: RepresentativeCategory, multivalued: true, description: "CAS-052."}
+      sourceIds: {range: CodeValue, multivalued: true, required: true, description: "CAS-011."}
+
+  DesignatedRepresentativeRule:
+    description: "When a designated representative must act for a party, and before which step. CAS-053."
+    attributes:
+      code: {range: CodeValue, required: true, description: "CAS-053."}
+      grounds: {range: CodeValue, multivalued: true, required: true, description: "CAS-053."}
+      before: {range: DesignatedStep, multivalued: true, required: true, description: "hearing, decision. CAS-053."}
+      sourceIds: {range: CodeValue, multivalued: true, required: true, description: "CAS-011."}
+
+  HearingPolicy:
+    description: "The hearing values of a profile: publicity by default, formats, who chooses, recording and the statement of orders. CAS-092, CAS-093."
+    attributes:
+      code: {range: CodeValue, required: true, description: "CAS-092."}
+      publicityDefault: {range: HearingPublicity, required: true, description: "CAS-093."}
+      formats: {range: HearingFormat, multivalued: true, required: true, description: "CAS-092."}
+      formatChosenByRole: {range: ParticipantRole, description: "Absent when the body chooses. CAS-092."}
+      recordingRequired: {range: boolean, required: true, description: "CAS-098."}
+      ordersStatedInDecision: {range: boolean, required: true, description: "CAS-094."}
+      sourceIds: {range: CodeValue, multivalued: true, required: true, description: "CAS-011."}
+
+  ConfidentialityLevel:
+    description: "One level of the confidentiality scheme of a profile. CAS-113."
+    attributes:
+      code: {range: CodeValue, required: true, description: "CAS-113."}
+      rank: {range: integer, minimum_value: 1, required: true, description: "1 is the widest. CAS-113."}
+      label: {range: MultilingualText, inlined: true, required: true, description: "DAT-005."}
+      sourceId: {range: CodeValue, description: "Required outside core. CAS-011."}
+
+  ProfileRedactionBasis:
+    description: "A redaction basis of the scheme that the law of a profile allows, with its sources. CAS-074."
+    attributes:
+      basis: {range: RedactionBasis, required: true, description: "CAS-074."}
+      sourceIds: {range: CodeValue, multivalued: true, required: true, description: "CAS-011."}
+
+  CaseDefaults:
+    description: "The defaults of the core profile, which hold no value of a law. CAS-014."
+    attributes:
+      expiryEffect: {range: ExpiryEffect, required: true, description: "none. CAS-014, CAS-065."}
+      exhibitVisibility: {range: VisibilityClass, required: true, description: "CAS-014, CAS-073."}
+      confidentialityLevel: {range: CodeValue, required: true, description: "CAS-014, CAS-113."}
+      duplicateAction: {range: DuplicateAction, required: true, description: "warn. CAS-014, CAS-104."}
+      workingNotesAreExhibits: {range: boolean, required: true, description: "false. CAS-014, CAS-077."}
+
+enums:
+  CaseTypeStatus:
+    description: CAS-020.
+    permissible_values:
+      draft: {}
+      active: {}
+      retired: {}
+  ProceduralRegime:
+    description: CAS-022.
+    permissible_values:
+      administrative: {}
+      adjudicative: {}
+  CoreCaseState:
+    description: CAS-031.
+    permissible_values:
+      open: {}
+      in-progress: {}
+      suspended: {}
+      awaiting-decision: {}
+      decided: {}
+      closed: {}
+  OpeningCause:
+    description: CAS-030.
+    permissible_values:
+      application: {}
+      own-motion: {}
+      referral: {}
+      appeal: {}
+      review-request: {}
+      complaint: {}
+  OwnerKind:
+    description: CAS-037.
+    permissible_values:
+      person: {}
+      queue: {}
+  CaseFlagKind:
+    description: CAS-038.
+    permissible_values:
+      stalled: {}
+      urgent: {}
+  RefusalGround:
+    description: CAS-055, CAS-056.
+    permissible_values:
+      recused: {}
+      took-part-in-decision-under-review: {}
+  CaseStatusLabel:
+    description: CAS-041.
+    permissible_values:
+      received: {}
+      in-progress: {}
+      action-needed: {}
+      on-hold: {}
+      decision-made: {}
+      closed: {}
+  RepresentationKind:
+    description: CAS-052.
+    permissible_values:
+      iam-representation: {}
+      statutory: {}
+      appointment: {}
+  RepresentativeCategory:
+    description: CAS-052.
+    permissible_values:
+      lawyer: {}
+      notary: {}
+      paralegal: {}
+      licensed-consultant: {}
+      relative: {}
+      non-profit: {}
+      officer-of-body: {}
+      other-person: {}
+  RepresentationScope:
+    description: CAS-052.
+    permissible_values:
+      advise: {}
+      file: {}
+      plead: {}
+      receive-notices: {}
+  DesignatedStep:
+    description: CAS-053.
+    permissible_values:
+      hearing: {}
+      decision: {}
+  RecusalKind:
+    description: CAS-054.
+    permissible_values:
+      declared: {}
+      requested: {}
+  RecusalOutcome:
+    description: CAS-054.
+    permissible_values:
+      pending: {}
+      upheld: {}
+      dismissed: {}
+      withdrawn: {}
+  AccommodationOutcome:
+    description: CAS-057.
+    permissible_values:
+      pending: {}
+      granted: {}
+      partly-granted: {}
+      refused: {}
+  ClockScope:
+    description: CAS-060.
+    permissible_values:
+      case: {}
+      task: {}
+      hearing: {}
+  ObligedParty:
+    description: CAS-060.
+    permissible_values:
+      body: {}
+      participant: {}
+  SuspensionCause:
+    description: CAS-062.
+    permissible_values:
+      request: {}
+      task: {}
+      hearing: {}
+      order: {}
+      accommodation: {}
+      linked-case: {}
+  SuspensionEffect:
+    description: CAS-064.
+    permissible_values:
+      pause: {}
+      restart: {}
+  SuspensionEnding:
+    description: CAS-064.
+    permissible_values:
+      resumed: {}
+      clock-stopped: {}
+  MissingValueCode:
+    description: CAS-013.
+    permissible_values:
+      calendar-incomplete: {}
+      calendar-ended: {}
+      no-day-count: {}
+      no-calendar: {}
+  VisibilityClass:
+    description: "The four classes of REG-070, from the widest to the narrowest. CAS-073."
+    permissible_values:
+      public: {}
+      parties: {}
+      agency: {}
+      restricted: {}
+  RenditionKind:
+    description: CAS-074.
+    permissible_values:
+      redacted: {}
+      pdfa: {}
+      transcript: {}
+  Producer:
+    description: CAS-071.
+    permissible_values:
+      person: {}
+      system: {}
+  TaskState:
+    description: CAS-080.
+    permissible_values:
+      open: {}
+      in-progress: {}
+      completed: {}
+      cancelled: {}
+  HearingStatus:
+    description: CAS-090.
+    permissible_values:
+      requested: {}
+      scheduled: {}
+      postponed: {}
+      adjourned: {}
+      held: {}
+      cancelled: {}
+  SessionStatus:
+    description: CAS-091, CAS-097.
+    permissible_values:
+      scheduled: {}
+      held: {}
+      adjourned: {}
+      cancelled: {}
+  HearingPublicity:
+    description: CAS-093.
+    permissible_values:
+      public: {}
+      private: {}
+      partly-private: {}
+  AttendanceStatus:
+    description: CAS-096.
+    permissible_values:
+      present: {}
+      absent: {}
+      excused: {}
+  OrderScope:
+    description: CAS-094.
+    permissible_values:
+      case: {}
+      hearing: {}
+      exhibit: {}
+      participant-identity: {}
+  BatchTrigger:
+    description: CAS-106.
+    permissible_values:
+      rule-version: {}
+      decision-type: {}
+      defect: {}
+  HoldKind:
+    description: CAS-115.
+    permissible_values:
+      access-request: {}
+      review-or-appeal: {}
+      litigation: {}
+      investigation: {}
+      order: {}
+  FinalDisposition:
+    description: CAS-114.
+    permissible_values:
+      destroy: {}
+      transfer: {}
+      keep: {}
+  DuplicateAction:
+    description: CAS-104.
+    permissible_values:
+      warn: {}
+  ParticipantRole:
+    description: "Generated from the concept scheme case-participant-roles, release 0.1.0, in vocabularies/case-participant-roles.ttl. CAS-051, VOC-060 to VOC-063."
+    enum_uri: case:ParticipantRole
+    see_also: ["https://fpsot.org/vocabularies/case-participant-roles"]
+    permissible_values:
+      applicant: {meaning: "casrole:applicant", description: "The party who asked for the matter that the case handles."}
+      respondent: {meaning: "casrole:respondent", description: "The party who answers a matter that the body or another party raises against it."}
+      interested-party: {meaning: "casrole:interested-party", description: "A party whose own interest the outcome affects, without being the applicant or the respondent."}
+      third-party: {meaning: "casrole:third-party", description: "A person or a body whose information or rights the case touches, and who is not a party to it."}
+      intervener: {meaning: "casrole:intervener", description: "A person or a body that the body lets take part in the case to give its view."}
+      representative: {meaning: "casrole:representative", description: "A person who acts for a party under a representation, a mandate or a statutory basis."}
+      designated-representative: {meaning: "casrole:designated-representative", description: "A person whom the body designates to act for a party who cannot take part alone, such as a minor."}
+      handler: {meaning: "casrole:handler", description: "A staff member who handles the substance of the case."}
+      recommending-officer: {meaning: "casrole:recommending-officer", description: "A staff member who drafts or recommends the decision without making it."}
+      decision-maker: {meaning: "casrole:decision-maker", description: "The staff member or the office holder who makes the decision that ends the matter."}
+      reviewer: {meaning: "casrole:reviewer", description: "A staff member who reviews a decision or a recommendation."}
+      adviser: {meaning: "casrole:adviser", description: "A staff member or an expert of the body who gives an opinion to the handling."}
+      member: {meaning: "casrole:member", description: "A member of a tribunal or a panel who hears and decides the case."}
+      interpreter: {meaning: "casrole:interpreter", description: "A person who interprets for a participant during the case."}
+      witness: {meaning: "casrole:witness", description: "A person who gives evidence of facts in the case."}
+      expert: {meaning: "casrole:expert", description: "A person who gives an expert opinion in the case."}
+      observer: {meaning: "casrole:observer", description: "A person whom the law or the body lets attend without taking part."}
+  ClosureReason:
+    description: "Generated from the concept scheme case-closure-reasons, release 0.1.0, in vocabularies/case-closure-reasons.ttl. CAS-034, VOC-060 to VOC-063."
+    enum_uri: case:ClosureReason
+    see_also: ["https://fpsot.org/vocabularies/case-closure-reasons"]
+    permissible_values:
+      decided: {meaning: "casclose:decided", description: "A decision record ended the matter."}
+      withdrawn: {meaning: "casclose:withdrawn", description: "The party who started the matter withdrew it."}
+      abandoned: {meaning: "casclose:abandoned", description: "The party stopped taking part, and the body closed the case under its rules."}
+      agreement: {meaning: "casclose:agreement", description: "The parties settled the matter."}
+      no-further-action: {meaning: "casclose:no-further-action", description: "The body closed the matter without a decision on it."}
+      merged: {meaning: "casclose:merged", description: "Another case took over the matter, under a merged-into link."}
+      entered-in-error: {meaning: "casclose:entered-in-error", description: "Staff opened the case by mistake."}
+  SuspensionReason:
+    description: "Generated from the concept scheme case-suspension-reasons, release 0.1.0, in vocabularies/case-suspension-reasons.ttl. CAS-062, VOC-060 to VOC-063."
+    enum_uri: case:SuspensionReason
+    see_also: ["https://fpsot.org/vocabularies/case-suspension-reasons"]
+    permissible_values:
+      information-requested: {meaning: "cassusp:information-requested", description: "The body asked a participant for information."}
+      party-request: {meaning: "cassusp:party-request", description: "A party asked for the suspension."}
+      consultation-pending: {meaning: "cassusp:consultation-pending", description: "The body waits for an opinion that it asked for."}
+      hearing-pending: {meaning: "cassusp:hearing-pending", description: "The clock waits for a hearing."}
+      order: {meaning: "cassusp:order", description: "An order of a body or a court suspended the clock."}
+      accommodation: {meaning: "cassusp:accommodation", description: "An accommodation of a participant needs more time."}
+      related-case-pending: {meaning: "cassusp:related-case-pending", description: "The clock waits for an event in a linked case."}
+  CaseLinkKind:
+    description: "Generated from the concept scheme case-link-kinds, release 0.1.0, in vocabularies/case-link-kinds.ttl. CAS-100, VOC-060 to VOC-063."
+    enum_uri: case:CaseLinkKind
+    see_also: ["https://fpsot.org/vocabularies/case-link-kinds"]
+    permissible_values:
+      review-of: {meaning: "caslink:review-of", description: "This case reviews a decision of the other case."}
+      reconsideration-of: {meaning: "caslink:reconsideration-of", description: "This case reconsiders a decision of the other case."}
+      appeal-of: {meaning: "caslink:appeal-of", description: "This case is an appeal against a decision of the other case."}
+      revision-of: {meaning: "caslink:revision-of", description: "This case revises or revokes a decision that the same tribunal made in the other case."}
+      judicial-review-of: {meaning: "caslink:judicial-review-of", description: "A court reviews a decision of the other case."}
+      referred-back-from: {meaning: "caslink:referred-back-from", description: "A court or a tribunal sent the matter back from the other case."}
+      follow-up-of: {meaning: "caslink:follow-up-of", description: "The other case gave rise to this one."}
+      part-of: {meaning: "caslink:part-of", description: "This case handles one part of the matter of the other case."}
+      merged-into: {meaning: "caslink:merged-into", description: "The other case took over the matter of this one."}
+      split-from: {meaning: "caslink:split-from", description: "This case took over part of the matter of the other one."}
+      duplicate-of: {meaning: "caslink:duplicate-of", description: "This case handles the same matter for the same party as the other one."}
+      related: {meaning: "caslink:related", description: "The other case bears on this one in another way."}
+  ExpiryEffect:
+    description: "Generated from the concept scheme case-expiry-effects, release 0.1.0, in vocabularies/case-expiry-effects.ttl. CAS-065, VOC-060 to VOC-063."
+    enum_uri: case:ExpiryEffect
+    see_also: ["https://fpsot.org/vocabularies/case-expiry-effects"]
+    permissible_values:
+      none: {meaning: "casexp:none", description: "The expiry has no legal effect of its own."}
+      deemed-acceptance: {meaning: "casexp:deemed-acceptance", description: "The law deems the request accepted."}
+      deemed-rejection: {meaning: "casexp:deemed-rejection", description: "The law deems the request rejected."}
+      opens-recourse: {meaning: "casexp:opens-recourse", description: "The expiry opens a recourse to another body."}
+      judicial-remedy: {meaning: "casexp:judicial-remedy", description: "Only a court can order the body to act."}
+  HearingFormat:
+    description: "Generated from the concept scheme case-hearing-formats, release 0.1.0, in vocabularies/case-hearing-formats.ttl. CAS-092, VOC-060 to VOC-063."
+    enum_uri: case:HearingFormat
+    see_also: ["https://fpsot.org/vocabularies/case-hearing-formats"]
+    permissible_values:
+      in-person: {meaning: "casfmt:in-person", description: "The participants meet in one place."}
+      video: {meaning: "casfmt:video", description: "The participants meet by videoconference."}
+      telephone: {meaning: "casfmt:telephone", description: "The participants meet by telephone."}
+      written: {meaning: "casfmt:written", description: "The participants make their case in writing, without a meeting."}
+      hybrid: {meaning: "casfmt:hybrid", description: "Some participants meet in one place and others join remotely."}
+  ConfidentialityOrderKind:
+    description: "Generated from the concept scheme case-confidentiality-order-kinds, release 0.1.0, in vocabularies/case-confidentiality-order-kinds.ttl. CAS-094, VOC-060 to VOC-063."
+    enum_uri: case:ConfidentialityOrderKind
+    see_also: ["https://fpsot.org/vocabularies/case-confidentiality-order-kinds"]
+    permissible_values:
+      in-camera: {meaning: "casorder:in-camera", description: "A hearing or part of it takes place without the public."}
+      non-publication: {meaning: "casorder:non-publication", description: "Nobody may publish what the order names."}
+      non-disclosure: {meaning: "casorder:non-disclosure", description: "Some participants may not receive what the order names."}
+      non-broadcast: {meaning: "casorder:non-broadcast", description: "Nobody may broadcast what the order names."}
+      restricted-record: {meaning: "casorder:restricted-record", description: "Access to the record or to part of it is restricted."}
+      sealed-exhibit: {meaning: "casorder:sealed-exhibit", description: "An exhibit stays sealed."}
+      anonymized-publication: {meaning: "casorder:anonymized-publication", description: "A publication leaves out what would identify a person."}
+  RedactionBasis:
+    description: "Generated from the concept scheme case-redaction-bases, release 0.1.0, in vocabularies/case-redaction-bases.ttl. CAS-074, VOC-060 to VOC-063."
+    enum_uri: case:RedactionBasis
+    see_also: ["https://fpsot.org/vocabularies/case-redaction-bases"]
+    permissible_values:
+      third-party-personal-information: {meaning: "casredact:third-party-personal-information", description: "The part holds personal information about someone else."}
+      third-party-business-information: {meaning: "casredact:third-party-business-information", description: "The part holds confidential business information of someone else."}
+      privileged: {meaning: "casredact:privileged", description: "The part is covered by professional secrecy or legal privilege."}
+      security: {meaning: "casredact:security", description: "Disclosure of the part could harm security."}
+      ongoing-investigation: {meaning: "casredact:ongoing-investigation", description: "Disclosure of the part could harm an investigation."}
+      deliberative: {meaning: "casredact:deliberative", description: "The part is an opinion or a draft that the law protects while the decision is prepared."}
+      order: {meaning: "casredact:order", description: "A confidentiality order covers the part."}

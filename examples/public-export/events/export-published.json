@@ -1,0 +1,20 @@
+{
+  "specversion": "1.0",
+  "id": "019b000e-0000-7000-8000-000936903365",
+  "source": "https://permis.saint-exemple.example/permits",
+  "type": "org.fpsot.permits.export.published",
+  "subject": "saint-exemple-permits-open-data",
+  "time": "2026-12-11T05:10:00Z",
+  "datacontenttype": "application/json",
+  "data": {
+    "exportCode": "saint-exemple-permits-open-data",
+    "asOf": "2026-09-01T05:00:00Z",
+    "lastFilingSequence": 3,
+    "rowCount": 3,
+    "publishedAt": "2026-12-11T05:10:00Z",
+    "actor": {
+      "actorId": "service-permis",
+      "role": "service"
+    }
+  }
+}

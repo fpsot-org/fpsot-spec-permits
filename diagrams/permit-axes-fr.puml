@@ -1,0 +1,29 @@
+@startuml permit-axes-fr
+' SPDX-License-Identifier: Community-Spec-1.0
+' Les quatre axes d’un permis (spec/fr/lifecycle-and-filings.adoc, PRM-030 à PRM-039).
+title Les quatre axes d’un permis
+skinparam monochrome true
+rectangle "État du dossier de demande\n(APP-030, demandes)" as app {
+  card "submitted → in-review →\ninformation-requested → decided" as appstates
+}
+rectangle "Résultat et issue de la décision\n(DEC-024, décisions)" as dec {
+  card "decided : granted | refused\nreferred | insufficient-information" as decstates
+}
+rectangle "État du cycle de vie du droit\n(REG-045, PRM-031, PRM-032)" as reg {
+  card "par acte, fixé par les déclarations :\nissued | suspended | revoked |\nsurrendered | cancelled | closed" as act
+  card "par le temps, calculé à la consultation :\nnot-yet-valid | active | expired | lapsed" as time
+}
+rectangle "Avancement des inspections\n(PRM-075, dérivé du plan)" as insp {
+  card "not-started | in-progress |\ncomplete | not-applicable" as progress
+}
+app -[hidden]right- dec
+dec -[hidden]right- reg
+reg -[hidden]right- insp
+rectangle "Enregistrements distincts, jamais des états" as sep {
+  card "certificat d’occupation :\ndroit de sa propre classe" as occ
+  card "recours ou ordonnance :\nlien entre affaires (CAS-100)" as appeal
+  card "frais dus :\nétat de demande de paiement (FEE-045)" as fee
+  card "arrêt des travaux :\ncharge (REG-059)" as stop
+}
+reg -down-> sep : une seule colonne d’état mélangée\nest non conforme (PRM-030)
+@enduml

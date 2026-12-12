@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fpsot.org/schemas/permits/events/org.fpsot.permits.plan.changed.schema.json",
+  "$comment": "SPDX-License-Identifier: Community-Spec-1.0. FPSOT permits event data (PRM-111). The data holds identifiers, codes and instants only, never a name, an address, an amount, a description or the value of an identifier (REG-103). A consumer reads the record by its id, with its own authority. The CloudEvents attributes follow API-101.",
+  "title": "org.fpsot.permits.plan.changed",
+  "description": "The inspection plan of a permit was derived or re-derived (PRM-074).",
+  "type": "object",
+  "required": [
+    "planId",
+    "entitlementId",
+    "revision",
+    "outstandingRequiredCount",
+    "derivedAt",
+    "actor"
+  ],
+  "properties": {
+    "planId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "The plan."
+    },
+    "entitlementId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "The permit."
+    },
+    "supersedesPlanId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "The plan replaced."
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "PRM-035."
+    },
+    "outstandingRequiredCount": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "PRM-075."
+    },
+    "nextExpectedEvent": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "PRM-075."
+    },
+    "derivedAt": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,9})?Z$",
+      "description": "When."
+    },
+    "actor": {
+      "type": "object",
+      "required": [
+        "actorId",
+        "role"
+      ],
+      "properties": {
+        "actorId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._~:/-]{1,255}$",
+          "description": "The account that acted, by an opaque id, never a name (IAM-057, OBS-092)."
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "holder",
+            "representative",
+            "staff",
+            "inspector",
+            "supervisor",
+            "service",
+            "third-party"
+          ],
+          "description": "The role of the actor (PRM-111)."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Who acted: an opaque account id and a role, no personal data (PRM-111)."
+    }
+  },
+  "additionalProperties": false
+}

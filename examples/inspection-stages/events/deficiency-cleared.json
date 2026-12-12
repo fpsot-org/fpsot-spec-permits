@@ -1,0 +1,21 @@
+{
+  "specversion": "1.0",
+  "id": "019b000e-0000-7000-8000-000642144311",
+  "source": "https://permis.saint-exemple.example/permits",
+  "type": "org.fpsot.permits.deficiency.changed",
+  "subject": "019b0003-0000-7000-8000-000000000003",
+  "time": "2026-07-29T14:00:00Z",
+  "datacontenttype": "application/json",
+  "data": {
+    "deficiencyId": "019b0010-0000-7000-8000-000000000001",
+    "entitlementId": "019b0003-0000-7000-8000-000000000003",
+    "inspectionId": "019b0008-0000-7000-8000-000000000016",
+    "change": "cleared",
+    "severity": "life-safety",
+    "changedAt": "2026-07-29T14:00:00Z",
+    "actor": {
+      "actorId": "inspecteur-0107",
+      "role": "inspector"
+    }
+  }
+}

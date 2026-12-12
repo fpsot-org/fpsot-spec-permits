@@ -1,0 +1,6 @@
+uri,code,labelEn,labelFr,definitionEn,definitionFr,broader,deprecated,replacedBy
+https://fpsot.org/vocabularies/point-sources/concepts/address-point,address-point,Address point,Point d’adresse,The point of the civic address in the address reference of the profile.,Le point de l’adresse civique dans le référentiel d’adresses du profil.,,false,
+https://fpsot.org/vocabularies/point-sources/concepts/building-footprint,building-footprint,Building footprint,Empreinte du bâtiment,The centroid of the footprint of the building.,Le centroïde de l’empreinte du bâtiment.,,false,
+https://fpsot.org/vocabularies/point-sources/concepts/parcel-centroid,parcel-centroid,Parcel centroid,Centroïde de la parcelle,The centroid of the parcel or the assessment unit.,Le centroïde de la parcelle ou de l’unité d’évaluation.,,false,
+https://fpsot.org/vocabularies/point-sources/concepts/staff-placed,staff-placed,Staff placed,Placé par le personnel,A point that staff placed on a map.,Un point que le personnel a placé sur une carte.,,false,
+https://fpsot.org/vocabularies/point-sources/concepts/street-segment,street-segment,Street segment,Tronçon de rue,"A point on the nearest street segment, when no finer source exists.","Un point sur le tronçon de rue le plus proche, faute d’une source plus fine.",,false,

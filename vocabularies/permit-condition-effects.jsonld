@@ -1,0 +1,227 @@
+{
+  "@context": {
+    "dct": "http://purl.org/dc/terms/",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-condition-effects",
+      "@type": "skos:ConceptScheme",
+      "dct:license": {
+        "@id": "https://spdx.org/licenses/Community-Spec-1.0"
+      },
+      "dct:modified": {
+        "@type": "xsd:date",
+        "@value": "2026-12-11"
+      },
+      "dct:publisher": {
+        "@id": "https://fpsot.org/"
+      },
+      "owl:versionInfo": "0.1.0",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "What an open condition blocks (PRM-056). Closed list."
+        },
+        {
+          "@language": "fr",
+          "@value": "Ce qu’une condition ouverte bloque (PRM-056). Liste fermée."
+        }
+      ],
+      "skos:hasTopConcept": [
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-condition-effects/concepts/blocks-close-out"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-condition-effects/concepts/blocks-issue"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-condition-effects/concepts/blocks-occupancy"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-condition-effects/concepts/blocks-stage"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-condition-effects/concepts/notice-only"
+        }
+      ],
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Permit condition effects"
+        },
+        {
+          "@language": "fr",
+          "@value": "Effets des conditions des permis"
+        }
+      ],
+      "skos:scopeNote": [
+        {
+          "@language": "en",
+          "@value": "Closed list: a minor release cannot add concepts, since the rules of the permits specification name each one."
+        },
+        {
+          "@language": "fr",
+          "@value": "Liste fermée : une version mineure ne peut pas ajouter de concepts, puisque les règles de la spécification sur les permis nomment chacun d’eux."
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-condition-effects/concepts/blocks-close-out",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The permit cannot close as completed while the condition is open."
+        },
+        {
+          "@language": "fr",
+          "@value": "Le permis ne peut pas être fermé pour travaux achevés tant que la condition est ouverte."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-condition-effects"
+      },
+      "skos:notation": "blocks-close-out",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Blocks close-out"
+        },
+        {
+          "@language": "fr",
+          "@value": "Bloque la fermeture"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-condition-effects"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-condition-effects/concepts/blocks-issue",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The permit cannot issue while the condition is open."
+        },
+        {
+          "@language": "fr",
+          "@value": "Le permis ne peut pas être délivré tant que la condition est ouverte."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-condition-effects"
+      },
+      "skos:notation": "blocks-issue",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Blocks issue"
+        },
+        {
+          "@language": "fr",
+          "@value": "Bloque la délivrance"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-condition-effects"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-condition-effects/concepts/blocks-occupancy",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "No occupancy certificate issues while the condition is open."
+        },
+        {
+          "@language": "fr",
+          "@value": "Aucun certificat d’occupation n’est délivré tant que la condition est ouverte."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-condition-effects"
+      },
+      "skos:notation": "blocks-occupancy",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Blocks occupancy"
+        },
+        {
+          "@language": "fr",
+          "@value": "Bloque l’occupation"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-condition-effects"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-condition-effects/concepts/blocks-stage",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The stage named in the scope cannot pass while the condition is open."
+        },
+        {
+          "@language": "fr",
+          "@value": "L’étape nommée dans la portée ne peut pas être réussie tant que la condition est ouverte."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-condition-effects"
+      },
+      "skos:notation": "blocks-stage",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Blocks a stage"
+        },
+        {
+          "@language": "fr",
+          "@value": "Bloque une étape"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-condition-effects"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-condition-effects/concepts/notice-only",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The condition informs, and blocks nothing."
+        },
+        {
+          "@language": "fr",
+          "@value": "La condition informe, et ne bloque rien."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-condition-effects"
+      },
+      "skos:notation": "notice-only",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Notice only"
+        },
+        {
+          "@language": "fr",
+          "@value": "Avis seulement"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-condition-effects"
+      }
+    }
+  ]
+}

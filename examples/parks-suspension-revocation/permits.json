@@ -1,0 +1,988 @@
+{
+  "exportedAt": "2026-12-11T10:00:00Z",
+  "registerCode": "parc-exemple-permits",
+  "permitTypes": [
+    {
+      "code": "parks-development-permit",
+      "version": "1.0.0",
+      "status": "active",
+      "issuingAuthorityPartyId": "019b0001-0000-7000-8000-000000000002",
+      "title": {
+        "en": "Park development permit",
+        "fr": "Permis d’aménagement dans un parc"
+      },
+      "kind": "parks-land-use",
+      "workClasses": [
+        "new",
+        "alteration"
+      ],
+      "entitlementClass": "permit",
+      "applicationService": "parks-development-permit-application",
+      "formVersion": "2026-01",
+      "grantDecisionType": "permit-grant",
+      "requiredDocuments": [
+        {
+          "code": "site-plan",
+          "title": {
+            "en": "Site plan",
+            "fr": "Plan d’implantation"
+          }
+        },
+        {
+          "code": "construction-plans",
+          "title": {
+            "en": "Plans",
+            "fr": "Plans"
+          }
+        }
+      ],
+      "decisionRuleCode": "parks-superintendent-discretionary",
+      "serviceStandards": [
+        {
+          "code": "decision",
+          "startEvent": "application-complete",
+          "stopEvent": "decision-recorded",
+          "target": "P60D",
+          "targetPercent": 90
+        }
+      ],
+      "feeScheduleCode": "parks-development-permit-fees",
+      "feeScheduleVersion": "2026.1.0",
+      "sanctions": {
+        "en": "Works that depart from the permit or its conditions may lead to an order to stop, a case and a revocation under the by-law.",
+        "fr": "Des travaux qui s’écartent du permis ou de ses conditions peuvent mener à une ordonnance d’arrêt, à une affaire et à une révocation selon le règlement."
+      },
+      "holderNamePublic": false,
+      "dwellingGeneralization": false,
+      "profiles": [
+        {
+          "code": "core",
+          "version": "0.1.0"
+        },
+        {
+          "code": "ca-federal",
+          "version": "0.1.0"
+        }
+      ],
+      "stages": [
+        {
+          "code": "final",
+          "label": {
+            "en": "Final",
+            "fr": "Finale"
+          },
+          "kind": "final",
+          "mandatory": false,
+          "sourceVerified": true,
+          "order": 1
+        }
+      ],
+      "validityTermCode": "parks-permit-two-years",
+      "conditionClauseCodes": [
+        "building-code-conformity"
+      ]
+    }
+  ],
+  "organizations": [
+    {
+      "id": "019b0001-0000-7000-8000-000000000002",
+      "partyType": "organization",
+      "createdAt": "2026-01-05T14:00:00Z",
+      "updatedAt": "2026-01-05T14:00:00Z",
+      "names": [
+        {
+          "name": "Agence des parcs exemple",
+          "nameType": "legal",
+          "language": "fr"
+        }
+      ]
+    },
+    {
+      "id": "019b0001-0000-7000-8000-000000000005",
+      "partyType": "organization",
+      "createdAt": "2026-01-05T14:00:00Z",
+      "updatedAt": "2026-01-05T14:00:00Z",
+      "names": [
+        {
+          "name": "Relevés aériens Exemple inc.",
+          "nameType": "legal",
+          "language": "fr"
+        }
+      ]
+    }
+  ],
+  "subjects": [
+    {
+      "id": "019b0002-0000-7000-8000-000000000011",
+      "assetKind": "permit-subject",
+      "createdAt": "2026-01-10T14:00:00Z",
+      "updatedAt": "2026-01-10T14:00:00Z",
+      "identifiers": [
+        {
+          "scheme": "building-id",
+          "value": "00-0000",
+          "searchKey": "00-0000"
+        }
+      ],
+      "addressText": "Lot 7, chemin du Lac-Exemple, parc exemple",
+      "address": {
+        "addressScheme": "federal-parcel",
+        "civicNumber": "Lot",
+        "street": "7",
+        "locality": "Parc exemple",
+        "region": "QC",
+        "country": "CA",
+        "language": "fr"
+      },
+      "point": {
+        "type": "Point",
+        "coordinates": [
+          -66.123456,
+          50.123456
+        ]
+      },
+      "pointSource": "parcel-centroid",
+      "pointMethod": "geocoding against the address and road reference of the profile"
+    }
+  ],
+  "entitlements": [
+    {
+      "id": "019b0003-0000-7000-8000-000000000012",
+      "entitlementClass": "permit",
+      "number": {
+        "scheme": "permit-number",
+        "value": "PA-2025-0012",
+        "searchKey": "PA20250012"
+      },
+      "validity": {
+        "start": "2025-05-05",
+        "end": "2027-05-05"
+      },
+      "lifecycleState": "revoked",
+      "parties": [
+        {
+          "partyId": "019b0001-0000-7000-8000-000000000005",
+          "role": "holder"
+        }
+      ],
+      "assetIds": [
+        "019b0002-0000-7000-8000-000000000011"
+      ],
+      "conditions": [
+        {
+          "code": "building-code-conformity"
+        }
+      ]
+    }
+  ],
+  "filings": [
+    {
+      "id": "019b000d-0000-7000-8000-000000000091",
+      "createdAt": "2025-05-05T14:00:00Z",
+      "updatedAt": "2025-05-05T14:00:00Z",
+      "registerCode": "parc-exemple-permits",
+      "filingType": "issue",
+      "category": "change",
+      "sequence": 1,
+      "submittedAt": "2025-05-05T14:00:00Z",
+      "effectiveAt": "2025-05-05T14:00:00Z",
+      "completedAt": "2025-05-05T14:00:00Z",
+      "processingStatus": "completed",
+      "paymentStatus": "paid",
+      "reviewStatus": "approved",
+      "actorId": "agent-permis-0042",
+      "onBehalfOfPartyId": "019b0001-0000-7000-8000-000000000005",
+      "authority": {
+        "kind": "statutory-power",
+        "legalSource": {
+          "uri": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2024-230/FullText.html#s-11"
+        }
+      },
+      "decisionIds": [
+        "019b0005-0000-7000-8000-000000000019"
+      ],
+      "changes": {
+        "opens": {
+          "entitlements": [
+            {
+              "id": "019b0003-0000-7000-8000-000000000012",
+              "entitlementClass": "permit",
+              "number": {
+                "scheme": "permit-number",
+                "value": "PA-2025-0012",
+                "searchKey": "PA20250012"
+              },
+              "validity": {
+                "start": "2025-05-05",
+                "end": "2027-05-05"
+              },
+              "lifecycleState": "issued",
+              "parties": [
+                {
+                  "partyId": "019b0001-0000-7000-8000-000000000005",
+                  "role": "holder"
+                }
+              ],
+              "assetIds": [
+                "019b0002-0000-7000-8000-000000000011"
+              ],
+              "conditions": [
+                {
+                  "code": "building-code-conformity"
+                }
+              ]
+            }
+          ],
+          "assets": [
+            {
+              "id": "019b0002-0000-7000-8000-000000000011",
+              "assetKind": "permit-subject",
+              "createdAt": "2026-01-10T14:00:00Z",
+              "updatedAt": "2026-01-10T14:00:00Z",
+              "identifiers": [
+                {
+                  "scheme": "building-id",
+                  "value": "00-0000",
+                  "searchKey": "00-0000"
+                }
+              ],
+              "addressText": "Lot 7, chemin du Lac-Exemple, parc exemple",
+              "address": {
+                "addressScheme": "federal-parcel",
+                "civicNumber": "Lot",
+                "street": "7",
+                "locality": "Parc exemple",
+                "region": "QC",
+                "country": "CA",
+                "language": "fr"
+              },
+              "point": {
+                "type": "Point",
+                "coordinates": [
+                  -66.123456,
+                  50.123456
+                ]
+              },
+              "pointSource": "parcel-centroid",
+              "pointMethod": "geocoding against the address and road reference of the profile"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "019b000d-0000-7000-8000-000000000092",
+      "createdAt": "2025-06-02T13:00:00Z",
+      "updatedAt": "2025-06-02T13:00:00Z",
+      "registerCode": "parc-exemple-permits",
+      "filingType": "works-started",
+      "category": "change",
+      "sequence": 2,
+      "submittedAt": "2025-06-02T13:00:00Z",
+      "effectiveAt": "2025-06-02T13:00:00Z",
+      "completedAt": "2025-06-02T13:00:00Z",
+      "processingStatus": "completed",
+      "paymentStatus": "not-required",
+      "reviewStatus": "approved",
+      "actorId": "agent-permis-0042",
+      "onBehalfOfPartyId": "019b0001-0000-7000-8000-000000000005",
+      "authority": {
+        "kind": "own-behalf"
+      },
+      "changes": {
+        "ends": [
+          {
+            "kind": "entitlement",
+            "entityId": "019b0003-0000-7000-8000-000000000012"
+          }
+        ],
+        "opens": {
+          "entitlements": [
+            {
+              "id": "019b0003-0000-7000-8000-000000000012",
+              "entitlementClass": "permit",
+              "number": {
+                "scheme": "permit-number",
+                "value": "PA-2025-0012",
+                "searchKey": "PA20250012"
+              },
+              "validity": {
+                "start": "2025-05-05",
+                "end": "2027-05-05"
+              },
+              "lifecycleState": "issued",
+              "parties": [
+                {
+                  "partyId": "019b0001-0000-7000-8000-000000000005",
+                  "role": "holder"
+                }
+              ],
+              "assetIds": [
+                "019b0002-0000-7000-8000-000000000011"
+              ],
+              "conditions": [
+                {
+                  "code": "building-code-conformity"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "019b000d-0000-7000-8000-000000000093",
+      "createdAt": "2025-09-10T14:30:00Z",
+      "updatedAt": "2025-09-10T14:30:00Z",
+      "registerCode": "parc-exemple-permits",
+      "filingType": "suspend",
+      "category": "change",
+      "sequence": 3,
+      "submittedAt": "2025-09-10T14:30:00Z",
+      "effectiveAt": "2025-09-10T14:30:00Z",
+      "completedAt": "2025-09-10T14:30:00Z",
+      "processingStatus": "completed",
+      "paymentStatus": "not-required",
+      "reviewStatus": "approved",
+      "actorId": "agent-permis-0042",
+      "onBehalfOfPartyId": "019b0001-0000-7000-8000-000000000005",
+      "authority": {
+        "kind": "statutory-power",
+        "legalSource": {
+          "uri": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2024-230/FullText.html#s-18"
+        }
+      },
+      "decisionIds": [
+        "019b0005-0000-7000-8000-000000000020"
+      ],
+      "changes": {
+        "ends": [
+          {
+            "kind": "entitlement",
+            "entityId": "019b0003-0000-7000-8000-000000000012"
+          }
+        ],
+        "opens": {
+          "entitlements": [
+            {
+              "id": "019b0003-0000-7000-8000-000000000012",
+              "entitlementClass": "permit",
+              "number": {
+                "scheme": "permit-number",
+                "value": "PA-2025-0012",
+                "searchKey": "PA20250012"
+              },
+              "validity": {
+                "start": "2025-05-05",
+                "end": "2027-05-05"
+              },
+              "lifecycleState": "suspended",
+              "parties": [
+                {
+                  "partyId": "019b0001-0000-7000-8000-000000000005",
+                  "role": "holder"
+                }
+              ],
+              "assetIds": [
+                "019b0002-0000-7000-8000-000000000011"
+              ],
+              "conditions": [
+                {
+                  "code": "building-code-conformity"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "019b000d-0000-7000-8000-000000000094",
+      "createdAt": "2025-10-15T14:30:00Z",
+      "updatedAt": "2025-10-15T14:30:00Z",
+      "registerCode": "parc-exemple-permits",
+      "filingType": "reinstate",
+      "category": "change",
+      "sequence": 4,
+      "submittedAt": "2025-10-15T14:30:00Z",
+      "effectiveAt": "2025-10-15T14:30:00Z",
+      "completedAt": "2025-10-15T14:30:00Z",
+      "processingStatus": "completed",
+      "paymentStatus": "not-required",
+      "reviewStatus": "approved",
+      "actorId": "agent-permis-0042",
+      "onBehalfOfPartyId": "019b0001-0000-7000-8000-000000000005",
+      "authority": {
+        "kind": "statutory-power",
+        "legalSource": {
+          "uri": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2024-230/FullText.html#s-18"
+        }
+      },
+      "decisionIds": [
+        "019b0005-0000-7000-8000-000000000021"
+      ],
+      "changes": {
+        "ends": [
+          {
+            "kind": "entitlement",
+            "entityId": "019b0003-0000-7000-8000-000000000012"
+          }
+        ],
+        "opens": {
+          "entitlements": [
+            {
+              "id": "019b0003-0000-7000-8000-000000000012",
+              "entitlementClass": "permit",
+              "number": {
+                "scheme": "permit-number",
+                "value": "PA-2025-0012",
+                "searchKey": "PA20250012"
+              },
+              "validity": {
+                "start": "2025-05-05",
+                "end": "2027-05-05"
+              },
+              "lifecycleState": "issued",
+              "parties": [
+                {
+                  "partyId": "019b0001-0000-7000-8000-000000000005",
+                  "role": "holder"
+                }
+              ],
+              "assetIds": [
+                "019b0002-0000-7000-8000-000000000011"
+              ],
+              "conditions": [
+                {
+                  "code": "building-code-conformity"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "019b000d-0000-7000-8000-000000000095",
+      "createdAt": "2026-04-20T14:45:00Z",
+      "updatedAt": "2026-04-20T14:45:00Z",
+      "registerCode": "parc-exemple-permits",
+      "filingType": "suspend",
+      "category": "change",
+      "sequence": 5,
+      "submittedAt": "2026-04-20T14:45:00Z",
+      "effectiveAt": "2026-04-20T14:45:00Z",
+      "completedAt": "2026-04-20T14:45:00Z",
+      "processingStatus": "completed",
+      "paymentStatus": "not-required",
+      "reviewStatus": "approved",
+      "actorId": "agent-permis-0042",
+      "onBehalfOfPartyId": "019b0001-0000-7000-8000-000000000005",
+      "authority": {
+        "kind": "statutory-power",
+        "legalSource": {
+          "uri": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2024-230/FullText.html#s-18"
+        }
+      },
+      "decisionIds": [
+        "019b0005-0000-7000-8000-000000000022"
+      ],
+      "changes": {
+        "ends": [
+          {
+            "kind": "entitlement",
+            "entityId": "019b0003-0000-7000-8000-000000000012"
+          }
+        ],
+        "opens": {
+          "entitlements": [
+            {
+              "id": "019b0003-0000-7000-8000-000000000012",
+              "entitlementClass": "permit",
+              "number": {
+                "scheme": "permit-number",
+                "value": "PA-2025-0012",
+                "searchKey": "PA20250012"
+              },
+              "validity": {
+                "start": "2025-05-05",
+                "end": "2027-05-05"
+              },
+              "lifecycleState": "suspended",
+              "parties": [
+                {
+                  "partyId": "019b0001-0000-7000-8000-000000000005",
+                  "role": "holder"
+                }
+              ],
+              "assetIds": [
+                "019b0002-0000-7000-8000-000000000011"
+              ],
+              "conditions": [
+                {
+                  "code": "building-code-conformity"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "019b000d-0000-7000-8000-000000000096",
+      "createdAt": "2026-04-20T15:00:00Z",
+      "updatedAt": "2026-04-20T15:00:00Z",
+      "registerCode": "parc-exemple-permits",
+      "filingType": "revoke",
+      "category": "change",
+      "sequence": 6,
+      "submittedAt": "2026-04-20T15:00:00Z",
+      "effectiveAt": "2026-04-20T15:00:00Z",
+      "completedAt": "2026-04-20T15:00:00Z",
+      "processingStatus": "completed",
+      "paymentStatus": "not-required",
+      "reviewStatus": "approved",
+      "actorId": "agent-permis-0042",
+      "onBehalfOfPartyId": "019b0001-0000-7000-8000-000000000005",
+      "authority": {
+        "kind": "statutory-power",
+        "legalSource": {
+          "uri": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2024-230/FullText.html#s-19"
+        }
+      },
+      "decisionIds": [
+        "019b0005-0000-7000-8000-000000000023"
+      ],
+      "changes": {
+        "ends": [
+          {
+            "kind": "entitlement",
+            "entityId": "019b0003-0000-7000-8000-000000000012"
+          }
+        ],
+        "opens": {
+          "entitlements": [
+            {
+              "id": "019b0003-0000-7000-8000-000000000012",
+              "entitlementClass": "permit",
+              "number": {
+                "scheme": "permit-number",
+                "value": "PA-2025-0012",
+                "searchKey": "PA20250012"
+              },
+              "validity": {
+                "start": "2025-05-05",
+                "end": "2027-05-05"
+              },
+              "lifecycleState": "revoked",
+              "parties": [
+                {
+                  "partyId": "019b0001-0000-7000-8000-000000000005",
+                  "role": "holder"
+                }
+              ],
+              "assetIds": [
+                "019b0002-0000-7000-8000-000000000011"
+              ],
+              "conditions": [
+                {
+                  "code": "building-code-conformity"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "adverseActs": [
+    {
+      "id": "019b0017-0000-7000-8000-000000000001",
+      "createdAt": "2025-09-10T14:30:00Z",
+      "updatedAt": "2025-09-10T14:30:00Z",
+      "entitlementId": "019b0003-0000-7000-8000-000000000012",
+      "filingId": "019b000d-0000-7000-8000-000000000093",
+      "act": "suspend",
+      "ground": "non-compliance-with-conditions",
+      "decisionId": "019b0005-0000-7000-8000-000000000020",
+      "at": "2025-09-10T14:30:00Z",
+      "caseId": "019b0013-0000-7000-8000-000000000003",
+      "noticeOfIntentId": "019b0016-0000-7000-8000-000000000001"
+    },
+    {
+      "id": "019b0017-0000-7000-8000-000000000002",
+      "createdAt": "2026-04-20T14:45:00Z",
+      "updatedAt": "2026-04-20T14:45:00Z",
+      "entitlementId": "019b0003-0000-7000-8000-000000000012",
+      "filingId": "019b000d-0000-7000-8000-000000000095",
+      "act": "suspend",
+      "ground": "non-compliance-with-conditions",
+      "decisionId": "019b0005-0000-7000-8000-000000000022",
+      "at": "2026-04-20T14:45:00Z",
+      "caseId": "019b0013-0000-7000-8000-000000000004",
+      "noticeOfIntentId": "019b0016-0000-7000-8000-000000000002"
+    },
+    {
+      "id": "019b0017-0000-7000-8000-000000000003",
+      "createdAt": "2026-04-20T15:00:00Z",
+      "updatedAt": "2026-04-20T15:00:00Z",
+      "entitlementId": "019b0003-0000-7000-8000-000000000012",
+      "filingId": "019b000d-0000-7000-8000-000000000096",
+      "act": "revoke",
+      "ground": "second-suspension",
+      "decisionId": "019b0005-0000-7000-8000-000000000023",
+      "at": "2026-04-20T15:00:00Z",
+      "caseId": "019b0013-0000-7000-8000-000000000004",
+      "noticeOfIntentId": "019b0016-0000-7000-8000-000000000002"
+    }
+  ],
+  "applications": [
+    {
+      "fileId": "019b0004-0000-7000-8000-000000000010",
+      "reference": "5KM4-R9TX-*",
+      "service": "parks-development-permit-application",
+      "permitTypeCode": "parks-development-permit",
+      "permitTypeVersion": "1.0.0",
+      "state": "decided",
+      "receivedAt": "2025-03-03T14:00:00Z",
+      "origin": "standard",
+      "completeAt": "2025-03-20T15:00:00Z",
+      "completenessActor": {
+        "actorId": "agent-permis-0042",
+        "role": "staff"
+      },
+      "completenessNoticeId": "019b0009-0000-7000-8000-000000000900",
+      "decisionId": "019b0005-0000-7000-8000-000000000019",
+      "entitlementId": "019b0003-0000-7000-8000-000000000012"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "019b0005-0000-7000-8000-000000000019",
+      "decisionType": "permit-grant",
+      "resultKind": "decided",
+      "outcome": "granted",
+      "decidedAt": "2025-05-05T14:00:00Z",
+      "authorityKind": "body-head",
+      "deemed": false,
+      "legalAuthorityUris": [
+        "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2024-230/FullText.html#s-11"
+      ],
+      "applicationFileId": "019b0004-0000-7000-8000-000000000010",
+      "inputFactRefs": [
+        {
+          "kind": "application-set",
+          "id": "019b0009-0000-7000-8000-000000000081"
+        }
+      ]
+    },
+    {
+      "id": "019b0005-0000-7000-8000-000000000020",
+      "decisionType": "permit-suspension",
+      "resultKind": "decided",
+      "outcome": "suspended",
+      "decidedAt": "2025-09-10T14:00:00Z",
+      "authorityKind": "body-head",
+      "deemed": false,
+      "legalAuthorityUris": [
+        "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2024-230/FullText.html#s-18"
+      ],
+      "caseId": "019b0013-0000-7000-8000-000000000003",
+      "entitlementId": "019b0003-0000-7000-8000-000000000012",
+      "inputFactRefs": [
+        {
+          "kind": "inspection",
+          "id": "019b0008-0000-7000-8000-000000000071"
+        },
+        {
+          "kind": "notice-of-intent",
+          "id": "019b0016-0000-7000-8000-000000000001"
+        }
+      ]
+    },
+    {
+      "id": "019b0005-0000-7000-8000-000000000021",
+      "decisionType": "permit-reinstatement",
+      "resultKind": "decided",
+      "outcome": "reinstated",
+      "decidedAt": "2025-10-15T14:00:00Z",
+      "authorityKind": "body-head",
+      "deemed": false,
+      "legalAuthorityUris": [
+        "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2024-230/FullText.html#s-18"
+      ],
+      "caseId": "019b0013-0000-7000-8000-000000000003",
+      "entitlementId": "019b0003-0000-7000-8000-000000000012",
+      "inputFactRefs": [
+        {
+          "kind": "inspection",
+          "id": "019b0008-0000-7000-8000-000000000072"
+        }
+      ]
+    },
+    {
+      "id": "019b0005-0000-7000-8000-000000000022",
+      "decisionType": "permit-suspension",
+      "resultKind": "decided",
+      "outcome": "suspended",
+      "decidedAt": "2026-04-20T14:00:00Z",
+      "authorityKind": "body-head",
+      "deemed": false,
+      "legalAuthorityUris": [
+        "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2024-230/FullText.html#s-18"
+      ],
+      "caseId": "019b0013-0000-7000-8000-000000000004",
+      "entitlementId": "019b0003-0000-7000-8000-000000000012",
+      "inputFactRefs": [
+        {
+          "kind": "inspection",
+          "id": "019b0008-0000-7000-8000-000000000073"
+        },
+        {
+          "kind": "notice-of-intent",
+          "id": "019b0016-0000-7000-8000-000000000002"
+        }
+      ]
+    },
+    {
+      "id": "019b0005-0000-7000-8000-000000000023",
+      "decisionType": "permit-revocation",
+      "resultKind": "decided",
+      "outcome": "revoked",
+      "decidedAt": "2026-04-20T14:30:00Z",
+      "authorityKind": "body-head",
+      "deemed": false,
+      "legalAuthorityUris": [
+        "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2024-230/FullText.html#s-19"
+      ],
+      "caseId": "019b0013-0000-7000-8000-000000000004",
+      "entitlementId": "019b0003-0000-7000-8000-000000000012",
+      "inputFactRefs": [
+        {
+          "kind": "notice-of-intent",
+          "id": "019b0016-0000-7000-8000-000000000002"
+        },
+        {
+          "kind": "exhibit",
+          "id": "019b0009-0000-7000-8000-000000000082"
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "caseId": "019b0013-0000-7000-8000-000000000003",
+      "reference": "2NB7-X4QD-G",
+      "caseType": "permit-contravention",
+      "openingCause": "own-motion",
+      "state": "closed",
+      "purpose": "suspension",
+      "openedAt": "2025-08-20T14:00:00Z",
+      "entitlementId": "019b0003-0000-7000-8000-000000000012",
+      "closedAt": "2025-10-15T15:00:00Z",
+      "noticeOfIntentId": "019b0016-0000-7000-8000-000000000001",
+      "noticeOfIntentSentAt": "2025-08-25T14:00:00Z",
+      "decisionIds": [
+        "019b0005-0000-7000-8000-000000000020",
+        "019b0005-0000-7000-8000-000000000021"
+      ],
+      "closureBasis": "order-complied"
+    },
+    {
+      "caseId": "019b0013-0000-7000-8000-000000000004",
+      "reference": "6TR2-V8ZH-1",
+      "caseType": "permit-contravention",
+      "openingCause": "own-motion",
+      "state": "decided",
+      "purpose": "revocation",
+      "openedAt": "2026-03-30T14:00:00Z",
+      "entitlementId": "019b0003-0000-7000-8000-000000000012",
+      "noticeOfIntentId": "019b0016-0000-7000-8000-000000000002",
+      "noticeOfIntentSentAt": "2026-04-02T14:00:00Z",
+      "decisionIds": [
+        "019b0005-0000-7000-8000-000000000022",
+        "019b0005-0000-7000-8000-000000000023"
+      ],
+      "linkedCaseId": "019b0013-0000-7000-8000-000000000005",
+      "linkKind": "review-of"
+    },
+    {
+      "caseId": "019b0013-0000-7000-8000-000000000005",
+      "reference": "8HJ5-C2KM-5",
+      "caseType": "ceo-review",
+      "openingCause": "review-request",
+      "state": "open",
+      "purpose": "review",
+      "openedAt": "2026-05-12T14:00:00Z",
+      "entitlementId": "019b0003-0000-7000-8000-000000000012"
+    }
+  ],
+  "conditionClauses": [
+    {
+      "code": "building-code-conformity",
+      "version": "1.0.0",
+      "text": {
+        "en": "The works conform to the National Building Code as the permit names it.",
+        "fr": "Les travaux sont conformes au Code national du bâtiment que nomme le permis."
+      },
+      "reason": {
+        "en": "Every permit of the park carries this condition under the regulations.",
+        "fr": "Chaque permis du parc porte cette condition selon le règlement."
+      },
+      "legalBasisUri": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2024-230/FullText.html#s-13",
+      "maintainingBodyPartyId": "019b0001-0000-7000-8000-000000000002",
+      "status": "active"
+    }
+  ],
+  "conditions": [
+    {
+      "id": "019b0006-0000-7000-8000-000000000003",
+      "createdAt": "2025-05-05T14:00:00Z",
+      "updatedAt": "2025-09-10T14:00:00Z",
+      "entitlementId": "019b0003-0000-7000-8000-000000000012",
+      "code": "building-code-conformity",
+      "clauseCode": "building-code-conformity",
+      "clauseVersion": "1.0.0",
+      "legalBasisMissing": false,
+      "imposedByDecisionId": "019b0005-0000-7000-8000-000000000019",
+      "imposingAuthority": "body-head",
+      "kind": "ongoing",
+      "trigger": {
+        "eventCode": "permit-issued"
+      },
+      "scope": "whole-permit",
+      "verificationMethod": "inspection",
+      "state": "not-met",
+      "stateHistory": [
+        {
+          "state": "open",
+          "at": "2025-05-05T14:00:00Z",
+          "actor": {
+            "actorId": "agent-permis-0042",
+            "role": "staff"
+          }
+        },
+        {
+          "state": "not-met",
+          "at": "2025-09-10T14:00:00Z",
+          "actor": {
+            "actorId": "agent-permis-0042",
+            "role": "staff"
+          },
+          "decisionId": "019b0005-0000-7000-8000-000000000020"
+        }
+      ],
+      "effect": "blocks-close-out",
+      "legalBasisUri": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2024-230/FullText.html#s-13",
+      "acceptedAt": "2025-05-05T14:30:00Z",
+      "acceptedBy": {
+        "actorId": "compte-titulaire-5501",
+        "role": "holder"
+      }
+    }
+  ],
+  "inspections": [
+    {
+      "id": "019b0008-0000-7000-8000-000000000071",
+      "createdAt": "2025-08-18T14:00:00Z",
+      "updatedAt": "2025-08-18T14:00:00Z",
+      "origin": "proactive-program",
+      "performedBy": "body-staff",
+      "inspectorId": "inspecteur-0107",
+      "mode": "on-site",
+      "performedAt": "2025-08-18T14:00:00Z",
+      "recordedAt": "2025-08-18T14:00:00Z",
+      "lateEntry": false,
+      "result": "not-passed",
+      "reportSealManifestId": "seal-inspection-0071",
+      "entitlementId": "019b0003-0000-7000-8000-000000000012",
+      "requestedBy": {
+        "actorId": "agent-permis-0042",
+        "role": "staff"
+      },
+      "requestedAt": "2025-08-18T13:00:00Z",
+      "nextStep": "case",
+      "priorNoticeGivenAt": "2025-08-15T14:00:00Z",
+      "caseId": "019b0013-0000-7000-8000-000000000003"
+    },
+    {
+      "id": "019b0008-0000-7000-8000-000000000072",
+      "createdAt": "2025-10-14T14:00:00Z",
+      "updatedAt": "2025-10-14T14:00:00Z",
+      "origin": "proactive-program",
+      "performedBy": "body-staff",
+      "inspectorId": "inspecteur-0107",
+      "mode": "on-site",
+      "performedAt": "2025-10-14T14:00:00Z",
+      "recordedAt": "2025-10-14T14:00:00Z",
+      "lateEntry": false,
+      "result": "passed",
+      "reportSealManifestId": "seal-inspection-0072",
+      "entitlementId": "019b0003-0000-7000-8000-000000000012",
+      "requestedBy": {
+        "actorId": "compte-titulaire-5501",
+        "role": "holder"
+      },
+      "requestedAt": "2025-10-10T13:00:00Z",
+      "reinspectionOfId": "019b0008-0000-7000-8000-000000000071",
+      "accessReason": "verification-of-correction"
+    },
+    {
+      "id": "019b0008-0000-7000-8000-000000000073",
+      "createdAt": "2026-03-27T14:00:00Z",
+      "updatedAt": "2026-03-27T14:00:00Z",
+      "origin": "proactive-program",
+      "performedBy": "body-staff",
+      "inspectorId": "inspecteur-0107",
+      "mode": "on-site",
+      "performedAt": "2026-03-27T14:00:00Z",
+      "recordedAt": "2026-03-27T14:00:00Z",
+      "lateEntry": false,
+      "result": "not-passed",
+      "reportSealManifestId": "seal-inspection-0073",
+      "entitlementId": "019b0003-0000-7000-8000-000000000012",
+      "requestedBy": {
+        "actorId": "agent-permis-0042",
+        "role": "staff"
+      },
+      "requestedAt": "2026-03-27T13:00:00Z",
+      "nextStep": "case",
+      "priorNoticeGivenAt": "2026-03-24T14:00:00Z",
+      "caseId": "019b0013-0000-7000-8000-000000000004"
+    }
+  ],
+  "plans": [
+    {
+      "id": "019b000c-0000-7000-8000-000000000012",
+      "createdAt": "2025-05-05T14:05:00Z",
+      "updatedAt": "2025-05-05T14:05:00Z",
+      "entitlementId": "019b0003-0000-7000-8000-000000000012",
+      "derivedAt": "2025-05-05T14:05:00Z",
+      "revision": 1,
+      "permitTypeCode": "parks-development-permit",
+      "permitTypeVersion": "1.0.0",
+      "stageListCode": "parks-development-permit-stages",
+      "approvedDocumentSet": {
+        "version": 1,
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "13f47c627060fd6f76d67879ebfdb3ab90ae9775c660f8005a2fdfdf377b6b65"
+        }
+      },
+      "declaredWorkPeriod": {
+        "start": "2025-06-02",
+        "end": "2026-10-31"
+      },
+      "requiredStages": [
+        {
+          "stageCode": "final",
+          "status": "outstanding",
+          "expectedBy": "2026-10-31"
+        }
+      ],
+      "outstandingRequiredCount": 1,
+      "nextExpectedEvent": "final",
+      "nextExpectedBy": "2026-10-31"
+    }
+  ]
+}

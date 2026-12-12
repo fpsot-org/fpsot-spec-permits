@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+# Concept scheme inspection-modes of the FPSOT permits specification, release 0.1.0 (VOC-050, VOC-051).
+# This Turtle file is the source; inspection-modes.jsonld and inspection-modes.csv are generated from it with check-scheme.py.
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://fpsot.org/vocabularies/inspection-modes/concepts/document-review> a skos:Concept ;
+    skos:definition "The inspector relied on reports or documents, with no view of the works."@en,
+        "L’inspecteur s’est fondé sur des rapports ou des documents, sans voir les travaux."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/inspection-modes> ;
+    skos:notation "document-review" ;
+    skos:prefLabel "Document review"@en,
+        "Examen de documents"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/inspection-modes> .
+
+<https://fpsot.org/vocabularies/inspection-modes/concepts/on-site> a skos:Concept ;
+    skos:definition "The inspector went to the place."@en,
+        "L’inspecteur s’est rendu sur les lieux."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/inspection-modes> ;
+    skos:notation "on-site" ;
+    skos:prefLabel "On site"@en,
+        "Sur place"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/inspection-modes> .
+
+<https://fpsot.org/vocabularies/inspection-modes/concepts/remote> a skos:Concept ;
+    skos:definition "The inspector saw the works through video or photographs taken at the time."@en,
+        "L’inspecteur a vu les travaux par vidéo ou par des photographies prises au moment même."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/inspection-modes> ;
+    skos:notation "remote" ;
+    skos:prefLabel "Remote"@en,
+        "À distance"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/inspection-modes> .
+
+<https://fpsot.org/vocabularies/inspection-modes> a skos:ConceptScheme ;
+    dct:license <https://spdx.org/licenses/Community-Spec-1.0> ;
+    dct:modified "2026-12-11"^^xsd:date ;
+    dct:publisher <https://fpsot.org/> ;
+    owl:versionInfo "0.1.0" ;
+    skos:definition "How an inspection took place (PRM-064). Closed list."@en,
+        "Comment une inspection a eu lieu (PRM-064). Liste fermée."@fr ;
+    skos:hasTopConcept <https://fpsot.org/vocabularies/inspection-modes/concepts/document-review>,
+        <https://fpsot.org/vocabularies/inspection-modes/concepts/on-site>,
+        <https://fpsot.org/vocabularies/inspection-modes/concepts/remote> ;
+    skos:prefLabel "Inspection modes"@en,
+        "Modes d’inspection"@fr ;
+    skos:scopeNote "Closed list: a minor release cannot add concepts, since the rules of the permits specification name each one."@en,
+        "Liste fermée : une version mineure ne peut pas ajouter de concepts, puisque les règles de la spécification sur les permis nomment chacun d’eux."@fr .
+

@@ -1,0 +1,149 @@
+= Types de permis et module de domaine
+include::_fpsot-terms.adoc[]
+
+La Commission municipale du Québec a audité cinq municipalités.
+Leurs listes de documents requis différaient entre le site Web, le formulaire en ligne et le règlement.
+Un audit de Westmount a constaté la même chose en 2026.
+Ni le site Web ni le permis n’énonçaient les sanctions.
+
+Montréal délivre des permis par dix-neuf arrondissements sur un seul système, chacun avec ses règles et ses attributs.
+Chicago a consigné « rétablir un permis révoqué » et « prolongation de permis » comme types de permis.
+Un type de permis y est parfois un acte.
+
+Cette page fixe le type de permis comme donnée versionnée d’une autorité émettrice.
+Elle donne au type deux axes, une liste de documents requis, et les parties du module de domaine des permis.
+
+== Le type de permis
+
+[[PRM-020]]
+*PRM-020.* Chaque genre de permis qu’une autorité accorde DOIT être un `PermitType` de `model/permits.yaml`.
+Le type DOIT avoir un code, une version selon Semantic Versioning 2.0.0 et un état.
+Son état DOIT être `draft`, `active` ou `retired`, comme CAS-020 le fixe pour un type d’affaire.
+Un type NE DOIT PAS recevoir une nouvelle demande à moins que son état soit `active`.
+Chaque permis DOIT nommer le type et la version sous lesquels il a été délivré.
+Une version ultérieure NE DOIT PAS changer le type d’un permis déjà délivré.
+
+[[PRM-021]]
+*PRM-021.* Chaque type de permis DOIT nommer l’autorité qui le délivre, comme `Organization` selon DMO-040.
+Un organisme à plusieurs autorités émettrices, comme des arrondissements, DOIT publier un seul schéma avec un type par autorité.
+Deux autorités PEUVENT partager un code seulement quand leurs types sont la même version des mêmes données.
+
+Une ville peut alors publier un seul jeu de données.
+Un lecteur voit toujours quel arrondissement a délivré chaque permis selon quelles règles.
+
+[[PRM-022]]
+*PRM-022.* Chaque type de permis DOIT déclarer, en données, les éléments de cette liste.
+
+* La déclaration de service qui reçoit la demande, selon APP-010, et la version de formulaire, selon APP-020.
+* Le type de décision de l’octroi, selon DEC-040.
+* La liste de documents requis de PRM-024.
+* La liste d’étapes de PRM-061, quand le type a besoin d’inspections.
+Elle vient d’un profil par renvoi, ou du type lui-même.
+* Les libellés de condition qu’une décision peut rattacher, selon PRM-050.
+* La règle de décision d’un profil, par code, selon PRM-026.
+* Le terme de validité et la règle d’inactivité d’un profil, par code, selon PRM-032 et PRM-033.
+* Ses normes de service, sous la forme de CAS-024.
+* Le barème de frais de la spécification sur les frais, avec sa version, selon FEE-020.
+* Les sanctions que le document de permis imprime, selon PRM-027.
+* Si le nom d’une organisation titulaire est public, selon PRM-102.
+* Si l’exportation généralise son emplacement, selon PRM-103.
+* Les profils dont la loi s’applique, avec leurs versions.
+
+Des frais sur la valeur déclarée ou la superficie DOIVENT être un élément de frais à base autre que `flat`.
+Un tel élément nomme son unité selon FEE-022.
+Le service DOIT garder, avec chaque devis, les valeurs d’entrée, la version du barème et le montant, comme `PermitFeeInput`.
+Des frais calculés hors d’un enregistrement de décision sont non conformes, selon FEE-026.
+
+Deux audits ont constaté des frais de permis calculés sur la mauvaise base, ou arrondis dans deux sens.
+L’entrée et la version de règle rendent chaque montant vérifiable.
+
+== Les deux axes
+
+[[PRM-023]]
+*PRM-023.* Chaque type de permis DOIT énoncer son genre, du schéma `permit-kinds`, et ses classes de travaux, du schéma `permit-work-classes`.
+Le genre dit ce que le permis autorise, et la classe de travaux dit ce que le titulaire fait.
+Une filière de traitement, un niveau de risque ou une voie express NE DOIT PAS être un genre.
+C’est un attribut du service de demande ou du type d’affaire.
+Un acte sur un permis, comme un rétablissement ou une prolongation, NE DOIT PAS être un genre.
+C’est une déclaration selon PRM-034.
+
+Les deux schémas sont des listes de départ ouvertes.
+Une autorité PEUT ajouter ses propres genres et classes de travaux dans un schéma à elle.
+Ce schéma se lie à ceux-ci, selon VOC-041.
+
+== La liste de documents requis
+
+[[PRM-024]]
+*PRM-024.* Chaque type de permis DOIT publier une seule liste de documents requis.
+Chaque élément DOIT avoir un code et un titre dans chaque langue.
+La même liste DOIT alimenter la page publique, le formulaire de réception et la citation du règlement.
+Un élément qu’une loi exige DEVRAIT nommer la source du profil.
+Une demande de renseignements DOIT nommer les éléments de la liste par leurs codes, selon PRM-081.
+
+Quand trois endroits tiennent trois listes, le demandeur ne peut pas savoir laquelle lie.
+Une seule liste, publiée une fois, met fin à la divergence que les vérificateurs ont constatée.
+
+== Le module de domaine
+
+[[PRM-025]]
+*PRM-025.* Le registre des permis DOIT employer le module de domaine `packs/permits.yaml`, sous la forme du `DomainPack` de REG-100.
+Le module DOIT déclarer le genre de bien `permit-subject` et les schémas d’identifiants de PRM-044.
+Il DOIT déclarer le catalogue de déclarations de PRM-034.
+Il DOIT déclarer deux classes de droit : `permit` et `occupancy-certificate`.
+Chaque classe DOIT énumérer ses états par acte, ses états par le temps et ses transitions, selon REG-045.
+Le module NE DOIT PAS tenir une valeur qu’une loi fixe, selon REG-101.
+
+Le catalogue tient `issue`, `amend`, `extend`, `renew`, `transfer`, `suspend`, `reinstate`, `revoke`, `surrender` et `cancel`.
+Il tient aussi `works-started`, `works-completed`, `close-out`, `occupancy-issue`, `stop-work`, `migrate`, `correct` et `destroy`.
+La classe `permit` a les états par acte `issued`, `suspended`, `revoked`, `surrendered`, `cancelled` et `closed`.
+Ses états par le temps sont `not-yet-valid`, `active`, `expired` et `lapsed`.
+Un certificat d’occupation est un droit distinct, lié à son permis par l’emplacement visé.
+Il n’est jamais un état du permis.
+
+== La règle de décision et ses conditions préalables
+
+[[PRM-026]]
+*PRM-026.* Chaque type de permis DOIT nommer une règle de décision d’un profil, avec sa source.
+La règle est `bound`, `discretionary` ou `bound-with-tacit-grant`.
+Ce que la délivrance exige DOIT être une donnée du profil, selon PRM-012.
+La conformité, un dossier complet et des frais payés sont de telles conditions préalables.
+
+Le service DOIT évaluer les conditions préalables à la complétude et consigner celle qui bloque la délivrance.
+Un octroi qui s’écarte de la règle de plein droit DOIT nommer son instrument dans son lien de décision.
+Une dérogation mineure est un tel instrument.
+
+Le noyau n’énonce aucune règle de décision.
+Le Québec et l’Ontario lient le fonctionnaire.
+La France accorde sur silence, et les régimes fédéraux laissent la décision au directeur ou au ministre.
+La question de savoir si des frais payés sont une condition préalable est aussi une valeur du profil.
+Il en va de même pour le remboursement d’un demandeur refusé.
+
+== Ce que le permis imprime
+
+[[PRM-027]]
+*PRM-027.* Chaque type de permis DOIT publier, en données de référence, quand un permis est nécessaire.
+Il DOIT publier quels documents il exige.
+Il DOIT donner des exemples.
+Il DOIT aussi publier la règle de frais, la norme de service et ce qui suit la non-conformité.
+
+Le document de permis délivré de PRM-112 DOIT imprimer les conditions, les inspections requises et la validité.
+Il DOIT imprimer les sanctions de son type.
+Les mêmes données DOIVENT alimenter la page publique et le formulaire de réception.
+
+== Références
+
+=== Références informatives
+
+* link:https://www.cmq.gouv.qc.ca/rapport-audit-gestion-permis-certificats[Gestion des permis et des certificats, audit de performance], Commission municipale du Québec, 2020-05. link:https://web.archive.org/web/20250826220721/https://www.cmq.gouv.qc.ca/rapport-audit-gestion-permis-certificats[Copie archivée]
+* link:https://www.cmq.gouv.qc.ca/contentFiles/files/Verif/Externe/2026/Rapport_VOR_Westmount_2026.pdf[Audit d’optimisation des ressources, gestion des permis, Ville de Westmount], Raymond Chabot Grant Thornton pour la Commission municipale du Québec, 2026-03-13. link:https://web.archive.org/web/20261211033833/https://www.cmq.gouv.qc.ca/contentFiles/files/Verif/Externe/2026/Rapport_VOR_Westmount_2026.pdf[Copie archivée]
+* link:https://donnees.montreal.ca/api/3/action/package_show?id=permis-construction[Permis de construction, transformation et démolition], Ville de Montréal, données ouvertes, métadonnées lues le 2026-12-10. link:https://web.archive.org/web/20261211034134/https://donnees.montreal.ca/api/3/action/package_show?id=permis-construction[Copie archivée]
+* link:https://data.cityofchicago.org/Buildings/Building-Permits/ydr8-5enu[Building Permits], City of Chicago, données ouvertes, lues le 2026-12-10. link:https://web.archive.org/web/20261209140626/https://data.cityofchicago.org/Buildings/Building-Permits/ydr8-5enu[Copie archivée du 2026-12-09, antérieure aux données lues]
+* link:https://semver.org/spec/v2.0.0.html[Semantic Versioning 2.0.0], Tom Preston-Werner. link:https://web.archive.org/web/20261101110429/https://semver.org/spec/v2.0.0.html[Copie archivée]
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |2026-12-11 |Première version.
+|===

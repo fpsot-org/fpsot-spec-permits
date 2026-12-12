@@ -1,0 +1,5 @@
+uri,code,labelEn,labelFr,definitionEn,definitionFr,broader,deprecated,replacedBy
+https://fpsot.org/vocabularies/inspection-stage-kinds/concepts/completion-before-cover,completion-before-cover,Completion before cover,Achèvement avant recouvrement,After a step is done and before it is covered or backfilled.,Après qu’une étape est faite et avant qu’elle soit recouverte ou remblayée.,,false,
+https://fpsot.org/vocabularies/inspection-stage-kinds/concepts/final,final,Final,Finale,"The last inspection, after which the permit can close as completed.","La dernière inspection, après laquelle le permis peut être fermé pour travaux achevés.",,false,
+https://fpsot.org/vocabularies/inspection-stage-kinds/concepts/occupancy,occupancy,Occupancy,Occupation,The components needed before a building may be occupied.,Les éléments requis avant que le bâtiment puisse être occupé.,,false,
+https://fpsot.org/vocabularies/inspection-stage-kinds/concepts/readiness,readiness,Readiness,Préparation,"Before a step of the works starts, such as before footings are poured.","Avant qu’une étape des travaux commence, comme avant la coulée des semelles.",,false,

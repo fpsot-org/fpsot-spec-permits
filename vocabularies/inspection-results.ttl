@@ -1,0 +1,100 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+# Concept scheme inspection-results of the FPSOT permits specification, release 0.1.0 (VOC-050, VOC-051).
+# This Turtle file is the source; inspection-results.jsonld and inspection-results.csv are generated from it with check-scheme.py.
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://fpsot.org/vocabularies/inspection-results/concepts/cancelled-by-body> a skos:Concept ;
+    skos:definition "The body cancelled the inspection before it took place."@en,
+        "L’organisme a annulé l’inspection avant qu’elle ait lieu."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/inspection-results> ;
+    skos:notation "cancelled-by-body" ;
+    skos:prefLabel "Cancelled by the body"@en,
+        "Annulée par l’organisme"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/inspection-results> .
+
+<https://fpsot.org/vocabularies/inspection-results/concepts/cancelled-by-holder> a skos:Concept ;
+    skos:definition "The holder cancelled the inspection before it took place."@en,
+        "Le titulaire a annulé l’inspection avant qu’elle ait lieu."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/inspection-results> ;
+    skos:notation "cancelled-by-holder" ;
+    skos:prefLabel "Cancelled by the holder"@en,
+        "Annulée par le titulaire"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/inspection-results> .
+
+<https://fpsot.org/vocabularies/inspection-results/concepts/no-access> a skos:Concept ;
+    skos:definition "The inspector could not reach the works."@en,
+        "L’inspecteur n’a pas pu accéder aux travaux."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/inspection-results> ;
+    skos:notation "no-access" ;
+    skos:prefLabel "No access"@en,
+        "Sans accès"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/inspection-results> .
+
+<https://fpsot.org/vocabularies/inspection-results/concepts/not-passed> a skos:Concept ;
+    skos:definition "The stage does not pass, and a re-inspection, a deficiency list or a case follows."@en,
+        "L’étape n’est pas réussie, et une réinspection, une liste de non-conformités ou une affaire suit."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/inspection-results> ;
+    skos:notation "not-passed" ;
+    skos:prefLabel "Not passed"@en,
+        "Non réussie"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/inspection-results> .
+
+<https://fpsot.org/vocabularies/inspection-results/concepts/not-ready> a skos:Concept ;
+    skos:definition "The works were not ready for the stage at the visit."@en,
+        "Les travaux n’étaient pas prêts pour l’étape lors de la visite."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/inspection-results> ;
+    skos:notation "not-ready" ;
+    skos:prefLabel "Not ready"@en,
+        "Pas prête"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/inspection-results> .
+
+<https://fpsot.org/vocabularies/inspection-results/concepts/partial> a skos:Concept ;
+    skos:definition "Part of the stage was inspected and the rest remains."@en,
+        "Une partie de l’étape a été inspectée et le reste demeure."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/inspection-results> ;
+    skos:notation "partial" ;
+    skos:prefLabel "Partial"@en,
+        "Partielle"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/inspection-results> .
+
+<https://fpsot.org/vocabularies/inspection-results/concepts/passed> a skos:Concept ;
+    skos:definition "The works met the checklist for the stage."@en,
+        "Les travaux satisfont la liste de vérification de l’étape."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/inspection-results> ;
+    skos:notation "passed" ;
+    skos:prefLabel "Passed"@en,
+        "Réussie"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/inspection-results> .
+
+<https://fpsot.org/vocabularies/inspection-results/concepts/passed-with-deficiencies> a skos:Concept ;
+    skos:definition "The stage passes, and the deficiencies found must be corrected by their dates."@en,
+        "L’étape est réussie, et les non-conformités constatées doivent être corrigées à leurs dates."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/inspection-results> ;
+    skos:notation "passed-with-deficiencies" ;
+    skos:prefLabel "Passed with deficiencies"@en,
+        "Réussie avec non-conformités"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/inspection-results> .
+
+<https://fpsot.org/vocabularies/inspection-results> a skos:ConceptScheme ;
+    dct:license <https://spdx.org/licenses/Community-Spec-1.0> ;
+    dct:modified "2026-12-11"^^xsd:date ;
+    dct:publisher <https://fpsot.org/> ;
+    owl:versionInfo "0.1.0" ;
+    skos:definition "The result of an inspection (PRM-066). Closed list; in progress is not a result."@en,
+        "Le résultat d’une inspection (PRM-066). Liste fermée; « en cours » n’est pas un résultat."@fr ;
+    skos:hasTopConcept <https://fpsot.org/vocabularies/inspection-results/concepts/cancelled-by-body>,
+        <https://fpsot.org/vocabularies/inspection-results/concepts/cancelled-by-holder>,
+        <https://fpsot.org/vocabularies/inspection-results/concepts/no-access>,
+        <https://fpsot.org/vocabularies/inspection-results/concepts/not-passed>,
+        <https://fpsot.org/vocabularies/inspection-results/concepts/not-ready>,
+        <https://fpsot.org/vocabularies/inspection-results/concepts/partial>,
+        <https://fpsot.org/vocabularies/inspection-results/concepts/passed>,
+        <https://fpsot.org/vocabularies/inspection-results/concepts/passed-with-deficiencies> ;
+    skos:prefLabel "Inspection results"@en,
+        "Résultats d’inspection"@fr ;
+    skos:scopeNote "Closed list: a minor release cannot add concepts, since the rules of the permits specification name each one."@en,
+        "Liste fermée : une version mineure ne peut pas ajouter de concepts, puisque les règles de la spécification sur les permis nomment chacun d’eux."@fr .
+

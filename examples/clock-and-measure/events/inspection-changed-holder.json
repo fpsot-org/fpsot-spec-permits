@@ -1,0 +1,22 @@
+{
+  "specversion": "1.0",
+  "id": "019b000e-0000-7000-8000-000832893569",
+  "source": "https://permis.saint-exemple.example/permits",
+  "type": "org.fpsot.permits.inspection.changed",
+  "subject": "019b0008-0000-7000-8000-000000000051",
+  "time": "2026-06-02T13:00:00Z",
+  "datacontenttype": "application/json",
+  "data": {
+    "inspectionId": "019b0008-0000-7000-8000-000000000051",
+    "bookingId": "019b000a-0000-7000-8000-000000000012",
+    "replacesBookingId": "019b000a-0000-7000-8000-000000000011",
+    "change": "rescheduled",
+    "initiator": "holder",
+    "reason": "site-not-ready",
+    "changedAt": "2026-06-02T13:00:00Z",
+    "actor": {
+      "actorId": "compte-titulaire-5501",
+      "role": "holder"
+    }
+  }
+}

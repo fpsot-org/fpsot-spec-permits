@@ -1,0 +1,158 @@
+= Clocks, figures and deemed decisions
+include::_fpsot-terms.adoc[]
+
+Mont-Royal issued nine of 25 sampled permits past its own 30 or 60 days.
+It could not prove when each application became complete.
+Seven Québec cities could not export their permits with an application date and an issue date.
+In Toronto the inspection clock restarted whenever a visit moved, whoever moved it.
+Resubmissions had no service level at all.
+Toronto published processing times that its own audit sample contradicted.
+
+In France, the highest administrative court ruled on a request for an unlisted document.
+Such a request neither interrupts nor extends the instruction period.
+This page adds no clock of its own.
+Every permit clock is a clock of the applications or the case specification.
+The page sets the events that start and stop them, what suspends them, and the figures that a body publishes.
+
+== Completeness
+
+[[PRM-080]]
+*PRM-080.* The receipt of an application and the finding that it is complete MUST be two events.
+Each MUST carry its instant and its actor.
+The completeness MUST name the notice sent to the applicant under APP-087.
+The decision clock of a permit MUST be a clock of the file under APP-054, started at completeness.
+The service standard of the type MUST name that start.
+
+The decision, the issue, the two declarations of the holder and the close-out MUST each carry their instant.
+The export of PRM-101 shows them.
+
+This specification defines no clock class.
+A permit clock is a `ClockState` of the applications specification or a clock of a case under CAS-060.
+
+== Requests for information
+
+[[PRM-081]]
+*PRM-081.* A request for information MUST name items of the required-document list of the permit type by their codes.
+PRM-024 and APP-050 set that list and that request.
+It MUST suspend the decision clock only when every item that it names is on that list.
+A request for any other item MUST have the effect `none`, whatever its text says.
+
+All the items found in one review round MUST go in one request.
+A later round that adds an item visible in an earlier round MUST record a reason.
+A clock suspended for a request whose effect is `none` is non-conformant.
+
+A request for a document outside the list extended the instruction period in France until a court said otherwise.
+The published list bounds the clock.
+
+== Resubmissions
+
+[[PRM-082]]
+*PRM-082.* Each resubmission MUST be a new file version under APP-037, with its own clock and its own target.
+The target comes from the service declaration.
+The service MUST record when the resubmission arrived and when its review ended.
+A resubmission MUST NOT fall outside every clock.
+
+== Consultations
+
+[[PRM-083]]
+*PRM-083.* When the body consults another body or unit, that consultation MUST be a task under CAS-083.
+A fire service, a heritage body or an environment ministry is such a body.
+The task holds the body, the request date, the due date and the response.
+
+The holder view of PRM-116 MUST show which body holds the file while a consultation is open.
+A permit that depends on another approval MUST name that approval as a decision link.
+The time that it took MUST appear apart in the figures of PRM-085.
+It MUST NOT hide in the processing of the body.
+
+== Inspection clocks
+
+[[PRM-084]]
+*PRM-084.* The inspection clock of a profile MUST run from the notice of readiness of the holder.
+It is a `ClockState` on the inspection.
+A reschedule or a cancellation that the holder initiated MAY suspend it.
+Each suspension MUST match such a change at its instant.
+A change that the body initiated MUST NOT suspend it.
+Nothing restarts the clock: a clock that stopped MUST NOT start again.
+
+Each change of a booking MUST record who initiated it, under APT-036 and APT-037.
+The service MUST emit the event `org.fpsot.permits.inspection.changed` with the initiator.
+Whether a remote inspection satisfies the deadline is data of the profile.
+
+== Published figures
+
+[[PRM-085]]
+*PRM-085.* A {term-deploying-body} SHOULD publish figures for each permit type and each quarter.
+The figures are the applications received, the decisions, the permits issued and the permits closed by reason.
+They also give the open files with their median age, the outstanding required inspections and the processing times.
+Each processing time MUST appear as a median, an 80th percentile and a 90th percentile, never as a mean alone.
+It counts in business days of the calendar of the profile.
+
+The method of the `core` profile gives three measures.
+The first is the total elapsed time from receipt to issue.
+The second is the applicant wait, while the file waited for a payment, information or a correction.
+The third is the body processing, which is the first less the second.
+The figures MUST count every open file, and MUST state their calendar.
+
+They MUST give as-of-right and discretionary files apart, by the instruments of PRM-026.
+When a period holds a discretionary file, each measure MUST appear apart for each of the two populations.
+It MAY appear for all files together.
+The median MUST NOT exceed the 80th percentile, and the 80th MUST NOT exceed the 90th.
+
+Where a profile has a statutory clock, the figures MUST give two shares.
+The first is the share decided within the statutory period.
+The second is the share decided within it or an agreed extension.
+An agreed extension MUST be a recorded event, with who proposed it, who accepted it and the new date.
+The figures MUST be computable from the export of PRM-101.
+
+Montréal publishes the three measures each quarter, and England publishes both shares.
+Two cities published figures that third parties could not recompute, and their own samples contradicted them.
+
+== Deemed decisions
+
+[[PRM-086]]
+*PRM-086.* Where a profile rule gives silence an effect, the clock expiry MUST state it under CAS-065.
+The body MUST then record the deemed decision as a decision record under DEC-040.
+That record MUST name the clock expiry and the sealed application set among its input facts under DEC-042.
+A permit service MUST NOT write the decision itself.
+
+The `PermitDecisionLink` of that record MUST set `deemed`, since the decisions specification has no such mark.
+A decision link that decides a file and names a clock expiry with an effect MUST set `deemed`.
+The mark follows from the facts, never from a declaration alone.
+The holder MUST be able to obtain a certificate of the deemed decision where the profile gives one.
+A deemed decision under a profile whose rule gives silence no effect is non-conformant.
+
+The `core`, `ca-qc` and `ca-federal` profiles give silence no effect.
+The French tacit permit appears as a comparison fixture.
+The decisions specification has no mark for a deemed decision.
+This specification asks the record to name the expiry, and records the gap.
+
+== Honest populations
+
+[[PRM-087]]
+*PRM-087.* A figure MUST NOT present the speed of intake or of a counter as the processing time of permits.
+The same holds for the speed of a contact center.
+A body MUST NOT leave a review path out of the published population without saying so.
+A deferred submittal, a specialty stream and a resubmission are such paths.
+
+Portland left deferred submittals and specialty programs out of its timeliness reports.
+
+== References
+
+=== Informative
+
+* link:https://www.cmq.gouv.qc.ca/contentFiles/files/Verif/Ville%20Mont-Royal%202021-12-31%20Rapport%20V%C3%A9rification%20-%20Final.pdf[Rapport de vérification, Ville de Mont-Royal], Commission municipale du Québec, 2021-12-31. link:https://web.archive.org/web/20251109023434/https://www.cmq.gouv.qc.ca/contentFiles/files/Verif/Ville%20Mont-Royal%202021-12-31%20Rapport%20V%C3%A9rification%20-%20Final.pdf[Archived copy]
+* link:https://www.acq.org/wp-content/uploads/2026/06/2026-06-09-idu-x-apchq-x-acq-x-corpiq-x-volume-dix-delais-des-permis-vfinal.pdf[L’engrenage des permis], IDU, APCHQ, ACQ and CORPIQ, 2026-06-09. link:https://web.archive.org/web/20260810110406/https://www.acq.org/wp-content/uploads/2026/06/2026-06-09-idu-x-apchq-x-acq-x-corpiq-x-volume-dix-delais-des-permis-vfinal.pdf[Archived copy]
+* link:https://www.toronto.ca/legdocs/mmis/2023/au/bgrd/backgroundfile-234434.pdf[Building Better Outcomes: Audit of Toronto Building's Inspection Function], Auditor General of Toronto, 2023-01-27. link:https://web.archive.org/web/20230328211238/https://www.toronto.ca/legdocs/mmis/2023/au/bgrd/backgroundfile-234434.pdf[Archived copy]
+* link:https://www.toronto.ca/legdocs/mmis/2024/au/bgrd/backgroundfile-243032.pdf[Audit of Intake and Plan Review of Applications for Building Permits], Auditor General of Toronto, 2024-02-08. link:https://web.archive.org/web/20260517145912/https://www.toronto.ca/legdocs/mmis/2024/au/bgrd/backgroundfile-243032.pdf[Archived copy]
+* link:https://www.vie-publique.fr/files/rapport/pdf/295529.pdf[La délivrance des permis de construire, un parcours complexe dans un cadre instable], Cour des comptes, 2024-09-26. link:https://web.archive.org/web/20241212033441/https://www.vie-publique.fr/files/rapport/pdf/295529.pdf[Archived copy]
+* link:https://donnees.montreal.ca/api/3/action/package_show?id=mesure-harmonisee-delais-delivrance-permis[Mesure harmonisée des délais de délivrance de permis], Ville de Montréal, open data, metadata modified 2026-11-13, read 2026-12-10. link:https://web.archive.org/web/20261211034216/https://donnees.montreal.ca/api/3/action/package_show?id=mesure-harmonisee-delais-delivrance-permis[Archived copy]
+* link:++https://assets.publishing.service.gov.uk/media/6942809b36f089d38be1f1d6/Planning%5FApplication%5FStatistics%5F-%5FJuly%5Fto%5FSeptember%5F2025%5Ffactsheet.pdf++[Planning Application Statistics, July to September 2025, factsheet], Ministry of Housing, Communities and Local Government. link:++https://web.archive.org/web/20260512150401/https://assets.publishing.service.gov.uk/media/6942809b36f089d38be1f1d6/Planning%5FApplication%5FStatistics%5F-%5FJuly%5Fto%5FSeptember%5F2025%5Ffactsheet.pdf++[Archived copy]
+* link:https://www.portland.gov/audit-services/news/2021/3/23/building-permit-review-audit[Building Permit Review Audit], Portland City Auditor, 2021-03-23. link:https://web.archive.org/web/20240911042433/https://www.portland.gov/audit-services/news/2021/3/23/building-permit-review-audit[Archived copy]
+
+== Document history
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Change
+|0.1.0 |2026-12-11 |First version.
+|===

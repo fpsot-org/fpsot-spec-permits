@@ -1,0 +1,7 @@
+uri,code,labelEn,labelFr,definitionEn,definitionFr,broader,deprecated,replacedBy
+https://fpsot.org/vocabularies/permit-condition-states/concepts/discharged,discharged,Discharged,Acquittée,A decision record found the condition met.,Un enregistrement de décision a constaté que la condition est remplie.,,false,
+https://fpsot.org/vocabularies/permit-condition-states/concepts/evidence-submitted,evidence-submitted,Evidence submitted,Preuve soumise,The holder submitted evidence that the body has not judged.,Le titulaire a soumis une preuve que l’organisme n’a pas encore jugée.,,false,
+https://fpsot.org/vocabularies/permit-condition-states/concepts/lapsed,lapsed,Lapsed,Caduque,The permit ended before the condition fell due.,Le permis a pris fin avant l’échéance de la condition.,,false,
+https://fpsot.org/vocabularies/permit-condition-states/concepts/not-met,not-met,Not met,Non remplie,A decision record found the condition not met.,Un enregistrement de décision a constaté que la condition n’est pas remplie.,,false,
+https://fpsot.org/vocabularies/permit-condition-states/concepts/open,open,Open,Ouverte,The condition is due and nothing shows that it is met.,La condition est due et rien ne montre qu’elle est remplie.,,false,
+https://fpsot.org/vocabularies/permit-condition-states/concepts/waived,waived,Waived,Levée,A decision record waived the condition.,Un enregistrement de décision a levé la condition.,,false,

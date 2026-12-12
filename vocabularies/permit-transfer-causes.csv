@@ -1,0 +1,5 @@
+uri,code,labelEn,labelFr,definitionEn,definitionFr,broader,deprecated,replacedBy
+https://fpsot.org/vocabularies/permit-transfer-causes/concepts/corporate-reorganization,corporate-reorganization,Corporate reorganization,Réorganisation d’entreprise,"The holder merged, split or changed its legal person.","Le titulaire a fusionné, s’est scindé ou a changé de personne morale.",,false,
+https://fpsot.org/vocabularies/permit-transfer-causes/concepts/court-order,court-order,Court order,Ordonnance d’un tribunal,A court ordered the transfer.,Un tribunal a ordonné le transfert.,,false,
+https://fpsot.org/vocabularies/permit-transfer-causes/concepts/sale,sale,Sale,Vente,The property was sold.,Le bien a été vendu.,,false,
+https://fpsot.org/vocabularies/permit-transfer-causes/concepts/succession,succession,Succession,Succession,The holder died and the estate or an heir continues the works.,Le titulaire est décédé et la succession ou un héritier poursuit les travaux.,,false,

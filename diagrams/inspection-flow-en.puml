@@ -1,0 +1,44 @@
+@startuml inspection-flow-en
+' SPDX-License-Identifier: Community-Spec-1.0
+' Flow of an inspection (spec/en/inspections.adoc and deficiencies-and-plan.adoc, PRM-060 to PRM-076).
+title Flow of an inspection
+skinparam monochrome true
+start
+:Holder gives notice of readiness
+(requester, instant; PRM-062, PRM-063);
+:Service books a visit
+(APT-035, key = application reference, APT-038);
+:Inspection clock starts (PRM-084);
+if (Reschedule?) then (holder-initiated)
+  :Clock suspended;
+else (body-initiated)
+  :Clock keeps running;
+endif
+:Inspector records a result against the
+approved document set and the checklist
+(PRM-065, PRM-066);
+switch (Result)
+case (passed)
+  :Stage passed in the plan (PRM-074);
+case (passed-with-deficiencies)
+  :Deficiencies with comply-by dates (PRM-070);
+  :Re-inspection or clearing decision (PRM-067, PRM-071);
+case (not-passed / partial)
+  :Next step: re-inspection, deficiency list or case (PRM-066);
+case (not-ready / no-access / cancelled)
+  :Recorded as such, never "in progress" (PRM-066);
+endswitch
+:Sealed report (LOG-010, PRM-069)
+and events (PRM-111);
+if (Non-compliance?) then (yes)
+  :Case opened own-motion (CAS-030, PRM-093);
+  :Adverse decision after notice of intent (CAS-066);
+  :Suspend or revoke filing (PRM-038);
+endif
+:Close-out gates (PRM-039):
+every required stage passed or waived,
+no open life-safety deficiency,
+no open blocking condition,
+no open order or stop-work encumbrance;
+stop
+@enduml

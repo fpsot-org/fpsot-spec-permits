@@ -1,0 +1,91 @@
+= The geolocated subject
+include::_fpsot-terms.adoc[]
+
+Montréal geolocates 73 percent of its permits at the centroid of the assessment unit.
+It places 24 percent on the nearest street segment, and 3 percent nowhere.
+Vancouver publishes a null geometry when geocoding fails.
+The French statistics base keeps at most three parcels for a site that may span many more.
+Toronto publishes a city address identifier and no parcel, and Québec City publishes the lots.
+The parcel fabric of Ontario is not open.
+
+This page sets the subject of a permit as an asset of the register.
+The subject carries its identifiers in the schemes of the pack, a point with its source and an optional outline.
+
+== The subject
+
+[[PRM-040]]
+*PRM-040.* The place that a permit covers MUST be a `PermitSubject` of `model/permits.yaml`.
+That class is a subclass of the `Asset` of REG-050, with the asset kind `permit-subject`.
+A subject MUST hold at least one identifier or its address text.
+It MUST hold a point or a reason for its absence.
+A permit MUST name its subjects in `assetIds`, under REG-057.
+A subject MAY serve several permits over time.
+
+[[PRM-041]]
+*PRM-041.* A subject MUST hold its civic address as one line of text, in its original language under LOC-055.
+It MAY hold the structured address of the scheme of its profile, with separate fields under LOC-053.
+The address scheme and the geocoding reference MUST be data of the profile.
+A product MUST NOT translate a street or a municipality name.
+
+[[PRM-042]]
+*PRM-042.* A subject with a point MUST hold it as a GeoJSON point in WGS 84, under DAT-080 to DAT-082.
+The longitude comes first, and each coordinate has at most six decimals.
+The subject MUST state the source of the point from the scheme `point-sources`.
+The sources are `parcel-centroid`, `address-point`, `street-segment`, `building-footprint` and `staff-placed`.
+It SHOULD state the method or the reference data behind the point.
+A subject with no point MUST state why: `not-geocodable`, `new-parcel` or `pending`.
+
+A projected coordinate pair, such as a provincial grid, MAY appear only in `extensions`, under DMO-053.
+It MUST then name its reference system.
+A reader of an export who sees a point on a street segment knows that it is not the parcel.
+A null geometry with no reason says nothing.
+
+[[PRM-043]]
+*PRM-043.* A subject MAY hold the outline of the site as a published GeoJSON polygon, named by its address.
+The outline is the site plan of the works, and MUST NOT be the cadastral polygon.
+A service MUST NOT require a parcel polygon.
+
+Parcel fabrics differ in openness.
+The Québec and French plans are open, and Ontario licenses its fabric.
+The permit never needs the cadastral shape, only the identifier.
+
+== Identifiers
+
+[[PRM-044]]
+*PRM-044.* Each parcel, building and assessment identifier of a subject MUST be an `AssetIdentifier` in a scheme of the pack.
+It MUST keep the exact form of its issuer, with its search key, under REG-051 and DAT-066.
+The pack MUST declare each scheme as a concept, with its issuer, its uniqueness scope and its normalization steps.
+The pack MUST NOT give a format that nobody read at its issuer.
+A subject MAY hold any number of identifiers, in several schemes.
+
+The pack of this release declares `qc-cadastre-lot`, `qc-assessment-unit`, `on-pin`, `on-arn`, `fr-parcelle`, `fr-id-ban` and `building-id`.
+It gives no format, since nobody read one at its issuer.
+Each scheme carries the mark.
+
+== What the subject never judges
+
+[[PRM-045]]
+*PRM-045.* A permit service MUST NOT judge whether a project conforms to a by-law, a plan or a building code.
+It MUST record the checklist and the rule versions that a review used, under PRM-065.
+It MUST record the instrument behind a discretionary grant, such as a minor variance, under PRM-026.
+The content of the code, the by-law and the plan stays outside this specification.
+
+== References
+
+=== Informative
+
+* link:https://donnees.montreal.ca/api/3/action/package_show?id=permis-construction[Permis de construction, transformation et démolition], Ville de Montréal, open data, metadata read 2026-12-10. link:https://web.archive.org/web/20261211034134/https://donnees.montreal.ca/api/3/action/package_show?id=permis-construction[Archived copy]
+* link:https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/issued-building-permits[Issued building permits, catalog record], City of Vancouver, open data, read 2026-12-10. link:https://web.archive.org/web/20260810162320/https://opendata.vancouver.ca/explore/dataset/issued-building-permits/information/[Archived copy of the dataset page, 2026-08-10, older than the record read]
+* link:https://www.statistiques.developpement-durable.gouv.fr/sites/default/files/2022-05/dictionnaire_variables%20logements_permis_construire_20220531.xls[Dictionnaire des variables, logements, Sitadel], Service des données et études statistiques, 2022-05-31. link:https://web.archive.org/web/20261020182001/https://www.statistiques.developpement-durable.gouv.fr/sites/default/files/2022-05/dictionnaire_variables%20logements_permis_construire_20220531.xls[Archived copy]
+* link:https://www.donneesquebec.ca/recherche/api/3/action/package_show?id=permis-delivres-ville-de-quebec[Permis délivrés, Ville de Québec], Données Québec, read 2026-12-10. link:https://web.archive.org/web/20261122233934/https://www.donneesquebec.ca/recherche/dataset/permis-delivres-ville-de-quebec[Archived copy of the dataset page, 2026-11-22, older than the record read]
+* link:https://www.teranet.ca/ontario-parcel/[Ontario Parcel], Teranet, read 2026-12-10. link:https://web.archive.org/web/20220127183829/https://www.teranet.ca/ontario-parcel/[Archived copy of 2022-01-27, older than the page read]
+* link:https://www.quebec.ca/habitation-territoire/information-fonciere/cadastre/consulter-cadastre[Consulter le cadastre], Gouvernement du Québec, page updated 2026-11-27. link:https://web.archive.org/web/20261029173644/https://www.quebec.ca/habitation-territoire/information-fonciere/cadastre/consulter-cadastre[Archived copy of 2026-10-29, older than the page read]
+* link:https://inspire-mif.github.io/technical-guidelines/data/cp/dataspecification_cp.html[INSPIRE Data Specification on Cadastral Parcels, Technical Guidelines], version 3.1.1, 2024-07-31. link:https://web.archive.org/web/20260217120027/https://inspire-mif.github.io/technical-guidelines/data/cp/dataspecification_cp.html[Archived copy]
+
+== Document history
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Change
+|0.1.0 |2026-12-11 |First version.
+|===

@@ -1,0 +1,261 @@
+{
+  "@context": {
+    "dct": "http://purl.org/dc/terms/",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-condition-kinds",
+      "@type": "skos:ConceptScheme",
+      "dct:license": {
+        "@id": "https://spdx.org/licenses/Community-Spec-1.0"
+      },
+      "dct:modified": {
+        "@type": "xsd:date",
+        "@value": "2026-12-11"
+      },
+      "dct:publisher": {
+        "@id": "https://fpsot.org/"
+      },
+      "owl:versionInfo": "0.1.0",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "When a condition attached to a permit applies (PRM-053). Closed list."
+        },
+        {
+          "@language": "fr",
+          "@value": "Moment où s’applique une condition rattachée à un permis (PRM-053). Liste fermée."
+        }
+      ],
+      "skos:hasTopConcept": [
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-condition-kinds/concepts/during-works"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-condition-kinds/concepts/ongoing"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-condition-kinds/concepts/post-completion"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-condition-kinds/concepts/precedent-to-issue"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-condition-kinds/concepts/prior-to-commencement"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-condition-kinds/concepts/prior-to-occupancy"
+        }
+      ],
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Permit condition kinds"
+        },
+        {
+          "@language": "fr",
+          "@value": "Genres de condition des permis"
+        }
+      ],
+      "skos:scopeNote": [
+        {
+          "@language": "en",
+          "@value": "Closed list: a minor release cannot add concepts, since the rules of the permits specification name each one."
+        },
+        {
+          "@language": "fr",
+          "@value": "Liste fermée : une version mineure ne peut pas ajouter de concepts, puisque les règles de la spécification sur les permis nomment chacun d’eux."
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-condition-kinds/concepts/during-works",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "To be met while the works go on."
+        },
+        {
+          "@language": "fr",
+          "@value": "À remplir pendant les travaux."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-condition-kinds"
+      },
+      "skos:notation": "during-works",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "During works"
+        },
+        {
+          "@language": "fr",
+          "@value": "Pendant les travaux"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-condition-kinds"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-condition-kinds/concepts/ongoing",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "To be met for as long as the permit or the use lasts."
+        },
+        {
+          "@language": "fr",
+          "@value": "À remplir tant que dure le permis ou l’usage."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-condition-kinds"
+      },
+      "skos:notation": "ongoing",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Ongoing"
+        },
+        {
+          "@language": "fr",
+          "@value": "Continue"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-condition-kinds"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-condition-kinds/concepts/post-completion",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "To be met after the works are complete, such as a report."
+        },
+        {
+          "@language": "fr",
+          "@value": "À remplir après l’achèvement des travaux, comme un rapport."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-condition-kinds"
+      },
+      "skos:notation": "post-completion",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Post-completion"
+        },
+        {
+          "@language": "fr",
+          "@value": "Après l’achèvement"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-condition-kinds"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-condition-kinds/concepts/precedent-to-issue",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "To be met before the permit issues."
+        },
+        {
+          "@language": "fr",
+          "@value": "À remplir avant la délivrance du permis."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-condition-kinds"
+      },
+      "skos:notation": "precedent-to-issue",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Precedent to issue"
+        },
+        {
+          "@language": "fr",
+          "@value": "Préalable à la délivrance"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-condition-kinds"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-condition-kinds/concepts/prior-to-commencement",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "To be met before the works start."
+        },
+        {
+          "@language": "fr",
+          "@value": "À remplir avant le début des travaux."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-condition-kinds"
+      },
+      "skos:notation": "prior-to-commencement",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Prior to commencement"
+        },
+        {
+          "@language": "fr",
+          "@value": "Préalable au début des travaux"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-condition-kinds"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-condition-kinds/concepts/prior-to-occupancy",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "To be met before the building is occupied."
+        },
+        {
+          "@language": "fr",
+          "@value": "À remplir avant l’occupation du bâtiment."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-condition-kinds"
+      },
+      "skos:notation": "prior-to-occupancy",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Prior to occupancy"
+        },
+        {
+          "@language": "fr",
+          "@value": "Préalable à l’occupation"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-condition-kinds"
+      }
+    }
+  ]
+}

@@ -1,0 +1,329 @@
+{
+  "@context": {
+    "dct": "http://purl.org/dc/terms/",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "https://fpsot.org/vocabularies/inspection-results",
+      "@type": "skos:ConceptScheme",
+      "dct:license": {
+        "@id": "https://spdx.org/licenses/Community-Spec-1.0"
+      },
+      "dct:modified": {
+        "@type": "xsd:date",
+        "@value": "2026-12-11"
+      },
+      "dct:publisher": {
+        "@id": "https://fpsot.org/"
+      },
+      "owl:versionInfo": "0.1.0",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The result of an inspection (PRM-066). Closed list; in progress is not a result."
+        },
+        {
+          "@language": "fr",
+          "@value": "Le résultat d’une inspection (PRM-066). Liste fermée; « en cours » n’est pas un résultat."
+        }
+      ],
+      "skos:hasTopConcept": [
+        {
+          "@id": "https://fpsot.org/vocabularies/inspection-results/concepts/cancelled-by-body"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/inspection-results/concepts/cancelled-by-holder"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/inspection-results/concepts/no-access"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/inspection-results/concepts/not-passed"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/inspection-results/concepts/not-ready"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/inspection-results/concepts/partial"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/inspection-results/concepts/passed"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/inspection-results/concepts/passed-with-deficiencies"
+        }
+      ],
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Inspection results"
+        },
+        {
+          "@language": "fr",
+          "@value": "Résultats d’inspection"
+        }
+      ],
+      "skos:scopeNote": [
+        {
+          "@language": "en",
+          "@value": "Closed list: a minor release cannot add concepts, since the rules of the permits specification name each one."
+        },
+        {
+          "@language": "fr",
+          "@value": "Liste fermée : une version mineure ne peut pas ajouter de concepts, puisque les règles de la spécification sur les permis nomment chacun d’eux."
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/inspection-results/concepts/cancelled-by-body",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The body cancelled the inspection before it took place."
+        },
+        {
+          "@language": "fr",
+          "@value": "L’organisme a annulé l’inspection avant qu’elle ait lieu."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/inspection-results"
+      },
+      "skos:notation": "cancelled-by-body",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Cancelled by the body"
+        },
+        {
+          "@language": "fr",
+          "@value": "Annulée par l’organisme"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/inspection-results"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/inspection-results/concepts/cancelled-by-holder",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The holder cancelled the inspection before it took place."
+        },
+        {
+          "@language": "fr",
+          "@value": "Le titulaire a annulé l’inspection avant qu’elle ait lieu."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/inspection-results"
+      },
+      "skos:notation": "cancelled-by-holder",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Cancelled by the holder"
+        },
+        {
+          "@language": "fr",
+          "@value": "Annulée par le titulaire"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/inspection-results"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/inspection-results/concepts/no-access",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The inspector could not reach the works."
+        },
+        {
+          "@language": "fr",
+          "@value": "L’inspecteur n’a pas pu accéder aux travaux."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/inspection-results"
+      },
+      "skos:notation": "no-access",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "No access"
+        },
+        {
+          "@language": "fr",
+          "@value": "Sans accès"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/inspection-results"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/inspection-results/concepts/not-passed",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The stage does not pass, and a re-inspection, a deficiency list or a case follows."
+        },
+        {
+          "@language": "fr",
+          "@value": "L’étape n’est pas réussie, et une réinspection, une liste de non-conformités ou une affaire suit."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/inspection-results"
+      },
+      "skos:notation": "not-passed",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Not passed"
+        },
+        {
+          "@language": "fr",
+          "@value": "Non réussie"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/inspection-results"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/inspection-results/concepts/not-ready",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The works were not ready for the stage at the visit."
+        },
+        {
+          "@language": "fr",
+          "@value": "Les travaux n’étaient pas prêts pour l’étape lors de la visite."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/inspection-results"
+      },
+      "skos:notation": "not-ready",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Not ready"
+        },
+        {
+          "@language": "fr",
+          "@value": "Pas prête"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/inspection-results"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/inspection-results/concepts/partial",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "Part of the stage was inspected and the rest remains."
+        },
+        {
+          "@language": "fr",
+          "@value": "Une partie de l’étape a été inspectée et le reste demeure."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/inspection-results"
+      },
+      "skos:notation": "partial",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Partial"
+        },
+        {
+          "@language": "fr",
+          "@value": "Partielle"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/inspection-results"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/inspection-results/concepts/passed",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The works met the checklist for the stage."
+        },
+        {
+          "@language": "fr",
+          "@value": "Les travaux satisfont la liste de vérification de l’étape."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/inspection-results"
+      },
+      "skos:notation": "passed",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Passed"
+        },
+        {
+          "@language": "fr",
+          "@value": "Réussie"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/inspection-results"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/inspection-results/concepts/passed-with-deficiencies",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The stage passes, and the deficiencies found must be corrected by their dates."
+        },
+        {
+          "@language": "fr",
+          "@value": "L’étape est réussie, et les non-conformités constatées doivent être corrigées à leurs dates."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/inspection-results"
+      },
+      "skos:notation": "passed-with-deficiencies",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Passed with deficiencies"
+        },
+        {
+          "@language": "fr",
+          "@value": "Réussie avec non-conformités"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/inspection-results"
+      }
+    }
+  ]
+}

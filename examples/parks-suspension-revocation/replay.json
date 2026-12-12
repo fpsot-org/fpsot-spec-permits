@@ -1,0 +1,31 @@
+{
+  "registerCode": "parc-exemple-permits",
+  "entitlementId": "019b0003-0000-7000-8000-000000000012",
+  "expected": [
+    {
+      "afterSequence": 1,
+      "lifecycleState": "issued",
+      "revision": 1
+    },
+    {
+      "afterSequence": 3,
+      "lifecycleState": "suspended",
+      "revision": 1
+    },
+    {
+      "afterSequence": 4,
+      "lifecycleState": "issued",
+      "revision": 1
+    },
+    {
+      "afterSequence": 5,
+      "lifecycleState": "suspended",
+      "revision": 1
+    },
+    {
+      "afterSequence": 6,
+      "lifecycleState": "revoked",
+      "revision": 1
+    }
+  ]
+}

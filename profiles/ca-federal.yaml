@@ -1,0 +1,93 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+# Jurisdiction profile of the FPSOT permits specification (PRM-010 to PRM-013), in the form of the
+# class PermitProfile of model/permits.yaml. Released apart from the core rules (PRM-011). A thin
+# profile for federal bodies of Canada that issue place-bound permits: land use permits in national
+# parks, authorizations under the Fisheries Act and special flight operations certificates for drone
+# operations at a place.
+# The research read the federal texts at the Justice Laws Website on 2026-12-10, current to
+# 2026-11-29; each archived copy predates that consolidation and is not a proof of it. The service
+# standards of Transport Canada for special flight operations certificates come from search results
+# only and are marked to be verified. The statutory timelines below are given as examples of a
+# federal clock; the decision rule of each regime is discretionary, except the certificate that the
+# minister issues on a demonstration of safety. Not legal advice.
+code: ca-federal
+version: 0.1.0
+title: {en: Canadian federal profile, fr: Profil fédéral canadien}
+jurisdiction: CA
+sources:
+  - id: parks-land-use-regulations
+    title: "National Parks of Canada Land Use Planning Regulations, SOR/2024-230, sections 7, 9, 11 to 15, 18 to 21 and 27 to 30, current to 2026-11-29"
+    url: "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2024-230/FullText.html"
+    archive: "https://web.archive.org/web/20260813032436/https://laws-lois.justice.gc.ca/eng/regulations/SOR-2024-230/FullText.html"
+    archiveOlderThanText: true
+    date: "2026-11-29"
+    verification: read
+  - id: fisheries-act-s35
+    title: "Fisheries Act, R.S.C. 1985, c. F-14, section 35, current to 2026-11-29"
+    url: "https://laws-lois.justice.gc.ca/eng/acts/F-14/section-35.html"
+    archive: "https://web.archive.org/web/20260119010241/https://laws-lois.justice.gc.ca/eng/acts/F-14/section-35.html"
+    archiveOlderThanText: true
+    date: "2026-11-29"
+    verification: read
+  - id: fish-habitat-authorizations-regulations
+    title: "Authorizations Concerning Fish and Fish Habitat Protection Regulations, SOR/2019-286, sections 4 to 9, current to 2026-11-29"
+    url: "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2019-286/FullText.html"
+    archive: "https://web.archive.org/web/20260815105028/https://laws-lois.justice.gc.ca/eng/regulations/SOR-2019-286/FullText.html"
+    archiveOlderThanText: true
+    date: "2026-11-29"
+    verification: read
+  - id: cars-903-03
+    title: "Canadian Aviation Regulations, SOR/96-433, section 903.03, special flight operations certificate for a remotely piloted aircraft system, current to 2026-11-29; the archived copy is the full text of the regulations"
+    url: "https://laws-lois.justice.gc.ca/eng/regulations/SOR-96-433/section-903.03.html"
+    archive: "https://web.archive.org/web/20261109071548/https://laws-lois.justice.gc.ca/eng/regulations/SOR-96-433/FullText.html"
+    archiveOlderThanText: true
+    date: "2026-11-29"
+    verification: read
+  - id: tc-sfoc-service-standards
+    title: "Aviation service standards, Transport Canada: 20, 30 and 60 business days for special flight operations certificates, from search results; the page refused automated readers"
+    url: "https://tc.canada.ca/en/corporate-services/transparency/aviation-service-standards"
+    archive: "https://web.archive.org/web/20240216195839/https://tc.canada.ca/en/corporate-services/transparency/aviation-service-standards"
+    archiveOlderThanText: true
+    date: "2026-05"
+    verification: to-be-verified
+decisionRules:
+  - {code: parks-superintendent-discretionary, kinds: [parks-land-use, building], rule: discretionary, issuer: body-head, sourceIds: [parks-land-use-regulations]}
+  - {code: fisheries-minister-discretionary, kinds: [environmental], rule: discretionary, issuer: minister, sourceIds: [fisheries-act-s35]}
+  - {code: sfoc-bound-on-safety, kinds: [drone-operation], rule: bound, issuer: minister, sourceIds: [cars-903-03]}
+preconditions:
+  - {code: parks-permit-criteria, kinds: [parks-land-use, building], items: [consistent-with-act, consistent-with-land-use-agreement, park-interests, indigenous-consultation, fee-paid], sourceIds: [parks-land-use-regulations]}
+  - {code: sfoc-safety-demonstration, kinds: [drone-operation], items: [safety-demonstration, documents-complete, fee-paid], sourceIds: [cars-903-03]}
+validityTerms:
+  - {code: parks-permit-two-years, kinds: [parks-land-use, building], term: P2Y, countFrom: issue, exampleOnly: false, sourceIds: [parks-land-use-regulations]}
+  - {code: parks-renewal-twelve-months, kinds: [parks-land-use, building], term: P1Y, countFrom: renew, exampleOnly: false, sourceIds: [parks-land-use-regulations]}
+# No expiry notice period: no text read sets one, so the default of core applies (PRM-014).
+entryPowers:
+  - {code: parks-s28-s30, hours: "any reasonable time", identityOnRequest: false, dwellingNotice: P1D, dwellingConsent: true, sourceIds: [parks-land-use-regulations]}
+conditionAuthorities:
+  - {code: parks-superintendent-conditions, kinds: [parks-land-use, building], authority: body-head, allowed: true, instruments: [permit-condition, security-deposit], sourceIds: [parks-land-use-regulations]}
+  - {code: fisheries-minister-conditions, kinds: [environmental], authority: minister, allowed: true, sourceIds: [fisheries-act-s35]}
+adverseDecisionNotices:
+  - {code: parks-false-information-hearing, kinds: [parks-land-use, building], appliesTo: [revoke], noticeOfIntent: true, sourceIds: [parks-land-use-regulations]}
+  - {code: fisheries-written-representations, kinds: [environmental], appliesTo: [suspend, revoke], noticeOfIntent: true, sourceIds: [fish-habitat-authorizations-regulations]}
+deemedDecisionRules:
+  - {code: federal-no-deemed-decision, kinds: [parks-land-use, building, environmental, drone-operation], effect: none, certificateOnRequest: false, sourceIds: [parks-land-use-regulations, fish-habitat-authorizations-regulations, cars-903-03]}
+appealRoutes:
+  - {code: parks-ceo-review, kinds: [parks-land-use, building], appliesTo: [refuse, suspend, revoke], forum: "Chief executive officer of the Parks Canada Agency, review on request; a decision on conformity to a code is not reviewable", within: P30D, openTo: applicant, sourceIds: [parks-land-use-regulations]}
+namePublicityRules:
+  - {code: federal-no-name, kinds: [parks-land-use, building, environmental, drone-operation], scope: none, sourceIds: [parks-land-use-regulations]}
+feePreconditions:
+  - {code: parks-fee-with-application, kinds: [parks-land-use, building], paidBeforeIssue: true, exampleOnly: false, sourceIds: [parks-land-use-regulations]}
+rules:
+  - code: parks-permit-lifecycle
+    summary: {en: "The superintendent may issue or amend a permit when four criteria are met; every permit carries a building-code condition and may carry a security deposit; a permit expires at the earlier of its second anniversary and its stated date, renewable for at most twelve months; a contravention leads to a suspension until reinstatement, which is due once corrected, after 30 days with no proceedings or after an acquittal; a second suspension in the term, false information or a conviction leads to revocation, with written reasons and a chance to be heard in writing for false information; the applicant may ask the chief executive officer for a review within 30 days of the notice.", fr: "Le directeur peut délivrer ou modifier un permis quand quatre critères sont remplis; chaque permis porte une condition de conformité au code du bâtiment et peut porter un dépôt de garantie; un permis expire au premier des deux termes entre son deuxième anniversaire et la date indiquée, renouvelable pour au plus douze mois; une contravention mène à une suspension jusqu’au rétablissement, dû une fois la contravention corrigée, après 30 jours sans poursuite ou après un acquittement; une deuxième suspension pendant le terme, une fausse information ou une condamnation mène à la révocation, avec des motifs écrits et la possibilité d’être entendu par écrit pour une fausse information; le demandeur peut demander une révision au directeur général dans les 30 jours de l’avis."}
+    sourceIds: [parks-land-use-regulations]
+  - code: parks-entry-and-orders
+    summary: {en: "The superintendent may enter a place in a park at any reasonable time to verify compliance, enters a dwelling only with 24 hours of notice and consent, issues a compliance report on application, and may order a stop of work, a halt of occupation, a demolition or a repair.", fr: "Le directeur peut entrer en tout lieu d’un parc à toute heure raisonnable pour vérifier la conformité, n’entre dans une habitation qu’avec un préavis de 24 heures et un consentement, délivre un rapport de conformité sur demande, et peut ordonner l’arrêt des travaux, la cessation de l’occupation, une démolition ou une réparation."}
+    sourceIds: [parks-land-use-regulations]
+  - code: fisheries-clock
+    summary: {en: "The minister acknowledges an application, tells the applicant within 90 days whether it is adequate and what is missing, and decides within 60 days of the adequacy notice; the limit ceases to apply when the applicant proposes amendments or asks for a suspension, when more information or consultations are needed, or when another decision must come first, and starts over on a notified day; the minister may amend, suspend or cancel an authorization after written notice and written representations, or without them when urgent.", fr: "Le ministre accuse réception d’une demande, indique au demandeur dans les 90 jours si elle est adéquate et ce qui manque, et décide dans les 60 jours de l’avis d’adéquation; le délai cesse de s’appliquer quand le demandeur propose des modifications ou demande une suspension, quand d’autres renseignements ou consultations sont nécessaires, ou quand une autre décision doit précéder, et recommence à une date notifiée; le ministre peut modifier, suspendre ou annuler une autorisation après un avis écrit et des observations écrites, ou sans eux en cas d’urgence."}
+    sourceIds: [fisheries-act-s35, fish-habitat-authorizations-regulations]
+  - code: sfoc-issue-on-safety
+    summary: {en: "The minister issues a special flight operations certificate for a remotely piloted aircraft system when the applicant demonstrates that the operation can be conducted without adversely affecting aviation safety or the safety of any person; the service standards of 20, 30 and 60 business days from a complete application were read in search results only.", fr: "Le ministre délivre un certificat d’opérations aériennes spécialisées pour un système d’aéronef télépiloté quand le demandeur démontre que l’exploitation peut se faire sans compromettre la sécurité aérienne ni celle d’une personne; les normes de service de 20, 30 et 60 jours ouvrables à partir d’une demande complète n’ont été lues que dans des résultats de recherche."}
+    toBeVerified: true
+    sourceIds: [cars-903-03, tc-sfoc-service-standards]

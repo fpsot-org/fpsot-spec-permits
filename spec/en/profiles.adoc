@@ -1,0 +1,165 @@
+= Jurisdiction profiles
+include::_fpsot-terms.adoc[]
+
+The jurisdictions that the research compared share the mechanics of a permit and split on every legal value.
+Québec makes the municipal permit a bound decision with no statutory clock, and lets by-laws set validity and lapse.
+Ontario sets a clock of 10 to 30 business days [unverified].
+It lets the official revoke a permit after six months without serious commencement.
+France grants a permit tacitly when the body stays silent [unverified].
+It gives third parties two months from a continuous site posting [unverified].
+
+A federal park permit expires at two years.
+The head of the agency reviews a refusal within 30 days.
+No single rule could serve all of them.
+This page therefore keeps each legal value and each legal rule in a jurisdiction profile, apart from the core rules.
+A profile states the practice of {abbr-fpsot-first}, and it is not legal advice.
+
+== Profile files
+
+[[PRM-010]]
+*PRM-010.* Each {term-deploying-body} MUST name the profiles whose law applies to each of its permit types.
+Each profile MUST be a file of the class `PermitProfile` of `model/permits.yaml`, in the folder `profiles/`.
+Each profile MUST list its sources, and mark each one read or `to-be-verified`.
+A source that the research read MUST state the date of the text in force.
+A source whose archived copy predates the text read MUST say so.
+Such a copy proves nothing about that text.
+
+REG-010 and APP-010 ask the same of a profile of registers and of applications.
+
+[cols="2,3,4",options="header"]
+|===
+|Profile |Applies to |Content of this release
+|`core` |Every permit type |The defaults of PRM-014, with no value of a law.
+|`ca-federal` |Federal bodies of Canada that issue place-bound permits, such as a park or a fish habitat authorization |The decision rules, the two-year term and the renewal of park permits, their suspension, revocation and review, the entry powers, the adequacy and decision clock of fish habitat authorizations and the certificate for drone operations; thin.
+|`ca-qc` |Municipal bodies of Québec, and the provincial authorizations that share their mechanics |The bound decision and its preconditions, the officer who may impose no condition, the council resolution that may, the lack of a statutory clock and of a deemed decision, the entry powers, the by-law validity and lapse values of one municipality as examples, the key-stage attestation of the law of 2024 with its empty stage list, the environmental and heritage authorizations, the name publicity of the access act, the permanent register and the permit register declaration.
+|===
+
+Ontario and France appear only in the comparison data of `jurisdictions/`.
+Two comparison-only profile files also carry their values, in the fixtures `inspection-stages/` and `french-tacit-permit/`.
+Ontario serves as a benchmark for its mandatory stages and its inspection deadline, whose current text is not online.
+France serves as a comparison for its tacit permit, its completeness check, its conformity window and its site posting.
+
+== Sources, dates and versions
+
+[[PRM-011]]
+*PRM-011.* Each rule and each value of a profile MUST cite one of the sources of that profile.
+Each profile MUST have its own version number under Semantic Versioning 2.0.0, apart from the version of this specification.
+A release that removes or relaxes a value of the same profile MUST take a new major version.
+A value that comes from the by-law or the practice of one body MUST carry the mark `exampleOnly`.
+
+A profile changes when a law changes.
+The rules of this specification then stay the same.
+The 90 and 180 days of lapse in `ca-qc` come from one by-law read as an example.
+The 30 days of final inspection come from one audit.
+Each carries the mark.
+
+== No law in the core
+
+[[PRM-012]]
+*PRM-012.* A permit service MUST take each legal value from a profile, and MUST NOT hard-code one.
+The legal values are these.
+
+* The decision rule of a permit kind and what the issue requires, under PRM-026.
+* The validity term, the inactivity rules and their automatic or discretionary mode, under PRM-032 and PRM-033.
+* The stage lists, the inspection deadline and whether a remote inspection satisfies it, under PRM-061 and PRM-084.
+* The power of entry, its hours and the notice for a dwelling, under PRM-064.
+* Who may impose a condition, and by which instrument, under PRM-052.
+* Whether a notice of intent precedes a refusal, a suspension or a revocation, under PRM-038.
+* What silence means at the end of the decision clock, under PRM-086.
+* Each duty of public notice or posting, and the appeal window that it starts, under PRM-090 to PRM-092.
+* Each route of appeal or review, under PRM-095.
+* Whether the name of a holder is public, per permit kind, under PRM-102.
+* Whether the issue needs a paid fee, and the refund on refusal, under PRM-026.
+* The mechanism of a transfer, under PRM-036.
+* The conformity window and the final-inspection clock, under PRM-039.
+* How long the register, the file and the inspection reports stay, under PRM-113.
+* The address scheme and the geocoding reference of the subject, under PRM-041.
+* The calendars on which a clock counts, by reference to a profile of the applications specification.
+
+A profile MUST point to each calendar by reference, under CAS-012, and MUST NOT copy its holidays.
+A profile MUST NOT relax what the core rules require.
+
+A wrong lapse period in code would reach every body that runs the code.
+In a profile, it reaches only the bodies of that jurisdiction, and its source shows where it comes from.
+
+== Missing values
+
+[[PRM-013]]
+*PRM-013.* A permit type MUST NOT become `active` while a value that it needs is missing from its profiles.
+A type that needs inspections needs a stage list, of a profile or of its own.
+A type needs a decision rule, and a type with a term needs a validity term.
+The service MUST NOT assume such a value.
+
+APP-013 and CAS-013 refer a missing date to a person.
+A missing decision rule cannot wait for a person, so the type waits instead.
+The `ca-qc` profile ships no stage list.
+The regulation that the law of 2024 asks for was not out when the research ran.
+An authority of Québec fills the slot in its permit types from its by-law.
+
+== Defaults
+
+[[PRM-014]]
+*PRM-014.* Each permit service MUST also follow the `core` profile, which sets these defaults.
+Each permit type MUST name `core` among its profiles.
+
+* The export names no person and no organization, under PRM-102.
+* The figures group counts under ten, under PRM-104.
+* The published figures follow the harmonized measure of Montréal: total elapsed time, applicant wait and body processing, under PRM-085.
+* Silence has no effect on a decision, under PRM-086.
+* No duty of public notice or site posting exists, under PRM-090.
+* The export gives inspection outcomes as counts per stage, under PRM-104.
+* A building permit keeps its exact location, under PRM-103.
+* The service supports the conformity window after a works-completed declaration, and a profile gives its duration, under PRM-039.
+* A started permit is `stalled` after six months with no inspection and no act, under PRM-076.
+* An issued permit with no works-started declaration and no inspection is `not-started` after six months, under PRM-076.
+* A permit expired or lapsed with no close-out is `awaiting-close-out` after 90 days, under PRM-076.
+* The service raises a flag within seven days of its condition, under PRM-076.
+* The service tells the holder 30 days before the validity ends, where no profile gives a period, under PRM-033.
+* An inspection recorded more than one day after it took place is a late entry, under PRM-068.
+
+The `core` profile holds no source, no decision rule, no term and no stage list.
+It holds no notice duty and no retention rule.
+These defaults state the practice of {abbr-fpsot}, not a law.
+The six months, the ten and the one day are choices of this specification.
+The measure of Montréal is a published practice of one city, which `ca-qc` names with its source.
+
+== Comparison data
+
+[[PRM-015]]
+*PRM-015.* A jurisdiction with no profile MAY appear in the comparison data of `jurisdictions/`.
+It MAY also appear in a comparison-only profile file that a fixture carries.
+Such a file MUST set `comparisonOnly`, and MUST NOT sit in `profiles/`.
+A value that nobody read at its source MUST carry a mark.
+The mark is `[unverified]` in a label, or `to be verified` in a text.
+
+The Ontario values of the building code come from the regulation as it read before 2025-01-01.
+On that day its revocation for new work took effect.
+The current text is not online.
+The French articles come from reproductions.
+Each one carries the mark.
+
+== Rules that a profile may add
+
+[[PRM-016]]
+*PRM-016.* A profile MAY add a rule that the core does not state.
+A conformity window or a public register duty is such a rule.
+It MUST state the rule in a sentence, in English and in French, with its sources.
+It MUST NOT remove a value from a closed list of this specification.
+The states, the results, the closure reasons and the condition effects are closed lists.
+
+== References
+
+=== Informative
+
+* link:https://semver.org/spec/v2.0.0.html[Semantic Versioning 2.0.0], Tom Preston-Werner. link:https://web.archive.org/web/20261101110429/https://semver.org/spec/v2.0.0.html[Archived copy]
+* link:https://www.st-amable.qc.ca/wp-content/uploads/2025/06/saint-amable-reglement-permis-certificat-699-10-2025-codification.pdf[Règlement sur les permis et certificats numéro 699-00-2012, codification administrative], Municipalité de Saint-Amable, in force 2025-05-09. link:https://web.archive.org/web/20260514042900/https://www.st-amable.qc.ca/wp-content/uploads/2025/06/saint-amable-reglement-permis-certificat-699-10-2025-codification.pdf[Archived copy]
+* link:https://donnees.montreal.ca/api/3/action/package_show?id=mesure-harmonisee-delais-delivrance-permis[Mesure harmonisée des délais de délivrance de permis], Ville de Montréal, open data, metadata modified 2026-11-13, read 2026-12-10. link:https://web.archive.org/web/20261211034216/https://donnees.montreal.ca/api/3/action/package_show?id=mesure-harmonisee-delais-delivrance-permis[Archived copy]
+* link:https://www.rbq.gouv.qc.ca/salle-de-presse/les-nouvelles/nouvelles-detail/item/2025-04-29-communique-surveillance-des-chantiers-au-quebec-un-comite-dexperts-reuni-pour-elaborer-un-guide-de-bonnes-pratiques/[Surveillance des chantiers au Québec, un comité d’experts réuni pour élaborer un guide de bonnes pratiques], Régie du bâtiment du Québec, 2025-04-29. link:https://web.archive.org/web/20260721111646/https://www.rbq.gouv.qc.ca/salle-de-presse/les-nouvelles/nouvelles-detail/item/2025-04-29-communique-surveillance-des-chantiers-au-quebec-un-comite-dexperts-reuni-pour-elaborer-un-guide-de-bonnes-pratiques/[Archived copy]
+
+== Document history
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Change
+|0.1.0 |2026-12-11 |First version.
+|===

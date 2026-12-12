@@ -1,15 +1,87 @@
-= Guide
-:page-type: explanation
+= Délivrer et suivre des permis selon la spécification sur les permis
+:page-type: how-to
 include::_fpsot-terms.adoc[]
 
-Cette page explique la spécification aux personnes qui l’adoptent.
-Chaque page de guide a un seul type.
-C’est un tutoriel, un guide pratique, une référence ou une explication.
+Ce guide mène un organisme public de ses types de permis jusqu’à des permis conformes.
+Chaque étape cite la règle qu’elle respecte.
+Il ne constitue pas un avis juridique.
+La page des questions pour les conseillers juridiques énumère les points qu’un juriste doit régler.
+Les fichiers de `examples/` suivent dix permis synthétiques à travers chaque étape.
+
+== Nommer le droit applicable
+
+Trouvez le profil dont le droit s’applique à vos types de permis, comme `ca-qc` ou `ca-federal`, selon PRM-010.
+Citez une source pour chaque valeur, selon PRM-011.
+Gardez la règle de décision, le terme de validité et les règles de caducité dans le profil, selon PRM-012.
+Gardez-y aussi les listes d’étapes et les obligations d’avis.
+Ne les mettez jamais dans le code.
+
+Marquez une valeur d’un seul règlement comme exemple, selon PRM-011.
+Marquez un texte que personne n’a lu comme non vérifié, selon PRM-015.
+
+== Publier vos types de permis
+
+Décrivez chaque genre de permis comme `PermitType` versionné de votre autorité émettrice, selon PRM-020 et PRM-021.
+Donnez-lui ses deux axes, selon PRM-023, et une seule liste de documents requis, selon PRM-024.
+Nommez la règle de décision, le terme et la règle de caducité de votre profil, selon PRM-026.
+Employez le module de domaine `packs/permits.yaml` pour votre registre, selon PRM-025.
+Le fichier `examples/quebec-construction-permit/permits.json` déclare un type de permis de construction résidentielle.
+
+== Délivrer le permis par des déclarations
+
+Recevez la demande comme dossier de la spécification sur les demandes, et consignez la complétude comme événement daté, selon PRM-080.
+Délivrez le permis comme droit avec une déclaration `issue` sur la décision d’octroi, selon PRM-034.
+Gardez les quatre axes séparés, selon PRM-030, et n’enregistrez que des états par acte, selon PRM-031 et PRM-032.
+Consignez une modification, un transfert ou un renouvellement comme déclaration sur le même permis, selon PRM-034 à PRM-036.
+Tenez l’emplacement visé avec ses identifiants et un point avec sa source, selon PRM-040 à PRM-044.
+
+== Rattacher et vérifier les conditions
+
+Rattachez chaque condition comme `PermitCondition` avec son libellé, selon PRM-050 et PRM-051.
+Donnez-lui son fondement juridique et la décision qui l’a imposée, selon PRM-052.
+Donnez-lui un genre, une échéance, une méthode de vérification et un effet, selon PRM-053 à PRM-056.
+Acquittez-la, levez-la ou jugez-la non remplie seulement sur un enregistrement de décision, selon PRM-055.
+Portez le non-respect à une affaire, jamais au permis lui-même, selon PRM-057 et PRM-093.
+
+== Inspecter selon un plan
+
+Prenez la liste d’étapes dans votre profil ou votre type, selon PRM-061.
+Consignez chaque inspection avec son origine, son demandeur et son auteur, selon PRM-062 à PRM-064.
+Nommez son ensemble de documents et sa liste de vérification, selon PRM-065.
+Consignez un résultat de la liste fermée avec son étape suivante, selon PRM-066.
+
+Donnez à chaque non-conformité une gravité et une échéance, selon PRM-070.
+Réussissez une étape ultérieure seulement après ses préalables, ou avec une dérogation du superviseur, selon PRM-072.
+Dérivez le plan à la délivrance et après chaque modification, selon PRM-074 et PRM-075.
+Levez les indicateurs `stalled`, `not-started`, `overdue` et `awaiting-close-out`, selon PRM-076.
+
+== Faire courir des décomptes honnêtes
+
+Suspendez le décompte de décision seulement pour une demande dont tous les éléments sont sur la liste publiée, selon PRM-081.
+Donnez à chaque resoumission son propre décompte, selon PRM-082.
+Suspendez le décompte d’inspection seulement pour un changement que le titulaire a fait, selon PRM-084.
+Publiez des médianes et des centiles qui comptent les dossiers ouverts, selon PRM-085.
+
+== Fermer le permis
+
+Fermez le permis par une déclaration `close-out` et un seul motif, selon PRM-039.
+Fermez-le pour `completed` seulement quand chaque étape requise est réussie et qu’aucune ordonnance ne court.
+Donnez à chaque autre motif sa preuve.
+Aucune non-conformité de sécurité ni condition bloquante ne peut rester ouverte.
+Délivrez le certificat d’occupation comme droit distinct.
+
+== Publier et prouver
+
+Publiez une exportation sans nom sous une déclaration, avec une source du point par ligne, selon PRM-100 à PRM-103.
+N’ouvrez un nom d’organisation que là où une règle de votre profil couvre le genre du type, selon PRM-102.
+Envoyez les événements de PRM-111 et gardez un historique en ajout seulement, selon PRM-112.
+Donnez aux titulaires leur vue, selon PRM-116.
+Exécutez `bash examples/test-examples.sh` sur vos propres données d’essai, selon PRM-114.
 
 == Historique du document
 
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.1.0 |2026-11-03 |Première version.
+|0.1.0 |2026-12-11 |Première version.
 |===

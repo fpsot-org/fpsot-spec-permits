@@ -1,0 +1,17 @@
+{
+  "@context": "https://schema.org",
+  "@type": "GovernmentPermit",
+  "identifier": "PC-2026-0005",
+  "name": "Residential construction permit PC-2026-0005",
+  "issuedBy": {
+    "@type": "GovernmentOrganization",
+    "name": "Ville de Saint-Exemple"
+  },
+  "validFrom": "2026-04-01",
+  "validUntil": "2027-04-01",
+  "validIn": {
+    "@type": "AdministrativeArea",
+    "name": "Saint-Exemple"
+  },
+  "url": "https://permis.saint-exemple.example/permis/PC-2026-0005"
+}

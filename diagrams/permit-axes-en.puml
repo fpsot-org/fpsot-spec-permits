@@ -1,0 +1,29 @@
+@startuml permit-axes-en
+' SPDX-License-Identifier: Community-Spec-1.0
+' The four axes of a permit (spec/en/lifecycle-and-filings.adoc, PRM-030 to PRM-039).
+title The four axes of a permit
+skinparam monochrome true
+rectangle "Application file state\n(APP-030, applications)" as app {
+  card "submitted → in-review →\ninformation-requested → decided" as appstates
+}
+rectangle "Decision result and outcome\n(DEC-024, decisions)" as dec {
+  card "decided: granted | refused\nreferred | insufficient-information" as decstates
+}
+rectangle "Lifecycle state of the entitlement\n(REG-045, PRM-031, PRM-032)" as reg {
+  card "act-driven, set by filings:\nissued | suspended | revoked |\nsurrendered | cancelled | closed" as act
+  card "time-driven, computed at query time:\nnot-yet-valid | active | expired | lapsed" as time
+}
+rectangle "Inspection progress\n(PRM-075, derived from the plan)" as insp {
+  card "not-started | in-progress |\ncomplete | not-applicable" as progress
+}
+app -[hidden]right- dec
+dec -[hidden]right- reg
+reg -[hidden]right- insp
+rectangle "Separate records, never states" as sep {
+  card "occupancy certificate:\nentitlement of its own class" as occ
+  card "appeal or order:\ncase link (CAS-100)" as appeal
+  card "fee due:\nfee order status (FEE-045)" as fee
+  card "stop-work order:\nencumbrance (REG-059)" as stop
+}
+reg -down-> sep : one mixed status column\nis non-conformant (PRM-030)
+@enduml

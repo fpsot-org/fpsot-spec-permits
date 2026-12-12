@@ -1,0 +1,11 @@
+uri,code,labelEn,labelFr,definitionEn,definitionFr,broader,deprecated,replacedBy
+https://fpsot.org/vocabularies/permit-work-classes/concepts/addition,addition,Addition,Agrandissement,An addition to an existing building.,Un agrandissement d’un bâtiment existant.,,false,
+https://fpsot.org/vocabularies/permit-work-classes/concepts/alteration,alteration,Alteration,Modification,A change to an existing building or installation.,Une modification d’un bâtiment ou d’une installation existants.,,false,
+https://fpsot.org/vocabularies/permit-work-classes/concepts/change-of-use,change-of-use,Change of use,Changement d’usage,"A change of use without works, or with minor ones.","Un changement d’usage sans travaux, ou avec des travaux mineurs.",,false,
+https://fpsot.org/vocabularies/permit-work-classes/concepts/demolition,demolition,Demolition,Démolition,The removal of all or part of a building.,L’enlèvement de tout ou partie d’un bâtiment.,,false,
+https://fpsot.org/vocabularies/permit-work-classes/concepts/installation,installation,Installation,Installation,"The installation of equipment, a sign, a pool or a system.","L’installation d’un équipement, d’une enseigne, d’une piscine ou d’un système.",,false,
+https://fpsot.org/vocabularies/permit-work-classes/concepts/new,new,New,Neuf,"A new building, structure or installation.","Un bâtiment, une construction ou une installation neufs.",,false,
+https://fpsot.org/vocabularies/permit-work-classes/concepts/operation,operation,Operation,Exploitation,"The operation of an activity at a place, with no works.","L’exploitation d’une activité en un lieu, sans travaux.",,false,
+https://fpsot.org/vocabularies/permit-work-classes/concepts/other,other,Other,Autre,A class of work that the authority names in its type.,Une classe de travaux que l’autorité nomme dans son type.,,false,
+https://fpsot.org/vocabularies/permit-work-classes/concepts/relocation,relocation,Relocation,Déplacement,The moving of a building to another place.,Le déplacement d’un bâtiment vers un autre lieu.,,false,
+https://fpsot.org/vocabularies/permit-work-classes/concepts/repair,repair,Repair,Réparation,A repair that restores an existing building or installation.,Une réparation qui remet en état un bâtiment ou une installation existants.,,false,

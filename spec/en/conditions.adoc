@@ -1,0 +1,133 @@
+= Conditions
+include::_fpsot-terms.adoc[]
+
+The Auditor General of Toronto found conditional permits whose conditions were not all in the formal agreement.
+The city enforced the agreements inconsistently.
+The Cour des comptes of France found communes that imposed prescriptions from charters with no legal basis.
+A court annulled one such charter.
+
+Chicago publishes its conditions as one free-text column.
+England separates the clause from the condition attached to a decision.
+Its planning data records no state and no due date.
+
+This page sets the condition as a structured record.
+A reusable clause stands apart from the condition attached to one permit.
+The condition carries its legal basis, its kind, its due date, its state and its effect.
+
+== The clause
+
+[[PRM-050]]
+*PRM-050.* Each reusable condition MUST be a `ConditionClause` of `model/permits.yaml`.
+It MUST hold a code, a version and the body that maintains it.
+It MUST hold its text and its reason in English and in French.
+It MUST name the provision that allows it as a stable URI under DEC-031.
+A permit type MUST list the clauses that a decision may attach to its permits.
+A clause with no legal basis MUST carry a flag, and a service SHOULD NOT let a decision attach it.
+
+== The attached condition
+
+[[PRM-051]]
+*PRM-051.* Each condition of a permit MUST be a `PermitCondition`, which names its permit, its clause and its version.
+Its code MUST be the code that the `conditions` of the entitlement repeat under REG-057.
+A plain reader of the register then sees the codes.
+The entitlement MUST list no condition code that no attached condition carries.
+The holder MUST accept the conditions in a recorded consent, with the actor and the instant, under PRM-057.
+
+== Legal basis and imposing authority
+
+[[PRM-052]]
+*PRM-052.* Each condition MUST name the provision that allows it as a stable URI, or carry the flag `legalBasisMissing`.
+A flagged condition MUST show its flag in the record, in the holder view and on the public permit.
+The export MUST count the flagged conditions of each permit.
+Each condition MUST name the decision record that imposed it, under DEC-040.
+It MUST name the authority that decided.
+
+That authority is the officer, the council, an advisory body or a minister.
+It can also be the head of the body, a tribunal or a court.
+Who may impose a condition, and by which instrument, MUST be data of a profile.
+
+A condition that an authority imposed outside the rule of the profile for the kind is non-conformant.
+In Québec the officer may impose none.
+Conditions come from a council resolution on a minor variance, a site planning program or a provincial authorization.
+In a federal park the superintendent attaches the conditions that the superintendent considers fit.
+The core knows only the record.
+
+== Kind, trigger, due date and scope
+
+[[PRM-053]]
+*PRM-053.* Each condition MUST state its kind from the scheme `permit-condition-kinds`.
+The kinds are `precedent-to-issue`, `prior-to-commencement`, `during-works`, `prior-to-occupancy`, `ongoing` and `post-completion`.
+It MUST state its trigger, an event code or a date.
+It MUST state its due date, unless its kind is `ongoing`.
+It MUST state its scope, the whole permit or one stage.
+It MUST name the stage when the scope is a stage.
+
+== Verification, security and evidence
+
+[[PRM-054]]
+*PRM-054.* Each condition MUST state how the body verifies it: `inspection`, `document`, `declaration` or `payment`.
+A condition secured by a deposit MUST name the fee order of the security, under FEE-040.
+Each piece of evidence MUST name an application attachment or a case exhibit.
+It MUST give its id and its SHA-256 digest, under APP-062 and CAS-070.
+
+== State
+
+[[PRM-055]]
+*PRM-055.* Each condition MUST hold its state from the scheme `permit-condition-states`.
+The states are `open`, `evidence-submitted`, `discharged`, `not-met`, `waived` and `lapsed`.
+It MUST hold its history of states, with the actor and the instant of each change.
+A move to `discharged`, `not-met` or `waived` MUST name a decision record under DEC-040.
+A service MUST NOT discharge, waive or find a condition not met by a change of a field alone.
+
+England names the decision notice that discharges a condition.
+This specification asks for the same record for the three outcomes.
+
+== Effect
+
+[[PRM-056]]
+*PRM-056.* Each condition MUST state its effect from the scheme `permit-condition-effects`.
+The effects are `blocks-issue`, `blocks-stage`, `blocks-occupancy`, `blocks-close-out` and `notice-only`.
+A service MUST apply the effect while the condition is `open`, `evidence-submitted` or `not-met`.
+As the effect says, it MUST NOT issue the permit or pass the named stage.
+It MUST NOT issue the occupancy certificate or close the permit as `completed` either.
+
+A condition on a parcel that outlives one permit MUST be an encumbrance on the subject, under REG-059.
+The next permit on the same place then sees it.
+
+The lock, hold, notice and required flags of a commercial platform are effects of this kind.
+The page xref:alignment.adoc[Alignment] maps them.
+
+== Acceptance and non-compliance
+
+[[PRM-057]]
+*PRM-057.* A condition found `not-met` MUST NOT alter the permit by itself.
+It MAY open a case with the cause `own-motion` under CAS-030.
+That case decides, after the notice of intent that the profile asks for under CAS-066.
+Its adverse decision leads to a suspend or revoke filing under PRM-038.
+A missed due date MUST NOT suspend the permit without such a decision.
+
+When the holder or the representative accepts the conditions, the record MUST carry the actor and the instant.
+The service MUST NOT issue a permit with a `precedent-to-issue` condition before that acceptance.
+It SHOULD NOT issue any other permit before it.
+
+No text read lets a body suspend a permit on a missed date with no decision.
+The audit of Westmount found applications that someone signed without a mandate.
+The recorded acceptance answers it.
+
+== References
+
+=== Informative
+
+* link:https://www.toronto.ca/legdocs/mmis/2017/au/bgrd/backgroundfile-108177.pdf[Toronto Building Division: Conditional Permits], Auditor General of Toronto, 2017-10-20. link:https://web.archive.org/web/20240201195523/https://www.toronto.ca/legdocs/mmis/2017/au/bgrd/backgroundfile-108177.pdf[Archived copy]
+* link:https://www.vie-publique.fr/files/rapport/pdf/295529.pdf[La délivrance des permis de construire, un parcours complexe dans un cadre instable], Cour des comptes, 2024-09-26. link:https://web.archive.org/web/20241212033441/https://www.vie-publique.fr/files/rapport/pdf/295529.pdf[Archived copy]
+* link:https://data.cityofchicago.org/Buildings/Building-Permits/ydr8-5enu[Building Permits], City of Chicago, open data, read 2026-12-10. link:https://web.archive.org/web/20261209140626/https://data.cityofchicago.org/Buildings/Building-Permits/ydr8-5enu[Archived copy of 2026-12-09, older than the data read]
+* link:https://raw.githubusercontent.com/digital-land/planning-application-data-specification/354a6eedf7f380e231417de689666577e11cfa2f/specification/dataset/decision-condition.schema.md[Planning application data specification, decision-condition], Ministry of Housing, Communities and Local Government, commit 354a6ee, 2026-12-10.
+* link:https://www.cmq.gouv.qc.ca/contentFiles/files/Verif/Externe/2026/Rapport_VOR_Westmount_2026.pdf[Audit d’optimisation des ressources, gestion des permis, Ville de Westmount], Raymond Chabot Grant Thornton for the Commission municipale du Québec, 2026-03-13. link:https://web.archive.org/web/20261211033833/https://www.cmq.gouv.qc.ca/contentFiles/files/Verif/Externe/2026/Rapport_VOR_Westmount_2026.pdf[Archived copy]
+
+== Document history
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Change
+|0.1.0 |2026-12-11 |First version.
+|===

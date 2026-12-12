@@ -1,0 +1,141 @@
+= Public export
+include::_fpsot-terms.adoc[]
+
+New York publishes the name and the home address of the owner with every permit.
+It publishes the telephone number of the permittee too.
+Vancouver publishes the applicant and the contractor with their addresses, and only the state at issue.
+Montréal publishes no name, no status and no lot, and tells its readers how it located each point.
+The French statistics base strips every personal datum but the place and the number.
+No Canadian city read publishes whether a permit was ever closed.
+
+This page sets the export as a search view of the register with public fields only.
+A declaration under the pattern of the service requests specification describes it.
+The rows keep the four axes apart and carry a point source each.
+
+== The declaration
+
+[[PRM-100]]
+*PRM-100.* A public export MUST be a search view of the register under REG-080 and REG-083.
+It holds only the fields of the class `public` under REG-070.
+An `ExportDeclaration` of `model/permits.yaml` MUST describe it, under the pattern of SRQ-084.
+
+The declaration MUST give the license and the refresh.
+It MUST give the instant that the rows reflect and the last filing reflected, under REG-084.
+It MUST give the grain of the rows and the point sources that rows may carry.
+It MUST give the generalization method and the grouping threshold.
+It MUST give the name publicity and how it publishes inspection outcomes.
+The grain MUST be one row per permit and subject, or one row per permit, subject and filing.
+
+An export frozen at the issue of each permit MUST say so through its `asOf` and its last filing.
+
+== The rows
+
+[[PRM-101]]
+*PRM-101.* Each row MUST be a `PermitExportRow`, with the fields of this list.
+
+* The permit number and its revision, and the reference of the application.
+* The kind and the work class as mapped codes and as the local code, and the description.
+* The four axes of PRM-030, as separate columns.
+The lifecycle axis takes two: the stored state of PRM-031 and the computed state of PRM-032 at `asOf`.
+* The flags open at `asOf`, under PRM-076.
+* The dates of the application, of its completeness, of the decision and of the issue.
+* The dates of works started, of works completed, of expiry and of close-out, and the closure reason.
+* The identifiers of the subject, its address, its point and its source.
+* The estimated value as money under DAT-050, and the dwelling units created and lost.
+* The count of outstanding required inspections, the date of the occupancy certificate and the count of flagged conditions.
+* The instruments used and a link to the public page.
+
+A row with a point MUST carry its point source.
+Each column MUST match the record at `asOf`.
+The file state, the decision, the replay, the dates, the lapse rules, the flags and the plan give the values.
+
+A row MUST NOT hold a mixed status column.
+It MUST NOT hold the name, the address or the contact of a natural person.
+Its description MUST NOT name one.
+The dates of PRM-080 MUST appear as columns.
+A reader can then recompute the figures of PRM-085 from the rows.
+
+An export that ends at the issue hides every permit that nobody closed.
+The dates and the outstanding count make the open permits visible.
+A suspended permit past its term, or a revoked one, has two lifecycle facts.
+One column cannot hold both.
+
+== Names
+
+[[PRM-102]]
+*PRM-102.* The export MUST name no natural person, by default and under every profile.
+A profile MAY open the name and the license number of an organization holder, per permit kind.
+It MUST then cite a legal source.
+The permit type MUST then set `holderNamePublic` with the code of that rule.
+
+A row MUST give a name only when its own permit type sets `holderNamePublic`.
+That type MUST name a rule of one of its profiles for its kind, with a scope other than `none`.
+An export that gives a name with no such rule is non-conformant.
+
+The `ca-qc` profile names the public character of a trade or business license holder's name and establishment.
+It keeps the owner of a building permit out.
+Question 1 for counsel asks whether that reading holds.
+Whether licensed professionals may appear is a choice that this release leaves open.
+No profile opens it before a later release decides.
+
+== Generalization and grouping
+
+[[PRM-103]]
+*PRM-103.* A building permit is a public act on a property.
+Its row MUST give the exact parcel and address.
+Two exceptions exist: the permit type sets `dwellingGeneralization`, or a profile asks for a generalized location under SRQ-081.
+A generalized row MUST say so in `generalized`, and MUST follow the method of the declaration.
+The point source of each row MUST be one of the sources that the declaration lists.
+
+[[PRM-104]]
+*PRM-104.* A figure of the export whose count falls under the grouping threshold of the profile MUST merge with another.
+The threshold MUST appear in the declaration, and the threshold of `core` is ten.
+The export MUST publish inspection outcomes as counts per stage only, as the `core` profile sets.
+A row MUST NOT publish the result of an individual inspection.
+Whether a later release opens outcomes per stage is a choice that this release leaves open.
+
+== Mappings
+
+[[PRM-105]]
+*PRM-105.* A body MAY publish its export under the column names of the Building and Land Development Specification.
+The mapping of `profiles/exports/blds.yaml` gives them.
+It MAY add a schema.org `GovernmentPermit` to each public page.
+A mapped status value MUST derive from the four axes under the meanings that the mapping file gives.
+The outside specification defines none.
+
+A mapping MUST NOT remove a field of PRM-101 from the export.
+It MUST carry the fields that the outside specification lacks in its extra fields.
+It MUST NOT claim conformance to that specification.
+
+The Building and Land Development Specification is an undated draft, published with its landing site in 2015.
+It has no normative artifact and no maintenance.
+Its landing site had three commits in ten years.
+This specification maps names and values to it, and nothing more.
+
+== Declared exports
+
+[[PRM-106]]
+*PRM-106.* A feed to a statistics agency or to an assessment authority MUST be a declared export.
+It has its own declaration.
+It MUST NOT be a side effect of the register.
+This release names no field mapping for such a feed.
+
+== References
+
+=== Informative
+
+* link:https://data.cityofnewyork.us/Housing-Development/DOB-Permit-Issuance/ipu4-2q9a[DOB Permit Issuance], City of New York, open data, read 2026-12-10. link:https://web.archive.org/web/20261110134701/https://data.cityofnewyork.us/Housing-Development/DOB-Permit-Issuance/ipu4-2q9a[Archived copy of 2026-11-10, older than the data read]
+* link:https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/issued-building-permits[Issued building permits, catalog record], City of Vancouver, open data, read 2026-12-10. link:https://web.archive.org/web/20260810162320/https://opendata.vancouver.ca/explore/dataset/issued-building-permits/information/[Archived copy of the dataset page, 2026-08-10, older than the record read]
+* link:https://donnees.montreal.ca/api/3/action/package_show?id=permis-construction[Permis de construction, transformation et démolition], Ville de Montréal, open data, metadata read 2026-12-10. link:https://web.archive.org/web/20261211034134/https://donnees.montreal.ca/api/3/action/package_show?id=permis-construction[Archived copy]
+* link:https://www.statistiques.developpement-durable.gouv.fr/traitement-des-donnees-relatives-aux-demandes-durbanisme-sitadel[Traitement des données relatives aux demandes d'urbanisme (Sitadel), notice], Service des données et études statistiques, read 2026-12-10. link:https://web.archive.org/web/20260812053222/https://www.statistiques.developpement-durable.gouv.fr/traitement-des-donnees-relatives-aux-demandes-durbanisme-sitadel[Archived copy of 2026-08-12, older than the page read]
+* link:https://raw.githubusercontent.com/open-data-standards/permitdata.org/1ca8dc05e65d6b652df7777982f9b7ce821f923f/index.html[permitdata.org, landing site of the Building and Land Development Specification], Open Data Standards, commit 1ca8dc0, 2023-05-23.
+* link:https://docs.google.com/document/d/19F2I18MnqVa8-xrm6VGiSziJwniqE8rrYlx98lkTh3w/mobilebasic[BLDS Data Specification], version 0.8, draft, Building and Land Development Specification, read 2026-12-10. link:https://web.archive.org/web/20261211052533/https://docs.google.com/document/d/19F2I18MnqVa8-xrm6VGiSziJwniqE8rrYlx98lkTh3w/mobilebasic[Archived copy]
+* link:https://schema.org/GovernmentPermit[GovernmentPermit], schema.org, version 30.1, read 2026-12-10. link:https://web.archive.org/web/20261208143828/https://schema.org/GovernmentPermit[Archived copy of 2026-12-08, older than the page read]
+
+== Document history
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Change
+|0.1.0 |2026-12-11 |First version.
+|===

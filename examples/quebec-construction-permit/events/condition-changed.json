@@ -1,0 +1,21 @@
+{
+  "specversion": "1.0",
+  "id": "019b000e-0000-7000-8000-000752172275",
+  "source": "https://permis.saint-exemple.example/permits",
+  "type": "org.fpsot.permits.condition.changed",
+  "subject": "019b0003-0000-7000-8000-000000000001",
+  "time": "2026-10-15T15:00:00Z",
+  "datacontenttype": "application/json",
+  "data": {
+    "conditionId": "019b0006-0000-7000-8000-000000000001",
+    "entitlementId": "019b0003-0000-7000-8000-000000000001",
+    "change": "state-changed",
+    "state": "discharged",
+    "decisionId": "019b0005-0000-7000-8000-000000000003",
+    "changedAt": "2026-10-15T15:00:00Z",
+    "actor": {
+      "actorId": "agent-permis-0042",
+      "role": "staff"
+    }
+  }
+}

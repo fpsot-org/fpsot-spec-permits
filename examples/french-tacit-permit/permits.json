@@ -1,0 +1,387 @@
+{
+  "exportedAt": "2026-12-11T10:00:00Z",
+  "registerCode": "villexemple-permits",
+  "permitTypes": [
+    {
+      "code": "permis-de-construire",
+      "version": "1.0.0",
+      "status": "active",
+      "issuingAuthorityPartyId": "019b0001-0000-7000-8000-000000000003",
+      "title": {
+        "en": "Building permit (France, comparison)",
+        "fr": "Permis de construire (France, comparaison)"
+      },
+      "kind": "building",
+      "workClasses": [
+        "new"
+      ],
+      "entitlementClass": "permit",
+      "applicationService": "permis-de-construire-application",
+      "formVersion": "2026-01",
+      "grantDecisionType": "permit-grant",
+      "requiredDocuments": [
+        {
+          "code": "site-plan",
+          "title": {
+            "en": "Site plan",
+            "fr": "Plan d’implantation"
+          }
+        },
+        {
+          "code": "construction-plans",
+          "title": {
+            "en": "Construction plans",
+            "fr": "Plans de construction"
+          }
+        },
+        {
+          "code": "declared-value",
+          "title": {
+            "en": "Declared value of the works",
+            "fr": "Valeur déclarée des travaux"
+          }
+        }
+      ],
+      "decisionRuleCode": "fr-tacit-grant",
+      "serviceStandards": [
+        {
+          "code": "decision",
+          "startEvent": "application-complete",
+          "stopEvent": "decision-recorded",
+          "target": "P60D",
+          "targetPercent": 90
+        }
+      ],
+      "feeScheduleCode": "permis-de-construire-fees",
+      "feeScheduleVersion": "2026.1.0",
+      "sanctions": {
+        "en": "Works that depart from the permit or its conditions may lead to an order to stop, a case and a revocation under the by-law.",
+        "fr": "Des travaux qui s’écartent du permis ou de ses conditions peuvent mener à une ordonnance d’arrêt, à une affaire et à une révocation selon le règlement."
+      },
+      "holderNamePublic": false,
+      "dwellingGeneralization": false,
+      "profiles": [
+        {
+          "code": "core",
+          "version": "0.1.0"
+        },
+        {
+          "code": "fr-comparison",
+          "version": "0.1.0"
+        }
+      ],
+      "validityTermCode": "fr-three-years",
+      "lapseRuleCode": "fr-peremption"
+    }
+  ],
+  "organizations": [
+    {
+      "id": "019b0001-0000-7000-8000-000000000003",
+      "partyType": "organization",
+      "createdAt": "2026-01-05T14:00:00Z",
+      "updatedAt": "2026-01-05T14:00:00Z",
+      "names": [
+        {
+          "name": "Commune de Villexemple",
+          "nameType": "legal",
+          "language": "fr"
+        }
+      ]
+    }
+  ],
+  "persons": [
+    {
+      "id": "019b0001-0000-7000-8000-000000000011",
+      "partyType": "person",
+      "createdAt": "2026-01-05T14:00:00Z",
+      "updatedAt": "2026-01-05T14:00:00Z",
+      "names": [
+        {
+          "fullName": "Prénom Exemple",
+          "nameType": "legal",
+          "language": "fr"
+        }
+      ]
+    }
+  ],
+  "subjects": [
+    {
+      "id": "019b0002-0000-7000-8000-000000000010",
+      "assetKind": "permit-subject",
+      "createdAt": "2026-01-10T14:00:00Z",
+      "updatedAt": "2026-01-10T14:00:00Z",
+      "identifiers": [
+        {
+          "scheme": "fr-parcelle",
+          "value": "00000 000 AB 0001",
+          "searchKey": "00000000AB0001"
+        }
+      ],
+      "addressText": "3 rue de l’Exemple, Villexemple",
+      "address": {
+        "addressScheme": "fr-ban",
+        "civicNumber": "3",
+        "street": "rue de l’Exemple",
+        "locality": "Villexemple",
+        "region": "00",
+        "country": "FR",
+        "language": "fr"
+      },
+      "point": {
+        "type": "Point",
+        "coordinates": [
+          2.345678,
+          48.876543
+        ]
+      },
+      "pointSource": "parcel-centroid",
+      "pointMethod": "geocoding against the address and road reference of the profile"
+    }
+  ],
+  "entitlements": [
+    {
+      "id": "019b0003-0000-7000-8000-000000000011",
+      "entitlementClass": "permit",
+      "number": {
+        "scheme": "permit-number",
+        "value": "PC 00000 26 X0001",
+        "searchKey": "PC0000026X0001"
+      },
+      "validity": {
+        "start": "2026-06-16",
+        "end": "2029-06-16"
+      },
+      "lifecycleState": "issued",
+      "parties": [
+        {
+          "partyId": "019b0001-0000-7000-8000-000000000011",
+          "role": "holder"
+        }
+      ],
+      "assetIds": [
+        "019b0002-0000-7000-8000-000000000010"
+      ]
+    }
+  ],
+  "filings": [
+    {
+      "id": "019b000d-0000-7000-8000-000000000081",
+      "createdAt": "2026-06-16T09:00:00Z",
+      "updatedAt": "2026-06-16T09:00:00Z",
+      "registerCode": "villexemple-permits",
+      "filingType": "issue",
+      "category": "change",
+      "sequence": 1,
+      "submittedAt": "2026-06-16T09:00:00Z",
+      "effectiveAt": "2026-06-16T09:00:00Z",
+      "completedAt": "2026-06-16T09:00:00Z",
+      "processingStatus": "completed",
+      "paymentStatus": "not-required",
+      "reviewStatus": "approved",
+      "actorId": "agent-permis-0042",
+      "onBehalfOfPartyId": "019b0001-0000-7000-8000-000000000011",
+      "authority": {
+        "kind": "statutory-power",
+        "legalSource": {
+          "uri": "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006074075/#L424-2"
+        }
+      },
+      "decisionIds": [
+        "019b0005-0000-7000-8000-000000000017"
+      ],
+      "changes": {
+        "opens": {
+          "entitlements": [
+            {
+              "id": "019b0003-0000-7000-8000-000000000011",
+              "entitlementClass": "permit",
+              "number": {
+                "scheme": "permit-number",
+                "value": "PC 00000 26 X0001",
+                "searchKey": "PC0000026X0001"
+              },
+              "validity": {
+                "start": "2026-06-16",
+                "end": "2029-06-16"
+              },
+              "lifecycleState": "issued",
+              "parties": [
+                {
+                  "partyId": "019b0001-0000-7000-8000-000000000011",
+                  "role": "holder"
+                }
+              ],
+              "assetIds": [
+                "019b0002-0000-7000-8000-000000000010"
+              ]
+            }
+          ],
+          "assets": [
+            {
+              "id": "019b0002-0000-7000-8000-000000000010",
+              "assetKind": "permit-subject",
+              "createdAt": "2026-01-10T14:00:00Z",
+              "updatedAt": "2026-01-10T14:00:00Z",
+              "identifiers": [
+                {
+                  "scheme": "fr-parcelle",
+                  "value": "00000 000 AB 0001",
+                  "searchKey": "00000000AB0001"
+                }
+              ],
+              "addressText": "3 rue de l’Exemple, Villexemple",
+              "address": {
+                "addressScheme": "fr-ban",
+                "civicNumber": "3",
+                "street": "rue de l’Exemple",
+                "locality": "Villexemple",
+                "region": "00",
+                "country": "FR",
+                "language": "fr"
+              },
+              "point": {
+                "type": "Point",
+                "coordinates": [
+                  2.345678,
+                  48.876543
+                ]
+              },
+              "pointSource": "parcel-centroid",
+              "pointMethod": "geocoding against the address and road reference of the profile"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "applications": [
+    {
+      "fileId": "019b0004-0000-7000-8000-000000000009",
+      "reference": "3VB8-T6NM-N",
+      "service": "permis-de-construire-application",
+      "permitTypeCode": "permis-de-construire",
+      "permitTypeVersion": "1.0.0",
+      "state": "decided",
+      "receivedAt": "2026-03-16T09:00:00Z",
+      "origin": "standard",
+      "completeAt": "2026-03-16T09:00:00Z",
+      "completenessActor": {
+        "actorId": "agent-permis-0042",
+        "role": "staff"
+      },
+      "completenessNoticeId": "019b0009-0000-7000-8000-000000000900",
+      "decisionId": "019b0005-0000-7000-8000-000000000017",
+      "entitlementId": "019b0003-0000-7000-8000-000000000011",
+      "clocks": [
+        {
+          "code": "instruction",
+          "changes": [
+            {
+              "change": "started",
+              "at": "2026-03-16T09:00:00Z"
+            },
+            {
+              "change": "stopped",
+              "at": "2026-06-16T09:00:00Z"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "019b0005-0000-7000-8000-000000000017",
+      "decisionType": "permit-grant",
+      "resultKind": "decided",
+      "outcome": "granted",
+      "decidedAt": "2026-06-16T09:00:00Z",
+      "authorityKind": "body-head",
+      "deemed": true,
+      "legalAuthorityUris": [
+        "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006074075/#L424-2",
+        "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006074075/#R424-1"
+      ],
+      "applicationFileId": "019b0004-0000-7000-8000-000000000009",
+      "inputFactRefs": [
+        {
+          "kind": "clock-expiry",
+          "id": "019b0014-0000-7000-8000-000000000001"
+        },
+        {
+          "kind": "application-set",
+          "id": "019b0009-0000-7000-8000-000000000071"
+        }
+      ]
+    },
+    {
+      "id": "019b0005-0000-7000-8000-000000000018",
+      "decisionType": "tacit-permit-certificate",
+      "resultKind": "decided",
+      "outcome": "issued",
+      "decidedAt": "2026-06-20T09:00:00Z",
+      "authorityKind": "body-head",
+      "deemed": false,
+      "legalAuthorityUris": [
+        "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006074075/#R424-13"
+      ],
+      "entitlementId": "019b0003-0000-7000-8000-000000000011",
+      "inputFactRefs": [
+        {
+          "kind": "clock-expiry",
+          "id": "019b0014-0000-7000-8000-000000000001"
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "caseId": "019b0013-0000-7000-8000-000000000002",
+      "reference": "9ZC4-H2WK-M",
+      "caseType": "instruction",
+      "openingCause": "application",
+      "state": "decided",
+      "purpose": "review",
+      "openedAt": "2026-03-16T09:00:00Z",
+      "applicationFileId": "019b0004-0000-7000-8000-000000000009",
+      "decisionIds": [
+        "019b0005-0000-7000-8000-000000000017"
+      ]
+    }
+  ],
+  "notices": [
+    {
+      "id": "019b0015-0000-7000-8000-000000000001",
+      "createdAt": "2026-06-22T09:00:00Z",
+      "updatedAt": "2026-06-22T09:00:00Z",
+      "entitlementId": "019b0003-0000-7000-8000-000000000011",
+      "kind": "site-posting",
+      "from": "2026-06-22",
+      "evidenceKind": "statement",
+      "evidenceDigest": {
+        "algorithm": "sha-256",
+        "value": "72b155143b59932381fe1350dd33d0c3b79c2744a028582608eeba3324c2c045"
+      },
+      "ruleCode": "fr-site-posting",
+      "thirdPartyAppealEndsOn": "2026-08-22",
+      "showsHolderName": false,
+      "continuousPosting": true
+    },
+    {
+      "id": "019b0015-0000-7000-8000-000000000002",
+      "createdAt": "2026-03-20T09:00:00Z",
+      "updatedAt": "2026-03-20T09:00:00Z",
+      "applicationFileId": "019b0004-0000-7000-8000-000000000009",
+      "kind": "deposit-notice",
+      "from": "2026-03-20",
+      "to": "2026-06-16",
+      "evidenceKind": "screenshot",
+      "evidenceDigest": {
+        "algorithm": "sha-256",
+        "value": "bdc93fef6af13d156ad7daf399ff6f59d2ef9d3dfa7adb673663530982d82296"
+      },
+      "ruleCode": "fr-deposit-notice",
+      "showsHolderName": false
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+uri,code,labelEn,labelFr,definitionEn,definitionFr,broader,deprecated,replacedBy
+https://fpsot.org/vocabularies/inspection-performers/concepts/body-staff,body-staff,Staff of the body,Personnel de l’organisme,An inspector of the issuing body.,Un inspecteur de l’organisme émetteur.,,false,
+https://fpsot.org/vocabularies/inspection-performers/concepts/professional,professional,Professional,Professionnel,"A professional, such as an engineer or an architect, who attests the works for the holder.","Un professionnel, comme un ingénieur ou un architecte, qui atteste les travaux pour le titulaire.",,false,
+https://fpsot.org/vocabularies/inspection-performers/concepts/registered-agency,registered-agency,Registered agency,Agence agréée,An agency that a law registers to inspect for the body.,Une agence qu’une loi agrée pour inspecter au nom de l’organisme.,,false,

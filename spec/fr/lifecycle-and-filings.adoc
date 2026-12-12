@@ -1,0 +1,220 @@
+= Cycle de vie et déclarations
+include::_fpsot-terms.adoc[]
+
+San Francisco publie une seule colonne d’état avec 23 valeurs.
+On y trouve déposé, approuvé, délivré, suspendu, révoqué, rétabli, expiré, inspection, complet et appel.
+La Building and Land Development Specification range « Occupancy » et « Appeal » parmi ses états de permis.
+New York montre un renouvellement comme une nouvelle ligne de permis, et Chicago consigne un rétablissement comme type de permis.
+Baltimore a publié de mauvaises dates d’expiration après une migration.
+Un règlement québécois déclare un permis nul après 90 jours sans travaux.
+
+Cette page garde quatre axes séparés.
+Elle calcule les états par le temps au moment de la consultation.
+Elle fait de chaque acte une déclaration sur un seul droit.
+
+image::../../diagrams/permit-axes-fr.svg["Diagramme des quatre axes d’un permis : l’état du dossier de demande que fixe la spécification sur les demandes, le résultat et l’issue de la décision que fixe la spécification sur les décisions, l’état du cycle de vie du droit que les déclarations fixent et que les dates calculent, et l’avancement des inspections que le plan dérive. Un droit distinct tient le certificat d’occupation, et une affaire tient un recours."]
+
+== Quatre axes, jamais un seul état
+
+[[PRM-030]]
+*PRM-030.* Un permis DOIT montrer quatre champs distincts.
+Le premier est l’état de son dossier de demande selon APP-030.
+Le deuxième est le type de résultat et l’issue de sa décision selon DEC-024.
+Le troisième est l’état du cycle de vie de son droit selon REG-045.
+Le quatrième est l’avancement de ses inspections selon PRM-075.
+Un enregistrement, une vue ou une exportation NE DOIT PAS tenir un champ qui en mélange deux.
+
+Cinq choses ne sont pas des états du cycle de vie.
+Ce sont un examen des plans, des frais dus, une modification en attente, un recours et une occupation.
+Un examen des plans est un dossier de demande.
+Des frais dus sont un état de demande de paiement selon FEE-045.
+Une modification en attente est un dossier de demande lié, et un recours un lien entre affaires selon CAS-100.
+Une occupation est un droit distinct.
+
+Une seule colonne mélangée ne peut pas dire si un permis affiché comme « inspection » est valide, expiré ou révoqué.
+Chicago garde son état et son jalon dans deux colonnes.
+Cette règle en demande quatre.
+
+== États par acte et états par le temps
+
+[[PRM-031]]
+*PRM-031.* L’état du cycle de vie qu’un permis enregistre DOIT être un état par acte de sa classe.
+Le module définit cette classe.
+Ces états sont `issued`, `suspended`, `revoked`, `surrendered`, `cancelled` et `closed`.
+Chaque passage entre eux DOIT suivre une transition du module, selon REG-045.
+Une déclaration complétée du type que la transition nomme cause le passage.
+Un rejeu des déclarations d’un permis DOIT donner son état enregistré.
+
+[[PRM-032]]
+*PRM-032.* Les états `not-yet-valid`, `active`, `expired` et `lapsed` DOIVENT découler des dates au moment de la consultation, selon REG-045.
+Une déclaration NE DOIT PAS en enregistrer ni en fixer un.
+La validité qu’ouvre une déclaration DOIT égaler le terme d’un profil en vigueur à cette déclaration, selon REG-058.
+Une délivrance, une prolongation et un renouvellement en ouvrent chacun une.
+Le terme DOIT être une donnée du profil, avec sa source.
+
+Une vue DOIT donner l’état par le temps à côté de l’état enregistré.
+Elle DOIT nommer l’instant auquel elle l’a calculé.
+
+Un traitement par lots qui enregistre `expired` transforme un bogue en changement de la loi.
+Une date et un terme donnent la même réponse sur chaque système, à tout instant.
+
+[[PRM-033]]
+*PRM-033.* Une règle d’inactivité DOIT être une donnée d’un profil, marquée `automatic` ou `discretionary`, avec sa source.
+Une telle règle dit que les travaux n’ont pas commencé dans un délai, ou se sont interrompus plus qu’un délai.
+Une règle `automatic` DOIT donner l’état `lapsed` au moment de la consultation une fois remplie.
+Une règle `discretionary` NE DOIT PAS changer l’état par elle-même.
+Elle permet une déclaration de révocation sur un enregistrement de décision selon PRM-038.
+
+Le service DOIT aviser le titulaire avant la fin de la validité, selon APP-084 à APP-087.
+Il le fait dans le délai du profil.
+Il DOIT consigner l’avis comme indicateur du genre `expiry-notice` qui nomme la notification.
+
+Les règlements québécois déclarent un permis nul par eux-mêmes.
+L’Ontario permet au chef du service de révoquer après six mois.
+Les deux sont des données de profil, et le noyau ne connaît que les deux modes.
+
+== Déclarations sur un seul droit
+
+[[PRM-034]]
+*PRM-034.* Chaque acte sur un permis DOIT être une déclaration du catalogue du module, selon REG-021 et REG-029.
+Elle DOIT porter sur le même droit.
+Une délivrance, une modification, une prolongation, un renouvellement et un transfert DOIVENT chacun nommer leur enregistrement de décision, selon REG-026.
+Il en va de même pour une suspension, un rétablissement, une révocation, une annulation et une délivrance d’occupation.
+Un renouvellement, une prolongation, un rétablissement, une modification ou un transfert NE DOIT PAS créer un nouveau numéro de permis.
+Il NE DOIT PAS non plus créer un nouveau droit.
+
+Les déclarations de début et d’achèvement des travaux du titulaire DOIVENT aussi être des déclarations du registre.
+Leur instant d’effet DOIT être la date que le titulaire déclare.
+
+New York distingue un renouvellement par un « motif de dépôt » sur une nouvelle ligne.
+Chicago le distingue par un type de permis.
+Les deux brisent l’historique du permis.
+La France nomme les deux déclarations du titulaire, ce qu’aucun texte canadien lu ne fait.
+Cette spécification les garde pour chaque profil.
+
+[[PRM-035]]
+*PRM-035.* La révision d’un permis DOIT être un plus le nombre de ses déclarations de modification complétées.
+Elle DOIT figurer dans l’exportation selon PRM-101.
+Une modification DOIT ouvrir un nouvel ensemble de documents approuvés, selon APP-062 et APP-064.
+L’ensemble est nommé par sa version et son empreinte SHA-256.
+Après chaque modification, le service DOIT dériver de nouveau le plan d’inspection, selon PRM-074.
+Le nouveau plan DOIT nommer celui qu’il remplace.
+
+[[PRM-036]]
+*PRM-036.* Une déclaration de transfert DOIT énoncer sa cause du schéma `permit-transfer-causes`, selon REG-055.
+Les causes sont `sale`, `succession`, `corporate-reorganization` et `court-order`.
+Le mécanisme d’un transfert DOIT être une donnée d’un profil.
+C’est un règlement, une ordonnance de l’autorité ou rien, ou `unknown` quand une question pour les conseillers juridiques le nomme.
+Un transfert DOIT nommer l’ancien titulaire et le nouveau comme parties de la déclaration, selon REG-025 et REG-061.
+
+L’Ontario permet à un règlement de prévoir les transferts.
+Aucun texte québécois lu ne les régit, ce que les questions pour les conseillers juridiques consignent.
+
+== Ordonnances d’arrêt des travaux
+
+[[PRM-037]]
+*PRM-037.* Une ordonnance d’arrêt des travaux DOIT être une `Encumbrance` du type `stop-work`, selon REG-059.
+Elle porte sur le permis ou sur son emplacement visé.
+Une déclaration DOIT l’ouvrir et une déclaration DOIT y mettre fin.
+Elle DOIT avoir un terme quand la loi en donne un.
+L’ordonnance s’applique dès la déclaration qui l’ouvre.
+Elle prend fin par la déclaration qui y met fin, ou par son terme, selon la première échéance.
+
+Tant qu’elle s’applique au permis ou à son emplacement visé, le service NE DOIT PAS consigner une étape comme réussie.
+Il NE DOIT PAS non plus fermer le permis pour `completed`, selon PRM-039.
+Une ordonnance d’arrêt des travaux NE DOIT PAS être un état du cycle de vie.
+
+== Suspension et révocation
+
+[[PRM-038]]
+*PRM-038.* Une suspension, une révocation et une annulation DOIVENT chacune être une déclaration.
+Cette déclaration nomme un enregistrement de décision selon DEC-040.
+Chacune DOIT avoir un `PermitAdverseAct` qui donne le motif du schéma `permit-revocation-grounds`, l’affaire et le préavis.
+Quand un profil exige un préavis avant l’acte, l’affaire DOIT consigner un `NoticeOfIntent` selon CAS-066.
+L’organisme DOIT l’envoyer avant la décision.
+Une décision prise avant son préavis est non conforme.
+
+Une inspection non réussie, une condition manquée ou une échéance manquée NE DOIT PAS suspendre un permis par elle-même.
+Elle NE DOIT PAS non plus le révoquer.
+Elle peut ouvrir une affaire selon PRM-093, dont la décision mène à la déclaration.
+
+Le schéma des motifs est une liste de départ ouverte que les textes lus suggèrent.
+Chaque profil la vérifie contre son droit.
+Un règlement québécois peut-il déclarer un permis nul sans avis?
+C’est une question pour les conseillers juridiques.
+
+== Fermeture et occupation
+
+[[PRM-039]]
+*PRM-039.* Un permis DOIT prendre fin par une déclaration `close-out` et un `PermitCloseOut` dont le motif vient du schéma `permit-closure-reasons`.
+Les motifs sont `completed`, `expired`, `lapsed`, `revoked`, `surrendered`, `withdrawn-by-holder`, `dormant`, `superseded` et `entered-in-error`.
+Une fermeture pour `completed` DOIT respecter tout ce qui suit.
+
+* Chaque étape requise du plan a été réussie, ou un enregistrement de décision l’a levée.
+* Seule une inspection avec étape, ensemble de documents et liste de vérification selon PRM-065 réussit une étape.
+* Le plan ne compte aucune étape en attente, selon PRM-075.
+* Une inspection finale a été réussie, ou un enregistrement de décision a levé l’étape finale.
+* Aucune non-conformité de gravité `life-safety` n’est ouverte, selon PRM-070.
+* Chaque condition à l’effet `blocks-close-out` est `discharged` ou `waived`, selon PRM-056.
+* Aucune affaire d’exécution forcée n’est ouverte sur le permis ou sur son emplacement visé, selon PRM-094.
+* Aucune charge d’arrêt des travaux ne s’applique à l’un ou à l’autre, selon PRM-037.
+
+Chaque autre motif DOIT reposer sur le fait qu’il nomme, et le `PermitCloseOut` DOIT tenir ce fait.
+
+* `expired` : l’état calculé de PRM-032 est `expired` à l’instant de la fermeture.
+* `lapsed` : une règle `automatic` d’un profil selon PRM-033 est remplie à cet instant, et le dossier nomme la règle.
+* `revoked` et `surrendered` : l’état enregistré est cet état, fixé par la déclaration de PRM-038 ou par la déclaration de renonciation.
+* `withdrawn-by-holder` : l’acteur de la fermeture est le titulaire ou le représentant.
+* `superseded` : le dossier nomme le droit qui remplace le permis.
+* `entered-in-error` : la déclaration nomme un enregistrement de décision.
+* `dormant` : l’indicateur `stalled` de PRM-076 a tenu pendant la période du profil.
+L’organisme a avisé le titulaire selon APP-084 à APP-087, et la déclaration nomme un enregistrement de décision.
+
+Une fermeture pour `dormant`, `superseded` ou `entered-in-error` est une décision de l’organisme.
+Sa déclaration DOIT donc nommer son enregistrement de décision selon PRM-034.
+Le service NE DOIT PAS fermer un permis pour `dormant` tant qu’une affaire d’exécution forcée est ouverte.
+Il en va de même d’une non-conformité de sécurité ou d’une charge d’arrêt des travaux ouverte.
+Les non-conformités, les conditions et les étapes ouvertes d’un permis fermé restent au dossier.
+
+Un motif que rien n’appuie change un arriéré de permis ouverts en arriéré de permis fermés.
+Chaque motif nomme donc sa preuve.
+
+Une déclaration d’achèvement des travaux DOIT faire courir le décompte de l’inspection finale, selon APP-054.
+Cela vaut quand le profil en donne un.
+Quand un profil donne une fenêtre de conformité, le service DOIT en calculer la fin.
+La fenêtre court de la réception de la déclaration.
+Il DOIT alors délivrer sur demande le certificat que le profil nomme, dans son délai.
+
+Un certificat d’occupation DOIT être un droit distinct dans la classe `occupancy-certificate`.
+Une déclaration `occupancy-issue` sur un enregistrement de décision l’ouvre.
+Le certificat DOIT nommer son permis par son identifiant dans un `OccupancyCertificateLink`.
+Un emplacement visé sert à plusieurs permis au fil du temps.
+
+Le service NE DOIT PAS délivrer le certificat tant qu’une condition `blocks-occupancy` de ce permis est ouverte.
+Il en va de même d’une non-conformité de sécurité ouverte de ce permis.
+La fermeture NE DOIT PAS être un état par le temps.
+
+Toronto a trouvé des permis ouverts depuis des années avec les bâtiments occupés.
+Chicago a constaté que la moitié des propriétés avec permis n’ont jamais obtenu leur certificat d’occupation.
+Un permis que personne ne ferme cache les deux.
+
+== Références
+
+=== Références informatives
+
+* link:https://data.sf.gov/Housing-and-Buildings/Building-Permits/i98e-djp9[Building Permits], City and County of San Francisco, données ouvertes, lues le 2026-12-10. link:https://web.archive.org/web/20261202101633/https://data.sf.gov/Housing-and-Buildings/Building-Permits/i98e-djp9[Copie archivée du 2026-12-02, antérieure aux données lues]
+* link:https://docs.google.com/document/d/19F2I18MnqVa8-xrm6VGiSziJwniqE8rrYlx98lkTh3w/mobilebasic[BLDS Data Specification], version 0.8, brouillon, Building and Land Development Specification, lue le 2026-12-10. link:https://web.archive.org/web/20261211052533/https://docs.google.com/document/d/19F2I18MnqVa8-xrm6VGiSziJwniqE8rrYlx98lkTh3w/mobilebasic[Copie archivée]
+* link:https://data.cityofnewyork.us/Housing-Development/DOB-Permit-Issuance/ipu4-2q9a[DOB Permit Issuance], City of New York, données ouvertes, lues le 2026-12-10. link:https://web.archive.org/web/20261110134701/https://data.cityofnewyork.us/Housing-Development/DOB-Permit-Issuance/ipu4-2q9a[Copie archivée du 2026-11-10, antérieure aux données lues]
+* link:https://data.cityofchicago.org/Buildings/Building-Permits/ydr8-5enu[Building Permits], City of Chicago, données ouvertes, lues le 2026-12-10. link:https://web.archive.org/web/20261209140626/https://data.cityofchicago.org/Buildings/Building-Permits/ydr8-5enu[Copie archivée du 2026-12-09, antérieure aux données lues]
+* link:https://www.baltimorecity.gov/dhcd/building-permits-help-center/resolved-issues[E-Permits resolved issues], Department of Housing and Community Development, City of Baltimore, lue le 2026-12-10. link:https://web.archive.org/web/20260519002319/https://www.baltimorecity.gov/dhcd/building-permits-help-center/resolved-issues[Copie archivée du 2026-05-19, antérieure à la page lue]
+* link:https://www.st-amable.qc.ca/wp-content/uploads/2025/06/saint-amable-reglement-permis-certificat-699-10-2025-codification.pdf[Règlement sur les permis et certificats numéro 699-00-2012, codification administrative], Municipalité de Saint-Amable, en vigueur le 2025-05-09. link:https://web.archive.org/web/20260514042900/https://www.st-amable.qc.ca/wp-content/uploads/2025/06/saint-amable-reglement-permis-certificat-699-10-2025-codification.pdf[Copie archivée]
+* link:https://www.toronto.ca/legdocs/mmis/2023/au/bgrd/backgroundfile-234434.pdf[Building Better Outcomes: Audit of Toronto Building's Inspection Function], vérificateur général de Toronto, 2023-01-27. link:https://web.archive.org/web/20230328211238/https://www.toronto.ca/legdocs/mmis/2023/au/bgrd/backgroundfile-234434.pdf[Copie archivée]
+* link:https://igchicago.org/?p=28323[Audit of the Department of Buildings' permit inspections process], Office of Inspector General, City of Chicago, 2022-08-25. link:https://web.archive.org/web/20261211034000/https://igchicago.org/publications/audit-of-dob-permit-inspections-process/[Copie archivée]
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |2026-12-11 |Première version.
+|===

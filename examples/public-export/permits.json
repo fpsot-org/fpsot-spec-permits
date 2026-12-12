@@ -1,0 +1,964 @@
+{
+  "exportedAt": "2026-09-01T05:00:00Z",
+  "registerCode": "saint-exemple-permits",
+  "permitTypes": [
+    {
+      "code": "construction-residentielle",
+      "version": "1.0.0",
+      "status": "active",
+      "issuingAuthorityPartyId": "019b0001-0000-7000-8000-000000000001",
+      "title": {
+        "en": "Residential construction permit",
+        "fr": "Permis de construction résidentielle"
+      },
+      "kind": "building",
+      "workClasses": [
+        "new"
+      ],
+      "entitlementClass": "permit",
+      "applicationService": "construction-residentielle-application",
+      "formVersion": "2026-01",
+      "grantDecisionType": "permit-grant",
+      "requiredDocuments": [
+        {
+          "code": "site-plan",
+          "title": {
+            "en": "Site plan",
+            "fr": "Plan d’implantation"
+          }
+        },
+        {
+          "code": "construction-plans",
+          "title": {
+            "en": "Construction plans",
+            "fr": "Plans de construction"
+          }
+        },
+        {
+          "code": "declared-value",
+          "title": {
+            "en": "Declared value of the works",
+            "fr": "Valeur déclarée des travaux"
+          }
+        }
+      ],
+      "decisionRuleCode": "qc-municipal-bound",
+      "serviceStandards": [
+        {
+          "code": "decision",
+          "startEvent": "application-complete",
+          "stopEvent": "decision-recorded",
+          "target": "P60D",
+          "targetPercent": 90
+        }
+      ],
+      "feeScheduleCode": "construction-residentielle-fees",
+      "feeScheduleVersion": "2026.1.0",
+      "sanctions": {
+        "en": "Works that depart from the permit or its conditions may lead to an order to stop, a case and a revocation under the by-law.",
+        "fr": "Des travaux qui s’écartent du permis ou de ses conditions peuvent mener à une ordonnance d’arrêt, à une affaire et à une révocation selon le règlement."
+      },
+      "holderNamePublic": false,
+      "dwellingGeneralization": false,
+      "profiles": [
+        {
+          "code": "core",
+          "version": "0.1.0"
+        },
+        {
+          "code": "ca-qc",
+          "version": "0.1.0"
+        }
+      ],
+      "stages": [
+        {
+          "code": "footings",
+          "label": {
+            "en": "Footings",
+            "fr": "Semelles"
+          },
+          "kind": "readiness",
+          "mandatory": true,
+          "sourceVerified": true,
+          "order": 1,
+          "legalSourceId": "saint-exemple-by-law"
+        },
+        {
+          "code": "foundation",
+          "label": {
+            "en": "Foundation before backfill",
+            "fr": "Fondations avant remblai"
+          },
+          "kind": "completion-before-cover",
+          "mandatory": true,
+          "sourceVerified": true,
+          "order": 2,
+          "legalSourceId": "saint-exemple-by-law",
+          "prerequisiteCodes": [
+            "footings"
+          ]
+        },
+        {
+          "code": "framing",
+          "label": {
+            "en": "Framing",
+            "fr": "Charpente"
+          },
+          "kind": "completion-before-cover",
+          "mandatory": true,
+          "sourceVerified": true,
+          "order": 3,
+          "legalSourceId": "saint-exemple-by-law",
+          "prerequisiteCodes": [
+            "foundation"
+          ]
+        },
+        {
+          "code": "final",
+          "label": {
+            "en": "Final",
+            "fr": "Finale"
+          },
+          "kind": "final",
+          "mandatory": true,
+          "sourceVerified": true,
+          "order": 4,
+          "legalSourceId": "saint-exemple-by-law",
+          "prerequisiteCodes": [
+            "framing"
+          ]
+        }
+      ],
+      "validityTermCode": "saint-amable-main-building-one-year",
+      "lapseRuleCode": "saint-amable-lapse",
+      "conditionClauseCodes": [
+        "fence-screen",
+        "key-stage-attestation"
+      ]
+    }
+  ],
+  "organizations": [
+    {
+      "id": "019b0001-0000-7000-8000-000000000001",
+      "partyType": "organization",
+      "createdAt": "2026-01-05T14:00:00Z",
+      "updatedAt": "2026-01-05T14:00:00Z",
+      "names": [
+        {
+          "name": "Ville de Saint-Exemple",
+          "nameType": "legal",
+          "language": "fr"
+        }
+      ]
+    },
+    {
+      "id": "019b0001-0000-7000-8000-000000000004",
+      "partyType": "organization",
+      "createdAt": "2026-01-05T14:00:00Z",
+      "updatedAt": "2026-01-05T14:00:00Z",
+      "names": [
+        {
+          "name": "Constructions Exemple inc.",
+          "nameType": "legal",
+          "language": "fr"
+        }
+      ]
+    }
+  ],
+  "persons": [
+    {
+      "id": "019b0001-0000-7000-8000-000000000011",
+      "partyType": "person",
+      "createdAt": "2026-01-05T14:00:00Z",
+      "updatedAt": "2026-01-05T14:00:00Z",
+      "names": [
+        {
+          "fullName": "Prénom Exemple",
+          "nameType": "legal",
+          "language": "fr"
+        }
+      ]
+    }
+  ],
+  "subjects": [
+    {
+      "id": "019b0002-0000-7000-8000-000000000008",
+      "assetKind": "permit-subject",
+      "createdAt": "2026-01-10T14:00:00Z",
+      "updatedAt": "2026-01-10T14:00:00Z",
+      "identifiers": [
+        {
+          "scheme": "qc-cadastre-lot",
+          "value": "7 890 123",
+          "searchKey": "7890123"
+        },
+        {
+          "scheme": "qc-assessment-unit",
+          "value": "0000-00-0000-0-000-0000",
+          "searchKey": "000000000000000000"
+        }
+      ],
+      "addressText": "5 rue de l’Exemple, Saint-Exemple",
+      "address": {
+        "addressScheme": "qc-civic-address",
+        "civicNumber": "5",
+        "street": "rue de l’Exemple",
+        "locality": "Saint-Exemple",
+        "region": "QC",
+        "country": "CA",
+        "language": "fr"
+      },
+      "point": {
+        "type": "Point",
+        "coordinates": [
+          -71.65,
+          46.86
+        ]
+      },
+      "pointSource": "parcel-centroid",
+      "pointMethod": "geocoding against the address and road reference of the profile"
+    },
+    {
+      "id": "019b0002-0000-7000-8000-000000000009",
+      "assetKind": "permit-subject",
+      "createdAt": "2026-01-10T14:00:00Z",
+      "updatedAt": "2026-01-10T14:00:00Z",
+      "identifiers": [
+        {
+          "scheme": "qc-cadastre-lot",
+          "value": "7 890 124",
+          "searchKey": "7890124"
+        }
+      ],
+      "addressText": "9 rue de l’Exemple, Saint-Exemple",
+      "address": {
+        "addressScheme": "qc-civic-address",
+        "civicNumber": "9",
+        "street": "rue de l’Exemple",
+        "locality": "Saint-Exemple",
+        "region": "QC",
+        "country": "CA",
+        "language": "fr"
+      },
+      "point": {
+        "type": "Point",
+        "coordinates": [
+          -71.651,
+          46.861
+        ]
+      },
+      "pointSource": "street-segment",
+      "pointMethod": "geocoding against the address and road reference of the profile"
+    }
+  ],
+  "entitlements": [
+    {
+      "id": "019b0003-0000-7000-8000-000000000009",
+      "entitlementClass": "permit",
+      "number": {
+        "scheme": "permit-number",
+        "value": "PC-2026-0005",
+        "searchKey": "PC20260005"
+      },
+      "validity": {
+        "start": "2026-04-01",
+        "end": "2027-04-01"
+      },
+      "lifecycleState": "issued",
+      "parties": [
+        {
+          "partyId": "019b0001-0000-7000-8000-000000000011",
+          "role": "holder"
+        }
+      ],
+      "assetIds": [
+        "019b0002-0000-7000-8000-000000000008",
+        "019b0002-0000-7000-8000-000000000009"
+      ]
+    },
+    {
+      "id": "019b0003-0000-7000-8000-000000000010",
+      "entitlementClass": "permit",
+      "number": {
+        "scheme": "permit-number",
+        "value": "PC-2026-0009",
+        "searchKey": "PC20260009"
+      },
+      "validity": {
+        "start": "2026-07-06",
+        "end": "2027-07-06"
+      },
+      "lifecycleState": "issued",
+      "parties": [
+        {
+          "partyId": "019b0001-0000-7000-8000-000000000004",
+          "role": "holder"
+        }
+      ],
+      "assetIds": [
+        "019b0002-0000-7000-8000-000000000009"
+      ]
+    }
+  ],
+  "filings": [
+    {
+      "id": "019b000d-0000-7000-8000-000000000071",
+      "createdAt": "2026-04-01T14:00:00Z",
+      "updatedAt": "2026-04-01T14:00:00Z",
+      "registerCode": "saint-exemple-permits",
+      "filingType": "issue",
+      "category": "change",
+      "sequence": 1,
+      "submittedAt": "2026-04-01T14:00:00Z",
+      "effectiveAt": "2026-04-01T14:00:00Z",
+      "completedAt": "2026-04-01T14:00:00Z",
+      "processingStatus": "completed",
+      "paymentStatus": "paid",
+      "reviewStatus": "approved",
+      "actorId": "agent-permis-0042",
+      "onBehalfOfPartyId": "019b0001-0000-7000-8000-000000000011",
+      "authority": {
+        "kind": "statutory-power",
+        "legalSource": {
+          "uri": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-19.1#se:120"
+        }
+      },
+      "decisionIds": [
+        "019b0005-0000-7000-8000-000000000015"
+      ],
+      "changes": {
+        "opens": {
+          "entitlements": [
+            {
+              "id": "019b0003-0000-7000-8000-000000000009",
+              "entitlementClass": "permit",
+              "number": {
+                "scheme": "permit-number",
+                "value": "PC-2026-0005",
+                "searchKey": "PC20260005"
+              },
+              "validity": {
+                "start": "2026-04-01",
+                "end": "2027-04-01"
+              },
+              "lifecycleState": "issued",
+              "parties": [
+                {
+                  "partyId": "019b0001-0000-7000-8000-000000000011",
+                  "role": "holder"
+                }
+              ],
+              "assetIds": [
+                "019b0002-0000-7000-8000-000000000008",
+                "019b0002-0000-7000-8000-000000000009"
+              ]
+            }
+          ],
+          "assets": [
+            {
+              "id": "019b0002-0000-7000-8000-000000000008",
+              "assetKind": "permit-subject",
+              "createdAt": "2026-01-10T14:00:00Z",
+              "updatedAt": "2026-01-10T14:00:00Z",
+              "identifiers": [
+                {
+                  "scheme": "qc-cadastre-lot",
+                  "value": "7 890 123",
+                  "searchKey": "7890123"
+                },
+                {
+                  "scheme": "qc-assessment-unit",
+                  "value": "0000-00-0000-0-000-0000",
+                  "searchKey": "000000000000000000"
+                }
+              ],
+              "addressText": "5 rue de l’Exemple, Saint-Exemple",
+              "address": {
+                "addressScheme": "qc-civic-address",
+                "civicNumber": "5",
+                "street": "rue de l’Exemple",
+                "locality": "Saint-Exemple",
+                "region": "QC",
+                "country": "CA",
+                "language": "fr"
+              },
+              "point": {
+                "type": "Point",
+                "coordinates": [
+                  -71.65,
+                  46.86
+                ]
+              },
+              "pointSource": "parcel-centroid",
+              "pointMethod": "geocoding against the address and road reference of the profile"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "019b000d-0000-7000-8000-000000000072",
+      "createdAt": "2026-04-20T13:00:00Z",
+      "updatedAt": "2026-04-20T13:00:00Z",
+      "registerCode": "saint-exemple-permits",
+      "filingType": "works-started",
+      "category": "change",
+      "sequence": 2,
+      "submittedAt": "2026-04-20T13:00:00Z",
+      "effectiveAt": "2026-04-20T13:00:00Z",
+      "completedAt": "2026-04-20T13:00:00Z",
+      "processingStatus": "completed",
+      "paymentStatus": "not-required",
+      "reviewStatus": "approved",
+      "actorId": "agent-permis-0042",
+      "onBehalfOfPartyId": "019b0001-0000-7000-8000-000000000011",
+      "authority": {
+        "kind": "own-behalf"
+      },
+      "changes": {
+        "ends": [
+          {
+            "kind": "entitlement",
+            "entityId": "019b0003-0000-7000-8000-000000000009"
+          }
+        ],
+        "opens": {
+          "entitlements": [
+            {
+              "id": "019b0003-0000-7000-8000-000000000009",
+              "entitlementClass": "permit",
+              "number": {
+                "scheme": "permit-number",
+                "value": "PC-2026-0005",
+                "searchKey": "PC20260005"
+              },
+              "validity": {
+                "start": "2026-04-01",
+                "end": "2027-04-01"
+              },
+              "lifecycleState": "issued",
+              "parties": [
+                {
+                  "partyId": "019b0001-0000-7000-8000-000000000011",
+                  "role": "holder"
+                }
+              ],
+              "assetIds": [
+                "019b0002-0000-7000-8000-000000000008",
+                "019b0002-0000-7000-8000-000000000009"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "019b000d-0000-7000-8000-000000000073",
+      "createdAt": "2026-07-06T14:00:00Z",
+      "updatedAt": "2026-07-06T14:00:00Z",
+      "registerCode": "saint-exemple-permits",
+      "filingType": "issue",
+      "category": "change",
+      "sequence": 3,
+      "submittedAt": "2026-07-06T14:00:00Z",
+      "effectiveAt": "2026-07-06T14:00:00Z",
+      "completedAt": "2026-07-06T14:00:00Z",
+      "processingStatus": "completed",
+      "paymentStatus": "paid",
+      "reviewStatus": "approved",
+      "actorId": "agent-permis-0042",
+      "onBehalfOfPartyId": "019b0001-0000-7000-8000-000000000004",
+      "authority": {
+        "kind": "statutory-power",
+        "legalSource": {
+          "uri": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-19.1#se:120"
+        }
+      },
+      "decisionIds": [
+        "019b0005-0000-7000-8000-000000000016"
+      ],
+      "changes": {
+        "opens": {
+          "entitlements": [
+            {
+              "id": "019b0003-0000-7000-8000-000000000010",
+              "entitlementClass": "permit",
+              "number": {
+                "scheme": "permit-number",
+                "value": "PC-2026-0009",
+                "searchKey": "PC20260009"
+              },
+              "validity": {
+                "start": "2026-07-06",
+                "end": "2027-07-06"
+              },
+              "lifecycleState": "issued",
+              "parties": [
+                {
+                  "partyId": "019b0001-0000-7000-8000-000000000004",
+                  "role": "holder"
+                }
+              ],
+              "assetIds": [
+                "019b0002-0000-7000-8000-000000000009"
+              ]
+            }
+          ],
+          "assets": [
+            {
+              "id": "019b0002-0000-7000-8000-000000000009",
+              "assetKind": "permit-subject",
+              "createdAt": "2026-01-10T14:00:00Z",
+              "updatedAt": "2026-01-10T14:00:00Z",
+              "identifiers": [
+                {
+                  "scheme": "qc-cadastre-lot",
+                  "value": "7 890 124",
+                  "searchKey": "7890124"
+                }
+              ],
+              "addressText": "9 rue de l’Exemple, Saint-Exemple",
+              "address": {
+                "addressScheme": "qc-civic-address",
+                "civicNumber": "9",
+                "street": "rue de l’Exemple",
+                "locality": "Saint-Exemple",
+                "region": "QC",
+                "country": "CA",
+                "language": "fr"
+              },
+              "point": {
+                "type": "Point",
+                "coordinates": [
+                  -71.651,
+                  46.861
+                ]
+              },
+              "pointSource": "street-segment",
+              "pointMethod": "geocoding against the address and road reference of the profile"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "applications": [
+    {
+      "fileId": "019b0004-0000-7000-8000-000000000081",
+      "reference": "8PK2-Z4VQ-R",
+      "service": "construction-residentielle-application",
+      "permitTypeCode": "construction-residentielle",
+      "permitTypeVersion": "1.0.0",
+      "state": "decided",
+      "receivedAt": "2026-02-10T14:00:00Z",
+      "origin": "standard",
+      "completeAt": "2026-02-17T15:00:00Z",
+      "completenessActor": {
+        "actorId": "agent-permis-0042",
+        "role": "staff"
+      },
+      "completenessNoticeId": "019b0009-0000-7000-8000-000000000900",
+      "decisionId": "019b0005-0000-7000-8000-000000000015",
+      "entitlementId": "019b0003-0000-7000-8000-000000000009"
+    },
+    {
+      "fileId": "019b0004-0000-7000-8000-000000000082",
+      "reference": "1QW9-D3FR-9",
+      "service": "construction-residentielle-application",
+      "permitTypeCode": "construction-residentielle",
+      "permitTypeVersion": "1.0.0",
+      "state": "decided",
+      "receivedAt": "2026-05-11T14:00:00Z",
+      "origin": "standard",
+      "completeAt": "2026-05-18T15:00:00Z",
+      "completenessActor": {
+        "actorId": "agent-permis-0042",
+        "role": "staff"
+      },
+      "completenessNoticeId": "019b0009-0000-7000-8000-000000000900",
+      "decisionId": "019b0005-0000-7000-8000-000000000016",
+      "entitlementId": "019b0003-0000-7000-8000-000000000010"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "019b0005-0000-7000-8000-000000000015",
+      "decisionType": "permit-grant",
+      "resultKind": "decided",
+      "outcome": "granted",
+      "decidedAt": "2026-04-01T14:00:00Z",
+      "authorityKind": "officer",
+      "deemed": false,
+      "legalAuthorityUris": [
+        "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-19.1#se:120"
+      ],
+      "applicationFileId": "019b0004-0000-7000-8000-000000000081"
+    },
+    {
+      "id": "019b0005-0000-7000-8000-000000000016",
+      "decisionType": "permit-grant",
+      "resultKind": "decided",
+      "outcome": "granted",
+      "decidedAt": "2026-07-06T14:00:00Z",
+      "authorityKind": "officer",
+      "deemed": false,
+      "legalAuthorityUris": [
+        "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-19.1#se:120"
+      ],
+      "applicationFileId": "019b0004-0000-7000-8000-000000000082"
+    }
+  ],
+  "inspections": [
+    {
+      "id": "019b0008-0000-7000-8000-000000000061",
+      "createdAt": "2026-05-01T14:00:00Z",
+      "updatedAt": "2026-05-01T14:00:00Z",
+      "origin": "permit-stage",
+      "performedBy": "body-staff",
+      "inspectorId": "inspecteur-0107",
+      "mode": "on-site",
+      "performedAt": "2026-05-01T14:00:00Z",
+      "recordedAt": "2026-05-01T14:00:00Z",
+      "lateEntry": false,
+      "result": "passed",
+      "reportSealManifestId": "seal-inspection-0061",
+      "entitlementId": "019b0003-0000-7000-8000-000000000009",
+      "stageCode": "footings",
+      "requestedBy": {
+        "actorId": "compte-titulaire-5501",
+        "role": "holder"
+      },
+      "requestedAt": "2026-04-29T13:00:00Z",
+      "approvedDocumentSet": {
+        "version": 1,
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "3da2c95d92dad66bb3ab68c49d554dfed28edfc8a514625172d3066c69e75cbc"
+        }
+      },
+      "checklist": {
+        "templateCode": "footings-checklist",
+        "templateVersion": "1.0.0",
+        "items": [
+          {
+            "code": "matches-approved-plans",
+            "answer": "yes"
+          },
+          {
+            "code": "materials-as-specified",
+            "answer": "yes"
+          }
+        ]
+      }
+    }
+  ],
+  "plans": [
+    {
+      "id": "019b000c-0000-7000-8000-000000000010",
+      "createdAt": "2026-06-01T16:00:00Z",
+      "updatedAt": "2026-06-01T16:00:00Z",
+      "entitlementId": "019b0003-0000-7000-8000-000000000009",
+      "derivedAt": "2026-06-01T16:00:00Z",
+      "revision": 1,
+      "permitTypeCode": "construction-residentielle",
+      "permitTypeVersion": "1.0.0",
+      "stageListCode": "construction-residentielle-stages",
+      "approvedDocumentSet": {
+        "version": 1,
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "3da2c95d92dad66bb3ab68c49d554dfed28edfc8a514625172d3066c69e75cbc"
+        }
+      },
+      "declaredWorkPeriod": {
+        "start": "2026-04-20",
+        "end": "2026-12-15"
+      },
+      "requiredStages": [
+        {
+          "stageCode": "footings",
+          "status": "passed",
+          "inspectionId": "019b0008-0000-7000-8000-000000000061"
+        },
+        {
+          "stageCode": "foundation",
+          "status": "outstanding",
+          "expectedBy": "2026-07-15"
+        },
+        {
+          "stageCode": "framing",
+          "status": "outstanding",
+          "expectedBy": "2026-09-15"
+        },
+        {
+          "stageCode": "final",
+          "status": "outstanding",
+          "expectedBy": "2026-12-15"
+        }
+      ],
+      "outstandingRequiredCount": 3,
+      "nextExpectedEvent": "foundation",
+      "nextExpectedBy": "2026-07-15"
+    },
+    {
+      "id": "019b000c-0000-7000-8000-000000000011",
+      "createdAt": "2026-07-06T14:05:00Z",
+      "updatedAt": "2026-07-06T14:05:00Z",
+      "entitlementId": "019b0003-0000-7000-8000-000000000010",
+      "derivedAt": "2026-07-06T14:05:00Z",
+      "revision": 1,
+      "permitTypeCode": "construction-residentielle",
+      "permitTypeVersion": "1.0.0",
+      "stageListCode": "construction-residentielle-stages",
+      "approvedDocumentSet": {
+        "version": 1,
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "f14c699c52ff35784ba30cc3d868d396f39669ee911e5f5a9853eba8a66e8521"
+        }
+      },
+      "declaredWorkPeriod": {
+        "start": "2026-08-01",
+        "end": "2027-05-01"
+      },
+      "requiredStages": [
+        {
+          "stageCode": "footings",
+          "status": "outstanding",
+          "expectedBy": "2027-05-01"
+        },
+        {
+          "stageCode": "foundation",
+          "status": "outstanding",
+          "expectedBy": "2027-05-01"
+        },
+        {
+          "stageCode": "framing",
+          "status": "outstanding",
+          "expectedBy": "2027-05-01"
+        },
+        {
+          "stageCode": "final",
+          "status": "outstanding",
+          "expectedBy": "2027-05-01"
+        }
+      ],
+      "outstandingRequiredCount": 4,
+      "nextExpectedEvent": "footings",
+      "nextExpectedBy": "2027-05-01"
+    }
+  ],
+  "flags": [
+    {
+      "id": "019b0012-0000-7000-8000-000000000011",
+      "createdAt": "2026-07-16T05:00:00Z",
+      "updatedAt": "2026-07-16T05:00:00Z",
+      "entitlementId": "019b0003-0000-7000-8000-000000000009",
+      "kind": "overdue",
+      "raisedAt": "2026-07-16T05:00:00Z",
+      "raisedBy": {
+        "actorId": "service-permis",
+        "role": "service"
+      },
+      "ruleCode": "core-defaults",
+      "stageCode": "foundation"
+    },
+    {
+      "id": "019b0012-0000-7000-8000-000000000012",
+      "createdAt": "2026-07-30T05:00:00Z",
+      "updatedAt": "2026-07-30T05:00:00Z",
+      "entitlementId": "019b0003-0000-7000-8000-000000000009",
+      "kind": "stalled",
+      "raisedAt": "2026-07-30T05:00:00Z",
+      "raisedBy": {
+        "actorId": "service-permis",
+        "role": "service"
+      },
+      "ruleCode": "saint-amable-stalled-before-lapse"
+    }
+  ],
+  "exportDeclarations": [
+    {
+      "code": "saint-exemple-permits-open-data",
+      "registerCode": "saint-exemple-permits",
+      "licenseUri": "https://creativecommons.org/licenses/by/4.0/",
+      "refresh": "P7D",
+      "asOf": "2026-09-01T05:00:00Z",
+      "lastFilingSequence": 3,
+      "rowGrain": "permit-subject",
+      "geolocationMethods": [
+        "parcel-centroid",
+        "street-segment"
+      ],
+      "generalizationMethod": "none",
+      "groupingThreshold": 10,
+      "namePublicity": "none",
+      "inspectionOutcomes": "counts-per-stage",
+      "standardsMapped": [
+        "blds",
+        "schema-org-government-permit",
+        "donnees-quebec-permis"
+      ],
+      "profileCode": "ca-qc",
+      "profileVersion": "0.1.0"
+    }
+  ],
+  "exportRows": [
+    {
+      "exportCode": "saint-exemple-permits-open-data",
+      "permitNumber": "PC-2026-0005",
+      "revision": 1,
+      "applicationReference": "8PK2-Z4VQ-R",
+      "permitKind": "building",
+      "permitKindLocal": "construction-residentielle",
+      "workClass": "new",
+      "description": "New single-family house",
+      "fileState": "decided",
+      "decisionResultKind": "decided",
+      "decisionOutcome": "granted",
+      "storedState": "issued",
+      "computedState": "active",
+      "inspectionProgress": "in-progress",
+      "appliedOn": "2026-02-10",
+      "completeOn": "2026-02-17",
+      "decidedOn": "2026-04-01",
+      "issuedOn": "2026-04-01",
+      "expiresOn": "2027-04-01",
+      "subjectIdentifiers": [
+        {
+          "scheme": "qc-cadastre-lot",
+          "value": "7 890 123",
+          "searchKey": "7890123"
+        },
+        {
+          "scheme": "qc-assessment-unit",
+          "value": "0000-00-0000-0-000-0000",
+          "searchKey": "000000000000000000"
+        }
+      ],
+      "addressText": "5 rue de l’Exemple, Saint-Exemple",
+      "generalized": false,
+      "estimatedValue": {
+        "amount": "185000.00",
+        "currency": "CAD"
+      },
+      "dwellingUnitsCreated": 1,
+      "dwellingUnitsLost": 0,
+      "outstandingRequiredInspections": 3,
+      "flaggedConditionCount": 0,
+      "link": "https://permis.saint-exemple.example/permis/PC-2026-0005",
+      "worksStartedOn": "2026-04-20",
+      "point": {
+        "type": "Point",
+        "coordinates": [
+          -71.65,
+          46.86
+        ]
+      },
+      "pointSource": "parcel-centroid",
+      "openFlags": [
+        "overdue",
+        "stalled"
+      ]
+    },
+    {
+      "exportCode": "saint-exemple-permits-open-data",
+      "permitNumber": "PC-2026-0005",
+      "revision": 1,
+      "applicationReference": "8PK2-Z4VQ-R",
+      "permitKind": "building",
+      "permitKindLocal": "construction-residentielle",
+      "workClass": "new",
+      "description": "New single-family house",
+      "fileState": "decided",
+      "decisionResultKind": "decided",
+      "decisionOutcome": "granted",
+      "storedState": "issued",
+      "computedState": "active",
+      "inspectionProgress": "in-progress",
+      "appliedOn": "2026-02-10",
+      "completeOn": "2026-02-17",
+      "decidedOn": "2026-04-01",
+      "issuedOn": "2026-04-01",
+      "expiresOn": "2027-04-01",
+      "subjectIdentifiers": [
+        {
+          "scheme": "qc-cadastre-lot",
+          "value": "7 890 124",
+          "searchKey": "7890124"
+        }
+      ],
+      "addressText": "9 rue de l’Exemple, Saint-Exemple",
+      "generalized": false,
+      "estimatedValue": {
+        "amount": "185000.00",
+        "currency": "CAD"
+      },
+      "dwellingUnitsCreated": 1,
+      "dwellingUnitsLost": 0,
+      "outstandingRequiredInspections": 3,
+      "flaggedConditionCount": 0,
+      "link": "https://permis.saint-exemple.example/permis/PC-2026-0005",
+      "worksStartedOn": "2026-04-20",
+      "point": {
+        "type": "Point",
+        "coordinates": [
+          -71.651,
+          46.861
+        ]
+      },
+      "pointSource": "street-segment",
+      "openFlags": [
+        "overdue",
+        "stalled"
+      ]
+    },
+    {
+      "exportCode": "saint-exemple-permits-open-data",
+      "permitNumber": "PC-2026-0009",
+      "revision": 1,
+      "applicationReference": "1QW9-D3FR-9",
+      "permitKind": "building",
+      "permitKindLocal": "construction-residentielle",
+      "workClass": "new",
+      "description": "New single-family house",
+      "fileState": "decided",
+      "decisionResultKind": "decided",
+      "decisionOutcome": "granted",
+      "storedState": "issued",
+      "computedState": "active",
+      "inspectionProgress": "not-started",
+      "appliedOn": "2026-05-11",
+      "completeOn": "2026-05-18",
+      "decidedOn": "2026-07-06",
+      "issuedOn": "2026-07-06",
+      "expiresOn": "2027-07-06",
+      "subjectIdentifiers": [
+        {
+          "scheme": "qc-cadastre-lot",
+          "value": "7 890 124",
+          "searchKey": "7890124"
+        }
+      ],
+      "addressText": "9 rue de l’Exemple, Saint-Exemple",
+      "generalized": false,
+      "estimatedValue": {
+        "amount": "185000.00",
+        "currency": "CAD"
+      },
+      "dwellingUnitsCreated": 1,
+      "dwellingUnitsLost": 0,
+      "outstandingRequiredInspections": 4,
+      "flaggedConditionCount": 0,
+      "link": "https://permis.saint-exemple.example/permis/PC-2026-0009",
+      "point": {
+        "type": "Point",
+        "coordinates": [
+          -71.651,
+          46.861
+        ]
+      },
+      "pointSource": "street-segment"
+    }
+  ]
+}

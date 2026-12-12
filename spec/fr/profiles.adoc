@@ -1,0 +1,173 @@
+= Profils juridictionnels
+include::_fpsot-terms.adoc[]
+
+Les juridictions que la recherche a comparées partagent la mécanique d’un permis et divergent sur chaque valeur juridique.
+Le Québec fait du permis municipal une décision liée sans décompte légal.
+Il laisse les règlements fixer la validité et la caducité.
+L’Ontario fixe un décompte de 10 à 30 jours ouvrables [unverified].
+Il permet au chef du service du bâtiment de révoquer un permis après six mois sans commencement sérieux.
+
+La France accorde un permis tacitement quand l’organisme reste silencieux [unverified].
+Elle donne aux tiers deux mois à compter d’un affichage continu sur le chantier [unverified].
+
+Un permis de parc fédéral expire à deux ans.
+Le directeur général de l’agence révise un refus dans les 30 jours.
+Aucune règle unique ne pouvait les servir toutes.
+Cette page garde donc chaque valeur et chaque règle juridique dans un profil juridictionnel, à part des règles de base.
+Un profil énonce la pratique de la {abbr-fpsot-first}, et ne constitue pas un avis juridique.
+
+== Fichiers de profil
+
+[[PRM-010]]
+*PRM-010.* Chaque {term-deploying-body} DOIT nommer les profils dont la loi s’applique à chacun de ses types de permis.
+Chaque profil DOIT être un fichier de la classe `PermitProfile` de `model/permits.yaml`, dans le dossier `profiles/`.
+Chaque profil DOIT énumérer ses sources, et marquer chacune comme lue ou `to-be-verified`.
+Une source que la recherche a lue DOIT indiquer la date du texte en vigueur.
+Une source dont la copie archivée précède le texte lu DOIT le dire.
+Une telle copie ne prouve rien sur ce texte.
+
+REG-010 et APP-010 exigent la même chose d’un profil de registres et de demandes.
+
+[cols="2,3,4",options="header"]
+|===
+|Profil |S’applique à |Contenu de cette version
+|`core` |Chaque type de permis |Les valeurs par défaut de PRM-014, sans aucune valeur d’une loi.
+|`ca-federal` |Les organismes fédéraux du Canada qui délivrent des permis liés à un lieu, comme un parc ou une autorisation visant l’habitat du poisson |Les règles de décision, le terme de deux ans et le renouvellement des permis de parc, leur suspension, révocation et révision, les pouvoirs d’entrée, le décompte d’adéquation et de décision des autorisations visant l’habitat du poisson et le certificat pour les drones; mince.
+|`ca-qc` |Les organismes municipaux du Québec, et les autorisations provinciales qui partagent leur mécanique |La décision liée et ses conditions préalables, le fonctionnaire qui ne peut imposer aucune condition, la résolution du conseil qui le peut, l’absence de décompte légal et de décision réputée, les pouvoirs d’entrée, les valeurs de validité et de caducité d’un règlement d’une municipalité en exemple, l’attestation des étapes clés de la loi de 2024 avec sa liste d’étapes vide, les autorisations environnementales et patrimoniales, la publicité des noms de la loi sur l’accès, le registre permanent et la déclaration du registre des permis.
+|===
+
+L’Ontario et la France ne figurent que dans les données de comparaison de `jurisdictions/`.
+Deux fichiers de profil de comparaison seulement portent aussi leurs valeurs, dans les données d’essai `inspection-stages/` et `french-tacit-permit/`.
+L’Ontario sert de référence pour ses étapes obligatoires et son délai d’inspection, dont le texte actuel n’est pas en ligne.
+La France sert de comparaison pour son permis tacite et sa vérification de complétude.
+Elle sert aussi pour sa fenêtre de conformité et son affichage sur le chantier.
+
+== Sources, dates et versions
+
+[[PRM-011]]
+*PRM-011.* Chaque règle et chaque valeur d’un profil DOIT citer une des sources de ce profil.
+Chaque profil DOIT avoir son propre numéro de version selon Semantic Versioning 2.0.0.
+Ce numéro est distinct de la version de cette spécification.
+Une version qui retire ou assouplit une valeur du même profil DOIT prendre une nouvelle version majeure.
+Une valeur qui vient du règlement ou de la pratique d’un seul organisme DOIT porter la marque `exampleOnly`.
+
+Un profil change quand une loi change.
+Les règles de cette spécification restent alors les mêmes.
+Les 90 et 180 jours de caducité de `ca-qc` viennent d’un règlement lu en exemple.
+Les 30 jours d’inspection finale viennent d’un audit.
+Chacun porte la marque.
+
+== Aucune loi dans le noyau
+
+[[PRM-012]]
+*PRM-012.* Un service de permis DOIT prendre chaque valeur juridique dans un profil.
+Il NE DOIT PAS en coder une en dur.
+Les valeurs juridiques sont celles-ci.
+
+* La règle de décision d’un genre de permis et ce que la délivrance exige, selon PRM-026.
+* Le terme de validité, les règles d’inactivité et leur mode automatique ou discrétionnaire, selon PRM-032 et PRM-033.
+* Les listes d’étapes et le délai d’inspection, selon PRM-061 et PRM-084.
+* Si une inspection à distance satisfait ce délai, selon PRM-084.
+* Le pouvoir d’entrée, ses heures et le préavis pour une habitation, selon PRM-064.
+* Qui peut imposer une condition, et par quel instrument, selon PRM-052.
+* La question de savoir si un préavis précède un refus, une suspension ou une révocation, selon PRM-038.
+* Ce que signifie le silence à la fin du décompte de décision, selon PRM-086.
+* Chaque obligation d’avis public ou d’affichage, et la fenêtre de recours qu’elle ouvre, selon PRM-090 à PRM-092.
+* Chaque voie de recours ou de révision, selon PRM-095.
+* La question de savoir si le nom d’un titulaire est public, par genre de permis, selon PRM-102.
+* La question de savoir si la délivrance exige des frais payés, et le remboursement sur refus, selon PRM-026.
+* Le mécanisme d’un transfert, selon PRM-036.
+* La fenêtre de conformité et le décompte de l’inspection finale, selon PRM-039.
+* La durée de conservation du registre, du dossier et des rapports d’inspection, selon PRM-113.
+* Le schéma d’adresse et le référentiel de géocodage de l’emplacement visé, selon PRM-041.
+* Les calendriers sur lesquels un décompte court, par renvoi à un profil de la spécification sur les demandes.
+
+Un profil DOIT renvoyer à chaque calendrier par référence, selon CAS-012, et NE DOIT PAS copier ses jours fériés.
+Un profil NE DOIT PAS assouplir ce que les règles de base exigent.
+
+Une mauvaise période de caducité dans le code atteindrait chaque organisme qui exécute le code.
+Dans un profil, elle n’atteint que les organismes de cette juridiction, et sa source montre d’où elle vient.
+
+== Valeurs manquantes
+
+[[PRM-013]]
+*PRM-013.* Un type de permis NE DOIT PAS devenir `active` tant qu’une valeur nécessaire manque à ses profils.
+Un type qui a besoin d’inspections a besoin d’une liste d’étapes, d’un profil ou de lui-même.
+Un type a besoin d’une règle de décision, et un type avec un terme a besoin d’un terme de validité.
+Le service NE DOIT PAS présumer d’une telle valeur.
+
+APP-013 et CAS-013 renvoient une date manquante à une personne.
+Une règle de décision manquante ne peut pas attendre une personne, alors le type attend.
+Le profil `ca-qc` ne livre aucune liste d’étapes.
+Le règlement que la loi de 2024 exige n’était pas publié quand la recherche a eu lieu.
+Une autorité du Québec remplit l’emplacement dans ses types de permis à partir de son règlement.
+
+== Valeurs par défaut
+
+[[PRM-014]]
+*PRM-014.* Chaque service de permis DOIT aussi suivre le profil `core`, qui fixe ces valeurs par défaut.
+Chaque type de permis DOIT nommer `core` parmi ses profils.
+
+* L’exportation ne nomme aucune personne ni aucune organisation, selon PRM-102.
+* Les chiffres regroupent les décomptes sous dix, selon PRM-104.
+* Les chiffres publiés suivent la mesure harmonisée de Montréal, selon PRM-085.
+Elle donne le temps global, le temps d’attente du demandeur et le délai de traitement.
+* Le silence n’a aucun effet sur une décision, selon PRM-086.
+* Aucune obligation d’avis public ou d’affichage sur le chantier n’existe, selon PRM-090.
+* L’exportation donne les résultats d’inspection en nombres par étape, selon PRM-104.
+* Un permis de construction garde son emplacement exact, selon PRM-103.
+* Le service prend en charge la fenêtre de conformité après l’achèvement des travaux, selon PRM-039.
+Un profil donne sa durée.
+* Un permis commencé est `stalled` après six mois sans inspection ni acte, selon PRM-076.
+* Un permis délivré sans déclaration de début des travaux et sans inspection est `not-started` après six mois, selon PRM-076.
+* Un permis expiré ou caduc sans fermeture est `awaiting-close-out` après 90 jours, selon PRM-076.
+* Un indicateur est levé dans les sept jours de sa condition, selon PRM-076.
+* Le service avise le titulaire 30 jours avant la fin de la validité, sauf délai d’un profil, selon PRM-033.
+* Une inspection consignée plus d’un jour après sa tenue est une saisie tardive, selon PRM-068.
+
+Le profil `core` ne tient aucune source, aucune règle de décision, aucun terme et aucune liste d’étapes.
+Il ne tient aucune obligation d’avis ni aucune règle de conservation.
+Ces valeurs par défaut énoncent la pratique de la {abbr-fpsot}, pas une loi.
+Les six mois, le dix et le jour sont des choix de cette spécification.
+La mesure de Montréal est une pratique publiée d’une ville, que `ca-qc` nomme avec sa source.
+
+== Données de comparaison
+
+[[PRM-015]]
+*PRM-015.* Une juridiction sans profil PEUT figurer dans les données de comparaison de `jurisdictions/`.
+Elle PEUT aussi figurer dans un fichier de profil de comparaison seulement qu’une donnée d’essai porte.
+Un tel fichier DOIT fixer `comparisonOnly`, et NE DOIT PAS se trouver dans `profiles/`.
+Une valeur que personne n’a lue à sa source DOIT porter une marque.
+La marque est `[unverified]` dans un libellé, ou `to be verified` dans un texte.
+
+Les valeurs ontariennes du code du bâtiment viennent du règlement tel qu’il se lisait avant le 2025-01-01.
+Ce jour-là, son abrogation pour les travaux neufs a pris effet.
+Le texte actuel n’est pas en ligne.
+Les articles français viennent de reproductions.
+Chacun porte la marque.
+
+== Règles qu’un profil peut ajouter
+
+[[PRM-016]]
+*PRM-016.* Un profil PEUT ajouter une règle que le noyau n’énonce pas.
+Une fenêtre de conformité ou une obligation de registre public est une telle règle.
+Il DOIT énoncer la règle en une phrase, en anglais et en français, avec ses sources.
+Il NE DOIT PAS retirer une valeur d’une liste fermée de cette spécification.
+Les états, les résultats, les motifs de fermeture et les effets de condition sont des listes fermées.
+
+== Références
+
+=== Références informatives
+
+* link:https://semver.org/spec/v2.0.0.html[Semantic Versioning 2.0.0], Tom Preston-Werner. link:https://web.archive.org/web/20261101110429/https://semver.org/spec/v2.0.0.html[Copie archivée]
+* link:https://www.st-amable.qc.ca/wp-content/uploads/2025/06/saint-amable-reglement-permis-certificat-699-10-2025-codification.pdf[Règlement sur les permis et certificats numéro 699-00-2012, codification administrative], Municipalité de Saint-Amable, en vigueur le 2025-05-09. link:https://web.archive.org/web/20260514042900/https://www.st-amable.qc.ca/wp-content/uploads/2025/06/saint-amable-reglement-permis-certificat-699-10-2025-codification.pdf[Copie archivée]
+* link:https://donnees.montreal.ca/api/3/action/package_show?id=mesure-harmonisee-delais-delivrance-permis[Mesure harmonisée des délais de délivrance de permis], Ville de Montréal, données ouvertes, métadonnées modifiées le 2026-11-13, lues le 2026-12-10. link:https://web.archive.org/web/20261211034216/https://donnees.montreal.ca/api/3/action/package_show?id=mesure-harmonisee-delais-delivrance-permis[Copie archivée]
+* link:https://www.rbq.gouv.qc.ca/salle-de-presse/les-nouvelles/nouvelles-detail/item/2025-04-29-communique-surveillance-des-chantiers-au-quebec-un-comite-dexperts-reuni-pour-elaborer-un-guide-de-bonnes-pratiques/[Surveillance des chantiers au Québec, un comité d’experts réuni pour élaborer un guide de bonnes pratiques], Régie du bâtiment du Québec, 2025-04-29. link:https://web.archive.org/web/20260721111646/https://www.rbq.gouv.qc.ca/salle-de-presse/les-nouvelles/nouvelles-detail/item/2025-04-29-communique-surveillance-des-chantiers-au-quebec-un-comite-dexperts-reuni-pour-elaborer-un-guide-de-bonnes-pratiques/[Copie archivée]
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |2026-12-11 |Première version.
+|===

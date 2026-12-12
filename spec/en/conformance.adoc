@@ -1,0 +1,142 @@
+= Interfaces, events and conformance
+include::_fpsot-terms.adoc[]
+
+Honolulu replaced a system that had recorded and timestamped every action of the staff.
+In the new one, staff could silently disable field tracking, and nobody could show the past state of a permit.
+Baltimore left inspection tasks open after their completion until a vendor closed them automatically.
+Ottawa replaced its system in 2024, and the system of Toronto dates from 1999.
+This page sets the native interface, the events, the history and the sealing.
+It also sets the migration, the fixtures and the holder view.
+
+image::../../diagrams/composition-en.svg["Composition of the permits specification: the permit is an entitlement of the registry, its application a file of the applications specification, its enforcement and appeals cases, its fee a fee order, its visits bookings, its grant and discharges decision records, and a report of work without a permit a service request issue; the permits specification owns the permit type, the subject, the condition, the inspection, the deficiency, the plan, the notice and the export."]
+
+== Interfaces
+
+[[PRM-110]]
+*PRM-110.* A native interface MUST create each filing, inspection and deficiency with `POST`.
+The same holds for each override, condition change, notice and export.
+It serves them under the base path `/permits` of API-019.
+It MUST accept an `Idempotency-Key` on each, under API-060.
+
+A record MUST NOT change in place.
+A service MUST NOT delete a record, except by a `destroy` filing under REG-093.
+A correction is a new record that names the old one.
+
+A search on a holder or an inspector MUST use `POST`, under API-049.
+A caller who may not know of a permit, an inspection or a case MUST get `404 Not Found`, under API-093.
+The checks of IAM-050 and API-092 come first.
+
+== Events
+
+[[PRM-111]]
+*PRM-111.* The service MUST send the events of this table as CloudEvents, under API-100 to API-104.
+The data of each type MUST follow its JSON Schema in `registry/events/`, under API-103.
+It MUST name its actor by an opaque id and a role under IAM-091 and OBS-092.
+The data MUST hold ids, codes and instants only, under REG-103.
+It holds no name, no address, no amount, no description and no value of an identifier.
+Each event MUST also be a business event under OBS-070, whose main object is the permit under OBS-079.
+
+Filings, files, cases and bookings keep the events of their owners.
+So do fee orders and decision records.
+
+[cols="2,3",options="header"]
+|===
+|Type |When
+|`org.fpsot.permits.inspection.requested` |A holder, a representative or the body asks for an inspection, under PRM-063.
+|`org.fpsot.permits.inspection.changed` |A booking of an inspection is booked, rescheduled or cancelled, with its initiator, under PRM-084.
+|`org.fpsot.permits.inspection.recorded` |An inspection records its result, under PRM-066.
+|`org.fpsot.permits.inspection.overridden` |A supervisor lets a stage pass before its prerequisite, under PRM-072.
+|`org.fpsot.permits.deficiency.changed` |A deficiency is found, cleared or taken to a case, under PRM-070 and PRM-071.
+|`org.fpsot.permits.condition.changed` |A condition is attached, accepted, changes state or receives evidence, under PRM-055 and PRM-057.
+|`org.fpsot.permits.plan.changed` |The plan is derived or derived again, under PRM-074.
+|`org.fpsot.permits.permit.flagged` |A flag is raised or cleared: stalled, overdue or expiry notice, under PRM-033 and PRM-076.
+|`org.fpsot.permits.notice.recorded` |A public notice or posting is recorded, under PRM-090.
+|`org.fpsot.permits.export.published` |A public export is published, under PRM-100.
+|===
+
+== History and sealing
+
+[[PRM-112]]
+*PRM-112.* Every change to a permit type, a condition, an inspection or a deficiency MUST be an event.
+The event names its actor, and the same holds for a plan, a flag or a notice.
+OBS-070 and IAM-091 set the event, and the history is append-only.
+A product MUST NOT offer a setting that disables the history.
+It MUST NOT let a field change without a trace.
+
+The issued permit document MUST be an extract of the register under REG-084, sealed under LOG-010.
+It lists the conditions, the required inspections, the validity and the sanctions.
+It names the approved document set by its digest.
+
+Each inspection report MUST have a seal under PRM-069.
+This specification adds no integrity mechanism of its own.
+The seal and the transparency log of the signed records specification serve.
+
+== Retention and migration
+
+[[PRM-113]]
+*PRM-113.* How long the permit register, the permit file and the inspection reports stay MUST be data of a profile.
+Each part names the rule of the schedule under REG-090.
+A service MUST NOT purge the register where the schedule keeps it permanently.
+
+A body that moves to another product MUST bring each open permit through a migration filing under REG-046.
+The permit comes with its filings, its inspections, its deficiencies, its conditions, its plan and its open cases.
+The states, the flags and the plans of the moved permits MUST keep changing after the move.
+They change in every interface and in the export.
+
+A product that replaces another MUST pass the same suite, under TST-045.
+
+== Fixtures
+
+[[PRM-114]]
+*PRM-114.* A conformance suite MUST hold permit types and permits with their ordered filings.
+It MUST hold the expected states and revisions after each filing.
+It MUST hold subjects, conditions, inspections and deficiencies.
+It MUST hold the overrides, the plans, the flags and the notices, with an export and figures.
+
+It MUST hold scenarios in English and in French, under TST-020 to TST-029.
+The two versions carry the same tags and the same quoted values.
+Each scenario MUST state its dates, its states and its identifiers.
+A producer SHOULD test each event against the schema of its type.
+
+The folder `examples/` holds the first such fixtures, and `examples/test-examples.sh` checks that the check rejects broken copies.
+
+[[PRM-115]]
+*PRM-115.* Fixtures, examples and tests MUST use synthetic data only, under TST-050.
+Persons, bodies, lots and addresses MUST be fictional.
+So MUST references, license numbers and accounts.
+Parcel identifiers MUST take forms that no register issues.
+Domains MUST be those that standards reserve for documentation, and telephone numbers MUST sit in 555-01xx.
+
+== The holder view
+
+[[PRM-116]]
+*PRM-116.* What a holder or a representative sees MUST be a projection under APP-080 to APP-083.
+It carries the labels of the applications specification.
+It MUST show the outstanding required inspections and the open deficiencies with their dates.
+It MUST show the open conditions with their due dates and flags.
+It MUST show the open consultations, which body holds the file, and the clock that runs.
+It MUST NOT show a queue, a score, a risk flag or the name of a member of the staff.
+
+The public page of a permit MUST show its existence, its scope and its four axes, by address.
+It MUST show its close-out or its occupancy, and it stays within the fields of PRM-101.
+
+The auditor of Toronto asked that holders see their inspections and their deficiencies online.
+The view gives it to them.
+
+== References
+
+=== Informative
+
+* link:https://civilbeat.org/2025/10/complete-failure-honolulu-permit-workers-say-tech-upgrade-is-a-bust/[Complete Failure: Honolulu Permit Workers Say Tech Upgrade Is A Bust], Honolulu Civil Beat, 2025-10-20. link:https://web.archive.org/web/20260902060027/https://civilbeat.org/2025/10/complete-failure-honolulu-permit-workers-say-tech-upgrade-is-a-bust/[Archived copy]
+* link:https://www.baltimorecity.gov/dhcd/building-permits-help-center/resolved-issues[E-Permits resolved issues], Department of Housing and Community Development, City of Baltimore, read 2026-12-10. link:https://web.archive.org/web/20260519002319/https://www.baltimorecity.gov/dhcd/building-permits-help-center/resolved-issues[Archived copy of 2026-05-19, older than the page read]
+* link:https://calendar.oagottawa.ca/media/g2xhpbb1/document-1-oag-building-code-services-investigation.pdf[Investigation of Building Code Services], Office of the Auditor General of Ottawa, 2024. link:https://web.archive.org/web/20261211033839/https://calendar.oagottawa.ca/media/g2xhpbb1/document-1-oag-building-code-services-investigation.pdf[Archived copy]
+* link:https://www.toronto.ca/legdocs/mmis/2024/au/bgrd/backgroundfile-243032.pdf[Audit of Intake and Plan Review of Applications for Building Permits], Auditor General of Toronto, 2024-02-08. link:https://web.archive.org/web/20260517145912/https://www.toronto.ca/legdocs/mmis/2024/au/bgrd/backgroundfile-243032.pdf[Archived copy]
+* link:https://www.toronto.ca/legdocs/mmis/2023/au/bgrd/backgroundfile-237849.pdf[Investigation into Allegations of Wrongdoing Regarding Building Inspections of 2 Houses], Auditor General of Toronto, 2023-06-22. link:https://web.archive.org/web/20240222065432/https://www.toronto.ca/legdocs/mmis/2023/au/bgrd/backgroundfile-237849.pdf[Archived copy]
+
+== Document history
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Change
+|0.1.0 |2026-12-11 |First version.
+|===

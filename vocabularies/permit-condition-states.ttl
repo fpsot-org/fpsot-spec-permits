@@ -1,0 +1,80 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+# Concept scheme permit-condition-states of the FPSOT permits specification, release 0.1.0 (VOC-050, VOC-051).
+# This Turtle file is the source; permit-condition-states.jsonld and permit-condition-states.csv are generated from it with check-scheme.py.
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://fpsot.org/vocabularies/permit-condition-states/concepts/discharged> a skos:Concept ;
+    skos:definition "A decision record found the condition met."@en,
+        "Un enregistrement de décision a constaté que la condition est remplie."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-condition-states> ;
+    skos:notation "discharged" ;
+    skos:prefLabel "Discharged"@en,
+        "Acquittée"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-condition-states> .
+
+<https://fpsot.org/vocabularies/permit-condition-states/concepts/evidence-submitted> a skos:Concept ;
+    skos:definition "The holder submitted evidence that the body has not judged."@en,
+        "Le titulaire a soumis une preuve que l’organisme n’a pas encore jugée."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-condition-states> ;
+    skos:notation "evidence-submitted" ;
+    skos:prefLabel "Evidence submitted"@en,
+        "Preuve soumise"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-condition-states> .
+
+<https://fpsot.org/vocabularies/permit-condition-states/concepts/lapsed> a skos:Concept ;
+    skos:definition "The permit ended before the condition fell due."@en,
+        "Le permis a pris fin avant l’échéance de la condition."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-condition-states> ;
+    skos:notation "lapsed" ;
+    skos:prefLabel "Lapsed"@en,
+        "Caduque"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-condition-states> .
+
+<https://fpsot.org/vocabularies/permit-condition-states/concepts/not-met> a skos:Concept ;
+    skos:definition "A decision record found the condition not met."@en,
+        "Un enregistrement de décision a constaté que la condition n’est pas remplie."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-condition-states> ;
+    skos:notation "not-met" ;
+    skos:prefLabel "Not met"@en,
+        "Non remplie"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-condition-states> .
+
+<https://fpsot.org/vocabularies/permit-condition-states/concepts/open> a skos:Concept ;
+    skos:definition "The condition is due and nothing shows that it is met."@en,
+        "La condition est due et rien ne montre qu’elle est remplie."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-condition-states> ;
+    skos:notation "open" ;
+    skos:prefLabel "Open"@en,
+        "Ouverte"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-condition-states> .
+
+<https://fpsot.org/vocabularies/permit-condition-states/concepts/waived> a skos:Concept ;
+    skos:definition "A decision record waived the condition."@en,
+        "Un enregistrement de décision a levé la condition."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-condition-states> ;
+    skos:notation "waived" ;
+    skos:prefLabel "Waived"@en,
+        "Levée"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-condition-states> .
+
+<https://fpsot.org/vocabularies/permit-condition-states> a skos:ConceptScheme ;
+    dct:license <https://spdx.org/licenses/Community-Spec-1.0> ;
+    dct:modified "2026-12-11"^^xsd:date ;
+    dct:publisher <https://fpsot.org/> ;
+    owl:versionInfo "0.1.0" ;
+    skos:definition "The state of a condition attached to a permit (PRM-055). Closed list."@en,
+        "L’état d’une condition rattachée à un permis (PRM-055). Liste fermée."@fr ;
+    skos:hasTopConcept <https://fpsot.org/vocabularies/permit-condition-states/concepts/discharged>,
+        <https://fpsot.org/vocabularies/permit-condition-states/concepts/evidence-submitted>,
+        <https://fpsot.org/vocabularies/permit-condition-states/concepts/lapsed>,
+        <https://fpsot.org/vocabularies/permit-condition-states/concepts/not-met>,
+        <https://fpsot.org/vocabularies/permit-condition-states/concepts/open>,
+        <https://fpsot.org/vocabularies/permit-condition-states/concepts/waived> ;
+    skos:prefLabel "Permit condition states"@en,
+        "États des conditions des permis"@fr ;
+    skos:scopeNote "Closed list: a minor release cannot add concepts, since the rules of the permits specification name each one."@en,
+        "Liste fermée : une version mineure ne peut pas ajouter de concepts, puisque les règles de la spécification sur les permis nomment chacun d’eux."@fr .
+

@@ -1,0 +1,363 @@
+{
+  "@context": {
+    "dct": "http://purl.org/dc/terms/",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-closure-reasons",
+      "@type": "skos:ConceptScheme",
+      "dct:license": {
+        "@id": "https://spdx.org/licenses/Community-Spec-1.0"
+      },
+      "dct:modified": {
+        "@type": "xsd:date",
+        "@value": "2026-12-11"
+      },
+      "dct:publisher": {
+        "@id": "https://fpsot.org/"
+      },
+      "owl:versionInfo": "0.1.0",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "Why a permit closed (PRM-039). Closed list: the rules name each one."
+        },
+        {
+          "@language": "fr",
+          "@value": "Pourquoi un permis a été fermé (PRM-039). Liste fermée : les règles nomment chacun d’eux."
+        }
+      ],
+      "skos:hasTopConcept": [
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-closure-reasons/concepts/completed"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-closure-reasons/concepts/dormant"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-closure-reasons/concepts/entered-in-error"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-closure-reasons/concepts/expired"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-closure-reasons/concepts/lapsed"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-closure-reasons/concepts/revoked"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-closure-reasons/concepts/superseded"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-closure-reasons/concepts/surrendered"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-closure-reasons/concepts/withdrawn-by-holder"
+        }
+      ],
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Permit closure reasons"
+        },
+        {
+          "@language": "fr",
+          "@value": "Motifs de fermeture des permis"
+        }
+      ],
+      "skos:scopeNote": [
+        {
+          "@language": "en",
+          "@value": "Closed list: a minor release cannot add concepts, since the rules of the permits specification name each one."
+        },
+        {
+          "@language": "fr",
+          "@value": "Liste fermée : une version mineure ne peut pas ajouter de concepts, puisque les règles de la spécification sur les permis nomment chacun d’eux."
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-closure-reasons/concepts/completed",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "Every required inspection passed or was waived, every blocking condition was discharged, and no order or stop-work encumbrance stays open."
+        },
+        {
+          "@language": "fr",
+          "@value": "Chaque inspection requise a été réussie ou levée, chaque condition bloquante a été acquittée, et aucune ordonnance ni charge d’arrêt des travaux ne reste ouverte."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-closure-reasons"
+      },
+      "skos:notation": "completed",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Completed"
+        },
+        {
+          "@language": "fr",
+          "@value": "Travaux achevés"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-closure-reasons"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-closure-reasons/concepts/dormant",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "Nothing moved the permit for the period of the profile, and the body closed it without a final inspection."
+        },
+        {
+          "@language": "fr",
+          "@value": "Rien n’a fait avancer le permis pendant la période du profil, et l’organisme l’a fermé sans inspection finale."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-closure-reasons"
+      },
+      "skos:notation": "dormant",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Dormant"
+        },
+        {
+          "@language": "fr",
+          "@value": "Dormant"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-closure-reasons"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-closure-reasons/concepts/entered-in-error",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "Staff created the permit by mistake."
+        },
+        {
+          "@language": "fr",
+          "@value": "Le personnel a créé le permis par erreur."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-closure-reasons"
+      },
+      "skos:notation": "entered-in-error",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Entered in error"
+        },
+        {
+          "@language": "fr",
+          "@value": "Créé par erreur"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-closure-reasons"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-closure-reasons/concepts/expired",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The validity ended and the body closed the permit."
+        },
+        {
+          "@language": "fr",
+          "@value": "La validité a pris fin et l’organisme a fermé le permis."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-closure-reasons"
+      },
+      "skos:notation": "expired",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Expired"
+        },
+        {
+          "@language": "fr",
+          "@value": "Expiré"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-closure-reasons"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-closure-reasons/concepts/lapsed",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "An inactivity rule was met and the body closed the permit."
+        },
+        {
+          "@language": "fr",
+          "@value": "Une règle d’inactivité a été remplie et l’organisme a fermé le permis."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-closure-reasons"
+      },
+      "skos:notation": "lapsed",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Lapsed"
+        },
+        {
+          "@language": "fr",
+          "@value": "Caduc"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-closure-reasons"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-closure-reasons/concepts/revoked",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A revocation ended the permit."
+        },
+        {
+          "@language": "fr",
+          "@value": "Une révocation a mis fin au permis."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-closure-reasons"
+      },
+      "skos:notation": "revoked",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Revoked"
+        },
+        {
+          "@language": "fr",
+          "@value": "Révoqué"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-closure-reasons"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-closure-reasons/concepts/superseded",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "Another permit replaced this one for the same works."
+        },
+        {
+          "@language": "fr",
+          "@value": "Un autre permis a remplacé celui-ci pour les mêmes travaux."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-closure-reasons"
+      },
+      "skos:notation": "superseded",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Superseded"
+        },
+        {
+          "@language": "fr",
+          "@value": "Remplacé"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-closure-reasons"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-closure-reasons/concepts/surrendered",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The holder gave the permit up."
+        },
+        {
+          "@language": "fr",
+          "@value": "Le titulaire a renoncé au permis."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-closure-reasons"
+      },
+      "skos:notation": "surrendered",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Surrendered"
+        },
+        {
+          "@language": "fr",
+          "@value": "Abandonné"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-closure-reasons"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-closure-reasons/concepts/withdrawn-by-holder",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The holder withdrew before the works started."
+        },
+        {
+          "@language": "fr",
+          "@value": "Le titulaire s’est retiré avant le début des travaux."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-closure-reasons"
+      },
+      "skos:notation": "withdrawn-by-holder",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Withdrawn by the holder"
+        },
+        {
+          "@language": "fr",
+          "@value": "Retiré par le titulaire"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-closure-reasons"
+      }
+    }
+  ]
+}

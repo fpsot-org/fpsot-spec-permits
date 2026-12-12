@@ -1,0 +1,140 @@
+= Notices, enforcement and parties
+include::_fpsot-terms.adoc[]
+
+Toronto had 3,450 open orders at the end of 2021, most of them for work without a permit.
+Seventy percent of them saw no follow-up in the year.
+Québec municipalities sent notices with no deadline and almost never a statement of offense.
+One non-compliance had lasted more than two years.
+In France the site posting of a permit starts the two months that third parties have to appeal.
+Enforcement in New York rested almost entirely on anonymous 311 complaints.
+
+This page sets the public notice as a record under a rule of a profile.
+It hands non-compliance and reports to a case, and makes an appeal a case link.
+It also sets the parties of a permit.
+
+== Public notices
+
+[[PRM-090]]
+*PRM-090.* Each public notice or posting about an application or a permit MUST be a `PublicNotice` of `model/permits.yaml`.
+Its kind comes from the scheme `public-notice-kinds`: `deposit-notice`, `site-posting`, `office-posting`, `online-publication` or `derogation-notice`.
+It MUST name the rule of the profile that asks for it, and its first and last days.
+The core sets no duty of notice or posting.
+Each duty, its timing and its duration are data of a profile.
+
+No Québec or Ontario text read asks for a posting of a building permit.
+France asks for one for the whole works.
+Québec asks for a notice of a minor variance, at the cost of the applicant.
+The notice names the property and no person.
+
+[[PRM-091]]
+*PRM-091.* Each notice MUST hold its evidence by a SHA-256 digest.
+The evidence is a photograph, a statement, a screenshot or a receipt.
+Where the rule of the profile starts a window of appeal for third parties, the service MUST compute its end.
+The record holds the end.
+An online publication MUST NOT replace a site posting that a profile asks for.
+
+The end counts from the day that the rule names.
+That day is the first day of the notice or of a continuous posting.
+It can also be the publication or the notice of the decision.
+Where the rule names a continuous posting, the notice MUST record that its evidence shows no interruption.
+Otherwise the service computes no end.
+
+[[PRM-092]]
+*PRM-092.* A notice MUST NOT show the name of a natural person.
+The only exception is a rule of the profile that says that it does.
+A notice MAY name the property by its address or its parcel identifier.
+
+Whether the French posting must show the name of the beneficiary is a question for counsel.
+The comparison profile reads the French window as counting from the first day of a continuous posting.
+Nobody read that article at the source, so the comparison data marks it [unverified].
+
+== Non-compliance
+
+[[PRM-093]]
+*PRM-093.* A failed inspection, an open deficiency or a condition found not met MUST NOT alter the permit by itself.
+A body that acts on it MUST open a case with the cause `own-motion` under CAS-030.
+The deficiency or the condition names the case, and its first step is a notice with a due date.
+An order to stop, to uncover, to comply or to demolish MUST be a decision of that case under CAS-033.
+A stop-work order MUST also be an encumbrance under PRM-037.
+
+The adverse decision of the case leads to a suspend or revoke filing under PRM-038.
+Where the profile asks for one, the notice of intent of CAS-066 comes first.
+
+The permit record MUST link each case by its id, its purpose and its state.
+The case specification gives those values.
+It MUST NOT set them.
+
+== Work without a permit
+
+[[PRM-094]]
+*PRM-094.* A report of work without a permit MUST stay a service request issue.
+The issue hands off to a case under SRQ-038 with the kind `case`.
+The issue stays open while the case runs, under SRQ-057.
+The case MUST open with the cause `complaint` under CAS-030.
+Its first step MUST be a notice with a due date.
+The inspection that follows MUST have the origin `complaint` and name the case, under PRM-063.
+
+An application made to regularize the works MUST record the origin `regularization` and the case.
+
+The case MUST close only on one of four bases, and MUST record which.
+They are a permit issued and inspected, a statement of offense and an order complied with.
+The fourth is a decision record not to pursue.
+The permit record MUST NOT hold the identity of the reporter.
+It names the issue by its public id only, under SRQ-073 and SRQ-077.
+
+The service requests specification has no handoff of the kind inspection, and none is needed.
+An inspection with no permit and no case has no owner.
+A surcharge for work without a permit is a fee item of the profile under FEE-022.
+
+== Objections and appeals
+
+[[PRM-095]]
+*PRM-095.* A third-party objection MUST be an exhibit of a case under CAS-076.
+It comes from a participant with the role `interested-party`.
+An appeal or a review of a decision MUST be a new case linked under CAS-100 and CAS-101.
+The permit record MUST link it by its kind.
+The package for the appeal MUST hold the sealed application set, the decision record and the conditions.
+
+Each route of appeal or review MUST be data of a profile.
+The profile gives its forum, its window and who may use it.
+A derogation that a council hears MUST be a decision of its own case.
+Its resolution then becomes something that the bound permit requires under PRM-026.
+
+Canada hears objections only on discretionary decisions.
+France gives third parties an appeal, not an objection phase.
+The core knows neither.
+
+== Parties, representation and licenses
+
+[[PRM-096]]
+*PRM-096.* The holder, the owner, the contractor and each professional of a permit MUST be a `Party` under DMO-040.
+The record names each one by id under REG-061, in a role of the pack.
+A contractor's license number or enterprise number MUST be a `PartyIdentification` under DMO-046.
+It keeps the exact form of its issuer under DAT-066.
+The service MUST record each check of a license against its register, with the date, the register and the result.
+It MUST NOT judge whether the contractor is competent.
+
+A contractor or a professional who files for an owner MUST act under a representation.
+IAM-061 to IAM-064 and APP-070 to APP-074 set it.
+
+A permit record MUST NOT hold a contractor as free text.
+The auditor of Québec found the licensing authority inspecting a small share of contractors.
+The permit record keeps the identifier and the check, and the register keeps the judgment.
+
+== References
+
+=== Informative
+
+* link:https://www.toronto.ca/legdocs/mmis/2023/au/bgrd/backgroundfile-234434.pdf[Building Better Outcomes: Audit of Toronto Building's Inspection Function], Auditor General of Toronto, 2023-01-27. link:https://web.archive.org/web/20230328211238/https://www.toronto.ca/legdocs/mmis/2023/au/bgrd/backgroundfile-234434.pdf[Archived copy]
+* link:https://www.cmq.gouv.qc.ca/rapport-audit-gestion-permis-certificats[Gestion des permis et des certificats, audit de performance], Commission municipale du Québec, 2020-05. link:https://web.archive.org/web/20250826220721/https://www.cmq.gouv.qc.ca/rapport-audit-gestion-permis-certificats[Archived copy]
+* link:https://www.vie-publique.fr/files/rapport/pdf/295529.pdf[La délivrance des permis de construire, un parcours complexe dans un cadre instable], Cour des comptes, 2024-09-26. link:https://web.archive.org/web/20241212033441/https://www.vie-publique.fr/files/rapport/pdf/295529.pdf[Archived copy]
+* link:https://comptroller.nyc.gov/wp-content/uploads/2025/11/Audit_Glance_DOB-Code-enforcement_FINAL.pdf.pdf[Audit of the Department of Buildings' code enforcement, ME24-059A, at a glance], New York City Comptroller, 2025-04-21. link:https://web.archive.org/web/20260601103625/https://comptroller.nyc.gov/wp-content/uploads/2025/11/Audit_Glance_DOB-Code-enforcement_FINAL.pdf.pdf[Archived copy]
+* link:https://www.vgq.qc.ca/Fichiers/Publications/rapport-annuel/174/32347_vgq_ch03_juin-2021_web.pdf[Gestion des licences d’entrepreneur en construction et tarification, chapitre 3], Vérificateur général du Québec, 2021-06. link:https://web.archive.org/web/20251215025500/https://www.vgq.qc.ca/Fichiers/Publications/rapport-annuel/174/32347_vgq_ch03_juin-2021_web.pdf[Archived copy]
+
+== Document history
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Change
+|0.1.0 |2026-12-11 |First version.
+|===

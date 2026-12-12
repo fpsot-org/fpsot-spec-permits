@@ -1,0 +1,174 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+# A comparison-only profile that this fixture carries (PRM-015): Ontario has no profile in profiles/. Every Division C value is [unverified] for the current text.
+code: on-comparison
+version: 0.1.0
+title:
+  en: Ontario (benchmark fixture only)
+  fr: Ontario (donnée de référence seulement)
+jurisdiction: CA-ON
+comparisonOnly: true
+sources:
+- id: on-building-code-act
+  title: Building Code Act, 1992, S.O. 1992, c. 23, sections 8, 10.2, 12 to 14 and 25, Word export of e-Laws, consolidated 2026-06-02
+  url: https://www.ontario.ca/laws/statute/92b23
+  archive: https://web.archive.org/web/20261211034325/https://www.ontario.ca/laws/docs/92b23_e.doc
+  date: '2026-06-02'
+  verification: read
+- id: on-division-c
+  title: O. Reg. 332/12, Building Code, Division C, Articles 1.3.1.3, 1.3.5.1 and 1.3.5.3, as it read before its revocation for new work on 2025-01-01; the current text under O. Reg. 163/24 is not online
+    [unverified]
+  url: https://www.ontario.ca/laws/regulation/120332
+  archive: https://web.archive.org/web/20260602180449/https://www.ontario.ca/laws/docs/120332_e.doc
+  date: '2024-12-31'
+  verification: to-be-verified
+decisionRules:
+- code: on-bound
+  kinds:
+  - building
+  rule: bound
+  issuer: officer
+  sourceIds:
+  - on-building-code-act
+lapseRules:
+- code: on-discretionary-revocation
+  kinds:
+  - building
+  notStartedWithin: P6M
+  interruptedMoreThan: P1Y
+  mode: discretionary
+  exampleOnly: false
+  sourceIds:
+  - on-building-code-act
+stageLists:
+- code: on-division-c
+  kinds:
+  - building
+  stages:
+  - code: footings
+    label:
+      en: Readiness to construct footings [unverified]
+      fr: Semelles prêtes [non vérifié]
+    kind: readiness
+    mandatory: true
+    sourceVerified: false
+    order: 1
+    legalSourceId: on-division-c
+  - code: foundation
+    label:
+      en: Foundations before backfill [unverified]
+      fr: Fondations avant remblai [non vérifié]
+    kind: completion-before-cover
+    mandatory: true
+    sourceVerified: false
+    order: 2
+    legalSourceId: on-division-c
+    prerequisiteCodes:
+    - footings
+  - code: framing
+    label:
+      en: Structural framing [unverified]
+      fr: Charpente [non vérifié]
+    kind: completion-before-cover
+    mandatory: true
+    sourceVerified: false
+    order: 3
+    legalSourceId: on-division-c
+    prerequisiteCodes:
+    - foundation
+  - code: insulation
+    label:
+      en: Insulation and vapor barriers [unverified]
+      fr: Isolant et pare-vapeur [non vérifié]
+    kind: completion-before-cover
+    mandatory: true
+    sourceVerified: false
+    order: 4
+    legalSourceId: on-division-c
+    prerequisiteCodes:
+    - framing
+  - code: final
+    label:
+      en: Completion for occupancy [unverified]
+      fr: Achèvement pour l’occupation [non vérifié]
+    kind: occupancy
+    mandatory: true
+    sourceVerified: false
+    order: 5
+    legalSourceId: on-division-c
+    prerequisiteCodes:
+    - insulation
+  verified: false
+  sourceIds:
+  - on-division-c
+inspectionDeadlines:
+- code: on-two-days
+  stageKinds:
+  - readiness
+  - completion-before-cover
+  - occupancy
+  - final
+  within: P2D
+  calendar: on-office-days
+  remoteAllowed: true
+  verified: false
+  sourceIds:
+  - on-division-c
+conditionAuthorities:
+- code: on-conditional-permit
+  kinds:
+  - building
+  authority: officer
+  allowed: true
+  instruments:
+  - conditional-permit-agreement
+  sourceIds:
+  - on-building-code-act
+adverseDecisionNotices:
+- code: on-no-notice-read
+  kinds:
+  - building
+  appliesTo:
+  - revoke
+  noticeOfIntent: false
+  sourceIds:
+  - on-building-code-act
+deemedDecisionRules:
+- code: on-no-deemed-permit
+  kinds:
+  - building
+  effect: none
+  certificateOnRequest: false
+  sourceIds:
+  - on-building-code-act
+appealRoutes:
+- code: on-superior-court
+  kinds:
+  - building
+  appliesTo:
+  - refuse
+  - revoke
+  forum: Superior Court of Justice
+  within: P20D
+  openTo: any-interested-person
+  sourceIds:
+  - on-building-code-act
+transferMechanisms:
+- code: on-by-law-transfer
+  kinds:
+  - building
+  mechanism: by-law
+  causes:
+  - sale
+  - succession
+  - corporate-reorganization
+  - court-order
+  sourceIds:
+  - on-building-code-act
+rules:
+- code: stages-unverified
+  summary:
+    en: The stage list and the two-day deadline come from O. Reg. 332/12 as it read before revocation; the current Division C text was not read. [unverified]
+    fr: La liste des étapes et le délai de deux jours viennent du Règl. de l’Ont. 332/12 tel qu’il se lisait avant son abrogation; le texte actuel de la division C n’a pas été lu. [non vérifié]
+  toBeVerified: true
+  sourceIds:
+  - on-division-c

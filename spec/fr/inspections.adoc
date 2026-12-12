@@ -1,0 +1,159 @@
+= Inspections
+include::_fpsot-terms.adoc[]
+
+En 2012, le résultat d’inspection le plus fréquent à Toronto était « en cours », consigné 64 000 fois sans note.
+Un tiers des inspections de 2021 n’avait aucune demande derrière elles.
+Une enquête a trouvé des inspecteurs qui n’employaient pas les plans approuvés, et des étapes réussies sans ordre logique.
+La Commission municipale du Québec a trouvé des municipalités qui affirmaient des inspections sans pouvoir les montrer.
+Gatineau n’a trouvé aucune norme sur ce qu’une inspection consigne.
+
+La loi du Québec de 2024 permet à un tiers d’inspecter les étapes clés.
+L’Ontario permet à une agence agréée de le faire.
+Cette page fixe les listes d’étapes comme données.
+Elle fixe l’inspection comme enregistrement.
+L’enregistrement tient l’origine, le demandeur, l’auteur, la liste de vérification, le résultat et le rapport scellé.
+
+image::../../diagrams/inspection-flow-fr.svg["Flux d’une inspection : le titulaire donne un avis de préparation, le service réserve une visite, l’inspecteur consigne un résultat de la liste fermée contre l’ensemble de documents approuvés, un résultat autre que réussie nomme une réinspection, une liste de non-conformités ou une affaire, et les conditions de fermeture vérifient chaque étape requise, les non-conformités, les conditions et les affaires ouvertes."]
+
+== La fiche d’inspection
+
+[[PRM-060]]
+*PRM-060.* Chaque inspection DOIT être une `Inspection` de `model/permits.yaml`, avec son identifiant selon DMO-021.
+Elle DOIT nommer son permis, ou son emplacement visé et son affaire quand aucun permis n’existe.
+Elle DOIT tenir son origine, son auteur, son inspecteur, son mode et son résultat.
+Elle DOIT tenir le moment où elle a eu lieu et celui où l’organisme l’a consignée.
+Elle DOIT tenir l’identifiant de son rapport scellé.
+
+== Listes d’étapes
+
+[[PRM-061]]
+*PRM-061.* Les étapes d’un type de permis DOIVENT venir d’une liste d’étapes d’un profil ou du type lui-même.
+Elles NE DOIVENT PAS venir du noyau.
+Chaque `InspectionStage` DOIT tenir un code, un libellé dans chaque langue et son genre du schéma `inspection-stage-kinds`.
+Elle DOIT dire si une loi la rend obligatoire, et nommer la source du profil quand c’est le cas.
+Elle DOIT tenir son ordre et ses préalables.
+
+Une étape dont personne n’a lu le texte à sa source DOIT porter `sourceVerified: false`.
+Son libellé DOIT porter la marque `[unverified]`.
+Les genres sont `readiness`, `completion-before-cover`, `occupancy` et `final`.
+
+L’Ontario énumère ses étapes d’avis obligatoires dans son code du bâtiment.
+Le Québec fixera ses étapes clés par règlement, et la France nomme les cas où un récolement est obligatoire.
+Chacune est une liste d’un profil.
+Le noyau connaît les quatre genres et le graphe.
+
+== Demande, rendez-vous et accès
+
+[[PRM-062]]
+*PRM-062.* Une inspection d’étape DOIT suivre un avis de préparation du titulaire ou du représentant.
+L’inspection DOIT consigner cet avis comme son demandeur et son instant de demande.
+Une visite DOIT être un rendez-vous selon APT-035.
+Sa clé est le numéro de référence de la demande selon APT-038.
+
+L’inspecteur est une ressource du rendez-vous selon APT-021, au point de service de terrain de l’unité selon APT-020.
+Le rendez-vous n’est pas l’inspection : la fiche d’inspection tient ce que la visite a constaté.
+Une inspection sur un permis qui n’est pas `issued` à cet instant DOIT consigner pourquoi elle a eu lieu.
+Il en va de même quand l’état calculé de PRM-032 n’est pas `active`, et pour le rendez-vous de la visite.
+Seule une inspection à l’origine `complaint` ou `referral` qui nomme son affaire n’a pas besoin d’un tel motif.
+
+Un rendez-vous de la spécification sur les rendez-vous tient un moment et un lieu.
+Son absence vise une personne qui ne vient pas, non un site sans accès.
+La fiche d’inspection garde les deux à part.
+
+[[PRM-063]]
+*PRM-063.* Chaque inspection DOIT énoncer son origine du schéma `inspection-origins`.
+Les origines sont `permit-stage`, `complaint`, `proactive-program`, `referral` et `unrequested`.
+Une inspection à l’origine `complaint` ou `referral` DOIT nommer son affaire, selon PRM-094.
+Une inspection que personne n’a demandée DOIT quand même entrer au dossier, avec l’origine `unrequested`.
+Chaque autre inspection DOIT consigner qui l’a demandée et quand.
+
+Un ensemble d’inspections qui en omet le tiers ne répond à aucune question.
+
+== Auteur, mode et préavis
+
+[[PRM-064]]
+*PRM-064.* Chaque inspection DOIT énoncer son auteur du schéma `inspection-performers` : `body-staff`, `registered-agency` ou `professional`.
+Elle DOIT nommer son inspecteur par un identifiant opaque selon OBS-092, jamais par un nom.
+Une inspection dont l’auteur n’est pas l’organisme DOIT porter l’empreinte SHA-256 de l’attestation que l’auteur a donnée.
+Elle DOIT énoncer son mode du schéma `inspection-modes` : `on-site`, `remote` ou `document-review`.
+Quand un profil exige un préavis au titulaire avant une visite, l’inspection DOIT consigner son instant.
+Le pouvoir d’entrée, ses heures et le préavis pour une habitation sont des données du profil.
+
+Un profil peut marquer à vérifier sa lecture du pouvoir d’entrée dans une habitation, en attendant les conseillers juridiques.
+Jusqu’à cette réponse, un inspecteur qui entre dans une habitation DOIT consigner le consentement de l’occupant ou un mandat.
+
+== Documents approuvés et liste de vérification
+
+[[PRM-065]]
+*PRM-065.* Une inspection qui nomme une étape DOIT nommer l’ensemble de documents approuvés contre lequel elle a vérifié.
+Son origine n’y change rien.
+Elle nomme l’ensemble par sa version et son empreinte SHA-256, selon APP-062 et APP-064.
+Elle DOIT tenir une instance de liste de vérification.
+Celle-ci porte le code et la version de son gabarit, et ses éléments.
+
+Seule une telle inspection réussit une étape, selon PRM-039 et PRM-074.
+
+Chaque élément DOIT tenir un code et une réponse parmi `yes`, `no` ou `not-applicable`.
+Un élément PEUT tenir une note et les empreintes de ses preuves.
+Un service NE DOIT PAS consigner un résultat d’étape en texte libre seulement.
+
+Un inspecteur qui vérifie contre les mauvais plans réussit les mauvais travaux.
+Une liste de vérification versionnée dit ce que l’inspecteur a vérifié, et survit au roulement du personnel.
+
+== Résultats
+
+[[PRM-066]]
+*PRM-066.* Le résultat d’une inspection DOIT venir du schéma `inspection-results`.
+Les résultats sont `passed`, `passed-with-deficiencies`, `not-passed`, `partial`, `not-ready`, `no-access`, `cancelled-by-holder` et `cancelled-by-body`.
+« En cours » n’est pas un résultat.
+
+Un résultat autre que `passed` DOIT nommer son étape suivante.
+`passed-with-deficiencies`, `not-passed` et `partial` DOIVENT nommer une `deficiency-list` ou une `case`.
+`not-ready` et `no-access` DOIVENT nommer une `re-inspection` ou une `case`.
+Seuls `cancelled-by-holder` et `cancelled-by-body` PEUVENT nommer `none`.
+Un résultat NE DOIT PAS modifier l’état du cycle de vie du permis par lui-même, selon PRM-038.
+
+Soixante-dix pour cent des ordonnances ouvertes de Toronto n’ont eu aucun suivi en un an.
+Un résultat qui ne mène à rien suit ce schéma, alors chacun nomme ce qui vient ensuite.
+
+[[PRM-067]]
+*PRM-067.* Une réinspection DOIT nommer l’inspection qu’elle répète, de la même étape, dans `reinspectionOfId`.
+Des frais de réinspection DOIVENT être un élément de frais selon FEE-022, nommé par le profil.
+Ils NE DOIVENT PAS être un champ de l’inspection.
+
+== Moment de la consignation
+
+[[PRM-068]]
+*PRM-068.* Chaque inspection DOIT tenir l’instant où elle a eu lieu, selon l’appareil de l’inspecteur.
+Elle DOIT tenir l’instant où son résultat est entré au dossier.
+Un résultat consigné plus tard que la période du noyau après sa tenue DOIT porter la marque `lateEntry`.
+Une interface ou un appareil de terrain NE DOIT PAS laisser quiconque modifier les deux instants après le scellement.
+
+== Le rapport scellé
+
+[[PRM-069]]
+*PRM-069.* Chaque inspection DOIT avoir un rapport, scellé selon LOG-010, dont l’inspection nomme le manifeste de cachet selon LOG-019.
+Le rapport DOIT tenir le résultat, la liste de vérification, les non-conformités et les empreintes des preuves.
+Pour corriger un rapport scellé, le service DOIT sceller un nouvel enregistrement qui nomme l’ancien, selon LOG-082.
+Il NE DOIT PAS modifier le rapport en place.
+Chaque inspection DOIT émettre les événements de PRM-111 quand quelqu’un la demande, la réserve, la change et la consigne.
+
+== Références
+
+=== Références informatives
+
+* link:https://www.toronto.ca/legdocs/mmis/2014/au/bgrd/backgroundfile-67006.pdf[Toronto Building, Improving the Quality of Building Inspections], vérificateur général de Toronto, 2014-01-15. link:https://web.archive.org/web/20250909135101/https://www.toronto.ca/legdocs/mmis/2014/au/bgrd/backgroundfile-67006.pdf[Copie archivée]
+* link:https://www.toronto.ca/legdocs/mmis/2023/au/bgrd/backgroundfile-234434.pdf[Building Better Outcomes: Audit of Toronto Building's Inspection Function], vérificateur général de Toronto, 2023-01-27. link:https://web.archive.org/web/20230328211238/https://www.toronto.ca/legdocs/mmis/2023/au/bgrd/backgroundfile-234434.pdf[Copie archivée]
+* link:https://www.toronto.ca/legdocs/mmis/2023/au/bgrd/backgroundfile-237849.pdf[Investigation into Allegations of Wrongdoing Regarding Building Inspections of 2 Houses], vérificateur général de Toronto, 2023-06-22. link:https://web.archive.org/web/20240222065432/https://www.toronto.ca/legdocs/mmis/2023/au/bgrd/backgroundfile-237849.pdf[Copie archivée]
+* link:https://www.cmq.gouv.qc.ca/rapport-audit-gestion-permis-certificats[Gestion des permis et des certificats, audit de performance], Commission municipale du Québec, 2020-05. link:https://web.archive.org/web/20250826220721/https://www.cmq.gouv.qc.ca/rapport-audit-gestion-permis-certificats[Copie archivée]
+* link:https://www.gatineau.ca/docs/guichet_municipal/verificateur_general/communique_rapport_2025.fr-CA.pdf[Rapport annuel 2025 de la vérificatrice générale, communiqué], Ville de Gatineau, 2026-08-25. link:https://web.archive.org/web/20261211033902/https://www.gatineau.ca/docs/guichet_municipal/verificateur_general/communique_rapport_2025.fr-CA.pdf[Copie archivée]
+* link:https://www.rbq.gouv.qc.ca/salle-de-presse/les-nouvelles/nouvelles-detail/item/2025-04-29-communique-surveillance-des-chantiers-au-quebec-un-comite-dexperts-reuni-pour-elaborer-un-guide-de-bonnes-pratiques/[Surveillance des chantiers au Québec, un comité d’experts réuni pour élaborer un guide de bonnes pratiques], Régie du bâtiment du Québec, 2025-04-29. link:https://web.archive.org/web/20260721111646/https://www.rbq.gouv.qc.ca/salle-de-presse/les-nouvelles/nouvelles-detail/item/2025-04-29-communique-surveillance-des-chantiers-au-quebec-un-comite-dexperts-reuni-pour-elaborer-un-guide-de-bonnes-pratiques/[Copie archivée]
+* link:https://www.toronto.ca/services-payments/building-construction/building-permit/after-you-apply-for-a-building-permit/building-inspections/about-building-inspections/[About building inspections], City of Toronto, page modifiée le 2024-11-29. link:https://web.archive.org/web/20261104150455/https://www.toronto.ca/services-payments/building-construction/building-permit/after-you-apply-for-a-building-permit/building-inspections/about-building-inspections/[Copie archivée]
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |2026-12-11 |Première version.
+|===

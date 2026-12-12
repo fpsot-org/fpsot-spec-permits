@@ -1,0 +1,102 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+# A comparison-only profile that this fixture carries (PRM-015): France has no profile in profiles/. Every article is to be verified at Légifrance.
+code: fr-comparison
+version: 0.1.0
+title:
+  en: France (comparison fixture only)
+  fr: France (donnée de comparaison seulement)
+jurisdiction: FR
+comparisonOnly: true
+sources:
+- id: code-urbanisme
+  title: Code de l'urbanisme, articles L424-2, L424-8, R*423-6, R*423-23, R*424-1, R*424-13, R*424-15, R*424-17, R*424-21 et R*600-2, reproduction of the edition of 2026-11-26, to be verified at Légifrance
+  url: https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006074075/
+  archive: https://web.archive.org/web/20251109200647/https://codes.droit.org/PDF/Code%20de%20l%27urbanisme.pdf
+  archiveOlderThanText: true
+  date: '2026-11-26'
+  verification: to-be-verified
+decisionRules:
+- code: fr-tacit-grant
+  kinds:
+  - building
+  rule: bound-with-tacit-grant
+  issuer: body-head
+  sourceIds:
+  - code-urbanisme
+validityTerms:
+- code: fr-three-years
+  kinds:
+  - building
+  term: P3Y
+  countFrom: issue
+  exampleOnly: false
+  sourceIds:
+  - code-urbanisme
+lapseRules:
+- code: fr-peremption
+  kinds:
+  - building
+  notStartedWithin: P3Y
+  interruptedMoreThan: P1Y
+  mode: automatic
+  exampleOnly: false
+  sourceIds:
+  - code-urbanisme
+deemedDecisionRules:
+- code: fr-tacit-permit
+  kinds:
+  - building
+  effect: deemed-acceptance
+  certificateOnRequest: true
+  sourceIds:
+  - code-urbanisme
+publicNoticeRules:
+- code: fr-deposit-notice
+  kinds:
+  - building
+  noticeKind: deposit-notice
+  within: P15D
+  wholeWorks: false
+  showsHolderName: false
+  atApplicantCost: false
+  sourceIds:
+  - code-urbanisme
+- code: fr-site-posting
+  kinds:
+  - building
+  noticeKind: site-posting
+  wholeWorks: true
+  thirdPartyAppealWindow: P2M
+  # The window counts from the first day of a continuous posting, as the reproduction read says; to be verified at Légifrance.
+  windowStartsAt: continuous-posting-start
+  showsHolderName: false
+  atApplicantCost: true
+  sourceIds:
+  - code-urbanisme
+appealRoutes:
+- code: fr-third-party-appeal
+  kinds:
+  - building
+  appliesTo:
+  - refuse
+  forum: Tribunal administratif, recours des tiers
+  within: P2M
+  openTo: third-parties-directly-affected
+  sourceIds:
+  - code-urbanisme
+namePublicityRules:
+- code: fr-no-name
+  kinds:
+  - building
+  scope: none
+  counselQuestion: 17
+  sourceIds:
+  - code-urbanisme
+rules:
+- code: tacit-permit
+  summary:
+    en: The permit is tacitly granted when no decision is notified at the end of the instruction period; the authority gives a certificate on request. To be verified.
+    fr: Le permis est tacitement accordé si aucune décision n’est notifiée à l’issue du délai d’instruction; l’autorité délivre un certificat sur demande. À vérifier.
+  toBeVerified: true
+  sourceIds:
+  - code-urbanisme

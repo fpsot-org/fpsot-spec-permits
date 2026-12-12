@@ -1,0 +1,159 @@
+{
+  "@context": {
+    "dct": "http://purl.org/dc/terms/",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "https://fpsot.org/vocabularies/deficiency-severities",
+      "@type": "skos:ConceptScheme",
+      "dct:license": {
+        "@id": "https://spdx.org/licenses/Community-Spec-1.0"
+      },
+      "dct:modified": {
+        "@type": "xsd:date",
+        "@value": "2026-12-11"
+      },
+      "dct:publisher": {
+        "@id": "https://fpsot.org/"
+      },
+      "owl:versionInfo": "0.1.0",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The severity of a deficiency (PRM-070). Closed list."
+        },
+        {
+          "@language": "fr",
+          "@value": "La gravité d’une non-conformité (PRM-070). Liste fermée."
+        }
+      ],
+      "skos:hasTopConcept": [
+        {
+          "@id": "https://fpsot.org/vocabularies/deficiency-severities/concepts/life-safety"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/deficiency-severities/concepts/major"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/deficiency-severities/concepts/minor"
+        }
+      ],
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Deficiency severities"
+        },
+        {
+          "@language": "fr",
+          "@value": "Gravités des non-conformités"
+        }
+      ],
+      "skos:scopeNote": [
+        {
+          "@language": "en",
+          "@value": "Closed list: a minor release cannot add concepts, since the rules of the permits specification name each one."
+        },
+        {
+          "@language": "fr",
+          "@value": "Liste fermée : une version mineure ne peut pas ajouter de concepts, puisque les règles de la spécification sur les permis nomment chacun d’eux."
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/deficiency-severities/concepts/life-safety",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A danger to life or health; no occupancy and no close-out while it is open."
+        },
+        {
+          "@language": "fr",
+          "@value": "Un danger pour la vie ou la santé; ni occupation ni fermeture tant qu’elle est ouverte."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/deficiency-severities"
+      },
+      "skos:notation": "life-safety",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Life safety"
+        },
+        {
+          "@language": "fr",
+          "@value": "Sécurité des personnes"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/deficiency-severities"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/deficiency-severities/concepts/major",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A breach of a rule that must be corrected before the next stage or before occupancy."
+        },
+        {
+          "@language": "fr",
+          "@value": "Un manquement à une règle qui doit être corrigé avant l’étape suivante ou avant l’occupation."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/deficiency-severities"
+      },
+      "skos:notation": "major",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Major"
+        },
+        {
+          "@language": "fr",
+          "@value": "Majeure"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/deficiency-severities"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/deficiency-severities/concepts/minor",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A breach that can be corrected before close-out."
+        },
+        {
+          "@language": "fr",
+          "@value": "Un manquement qui peut être corrigé avant la fermeture."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/deficiency-severities"
+      },
+      "skos:notation": "minor",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Minor"
+        },
+        {
+          "@language": "fr",
+          "@value": "Mineure"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/deficiency-severities"
+      }
+    }
+  ]
+}

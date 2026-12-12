@@ -1,0 +1,70 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+# Concept scheme permit-condition-effects of the FPSOT permits specification, release 0.1.0 (VOC-050, VOC-051).
+# This Turtle file is the source; permit-condition-effects.jsonld and permit-condition-effects.csv are generated from it with check-scheme.py.
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://fpsot.org/vocabularies/permit-condition-effects/concepts/blocks-close-out> a skos:Concept ;
+    skos:definition "The permit cannot close as completed while the condition is open."@en,
+        "Le permis ne peut pas être fermé pour travaux achevés tant que la condition est ouverte."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-condition-effects> ;
+    skos:notation "blocks-close-out" ;
+    skos:prefLabel "Blocks close-out"@en,
+        "Bloque la fermeture"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-condition-effects> .
+
+<https://fpsot.org/vocabularies/permit-condition-effects/concepts/blocks-issue> a skos:Concept ;
+    skos:definition "The permit cannot issue while the condition is open."@en,
+        "Le permis ne peut pas être délivré tant que la condition est ouverte."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-condition-effects> ;
+    skos:notation "blocks-issue" ;
+    skos:prefLabel "Blocks issue"@en,
+        "Bloque la délivrance"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-condition-effects> .
+
+<https://fpsot.org/vocabularies/permit-condition-effects/concepts/blocks-occupancy> a skos:Concept ;
+    skos:definition "No occupancy certificate issues while the condition is open."@en,
+        "Aucun certificat d’occupation n’est délivré tant que la condition est ouverte."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-condition-effects> ;
+    skos:notation "blocks-occupancy" ;
+    skos:prefLabel "Blocks occupancy"@en,
+        "Bloque l’occupation"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-condition-effects> .
+
+<https://fpsot.org/vocabularies/permit-condition-effects/concepts/blocks-stage> a skos:Concept ;
+    skos:definition "The stage named in the scope cannot pass while the condition is open."@en,
+        "L’étape nommée dans la portée ne peut pas être réussie tant que la condition est ouverte."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-condition-effects> ;
+    skos:notation "blocks-stage" ;
+    skos:prefLabel "Blocks a stage"@en,
+        "Bloque une étape"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-condition-effects> .
+
+<https://fpsot.org/vocabularies/permit-condition-effects/concepts/notice-only> a skos:Concept ;
+    skos:definition "The condition informs, and blocks nothing."@en,
+        "La condition informe, et ne bloque rien."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/permit-condition-effects> ;
+    skos:notation "notice-only" ;
+    skos:prefLabel "Notice only"@en,
+        "Avis seulement"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/permit-condition-effects> .
+
+<https://fpsot.org/vocabularies/permit-condition-effects> a skos:ConceptScheme ;
+    dct:license <https://spdx.org/licenses/Community-Spec-1.0> ;
+    dct:modified "2026-12-11"^^xsd:date ;
+    dct:publisher <https://fpsot.org/> ;
+    owl:versionInfo "0.1.0" ;
+    skos:definition "What an open condition blocks (PRM-056). Closed list."@en,
+        "Ce qu’une condition ouverte bloque (PRM-056). Liste fermée."@fr ;
+    skos:hasTopConcept <https://fpsot.org/vocabularies/permit-condition-effects/concepts/blocks-close-out>,
+        <https://fpsot.org/vocabularies/permit-condition-effects/concepts/blocks-issue>,
+        <https://fpsot.org/vocabularies/permit-condition-effects/concepts/blocks-occupancy>,
+        <https://fpsot.org/vocabularies/permit-condition-effects/concepts/blocks-stage>,
+        <https://fpsot.org/vocabularies/permit-condition-effects/concepts/notice-only> ;
+    skos:prefLabel "Permit condition effects"@en,
+        "Effets des conditions des permis"@fr ;
+    skos:scopeNote "Closed list: a minor release cannot add concepts, since the rules of the permits specification name each one."@en,
+        "Liste fermée : une version mineure ne peut pas ajouter de concepts, puisque les règles de la spécification sur les permis nomment chacun d’eux."@fr .
+

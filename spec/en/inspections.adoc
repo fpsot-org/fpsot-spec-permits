@@ -1,0 +1,154 @@
+= Inspections
+include::_fpsot-terms.adoc[]
+
+In 2012 the most common inspection result in Toronto was "in progress", recorded 64,000 times with no note.
+A third of the inspections of 2021 had no request behind them.
+An investigation found inspectors who did not use the approved plans, and stages passed in no logical order.
+The Commission municipale du Québec found municipalities that claimed inspections and could not show them.
+Gatineau found no standard for what an inspection records.
+
+The law of Québec of 2024 lets a third party inspect the key stages.
+Ontario lets a registered agency do it.
+
+This page sets the stage lists as data.
+It sets the inspection as a record.
+The record holds the origin, the requester, the performer, the checklist, the result and the sealed report.
+
+image::../../diagrams/inspection-flow-en.svg["Flow of an inspection: the holder gives notice of readiness, the service books a visit, the inspector records a result from the closed list against the approved document set, a result other than passed names a re-inspection, a deficiency list or a case, and the close-out gates check every required stage, the deficiencies, the conditions and the open cases."]
+
+== The inspection record
+
+[[PRM-060]]
+*PRM-060.* Each inspection MUST be an `Inspection` of `model/permits.yaml`, with its id under DMO-021.
+It MUST name its permit, or its subject and its case when no permit exists.
+It MUST hold its origin, its performer, its inspector, its mode and its result.
+It MUST hold when it took place, when the body recorded it and the identifier of its sealed report.
+
+== Stage lists
+
+[[PRM-061]]
+*PRM-061.* The stages of a permit type MUST come from a profile stage list or from the type itself.
+They MUST NOT come from the core.
+Each `InspectionStage` MUST hold a code, a label in each language and its kind from the scheme `inspection-stage-kinds`.
+It MUST say whether a law makes it mandatory, and name the source of the profile when it does.
+It MUST hold its order and its prerequisites.
+
+A stage whose text nobody read at its source MUST carry `sourceVerified: false` and the mark `[unverified]` in its label.
+The kinds are `readiness`, `completion-before-cover`, `occupancy` and `final`.
+
+Ontario lists its mandatory notice stages in its building code.
+Québec will set its key stages by regulation, and France names the cases where a conformity check is mandatory.
+Each is a list of a profile.
+The core knows the four kinds and the graph.
+
+== Request, booking and access
+
+[[PRM-062]]
+*PRM-062.* A stage inspection MUST follow a notice of readiness of the holder or of the representative.
+The inspection MUST record that notice as its requester and its request instant.
+A visit MUST be a booking under APT-035, whose key is the reference of the application under APT-038.
+The inspector is a resource of the booking under APT-021, at the field service point of the unit under APT-020.
+The booking is not the inspection: the inspection record holds what the visit found.
+
+An inspection on a permit that is not `issued` at that instant MUST record why it took place.
+The same holds when the computed state of PRM-032 is not `active`, and for the booking of the visit.
+Only an inspection with the origin `complaint` or `referral` that names its case needs no such reason.
+
+A booking of the appointments specification holds a time and a place.
+Its no-show is about a person who does not come, not a site with no access.
+The inspection record keeps those apart.
+
+[[PRM-063]]
+*PRM-063.* Each inspection MUST state its origin from the scheme `inspection-origins`.
+The origins are `permit-stage`, `complaint`, `proactive-program`, `referral` and `unrequested`.
+An inspection with the origin `complaint` or `referral` MUST name its case, under PRM-094.
+An inspection that nobody asked for MUST still enter the record, with the origin `unrequested`.
+Every other inspection MUST record who asked for it and when.
+
+A set of inspections that leaves out a third of them answers no question.
+
+== Performer, mode and notice
+
+[[PRM-064]]
+*PRM-064.* Each inspection MUST state its performer from the scheme `inspection-performers`: `body-staff`, `registered-agency` or `professional`.
+It MUST name its inspector by an opaque id under OBS-092, never by a name.
+An inspection whose performer is not the body MUST carry the SHA-256 digest of the attestation that the performer gave.
+It MUST state its mode from the scheme `inspection-modes`: `on-site`, `remote` or `document-review`.
+Where a profile asks for a notice to the holder before a visit, the inspection MUST record its instant.
+The power of entry, its hours and the notice for a dwelling are data of the profile.
+
+A profile may mark its reading of the entry power on dwellings [unverified] while counsel answers.
+Until then, an inspector who enters a dwelling MUST record the consent of the occupant or a warrant.
+
+== Approved documents and checklist
+
+[[PRM-065]]
+*PRM-065.* An inspection that names a stage MUST name the approved document set that it checked against, whatever its origin.
+It names the set by its version and its SHA-256 digest, under APP-062 and APP-064.
+It MUST hold a checklist instance, with the code and the version of its template and its items.
+
+Only such an inspection passes a stage, under PRM-039 and PRM-074.
+Each item MUST hold a code and an answer from `yes`, `no` or `not-applicable`.
+An item MAY hold a note and the digests of its evidence.
+A service MUST NOT record a stage result as free text alone.
+
+An inspector who checks against the wrong plans passes the wrong works.
+A checklist with a version says what the inspector checked, and survives the turnover of the staff.
+
+== Results
+
+[[PRM-066]]
+*PRM-066.* The result of an inspection MUST come from the scheme `inspection-results`.
+The results are `passed`, `passed-with-deficiencies`, `not-passed`, `partial`, `not-ready`, `no-access`, `cancelled-by-holder` and `cancelled-by-body`.
+"In progress" is not a result.
+
+A result other than `passed` MUST name its next step.
+`passed-with-deficiencies`, `not-passed` and `partial` MUST name a `deficiency-list` or a `case`.
+`not-ready` and `no-access` MUST name a `re-inspection` or a `case`.
+Only `cancelled-by-holder` and `cancelled-by-body` MAY name `none`.
+A result MUST NOT alter the lifecycle state of the permit by itself, under PRM-038.
+
+Seventy percent of the open orders of Toronto saw no follow-up in a year.
+A result that ends in nothing is that pattern, so each one names what comes next.
+
+[[PRM-067]]
+*PRM-067.* A re-inspection MUST name the inspection that it repeats, of the same stage, in `reinspectionOfId`.
+A fee for a re-inspection MUST be a fee item under FEE-022, named by the profile.
+It MUST NOT be a field of the inspection.
+
+== Time of record
+
+[[PRM-068]]
+*PRM-068.* Each inspection MUST hold the instant at which it took place, by the device of the inspector.
+It MUST hold the instant at which its result entered the record.
+A result recorded more than the period of the core after it took place MUST carry the mark `lateEntry`.
+A front end or a field device MUST NOT let anyone edit the two instants after the seal.
+
+== The sealed report
+
+[[PRM-069]]
+*PRM-069.* Each inspection MUST have a report, sealed under LOG-010, whose seal manifest the inspection names under LOG-019.
+The report MUST hold the result, the checklist, the deficiencies and the digests of the evidence.
+To correct a sealed report, the service MUST seal a new record that names the old one, under LOG-082.
+It MUST NOT change the report in place.
+Each inspection MUST emit the events of PRM-111 when someone requests, books, changes and records it.
+
+== References
+
+=== Informative
+
+* link:https://www.toronto.ca/legdocs/mmis/2014/au/bgrd/backgroundfile-67006.pdf[Toronto Building, Improving the Quality of Building Inspections], Auditor General of Toronto, 2014-01-15. link:https://web.archive.org/web/20250909135101/https://www.toronto.ca/legdocs/mmis/2014/au/bgrd/backgroundfile-67006.pdf[Archived copy]
+* link:https://www.toronto.ca/legdocs/mmis/2023/au/bgrd/backgroundfile-234434.pdf[Building Better Outcomes: Audit of Toronto Building's Inspection Function], Auditor General of Toronto, 2023-01-27. link:https://web.archive.org/web/20230328211238/https://www.toronto.ca/legdocs/mmis/2023/au/bgrd/backgroundfile-234434.pdf[Archived copy]
+* link:https://www.toronto.ca/legdocs/mmis/2023/au/bgrd/backgroundfile-237849.pdf[Investigation into Allegations of Wrongdoing Regarding Building Inspections of 2 Houses], Auditor General of Toronto, 2023-06-22. link:https://web.archive.org/web/20240222065432/https://www.toronto.ca/legdocs/mmis/2023/au/bgrd/backgroundfile-237849.pdf[Archived copy]
+* link:https://www.cmq.gouv.qc.ca/rapport-audit-gestion-permis-certificats[Gestion des permis et des certificats, audit de performance], Commission municipale du Québec, 2020-05. link:https://web.archive.org/web/20250826220721/https://www.cmq.gouv.qc.ca/rapport-audit-gestion-permis-certificats[Archived copy]
+* link:https://www.gatineau.ca/docs/guichet_municipal/verificateur_general/communique_rapport_2025.fr-CA.pdf[Rapport annuel 2025 de la vérificatrice générale, communiqué], Ville de Gatineau, 2026-08-25. link:https://web.archive.org/web/20261211033902/https://www.gatineau.ca/docs/guichet_municipal/verificateur_general/communique_rapport_2025.fr-CA.pdf[Archived copy]
+* link:https://www.rbq.gouv.qc.ca/salle-de-presse/les-nouvelles/nouvelles-detail/item/2025-04-29-communique-surveillance-des-chantiers-au-quebec-un-comite-dexperts-reuni-pour-elaborer-un-guide-de-bonnes-pratiques/[Surveillance des chantiers au Québec, un comité d’experts réuni pour élaborer un guide de bonnes pratiques], Régie du bâtiment du Québec, 2025-04-29. link:https://web.archive.org/web/20260721111646/https://www.rbq.gouv.qc.ca/salle-de-presse/les-nouvelles/nouvelles-detail/item/2025-04-29-communique-surveillance-des-chantiers-au-quebec-un-comite-dexperts-reuni-pour-elaborer-un-guide-de-bonnes-pratiques/[Archived copy]
+* link:https://www.toronto.ca/services-payments/building-construction/building-permit/after-you-apply-for-a-building-permit/building-inspections/about-building-inspections/[About building inspections], City of Toronto, page modified 2024-11-29. link:https://web.archive.org/web/20261104150455/https://www.toronto.ca/services-payments/building-construction/building-permit/after-you-apply-for-a-building-permit/building-inspections/about-building-inspections/[Archived copy]
+
+== Document history
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Change
+|0.1.0 |2026-12-11 |First version.
+|===

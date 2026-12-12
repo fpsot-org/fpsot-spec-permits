@@ -9,22 +9,53 @@ developmentStatus: concept
 softwareType: "standalone/other"
 description:
   en:
-    shortDescription: Template for FPSOT specification repositories.
+    shortDescription: Rules that record how a public body issues and follows a permit for a place, from the complete application to the close-out.
     longDescription: >
-      Starting point for an FPSOT specification repository. It holds the
-      layout, the Community Specification License files, and the CI that
-      checks requirement IDs, links, languages and prose.
+      Rules for software that issues and follows the permits of a public body
+      for a place. The permit is an entitlement of a register whose every act
+      is a filing on the same record, with four separate axes and time-driven
+      states computed at query time. Permit types are versioned data of an
+      issuing authority. Conditions are structured records with a legal basis,
+      a due date, a state and an effect. Inspections carry their stage, origin,
+      requester, checklist, closed-list result, dated deficiencies and a sealed
+      report, and the service derives the inspection plan and flags stalled
+      permits. Every legal value lives in a jurisdiction profile, and the
+      public export is nameless and declared.
     features:
-      - Specification repository layout
+      - Permit types as versioned data with two axes and one required-document list
+      - Four axes, never one status; time-driven states computed at query time
+      - Every act a filing on one entitlement; renewal, amendment and transfer never create a new permit
+      - Structured conditions discharged only on a decision record
+      - Inspections with checklists, closed-list results and dated deficiencies
+      - Derived inspection plans with stalled and overdue flags
+      - Clocks that suspend only for listed requests and holder changes
+      - Nameless, declared public export with a point source per row
+      - Jurisdiction profiles for Canada and Québec
   fr:
-    shortDescription: Gabarit des dépôts de spécification de FPSOT.
+    shortDescription: Règles qui consignent comment un organisme public délivre et suit un permis pour un lieu, de la demande complète à la fermeture.
     longDescription: >
-      Point de départ d'un dépôt de spécification de FPSOT. Il contient la
-      structure, les fichiers de la Community Specification License, et
-      l'intégration continue qui vérifie les identifiants, les liens, les
-      langues et la rédaction.
+      Règles pour les logiciels qui délivrent et suivent les permis d’un
+      organisme public pour un lieu. Le permis est un droit d’un registre dont
+      chaque acte est une déclaration sur le même enregistrement, avec quatre
+      axes distincts et des états par le temps calculés à la consultation. Les
+      types de permis sont des données versionnées d’une autorité émettrice.
+      Les conditions sont des enregistrements structurés avec un fondement
+      juridique, une échéance, un état et un effet. Les inspections portent
+      leur étape, leur origine, leur demandeur, leur liste de vérification, un
+      résultat d’une liste fermée, des non-conformités datées et un rapport
+      scellé, et le service dérive le plan d’inspection et marque les permis
+      en souffrance. Chaque valeur juridique vit dans un profil
+      juridictionnel, et l’export public est sans nom et déclaré.
     features:
-      - Structure d'un dépôt de spécification
+      - Types de permis versionnés avec deux axes et une seule liste de documents requis
+      - Quatre axes, jamais un seul état; états par le temps calculés à la consultation
+      - Chaque acte une déclaration sur un seul droit; renouvellement, modification et transfert sans nouveau permis
+      - Conditions structurées acquittées seulement sur un enregistrement de décision
+      - Inspections avec listes de vérification, résultats d’une liste fermée et non-conformités datées
+      - Plans d’inspection dérivés avec indicateurs de souffrance et de retard
+      - Décomptes suspendus seulement pour les demandes listées et les changements du titulaire
+      - Export public sans nom et déclaré, avec une source du point par ligne
+      - Profils juridictionnels pour le Canada et le Québec
 legal:
   license: Community-Spec-1.0
 maintenance:

@@ -1,0 +1,141 @@
+= Export public
+include::_fpsot-terms.adoc[]
+
+New York publie le nom et l’adresse du domicile du propriétaire avec chaque permis.
+Elle publie aussi le numéro de téléphone du titulaire.
+Vancouver publie le demandeur et l’entrepreneur avec leurs adresses, et seulement l’état à la délivrance.
+Montréal ne publie ni nom, ni état, ni lot, et dit à ses lecteurs comment elle a localisé chaque point.
+La base statistique française retire toute donnée personnelle sauf le lieu et le numéro.
+Aucune ville canadienne lue ne publie si un permis a jamais été fermé.
+
+Cette page fixe l’exportation comme vue de recherche du registre avec les seuls champs publics.
+Une déclaration sous le modèle de la spécification sur les requêtes de service le décrit.
+Les lignes gardent les quatre axes séparés et portent chacune une source du point.
+
+== La déclaration
+
+[[PRM-100]]
+*PRM-100.* Une exportation publique DOIT être une vue de recherche du registre selon REG-080 et REG-083.
+Il ne tient que les champs de la catégorie `public` selon REG-070.
+Une `ExportDeclaration` de `model/permits.yaml` DOIT le décrire, sous le modèle de SRQ-084.
+
+La déclaration DOIT donner la licence et la fréquence de rafraîchissement.
+Elle DOIT donner l’instant que les lignes reflètent et la dernière déclaration reflétée, selon REG-084.
+Elle DOIT donner le grain des lignes et les sources du point que les lignes peuvent porter.
+Elle DOIT donner la méthode de généralisation et le seuil de regroupement.
+Elle DOIT donner la publicité des noms et la façon de publier les résultats d’inspection.
+Le grain DOIT être une ligne par permis et emplacement visé, ou une ligne par permis, emplacement visé et déclaration.
+
+Une exportation figée à la délivrance de chaque permis DOIT le dire par son `asOf` et sa dernière déclaration.
+
+== Les lignes
+
+[[PRM-101]]
+*PRM-101.* Chaque ligne DOIT être une `PermitExportRow`, avec les champs de cette liste.
+
+* Le numéro de permis et sa révision, et le numéro de référence de la demande.
+* Le genre et la classe de travaux en codes mis en correspondance et en code local, et la description.
+* Les quatre axes de PRM-030, en colonnes séparées.
+L’axe du cycle de vie en prend deux : l’état enregistré de PRM-031 et l’état calculé de PRM-032 à `asOf`.
+* Les indicateurs ouverts à `asOf`, selon PRM-076.
+* Les dates de la demande, de sa complétude, de la décision et de la délivrance.
+* Les dates de début des travaux, d’achèvement des travaux, d’expiration et de fermeture, et le motif de fermeture.
+* Les identifiants de l’emplacement visé, son adresse, son point et sa source.
+* La valeur estimée en argent selon DAT-050, et les logements créés et perdus.
+* Le nombre d’inspections requises en attente, la date du certificat d’occupation et le nombre de conditions marquées.
+* Les instruments employés et un lien vers la page publique.
+
+Une ligne avec un point DOIT porter sa source du point.
+Chaque colonne DOIT correspondre au dossier à `asOf`.
+Le dossier, la décision, le rejeu, les dates, la caducité, les indicateurs et le plan donnent les valeurs.
+
+Une ligne NE DOIT PAS tenir une colonne d’état mélangée.
+Elle NE DOIT PAS tenir le nom, l’adresse ou les coordonnées d’une personne physique.
+Sa description NE DOIT PAS en nommer une.
+Les dates de PRM-080 DOIVENT figurer en colonnes.
+Un lecteur peut alors recalculer les chiffres de PRM-085 à partir des lignes.
+
+Une exportation qui s’arrête à la délivrance cache chaque permis que personne n’a fermé.
+Les dates et le nombre en attente rendent les permis ouverts visibles.
+Un permis suspendu dont le terme est passé, ou un permis révoqué, a deux faits de cycle de vie.
+Une seule colonne ne peut tenir les deux.
+
+== Noms
+
+[[PRM-102]]
+*PRM-102.* L’exportation NE DOIT nommer aucune personne physique, par défaut et sous chaque profil.
+Un profil PEUT ouvrir le nom et le numéro de licence d’une organisation titulaire, par genre de permis.
+Il DOIT alors citer une source juridique.
+Le type de permis DOIT alors fixer `holderNamePublic` avec le code de cette règle.
+
+Une ligne DOIT donner un nom seulement quand son propre type de permis fixe `holderNamePublic`.
+Le type DOIT alors nommer une règle d’un de ses profils pour son genre, à la portée autre que `none`.
+Une exportation qui donne un nom sans une telle règle est non conforme.
+
+Le profil `ca-qc` nomme le caractère public du nom et de l’établissement du titulaire d’un permis de commerce.
+Il garde hors de l’exportation le propriétaire d’un permis de construction.
+La question 1 pour les conseillers juridiques demande si cette lecture tient.
+L’ouverture aux professionnels titulaires d’un permis d’exercice est un choix que cette version laisse ouvert.
+Aucun profil ne l’ouvre avant qu’une version ultérieure en décide.
+
+== Généralisation et regroupement
+
+[[PRM-103]]
+*PRM-103.* Un permis de construction est un acte public sur un immeuble.
+Sa ligne DOIT donner la parcelle et l’adresse exactes.
+Deux exceptions existent : le type de permis fixe `dwellingGeneralization`, ou un profil exige un lieu généralisé selon SRQ-081.
+Une ligne généralisée DOIT le dire dans `generalized`, et DOIT suivre la méthode de la déclaration.
+La source du point de chaque ligne DOIT être une des sources que la déclaration énumère.
+
+[[PRM-104]]
+*PRM-104.* Un chiffre de l’exportation sous le seuil de regroupement du profil DOIT fusionner avec un autre.
+Le seuil DOIT figurer dans la déclaration, et le seuil de `core` est dix.
+L’exportation DOIT publier les résultats d’inspection en nombres par étape seulement, comme le profil `core` le fixe.
+Une ligne NE DOIT PAS publier le résultat d’une inspection individuelle.
+L’ouverture des résultats par étape dans une version ultérieure est un choix que cette version laisse ouvert.
+
+== Correspondances
+
+[[PRM-105]]
+*PRM-105.* Un organisme PEUT publier son export sous les noms de colonnes de la Building and Land Development Specification.
+La correspondance de `profiles/exports/blds.yaml` les donne.
+Il PEUT ajouter un `GovernmentPermit` de schema.org à chaque page publique.
+Une valeur d’état mise en correspondance DOIT dériver des quatre axes selon les sens que donne le fichier de correspondance.
+La spécification externe n’en définit aucun.
+
+Une correspondance NE DOIT PAS retirer un champ de PRM-101 de l’exportation.
+Elle DOIT porter les champs qui manquent à la spécification externe dans ses champs supplémentaires.
+Elle NE DOIT PAS revendiquer la conformité à cette spécification.
+
+La Building and Land Development Specification est un brouillon non daté, publié avec son site d’accueil en 2015.
+Elle n’a ni artefact normatif ni maintenance.
+Son site d’accueil a connu trois commits en dix ans.
+Cette spécification y met des noms et des valeurs en correspondance, et rien de plus.
+
+== Exports déclarés
+
+[[PRM-106]]
+*PRM-106.* Un flux vers un organisme de statistique ou une autorité d’évaluation DOIT être une exportation déclarée.
+Il a sa propre déclaration.
+Il NE DOIT PAS être un effet secondaire du registre.
+Cette version ne nomme aucune correspondance de champs pour un tel flux.
+
+== Références
+
+=== Références informatives
+
+* link:https://data.cityofnewyork.us/Housing-Development/DOB-Permit-Issuance/ipu4-2q9a[DOB Permit Issuance], City of New York, données ouvertes, lues le 2026-12-10. link:https://web.archive.org/web/20261110134701/https://data.cityofnewyork.us/Housing-Development/DOB-Permit-Issuance/ipu4-2q9a[Copie archivée du 2026-11-10, antérieure aux données lues]
+* link:https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/issued-building-permits[Issued building permits, fiche de catalogue], City of Vancouver, données ouvertes, lues le 2026-12-10. link:https://web.archive.org/web/20260810162320/https://opendata.vancouver.ca/explore/dataset/issued-building-permits/information/[Copie archivée de la page du jeu de données, 2026-08-10, antérieure à la fiche lue]
+* link:https://donnees.montreal.ca/api/3/action/package_show?id=permis-construction[Permis de construction, transformation et démolition], Ville de Montréal, données ouvertes, métadonnées lues le 2026-12-10. link:https://web.archive.org/web/20261211034134/https://donnees.montreal.ca/api/3/action/package_show?id=permis-construction[Copie archivée]
+* link:https://www.statistiques.developpement-durable.gouv.fr/traitement-des-donnees-relatives-aux-demandes-durbanisme-sitadel[Traitement des données relatives aux demandes d'urbanisme (Sitadel), notice], Service des données et études statistiques, lue le 2026-12-10. link:https://web.archive.org/web/20260812053222/https://www.statistiques.developpement-durable.gouv.fr/traitement-des-donnees-relatives-aux-demandes-durbanisme-sitadel[Copie archivée du 2026-08-12, antérieure à la page lue]
+* link:https://raw.githubusercontent.com/open-data-standards/permitdata.org/1ca8dc05e65d6b652df7777982f9b7ce821f923f/index.html[permitdata.org, site d’accueil de la Building and Land Development Specification], Open Data Standards, commit 1ca8dc0, 2023-05-23.
+* link:https://docs.google.com/document/d/19F2I18MnqVa8-xrm6VGiSziJwniqE8rrYlx98lkTh3w/mobilebasic[BLDS Data Specification], version 0.8, brouillon, Building and Land Development Specification, lue le 2026-12-10. link:https://web.archive.org/web/20261211052533/https://docs.google.com/document/d/19F2I18MnqVa8-xrm6VGiSziJwniqE8rrYlx98lkTh3w/mobilebasic[Copie archivée]
+* link:https://schema.org/GovernmentPermit[GovernmentPermit], schema.org, version 30.1, lue le 2026-12-10. link:https://web.archive.org/web/20261208143828/https://schema.org/GovernmentPermit[Copie archivée du 2026-12-08, antérieure à la page lue]
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |2026-12-11 |Première version.
+|===

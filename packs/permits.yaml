@@ -1,0 +1,236 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+# Domain pack of the FPSOT permits specification (REG-100, PRM-025), in the form of the class
+# DomainPack of model/imports/registry.yaml. It holds the mechanics of a permit register: the asset
+# kind of the subject, the identifier schemes of parcels, buildings and assessment units, the filing
+# catalog, the two entitlement classes with their lifecycles, statuses, party roles and visibility
+# defaults. It holds no value of a law: terms, lapse rules, deadlines, publicity and retention come
+# from a jurisdiction profile (REG-015, PRM-012). The formats of the parcel identifiers were not read
+# at their issuers, so formatVerified is false and no format is given (REG-051, PRM-044).
+code: permits
+version: 0.1.0
+title: {en: Permits pack, fr: Module des permis}
+schema: model/permits.yaml
+assetKinds:
+  - {code: permit-subject, schemaClass: PermitSubject}
+identifierSchemes:
+  - code: qc-cadastre-lot
+    title: {en: Québec cadastre lot number, fr: Numéro de lot du cadastre du Québec}
+    issuer: "Ministère responsable du cadastre du Québec"
+    formatVerified: false
+    checkDigit: none
+    uniquenessScope: issuer-global
+    normalization: [remove-spaces]
+  - code: qc-assessment-unit
+    title: {en: Québec municipal assessment unit, fr: Unité d’évaluation foncière du Québec}
+    issuer: "Municipal assessment roll of the body"
+    formatVerified: false
+    checkDigit: none
+    uniquenessScope: issuer-global
+    normalization: [upper-case, remove-spaces, remove-hyphens]
+  - code: on-pin
+    title: {en: Ontario property identification number, fr: Numéro d’identification de propriété de l’Ontario}
+    issuer: "Land registry of Ontario"
+    formatVerified: false
+    checkDigit: none
+    uniquenessScope: issuer-global
+    normalization: [remove-spaces, remove-hyphens]
+  - code: on-arn
+    title: {en: Ontario assessment roll number, fr: Numéro de rôle d’évaluation de l’Ontario}
+    issuer: "Municipal Property Assessment Corporation"
+    formatVerified: false
+    checkDigit: none
+    uniquenessScope: issuer-global
+    normalization: [remove-spaces, remove-hyphens]
+  - code: fr-parcelle
+    title: {en: French cadastral parcel, fr: Parcelle cadastrale française}
+    issuer: "Direction générale des finances publiques"
+    formatVerified: false
+    checkDigit: none
+    uniquenessScope: issuer-global
+    normalization: [upper-case, remove-spaces]
+  - code: fr-id-ban
+    title: {en: French national address identifier, fr: Identifiant d’adresse de la Base adresse nationale}
+    issuer: "Base adresse nationale"
+    formatVerified: false
+    checkDigit: none
+    uniquenessScope: issuer-global
+    normalization: [remove-spaces]
+  - code: building-id
+    title: {en: Building identifier of the body, fr: Identifiant de bâtiment de l’organisme}
+    issuer: "The body or the register that it names"
+    formatVerified: false
+    checkDigit: none
+    uniquenessScope: register-forever
+    normalization: [upper-case, remove-spaces, remove-hyphens]
+  - code: permit-number
+    title: {en: Permit number, fr: Numéro de permis}
+    issuer: register
+    formatVerified: false
+    checkDigit: none
+    uniquenessScope: register-forever
+    normalization: [upper-case, remove-spaces, remove-hyphens]
+  - code: occupancy-certificate-number
+    title: {en: Occupancy certificate number, fr: Numéro de certificat d’occupation}
+    issuer: register
+    formatVerified: false
+    checkDigit: none
+    uniquenessScope: register-forever
+    normalization: [upper-case, remove-spaces, remove-hyphens]
+filingTypes:
+  - code: issue
+    category: change
+    title: {en: Issue of a permit, fr: Délivrance d’un permis}
+    mayOpen: [asset, entitlement]
+    retroactive: false
+  - code: amend
+    category: change
+    title: {en: Amendment of a permit, fr: Modification d’un permis}
+    mayOpen: [entitlement]
+    mayEnd: [entitlement]
+    retroactive: false
+  - code: extend
+    category: change
+    title: {en: Extension of a permit, fr: Prolongation d’un permis}
+    mayOpen: [entitlement]
+    mayEnd: [entitlement]
+    retroactive: false
+  - code: renew
+    category: change
+    title: {en: Renewal of a permit, fr: Renouvellement d’un permis}
+    mayOpen: [entitlement]
+    mayEnd: [entitlement]
+    retroactive: false
+  - code: transfer
+    category: change
+    title: {en: Transfer of a permit, fr: Transfert d’un permis}
+    mayOpen: [entitlement]
+    mayEnd: [entitlement]
+    transferCauses: [sale, succession, corporate-reorganization, court-order]
+    retroactive: true
+  - code: suspend
+    category: change
+    title: {en: Suspension of a permit, fr: Suspension d’un permis}
+    mayOpen: [entitlement]
+    mayEnd: [entitlement]
+    retroactive: false
+  - code: reinstate
+    category: change
+    title: {en: Reinstatement of a permit, fr: Rétablissement d’un permis}
+    mayOpen: [entitlement]
+    mayEnd: [entitlement]
+    retroactive: false
+  - code: revoke
+    category: change
+    title: {en: Revocation of a permit, fr: Révocation d’un permis}
+    mayOpen: [entitlement]
+    mayEnd: [entitlement]
+    retroactive: false
+  - code: surrender
+    category: change
+    title: {en: Surrender of a permit, fr: Renonciation à un permis}
+    mayOpen: [entitlement]
+    mayEnd: [entitlement]
+    retroactive: false
+  - code: cancel
+    category: change
+    title: {en: Cancellation of a permit, fr: Annulation d’un permis}
+    mayOpen: [entitlement]
+    mayEnd: [entitlement]
+    retroactive: false
+  - code: works-started
+    category: change
+    title: {en: Declaration that the works started, fr: Déclaration de début des travaux}
+    mayOpen: [entitlement]
+    mayEnd: [entitlement]
+    retroactive: true
+  - code: works-completed
+    category: change
+    title: {en: Declaration that the works are complete, fr: Déclaration d’achèvement des travaux}
+    mayOpen: [entitlement]
+    mayEnd: [entitlement]
+    retroactive: true
+  - code: close-out
+    category: change
+    title: {en: Close-out of a permit, fr: Fermeture d’un permis}
+    mayOpen: [entitlement]
+    mayEnd: [entitlement]
+    retroactive: false
+  - code: occupancy-issue
+    category: change
+    title: {en: Issue of an occupancy certificate, fr: Délivrance d’un certificat d’occupation}
+    mayOpen: [entitlement]
+    retroactive: false
+  - code: stop-work
+    category: change
+    title: {en: Stop-work order, fr: Ordonnance d’arrêt des travaux}
+    mayOpen: [encumbrance]
+    mayEnd: [encumbrance]
+    retroactive: false
+  - code: migrate
+    category: change
+    title: {en: Migration of a legacy permit, fr: Migration d’un permis existant}
+    mayOpen: [asset, entitlement, encumbrance]
+    retroactive: true
+  - code: correct
+    category: correction
+    title: {en: Correction of a filing, fr: Correction d’une déclaration}
+    retroactive: true
+  - code: destroy
+    category: destruction
+    title: {en: Destruction under an order or a schedule, fr: Destruction en vertu d’une ordonnance ou d’un calendrier}
+    retroactive: false
+entitlementClasses:
+  - code: permit
+    title: {en: Permit, fr: Permis}
+    numberScheme: permit-number
+    actStates: [issued, suspended, revoked, surrendered, cancelled, closed]
+    timeStates: [not-yet-valid, active, expired, lapsed]
+    transitions:
+      - {from: issued, to: issued, filingType: amend}
+      - {from: issued, to: issued, filingType: extend}
+      - {from: issued, to: issued, filingType: renew}
+      - {from: expired, to: issued, filingType: renew}
+      - {from: issued, to: issued, filingType: transfer}
+      - {from: issued, to: issued, filingType: works-started}
+      - {from: issued, to: issued, filingType: works-completed}
+      - {from: issued, to: suspended, filingType: suspend}
+      - {from: suspended, to: issued, filingType: reinstate}
+      - {from: issued, to: revoked, filingType: revoke}
+      - {from: suspended, to: revoked, filingType: revoke}
+      - {from: issued, to: surrendered, filingType: surrender}
+      - {from: issued, to: cancelled, filingType: cancel}
+      - {from: issued, to: closed, filingType: close-out}
+      - {from: expired, to: closed, filingType: close-out}
+      - {from: lapsed, to: closed, filingType: close-out}
+      - {from: issued, to: not-yet-valid, scheduledEvent: before-validity-start}
+      - {from: issued, to: active, scheduledEvent: validity-started}
+      - {from: issued, to: expired, scheduledEvent: validity-ended}
+      - {from: issued, to: lapsed, scheduledEvent: inactivity-rule-met}
+  - code: occupancy-certificate
+    title: {en: Occupancy certificate, fr: Certificat d’occupation}
+    numberScheme: occupancy-certificate-number
+    actStates: [issued, revoked, cancelled]
+    timeStates: [active, expired]
+    transitions:
+      - {from: issued, to: revoked, filingType: revoke}
+      - {from: issued, to: cancelled, filingType: cancel}
+      - {from: issued, to: active, scheduledEvent: validity-started}
+      - {from: issued, to: expired, scheduledEvent: validity-ended}
+paymentStatuses: [not-required, pending, paid, exempt]
+reviewStatuses: [not-required, pending, approved, refused]
+partyRoles: [applicant, holder, owner, contractor, professional, representative, new-holder]
+evidenceTypes: [approved-plans, attestation, inspection-report, resolution, order-copy, consent-record, photo]
+linkTypes: [part-of-site, building-on-parcel]
+fieldDefaults:
+  - {path: PermitSubject.identifiers.value, visibility: public, opposable: false, omissionReason: not-public-by-law}
+  - {path: PermitSubject.addressText, visibility: public, opposable: false, omissionReason: not-public-by-law}
+  - {path: PermitSubject.point, visibility: public, opposable: false, omissionReason: not-public-by-law}
+  - {path: PermitSubject.unit, visibility: parties, opposable: false, omissionReason: not-public-by-law}
+  - {path: Entitlement.number.value, visibility: public, opposable: false, omissionReason: not-public-by-law}
+  - {path: Entitlement.validity, visibility: public, opposable: false, omissionReason: not-public-by-law}
+  - {path: Entitlement.lifecycleState, visibility: public, opposable: false, omissionReason: not-public-by-law}
+  - {path: Entitlement.parties.partyId, visibility: parties, opposable: false, omissionReason: not-public-by-law}
+  - {path: Entitlement.conditions.code, visibility: public, opposable: false, omissionReason: not-public-by-law}
+  - {path: Filing.evidence.documentId, visibility: restricted, opposable: false, omissionReason: not-public-by-law}
+  - {path: Filing.transferCause, visibility: parties, opposable: false, omissionReason: not-public-by-law}
+  - {path: Encumbrance.encumbranceType, visibility: parties, opposable: false, omissionReason: not-public-by-law}

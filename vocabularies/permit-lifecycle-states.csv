@@ -1,0 +1,11 @@
+uri,code,labelEn,labelFr,definitionEn,definitionFr,broader,deprecated,replacedBy
+https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/active,active,Active,En vigueur,"Time-driven: issued, within validity, with no suspension and no lapse.","Par le temps : délivré, dans sa validité, sans suspension ni caducité.",,false,
+https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/cancelled,cancelled,Cancelled,Annulé,Act-driven: the body cancelled the permit.,Par acte : l’organisme a annulé le permis.,,false,
+https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/closed,closed,Closed,Fermé,Act-driven: a close-out filing ended the permit with a reason.,Par acte : une déclaration de fermeture a mis fin au permis avec un motif.,,false,
+https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/expired,expired,Expired,Expiré,Time-driven: the validity ended and no renewal followed.,Par le temps : la validité a pris fin et aucun renouvellement n’a suivi.,,false,
+https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/issued,issued,Issued,Délivré,"Act-driven: the issue filing completed, and no later filing changed the state.","Par acte : la déclaration de délivrance est complétée, et aucune déclaration ultérieure n’a changé l’état.",,false,
+https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/lapsed,lapsed,Lapsed,Caduc,Time-driven: an automatic inactivity rule of the profile is met.,Par le temps : une règle automatique d’inactivité du profil est remplie.,,false,
+https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/not-yet-valid,not-yet-valid,Not yet valid,Pas encore valide,Time-driven: the validity has not started.,Par le temps : la validité n’a pas commencé.,,false,
+https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/revoked,revoked,Revoked,Révoqué,Act-driven: a revocation filing ended the permit.,Par acte : une déclaration de révocation a mis fin au permis.,,false,
+https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/surrendered,surrendered,Surrendered,Abandonné,Act-driven: the holder gave the permit up.,Par acte : le titulaire a renoncé au permis.,,false,
+https://fpsot.org/vocabularies/permit-lifecycle-states/concepts/suspended,suspended,Suspended,Suspendu,Act-driven: a suspension filing holds.,Par acte : une déclaration de suspension s’applique.,,false,

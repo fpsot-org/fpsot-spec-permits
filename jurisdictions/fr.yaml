@@ -1,0 +1,60 @@
+# Comparison data. The format is defined by fpsot-spec-doc (model/jurisdiction.yaml).
+# Légifrance refuses automated readers. The research read the code de l'urbanisme and the code de
+# l'environnement in reproductions of the edition of 2026-11-26 and the code du patrimoine in a
+# reproduction of 2026-11-20, so every article below is to be verified; the archived copies are
+# copies of those reproductions, and those of the code de l'urbanisme (2025-11-09) and of the code
+# de l'environnement (2026-10-23) are older than the edition read. France has no profile in this
+# release. This file is informational and not legal advice.
+code: FR
+name: {en: France, fr: France}
+rows:
+  - id: PRM-026
+    text: {en: "A building permit is tacitly granted when no decision is notified at the end of the instruction period of one, two or three months by kind, which runs from the receipt of a complete file; silence means a rejection in listed cases, such as an unfavorable opinion of the architect of historic buildings. To be verified.", fr: "Un permis de construire est tacitement accordé si aucune décision n’est notifiée à l’issue du délai d’instruction d’un, deux ou trois mois selon le genre, qui court de la réception d’un dossier complet; le silence vaut rejet dans des cas énumérés, comme un avis défavorable de l’architecte des Bâtiments de France. À vérifier."}
+    status: looser
+    source: {title: "Code de l'urbanisme, articles L424-2, R*423-19, R*423-23, R*424-1 à R*424-3 (à vérifier)", date: "2026-11-26", url: "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006074075/", archive: "https://web.archive.org/web/20251109200647/https://codes.droit.org/PDF/Code%20de%20l%27urbanisme.pdf"}
+    last_checked: "2026-12-10"
+  - id: PRM-081
+    text: {en: "The authority has one month to notify the exhaustive list of missing documents, after which the file is deemed complete; the missing documents are due within three months, else the application is tacitly rejected. To be verified.", fr: "L’autorité a un mois pour notifier la liste exhaustive des pièces manquantes, après quoi le dossier est réputé complet; les pièces manquantes sont dues dans les trois mois, sinon la demande est tacitement rejetée. À vérifier."}
+    status: stricter
+    source: {title: "Code de l'urbanisme, articles R*423-22, R*423-38 et R*423-39 (à vérifier)", date: "2026-11-26", url: "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006074075/", archive: "https://web.archive.org/web/20251109200647/https://codes.droit.org/PDF/Code%20de%20l%27urbanisme.pdf"}
+    last_checked: "2026-12-10"
+  - id: PRM-033
+    text: {en: "A permit lapses when the works do not start within three years of its notification or its tacit date, or when they stop for more than a year after that; it may be extended twice for one year if the planning rules have not changed unfavorably; it may be withdrawn only if illegal and within three months. To be verified.", fr: "Un permis est périmé si les travaux ne sont pas entrepris dans les trois ans de sa notification ou de sa date tacite, ou s’ils sont interrompus plus d’un an ensuite; il peut être prorogé deux fois pour un an si les règles d’urbanisme n’ont pas évolué de façon défavorable; il ne peut être retiré que s’il est illégal et dans les trois mois. À vérifier."}
+    status: looser
+    source: {title: "Code de l'urbanisme, articles L424-5, R*424-17 et R*424-21 (à vérifier)", date: "2026-11-26", url: "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006074075/", archive: "https://web.archive.org/web/20251109200647/https://codes.droit.org/PDF/Code%20de%20l%27urbanisme.pdf"}
+    last_checked: "2026-12-10"
+  - id: PRM-052
+    text: {en: "A decision with prescriptions, a refusal, a stay or a derogation must state all its reasons. To be verified.", fr: "Une décision assortie de prescriptions, un refus, un sursis ou une dérogation doit énoncer l’intégralité de ses motifs. À vérifier."}
+    status: stricter
+    source: {title: "Code de l'urbanisme, article L424-3 (à vérifier)", date: "2026-11-26", url: "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006074075/", archive: "https://web.archive.org/web/20251109200647/https://codes.droit.org/PDF/Code%20de%20l%27urbanisme.pdf"}
+    last_checked: "2026-12-10"
+  - id: PRM-039
+    text: {en: "At completion the beneficiary or the architect sends a declaration of completion and conformity; the authority has three months, five where a check is mandatory, to check conformity, informs the beneficiary before any check, and after that may no longer contest it; on request it gives within fifteen days an attestation that conformity was not contested; the right to visit lasts six years after completion. To be verified.", fr: "À l’achèvement, le bénéficiaire ou l’architecte adresse une déclaration attestant l’achèvement et la conformité des travaux; l’autorité dispose de trois mois, cinq quand le récolement est obligatoire, pour en contester la conformité, informe le bénéficiaire avant tout récolement, et ne peut plus la contester ensuite; sur demande, elle délivre dans les quinze jours une attestation de non-contestation; le droit de visite dure six ans après l’achèvement. À vérifier."}
+    status: stricter
+    source: {title: "Code de l'urbanisme, articles L461-1, L462-1, L462-2 et R462-1 à R462-10 (à vérifier)", date: "2026-11-26", url: "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006074075/", archive: "https://web.archive.org/web/20251109200647/https://codes.droit.org/PDF/Code%20de%20l%27urbanisme.pdf"}
+    last_checked: "2026-12-10"
+  - id: PRM-038
+    text: {en: "Once an offense is recorded, the mayor may order the interruption of the works by a reasoned order after hearing the beneficiary within 48 hours; after inviting observations, the authority may impose an administrative fine of at most 30,000 euros, a formal notice to regularize and a daily penalty of at most 1,000 euros capped at 100,000 euros. To be verified.", fr: "Une fois l’infraction constatée, le maire peut ordonner l’interruption des travaux par arrêté motivé après avoir entendu le bénéficiaire dans les 48 heures; après avoir invité l’intéressé à présenter ses observations, l’autorité peut prononcer une amende administrative d’au plus 30 000 euros, une mise en demeure de régulariser et une astreinte d’au plus 1 000 euros par jour plafonnée à 100 000 euros. À vérifier."}
+    status: stricter
+    source: {title: "Code de l'urbanisme, articles L480-1, L480-2, L481-1 et L481-2 (à vérifier)", date: "2026-11-26", url: "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006074075/", archive: "https://web.archive.org/web/20251109200647/https://codes.droit.org/PDF/Code%20de%20l%27urbanisme.pdf"}
+    last_checked: "2026-12-10"
+  - id: PRM-090
+    text: {en: "A deposit notice is displayed at the town hall or online within fifteen days; the beneficiary posts the permit on the site for the whole works, and an extract is displayed at the town hall for two months; the appeal of third parties runs two months from the first day of a continuous posting on the site; online publication never replaces the site posting. To be verified.", fr: "Un avis de dépôt est affiché en mairie ou publié en ligne dans les quinze jours; le bénéficiaire affiche le permis sur le terrain pendant toute la durée du chantier, et un extrait est affiché en mairie pendant deux mois; le recours des tiers court deux mois à compter du premier jour d’un affichage continu sur le terrain; la publication en ligne ne remplace jamais l’affichage sur le terrain. À vérifier."}
+    status: stricter
+    source: {title: "Code de l'urbanisme, articles R*423-6, R*424-15 et R*600-2 (à vérifier)", date: "2026-11-26", url: "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006074075/", archive: "https://web.archive.org/web/20251109200647/https://codes.droit.org/PDF/Code%20de%20l%27urbanisme.pdf"}
+    last_checked: "2026-12-10"
+  - id: PRM-061
+    text: {en: "A conformity check after completion is mandatory for listed historic monuments, remarkable heritage sites, classified sites, high-rise buildings, buildings open to the public, the cores of national parks, nature reserves and risk-prevention zones. To be verified.", fr: "Le récolement après achèvement est obligatoire pour les monuments historiques inscrits, les sites patrimoniaux remarquables, les sites classés, les immeubles de grande hauteur, les établissements recevant du public, les cœurs de parcs nationaux, les réserves naturelles et les zones de plan de prévention des risques. À vérifier."}
+    status: stricter
+    source: {title: "Code de l'urbanisme, article R462-7 (à vérifier)", date: "2026-11-26", url: "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006074075/", archive: "https://web.archive.org/web/20251109200647/https://codes.droit.org/PDF/Code%20de%20l%27urbanisme.pdf"}
+    last_checked: "2026-12-10"
+  - id: PRM-102
+    text: {en: "The national statistics base collects the name, birth date and contact of the applicant for statistics and tax, keeps them ten years, and releases open data only after the removal of personal data, except the place of the works and the permit number.", fr: "La base statistique nationale recueille le nom, la date de naissance et les coordonnées du demandeur à des fins de statistique et de fiscalité, les garde dix ans, et ne publie des données ouvertes qu’après le retrait des données à caractère personnel, sauf le lieu des travaux et le numéro de permis."}
+    status: same
+    source: {title: "Traitement des données relatives aux demandes d'urbanisme (Sitadel), notice, Service des données et études statistiques", date: "2026-12-10", url: "https://www.statistiques.developpement-durable.gouv.fr/traitement-des-donnees-relatives-aux-demandes-durbanisme-sitadel", archive: "https://web.archive.org/web/20260812053222/https://www.statistiques.developpement-durable.gouv.fr/traitement-des-donnees-relatives-aux-demandes-durbanisme-sitadel"}
+    last_checked: "2026-12-10"
+  - id: PRM-086
+    text: {en: "The authority delivers on request a certificate of a tacit permit, which states the date of the display at the town hall or of the online publication and the date of transmission to the prefect. To be verified.", fr: "L’autorité délivre sur demande un certificat de permis tacite, qui indique la date de l’affichage en mairie ou de la publication en ligne et la date de transmission au préfet. À vérifier."}
+    status: stricter
+    source: {title: "Code de l'urbanisme, articles L424-8 et R*424-13 (à vérifier)", date: "2026-11-26", url: "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006074075/", archive: "https://web.archive.org/web/20251109200647/https://codes.droit.org/PDF/Code%20de%20l%27urbanisme.pdf"}
+    last_checked: "2026-12-10"

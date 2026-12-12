@@ -1,0 +1,261 @@
+{
+  "@context": {
+    "dct": "http://purl.org/dc/terms/",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-condition-states",
+      "@type": "skos:ConceptScheme",
+      "dct:license": {
+        "@id": "https://spdx.org/licenses/Community-Spec-1.0"
+      },
+      "dct:modified": {
+        "@type": "xsd:date",
+        "@value": "2026-12-11"
+      },
+      "dct:publisher": {
+        "@id": "https://fpsot.org/"
+      },
+      "owl:versionInfo": "0.1.0",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The state of a condition attached to a permit (PRM-055). Closed list."
+        },
+        {
+          "@language": "fr",
+          "@value": "L’état d’une condition rattachée à un permis (PRM-055). Liste fermée."
+        }
+      ],
+      "skos:hasTopConcept": [
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-condition-states/concepts/discharged"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-condition-states/concepts/evidence-submitted"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-condition-states/concepts/lapsed"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-condition-states/concepts/not-met"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-condition-states/concepts/open"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-condition-states/concepts/waived"
+        }
+      ],
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Permit condition states"
+        },
+        {
+          "@language": "fr",
+          "@value": "États des conditions des permis"
+        }
+      ],
+      "skos:scopeNote": [
+        {
+          "@language": "en",
+          "@value": "Closed list: a minor release cannot add concepts, since the rules of the permits specification name each one."
+        },
+        {
+          "@language": "fr",
+          "@value": "Liste fermée : une version mineure ne peut pas ajouter de concepts, puisque les règles de la spécification sur les permis nomment chacun d’eux."
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-condition-states/concepts/discharged",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A decision record found the condition met."
+        },
+        {
+          "@language": "fr",
+          "@value": "Un enregistrement de décision a constaté que la condition est remplie."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-condition-states"
+      },
+      "skos:notation": "discharged",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Discharged"
+        },
+        {
+          "@language": "fr",
+          "@value": "Acquittée"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-condition-states"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-condition-states/concepts/evidence-submitted",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The holder submitted evidence that the body has not judged."
+        },
+        {
+          "@language": "fr",
+          "@value": "Le titulaire a soumis une preuve que l’organisme n’a pas encore jugée."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-condition-states"
+      },
+      "skos:notation": "evidence-submitted",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Evidence submitted"
+        },
+        {
+          "@language": "fr",
+          "@value": "Preuve soumise"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-condition-states"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-condition-states/concepts/lapsed",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The permit ended before the condition fell due."
+        },
+        {
+          "@language": "fr",
+          "@value": "Le permis a pris fin avant l’échéance de la condition."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-condition-states"
+      },
+      "skos:notation": "lapsed",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Lapsed"
+        },
+        {
+          "@language": "fr",
+          "@value": "Caduque"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-condition-states"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-condition-states/concepts/not-met",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A decision record found the condition not met."
+        },
+        {
+          "@language": "fr",
+          "@value": "Un enregistrement de décision a constaté que la condition n’est pas remplie."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-condition-states"
+      },
+      "skos:notation": "not-met",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Not met"
+        },
+        {
+          "@language": "fr",
+          "@value": "Non remplie"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-condition-states"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-condition-states/concepts/open",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The condition is due and nothing shows that it is met."
+        },
+        {
+          "@language": "fr",
+          "@value": "La condition est due et rien ne montre qu’elle est remplie."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-condition-states"
+      },
+      "skos:notation": "open",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Open"
+        },
+        {
+          "@language": "fr",
+          "@value": "Ouverte"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-condition-states"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-condition-states/concepts/waived",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A decision record waived the condition."
+        },
+        {
+          "@language": "fr",
+          "@value": "Un enregistrement de décision a levé la condition."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-condition-states"
+      },
+      "skos:notation": "waived",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Waived"
+        },
+        {
+          "@language": "fr",
+          "@value": "Levée"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-condition-states"
+      }
+    }
+  ]
+}

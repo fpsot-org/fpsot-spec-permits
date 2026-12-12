@@ -1,0 +1,635 @@
+{
+  "@context": {
+    "dct": "http://purl.org/dc/terms/",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-filing-types",
+      "@type": "skos:ConceptScheme",
+      "dct:license": {
+        "@id": "https://spdx.org/licenses/Community-Spec-1.0"
+      },
+      "dct:modified": {
+        "@type": "xsd:date",
+        "@value": "2026-12-11"
+      },
+      "dct:publisher": {
+        "@id": "https://fpsot.org/"
+      },
+      "owl:versionInfo": "0.1.0",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The filing types of the permit domain pack, each an act on one entitlement (REG-021, PRM-034). Closed list: the rules name each one."
+        },
+        {
+          "@language": "fr",
+          "@value": "Les types de déclaration du module de domaine des permis, chacun un acte sur un seul droit (REG-021, PRM-034). Liste fermée : les règles nomment chacun d’eux."
+        }
+      ],
+      "skos:hasTopConcept": [
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-filing-types/concepts/amend"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-filing-types/concepts/cancel"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-filing-types/concepts/close-out"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-filing-types/concepts/correct"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-filing-types/concepts/destroy"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-filing-types/concepts/extend"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-filing-types/concepts/issue"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-filing-types/concepts/migrate"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-filing-types/concepts/occupancy-issue"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-filing-types/concepts/reinstate"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-filing-types/concepts/renew"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-filing-types/concepts/revoke"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-filing-types/concepts/surrender"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-filing-types/concepts/suspend"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-filing-types/concepts/transfer"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-filing-types/concepts/works-completed"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/permit-filing-types/concepts/works-started"
+        }
+      ],
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Permit filing types"
+        },
+        {
+          "@language": "fr",
+          "@value": "Types de déclaration des permis"
+        }
+      ],
+      "skos:scopeNote": [
+        {
+          "@language": "en",
+          "@value": "Closed list: a minor release cannot add concepts, since the rules of the permits specification name each one."
+        },
+        {
+          "@language": "fr",
+          "@value": "Liste fermée : une version mineure ne peut pas ajouter de concepts, puisque les règles de la spécification sur les permis nomment chacun d’eux."
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-filing-types/concepts/amend",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A change of the approved works or documents, which gives a new revision and a new approved set."
+        },
+        {
+          "@language": "fr",
+          "@value": "Un changement des travaux ou des documents approuvés, qui donne une nouvelle révision et un nouvel ensemble approuvé."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-filing-types"
+      },
+      "skos:notation": "amend",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Amendment"
+        },
+        {
+          "@language": "fr",
+          "@value": "Modification"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-filing-types"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-filing-types/concepts/cancel",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The body cancels a permit issued in error or never used, on a decision record."
+        },
+        {
+          "@language": "fr",
+          "@value": "L’organisme annule un permis délivré par erreur ou jamais utilisé, sur un enregistrement de décision."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-filing-types"
+      },
+      "skos:notation": "cancel",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Cancellation"
+        },
+        {
+          "@language": "fr",
+          "@value": "Annulation"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-filing-types"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-filing-types/concepts/close-out",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The permit ends with a closure reason."
+        },
+        {
+          "@language": "fr",
+          "@value": "Le permis prend fin avec un motif de fermeture."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-filing-types"
+      },
+      "skos:notation": "close-out",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Close-out"
+        },
+        {
+          "@language": "fr",
+          "@value": "Fermeture du permis"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-filing-types"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-filing-types/concepts/correct",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A correction of an earlier filing, under REG-027."
+        },
+        {
+          "@language": "fr",
+          "@value": "Une correction d’une déclaration antérieure, selon REG-027."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-filing-types"
+      },
+      "skos:notation": "correct",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Correction"
+        },
+        {
+          "@language": "fr",
+          "@value": "Correction"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-filing-types"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-filing-types/concepts/destroy",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A destruction under an order or a schedule, under REG-093."
+        },
+        {
+          "@language": "fr",
+          "@value": "Une destruction en vertu d’une ordonnance ou d’un calendrier, selon REG-093."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-filing-types"
+      },
+      "skos:notation": "destroy",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Destruction"
+        },
+        {
+          "@language": "fr",
+          "@value": "Destruction"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-filing-types"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-filing-types/concepts/extend",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A longer validity for the same permit."
+        },
+        {
+          "@language": "fr",
+          "@value": "Une validité plus longue pour le même permis."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-filing-types"
+      },
+      "skos:notation": "extend",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Extension"
+        },
+        {
+          "@language": "fr",
+          "@value": "Prolongation"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-filing-types"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-filing-types/concepts/issue",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The grant decision opens the permit."
+        },
+        {
+          "@language": "fr",
+          "@value": "La décision d’octroi ouvre le permis."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-filing-types"
+      },
+      "skos:notation": "issue",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Issue"
+        },
+        {
+          "@language": "fr",
+          "@value": "Délivrance"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-filing-types"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-filing-types/concepts/migrate",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A permit of a legacy system enters the register with its history."
+        },
+        {
+          "@language": "fr",
+          "@value": "Un permis d’un ancien système entre au registre avec son historique."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-filing-types"
+      },
+      "skos:notation": "migrate",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Migration"
+        },
+        {
+          "@language": "fr",
+          "@value": "Migration"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-filing-types"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-filing-types/concepts/occupancy-issue",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A separate entitlement of the class occupancy-certificate opens, linked to the permit."
+        },
+        {
+          "@language": "fr",
+          "@value": "Un droit distinct de la classe occupancy-certificate s’ouvre, lié au permis."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-filing-types"
+      },
+      "skos:notation": "occupancy-issue",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Issue of an occupancy certificate"
+        },
+        {
+          "@language": "fr",
+          "@value": "Délivrance d’un certificat d’occupation"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-filing-types"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-filing-types/concepts/reinstate",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The end of a suspension."
+        },
+        {
+          "@language": "fr",
+          "@value": "La fin d’une suspension."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-filing-types"
+      },
+      "skos:notation": "reinstate",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Reinstatement"
+        },
+        {
+          "@language": "fr",
+          "@value": "Rétablissement"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-filing-types"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-filing-types/concepts/renew",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A new term for the same permit after its validity ended."
+        },
+        {
+          "@language": "fr",
+          "@value": "Un nouveau terme pour le même permis après la fin de sa validité."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-filing-types"
+      },
+      "skos:notation": "renew",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Renewal"
+        },
+        {
+          "@language": "fr",
+          "@value": "Renouvellement"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-filing-types"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-filing-types/concepts/revoke",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The revocation of the permit on a decision record, with its ground."
+        },
+        {
+          "@language": "fr",
+          "@value": "La révocation du permis sur un enregistrement de décision, avec son motif."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-filing-types"
+      },
+      "skos:notation": "revoke",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Revocation"
+        },
+        {
+          "@language": "fr",
+          "@value": "Révocation"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-filing-types"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-filing-types/concepts/surrender",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The holder gives the permit up."
+        },
+        {
+          "@language": "fr",
+          "@value": "Le titulaire renonce au permis."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-filing-types"
+      },
+      "skos:notation": "surrender",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Surrender"
+        },
+        {
+          "@language": "fr",
+          "@value": "Renonciation"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-filing-types"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-filing-types/concepts/suspend",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A suspension of the permit on a decision record."
+        },
+        {
+          "@language": "fr",
+          "@value": "Une suspension du permis sur un enregistrement de décision."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-filing-types"
+      },
+      "skos:notation": "suspend",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Suspension"
+        },
+        {
+          "@language": "fr",
+          "@value": "Suspension"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-filing-types"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-filing-types/concepts/transfer",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A new holder for the same permit, with the cause of the transfer."
+        },
+        {
+          "@language": "fr",
+          "@value": "Un nouveau titulaire pour le même permis, avec la cause du transfert."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-filing-types"
+      },
+      "skos:notation": "transfer",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Transfer"
+        },
+        {
+          "@language": "fr",
+          "@value": "Transfert"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-filing-types"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-filing-types/concepts/works-completed",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The holder declares that the works are complete, which starts the final-inspection clock."
+        },
+        {
+          "@language": "fr",
+          "@value": "Le titulaire déclare que les travaux sont achevés, ce qui fait courir le décompte de l’inspection finale."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-filing-types"
+      },
+      "skos:notation": "works-completed",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Works completed"
+        },
+        {
+          "@language": "fr",
+          "@value": "Achèvement des travaux"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-filing-types"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/permit-filing-types/concepts/works-started",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The holder declares that the works started on a date."
+        },
+        {
+          "@language": "fr",
+          "@value": "Le titulaire déclare que les travaux ont commencé à une date."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/permit-filing-types"
+      },
+      "skos:notation": "works-started",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Works started"
+        },
+        {
+          "@language": "fr",
+          "@value": "Début des travaux"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/permit-filing-types"
+      }
+    }
+  ]
+}

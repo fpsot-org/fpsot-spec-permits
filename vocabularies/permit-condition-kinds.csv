@@ -1,0 +1,7 @@
+uri,code,labelEn,labelFr,definitionEn,definitionFr,broader,deprecated,replacedBy
+https://fpsot.org/vocabularies/permit-condition-kinds/concepts/during-works,during-works,During works,Pendant les travaux,To be met while the works go on.,À remplir pendant les travaux.,,false,
+https://fpsot.org/vocabularies/permit-condition-kinds/concepts/ongoing,ongoing,Ongoing,Continue,To be met for as long as the permit or the use lasts.,À remplir tant que dure le permis ou l’usage.,,false,
+https://fpsot.org/vocabularies/permit-condition-kinds/concepts/post-completion,post-completion,Post-completion,Après l’achèvement,"To be met after the works are complete, such as a report.","À remplir après l’achèvement des travaux, comme un rapport.",,false,
+https://fpsot.org/vocabularies/permit-condition-kinds/concepts/precedent-to-issue,precedent-to-issue,Precedent to issue,Préalable à la délivrance,To be met before the permit issues.,À remplir avant la délivrance du permis.,,false,
+https://fpsot.org/vocabularies/permit-condition-kinds/concepts/prior-to-commencement,prior-to-commencement,Prior to commencement,Préalable au début des travaux,To be met before the works start.,À remplir avant le début des travaux.,,false,
+https://fpsot.org/vocabularies/permit-condition-kinds/concepts/prior-to-occupancy,prior-to-occupancy,Prior to occupancy,Préalable à l’occupation,To be met before the building is occupied.,À remplir avant l’occupation du bâtiment.,,false,

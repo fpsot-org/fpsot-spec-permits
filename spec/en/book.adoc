@@ -4,4 +4,30 @@
 
 include::index.adoc[leveloffset=+1]
 
+include::profiles.adoc[leveloffset=+1]
+
+include::permit-types.adoc[leveloffset=+1]
+
+include::lifecycle-and-filings.adoc[leveloffset=+1]
+
+include::subject.adoc[leveloffset=+1]
+
+include::conditions.adoc[leveloffset=+1]
+
+include::inspections.adoc[leveloffset=+1]
+
+include::deficiencies-and-plan.adoc[leveloffset=+1]
+
+include::clocks-and-figures.adoc[leveloffset=+1]
+
+include::notices-and-enforcement.adoc[leveloffset=+1]
+
+include::public-export.adoc[leveloffset=+1]
+
+include::conformance.adoc[leveloffset=+1]
+
+include::alignment.adoc[leveloffset=+1]
+
+include::questions-for-counsel.adoc[leveloffset=+1]
+
 include::glossary.adoc[leveloffset=+1]
