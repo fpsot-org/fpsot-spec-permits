@@ -151,5 +151,5 @@ PRM-103 publie les deux pour un permis de construction par défaut.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.1.0 |Non publiée |Première version.
+|0.1.0 |2026-12-11 |Première version.
 |===

@@ -138,5 +138,5 @@ The same data MUST feed the public page and the intake form.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.1.0 |Unreleased |First version.
+|0.1.0 |2026-12-11 |First version.
 |===

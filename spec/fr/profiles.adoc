@@ -169,5 +169,5 @@ Les états, les résultats, les motifs de fermeture et les effets de condition s
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.1.0 |Non publiée |Première version.
+|0.1.0 |2026-12-11 |Première version.
 |===

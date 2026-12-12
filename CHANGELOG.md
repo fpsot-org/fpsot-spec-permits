@@ -6,6 +6,8 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-11
+
 ### Added
 
 - Scope, boundary, conformance classes, legal status, owners of the parts and conformance PRM-001 to PRM-007: permits of a public body for a place, from the complete application to the close-out; the permit as an entitlement of a register, its application as a file, its decisions as decision records, its enforcement and appeals as cases, its fees as fee orders, its visits as bookings and a report of work without a permit as a service request issue handed off to a case; the classes `permit-service`, `inspection-service`, `export-publisher`, `front-end`, `profile` and `operator`; no claim that a permit, a condition, an inspection or a figure meets a law; each part taken from the specification that owns it, with the thirteen names that two or more imported models define differently and that the permits model never ranges over; pinned versions; suites that check output only.
@@ -44,4 +46,5 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 - Several archived copies of the Québec, federal and Ontario texts and of the open datasets are older than the text or data read; the references and the profiles say so for each one. No archived copy exists for section 903.03 of the Canadian Aviation Regulations on its own page; the full text of the regulations is cited instead.
 - The check computes no business-day calendar, so it verifies the structure of the figures, the order of the median and the percentiles, the split of discretionary files and the count of open files, not the values of the percentiles. The `examples` job installs neither LinkML nor rdflib, so the continuous integration runs neither `linkml-validate` nor the checks of the concept schemes; `examples/test-examples.sh` runs both where they are installed.
 
-[Unreleased]: https://github.com/fpsot-org/fpsot-spec-permits/commits/main
+[Unreleased]: https://github.com/fpsot-org/fpsot-spec-permits/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/fpsot-org/fpsot-spec-permits/releases/tag/v0.1.0
