@@ -39,6 +39,7 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 ### Fixed
 
 - The archived copy of the Act respecting access to documents held by public bodies (A-2.1) is the capture of 2026-09-18: the later capture replays as a refused page.
+- The Ottawa Auditor General's investigation report links to its archived copy, since the publisher's site now refuses automated readers.
 
 ## [0.1.0] - 2026-12-11
 
