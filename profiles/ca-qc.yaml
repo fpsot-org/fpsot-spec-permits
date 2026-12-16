@@ -72,7 +72,7 @@ sources:
   - id: access-act
     title: "Loi sur l'accès aux documents des organismes publics et sur la protection des renseignements personnels, RLRQ, chapitre A-2.1, articles 9, 54, 56 et 57, à jour au 2026-10-15"
     url: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1"
-    archive: "https://web.archive.org/web/20261007185511/https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1"
+    archive: "https://web.archive.org/web/20260918195718/https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1"
     archiveOlderThanText: true
     date: "2026-10-15"
     verification: read

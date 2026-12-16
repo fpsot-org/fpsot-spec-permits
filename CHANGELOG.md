@@ -34,6 +34,10 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 - Gap 3 of release 0.1.0 tested: `examples/quebec-construction-permit/appointments.json` holds the first visit of that example as a full `Booking` of the appointments model, with its field service point of the kind `place`, the inspector as a resource, its slot and its confirmation. It passes `linkml-validate` against the imported appointments model and the check of the appointments specification, and `examples/check-examples.py` compares it with the booking link of the permit record. The service point carries the address of the unit, not of the site, and the visit is checked in on the staff list.
 - Checks and 20 broken copies in `examples/test-examples.sh`: a bare `Profile` defined or `ProfileDefaults` ranged over, a shared type redefined; a works declaration in the category `change`, with changes, without `declaredFor`, from another party, or named by a transition; a backdated works-started declaration received after the lapse; an override by the inspector; a discharge decision that does not name the condition; a suspension on a grant or on a reinstatement; an adverse act on a permit whose type lists no full-grant outcomes; an inspector id that is a name; a plan with dates and no declared work period; an export refresh outside the list; a complaint inspection with neither case nor issue; an issue on a stage inspection; a booking link that differs from its full booking. And 5 accepted copies: the refresh `irregular`, a plan with no declared work period, an inspection handed off by an issue, the same on a suspended permit with no reason for its access, and a backdated declaration received in time.
 
+### Fixed
+
+- The archived copy of the Act respecting access to documents held by public bodies (A-2.1) is the capture of 2026-09-18: the later capture replays as a refused page.
+
 ## [0.1.0] - 2026-12-11
 
 ### Added
