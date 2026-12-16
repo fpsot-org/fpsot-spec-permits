@@ -10,7 +10,7 @@ description: >-
   OFBiz implements them, adapted to the FPSOT naming, data types,
   vocabularies and internationalization specifications. Each element
   cites its requirement IDs. The model says nothing about storage (DMO-003).
-version: 0.1.0
+version: 0.1.2
 license: Community-Spec-1.0
 prefixes:
   linkml: https://w3id.org/linkml/

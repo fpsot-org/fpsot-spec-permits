@@ -388,6 +388,12 @@ case_fails discharge-decision-without-condition 'moved to discharged on a decisi
   'd = rj(QC + D); x = d["conditions"][0]; k = next(k for k in d["decisions"] if k["id"] == x["stateHistory"][2]["decisionId"]); k["inputFactRefs"] = [r for r in k["inputFactRefs"] if r["kind"] != "condition"]; wj(QC + D, d)'
 case_fails suspension-on-a-grant 'rests on a decision with the result kind decided and the outcome granted, which is not adverse \(PRM-038, CAS-066\)' \
   'd = rj(PS + D); a = d["adverseActs"][0]; k = next(k for k in d["decisions"] if k["id"] == a["decisionId"]); k["outcome"] = "granted"; wj(PS + D, d)'
+case_fails adverse-act-type-without-full-grants 'acts on a permit whose type lists no full-grant outcomes, so its adversity cannot be derived \(PRM-038, CAS-066\)' \
+  'd = rj(PS + D); del d["permitTypes"][0]["fullGrantOutcomes"]; wj(PS + D, d)'
+case_fails suspension-on-a-reinstatement 'rests on a decision with the result kind decided and the outcome reinstated, which is not adverse \(PRM-038, CAS-066\)' \
+  'd = rj(PS + D); a = d["adverseActs"][0]; k = next(k for k in d["decisions"] if k["id"] == a["decisionId"]); k["outcome"] = "reinstated"; wj(PS + D, d)'
+case_passes issue-inspection-on-suspended-permit \
+  'd = rj(PS + D); i = d["inspections"][1]; del i["accessReason"]; i["origin"] = "complaint"; i.pop("caseId", None); i["issuePublicId"] = "7c9e6679-7425-40de-944b-e07fc1f90ae7"; wj(PS + D, d)'
 case_fails inspector-id-not-a-code 'inspectorId has .Gagnon., which does not match the pattern' \
   'd = rj(KA + D); d["inspections"][0]["inspectorId"] = "Gagnon"; wj(KA + D, d)'
 

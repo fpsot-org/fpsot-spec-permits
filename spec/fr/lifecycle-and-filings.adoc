@@ -140,7 +140,8 @@ Quand un profil exige un préavis avant l’acte, l’affaire DOIT consigner un 
 L’organisme DOIT l’envoyer avant la décision.
 Une décision prise avant son préavis est non conforme.
 
-L’enregistrement de décision DOIT être défavorable selon CAS-066 : `decided`, avec une issue qui n’accorde rien au titulaire.
+L’enregistrement de décision DOIT être défavorable selon CAS-066 : `decided`, sans issue d’octroi complet du type de permis.
+Le type de permis énumère ses issues d’octroi complet dans `fullGrantOutcomes`, comme le fait un type d’affaire selon CAS-066.
 
 Une inspection non réussie, une condition manquée ou une échéance manquée NE DOIT PAS suspendre un permis par elle-même.
 Elle NE DOIT PAS non plus le révoquer.
@@ -224,6 +225,6 @@ Un permis que personne ne ferme cache les deux.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.2.0 |Non publiée |Fait des déclarations de travaux des déclarations du titulaire du registre, empêche un début antidaté de mettre fin à l’état `lapsed`, et exige une décision défavorable derrière chaque acte défavorable.
+|0.2.0 |Non publiée |Fait des déclarations de travaux des déclarations du titulaire du registre, empêche un début antidaté de mettre fin à l’état `lapsed`, et exige une décision défavorable derrière chaque acte défavorable, jugée selon les issues d’octroi complet du type de permis.
 |0.1.0 |2026-12-11 |Première version.
 |===

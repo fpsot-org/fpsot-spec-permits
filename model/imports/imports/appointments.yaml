@@ -75,8 +75,8 @@ types:
     pattern: "^[A-HJ-NP-Z]{1,2}$"
   TicketCode:
     typeof: string
-    description: "A ticket: the queue code and a daily number of three digits, such as B041, or of four digits once the day passes 999, such as B1000. APT-051."
-    pattern: "^[A-HJ-NP-Z]{1,2}[0-9]{3,4}$"
+    description: "A ticket: the queue code and a daily number of at least three digits, padded with zeros to three, such as B041, or of four digits once the day passes 999, such as B1000. APT-051."
+    pattern: "^[A-HJ-NP-Z]{1,2}([0-9]{3}|[1-9][0-9]{3})$"
   CheckInCode:
     typeof: string
     description: "A short numeric code that staff can ask for at check-in, never the reference. APT-040."
@@ -584,6 +584,7 @@ classes:
       priorityClasses: {range: ProfileCode, multivalued: true, inlined_as_list: true, description: "APT-054."}
       retentionClasses: {range: RetentionRule, multivalued: true, inlined_as_list: true, description: "APT-082."}
       noShowPolicies: {range: NoShowPolicy, multivalued: true, inlined_as_list: true, description: "APT-043."}
+      presumedReceipts: {range: PresumedReceipt, multivalued: true, inlined_as_list: true, description: "The channels on which the law of the profile presumes that a person received a notice after a period. APT-046."}
       rules: {range: ProfileRule, multivalued: true, inlined_as_list: true, description: "The other legal rules of the profile, each with its sources. APT-011."}
 
   AppointmentDefaults:
@@ -614,6 +615,13 @@ classes:
       appliesWhen: {range: MultilingualText, inlined: true, required: true, description: "APT-082."}
       appliesTo: {range: RetentionTrigger, required: true, description: "The condition that a check can test. APT-082."}
       sourceId: {range: CodeValue, description: "Absent only in core. APT-011."}
+
+  PresumedReceipt:
+    description: "A presumption of receipt that the law of a profile sets for one channel. APT-046."
+    attributes:
+      channel: {range: NotificationChannel, required: true, description: "The channel of the notice, such as post. APT-046."}
+      period: {range: Duration, required: true, description: "The time after the sending at which the law presumes the receipt. APT-046."}
+      sourceId: {range: CodeValue, required: true, description: "The id of a source of the same profile. APT-011, APT-046."}
 
   NoShowPolicy:
     description: "The data that a consequence of a no-show needs: its legal basis, its window, its excuse path and its notice. APT-043."

@@ -494,6 +494,7 @@ classes:
       languageRules: {range: LanguageRule, multivalued: true, inlined_as_list: true, description: "APP-025."}
       prefillBases: {range: ProfileCode, multivalued: true, inlined_as_list: true, description: "The bases that a question may name for prefill. APP-024."}
       rules: {range: ProfileRule, multivalued: true, inlined_as_list: true, description: "The other legal rules of the profile, each with its sources. APP-011."}
+      decisionClosureReasons: {range: FileClosureReason, multivalued: true, description: "The closure reasons whose finding the law of the profile lets a person contest. A file for such a reason moves to decided under APP-032, never to closed. APP-015."}
 
   ApplicationProfileDefaults:
     description: "The defaults of core. APP-014."

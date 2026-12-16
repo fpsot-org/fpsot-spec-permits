@@ -165,6 +165,7 @@ classes:
       applicationService: {range: CodeValue, required: true, description: "The service declaration of the applications specification that takes the application. APP-010, PRM-022."}
       formVersion: {required: true, pattern: "\\S", description: "The form version of the application. APP-020, PRM-022."}
       grantDecisionType: {range: CodeValue, required: true, description: "The decision type of the grant. DEC-040, PRM-022."}
+      fullGrantOutcomes: {range: CodeValue, multivalued: true, description: "The outcome codes of the decisions on a permit of this type that grant in full, as a case type lists them under CAS-066. Every other decided outcome is adverse; required for a type whose permits take an adverse act. PRM-038."}
       requiredDocuments: {range: RequiredDocument, multivalued: true, inlined_as_list: true, required: true, description: "The one published list that the web page, the intake form and the by-law citation reuse. PRM-024."}
       stageListCode: {range: CodeValue, description: "The stage list of a profile that permits of this type follow, when a profile publishes one. PRM-061."}
       stages: {range: InspectionStage, multivalued: true, inlined_as_list: true, description: "The stages of the authority itself, from its by-law, when no profile publishes a list. Either stages or stageListCode, when the type needs inspections. PRM-061."}

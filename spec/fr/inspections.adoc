@@ -54,7 +54,7 @@ L’inspecteur est une ressource du rendez-vous selon APT-021, au point de servi
 Le rendez-vous n’est pas l’inspection : la fiche d’inspection tient ce que la visite a constaté.
 Une inspection sur un permis qui n’est pas `issued` à cet instant DOIT consigner pourquoi elle a eu lieu.
 Il en va de même quand l’état calculé de PRM-032 n’est pas `active`, et pour le rendez-vous de la visite.
-Seule une inspection à l’origine `complaint` ou `referral` qui nomme son affaire n’a pas besoin d’un tel motif.
+Une inspection d’origine `complaint` ou `referral` qui nomme son affaire, ou un problème signalé selon PRM-063, n’en a pas besoin.
 
 Un rendez-vous de la spécification sur les rendez-vous tient un moment et un lieu.
 Son absence vise une personne qui ne vient pas, non un site sans accès.
@@ -168,6 +168,6 @@ Chaque inspection DOIT émettre les événements de PRM-111 quand quelqu’un la
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.2.0 |Non publiée |Accepte une inspection qu’une requête de service a transmise, fixe la forme de l’identifiant de l’inspecteur, et vérifie un rendez-vous complet d’une inspection sur le terrain.
+|0.2.0 |Non publiée |Accepte une inspection qu’une requête de service a transmise, sans motif d’accès (PRM-062), fixe la forme de l’identifiant de l’inspecteur, et vérifie un rendez-vous complet d’une inspection sur le terrain.
 |0.1.0 |2026-12-11 |Première version.
 |===

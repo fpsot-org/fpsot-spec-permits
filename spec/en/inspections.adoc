@@ -52,7 +52,7 @@ The booking is not the inspection: the inspection record holds what the visit fo
 
 An inspection on a permit that is not `issued` at that instant MUST record why it took place.
 The same holds when the computed state of PRM-032 is not `active`, and for the booking of the visit.
-Only an inspection with the origin `complaint` or `referral` that names its case needs no such reason.
+A `complaint` or `referral` inspection that names its case, or an issue under PRM-063, needs none.
 
 A booking of the appointments specification holds a time and a place.
 Its no-show is about a person who does not come, not a site with no access.
@@ -163,6 +163,6 @@ Each inspection MUST emit the events of PRM-111 when someone requests, books, ch
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.2.0 |Unreleased |Accepts an inspection that a service request handed off, sets the form of the inspector id, and tests a full booking of a field inspection.
+|0.2.0 |Unreleased |Accepts an inspection that a service request handed off, with no reason for its access (PRM-062), sets the form of the inspector id, and tests a full booking of a field inspection.
 |0.1.0 |2026-12-11 |First version.
 |===

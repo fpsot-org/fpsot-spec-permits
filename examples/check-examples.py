@@ -92,8 +92,6 @@ NEXT_STEPS = {"passed-with-deficiencies": {"deficiency-list", "case"}, "not-pass
               "not-ready": {"re-inspection", "case"}, "no-access": {"re-inspection", "case"}, "cancelled-by-holder": {"none", "re-inspection"},
               "cancelled-by-body": {"none", "re-inspection"}}
 ADVERSE_FILINGS = {"suspend": "suspend", "revoke": "revoke", "cancel": "revoke"}
-# Outcomes that grant what was asked for in full; a suspension, a revocation or a cancellation never rests on one (PRM-038, CAS-066).
-GRANT_OUTCOMES = {"granted", "approved", "issued", "reinstated"}
 PASSED = {"passed", "passed-with-deficiencies"}
 OPEN_FILE_STATES = {"draft", "submitted", "in-review", "information-requested"}
 ENFORCEMENT_PURPOSES = {"enforcement", "stop-work"}
@@ -806,10 +804,14 @@ def check_adverse(c, f, act):
     if act["decisionId"] not in (f.get("decisionIds") or []):
         fail(c.where, f"{w} does not name the decision record of its adverse act", "PRM-038")
     dec = c.decisions[act["decisionId"]]
-    if dec["resultKind"] != "decided" or dec.get("outcome") in GRANT_OUTCOMES:
-        fail(c.where, f"{w} rests on a decision with the result kind {dec['resultKind']} and the outcome {dec.get('outcome')}, which is not adverse", "PRM-038, CAS-066")
     ent = c.ents.get(act["entitlementId"]) or {}
     ptype = c.type_of_ent(act["entitlementId"])
+    # The full-grant outcomes come from the data of the permit type, as CAS-066 takes them from the case type (PRM-038).
+    grants = (ptype or {}).get("fullGrantOutcomes")
+    if not grants:
+        fail(c.where, f"{w} acts on a permit whose type lists no full-grant outcomes, so its adversity cannot be derived", "PRM-038, CAS-066")
+    elif dec["resultKind"] != "decided" or dec.get("outcome") in grants:
+        fail(c.where, f"{w} rests on a decision with the result kind {dec['resultKind']} and the outcome {dec.get('outcome')}, which is not adverse", "PRM-038, CAS-066")
     needs = [r for r in c.rules(ptype, "adverseDecisionNotices", (ptype or {}).get("kind")) if r.get("noticeOfIntent") and ADVERSE_FILINGS[f["filingType"]] in r["appliesTo"]]
     if needs:
         case = c.cases.get(act.get("caseId") or "")
@@ -1068,8 +1070,9 @@ def check_inspections(c):
                     fail(c.where, f"{w}: its clock was suspended at {ch['at']} while no change of the holder is on record at that instant; a body-initiated reschedule never suspends", "PRM-084")
             if sum(1 for ch in changes if ch["change"] == "started") > 1:
                 fail(c.where, f"{w}: its clock started twice; nothing restarts an inspection clock", "PRM-084")
-        # An inspection or a booking on a permit whose stored state is not issued or whose computed state is not active needs a reason (PRM-062).
-        if ent_id and not (i["origin"] in ("complaint", "referral") and i.get("caseId") in c.cases):
+        # An inspection or a booking on a permit whose stored state is not issued or whose computed state is not active needs a reason,
+        # unless a complaint or a referral names its case or the issue that handed it off (PRM-062, PRM-063).
+        if ent_id and not (i["origin"] in ("complaint", "referral") and (i.get("caseId") in c.cases or i.get("issuePublicId"))):
             for label, at in [("took place", instant(i["performedAt"]))] + [("was booked", instant(b["startAt"])) for b in links]:
                 stored, computed = c.act_state_at(ent_id, at), c.time_state_at(ent_id, at)
                 if (stored not in (None, "issued") or computed != "active") and not i.get("accessReason"):

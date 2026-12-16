@@ -20,6 +20,10 @@
       "applicationService": "parks-development-permit-application",
       "formVersion": "2026-01",
       "grantDecisionType": "permit-grant",
+      "fullGrantOutcomes": [
+        "granted",
+        "reinstated"
+      ],
       "requiredDocuments": [
         {
           "code": "site-plan",

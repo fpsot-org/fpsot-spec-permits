@@ -133,7 +133,8 @@ Where a profile asks for a notice of intent before the act, the case MUST record
 The body MUST send it before the decision.
 A decision made before its notice of intent is non-conformant.
 
-The decision record MUST be adverse under CAS-066: `decided`, with an outcome that grants the holder nothing.
+The decision record MUST be adverse under CAS-066: `decided`, with no full-grant outcome of the permit type.
+The permit type lists its full-grant outcomes in `fullGrantOutcomes`, as a case type does under CAS-066.
 
 A failed inspection, a missed condition or a missed due date MUST NOT suspend or revoke a permit by itself.
 It may open a case under PRM-093, whose decision leads to the filing.
@@ -212,6 +213,6 @@ A permit that nobody closes hides both.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.2.0 |Unreleased |Makes the works declarations holder declarations of the registry, bars a backdated start from ending the state `lapsed`, and asks for an adverse decision behind each adverse act.
+|0.2.0 |Unreleased |Makes the works declarations holder declarations of the registry, bars a backdated start from ending the state `lapsed`, and asks for an adverse decision behind each adverse act, judged against the full-grant outcomes of the permit type.
 |0.1.0 |2026-12-11 |First version.
 |===

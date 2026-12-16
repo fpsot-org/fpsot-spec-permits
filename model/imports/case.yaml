@@ -112,6 +112,7 @@ classes:
       accessEvents: {range: AccessEvent, multivalued: true, inlined_as_list: true, description: "Access events of staff reads. CAS-111."}
       informationRequests: {range: InformationRequest, multivalued: true, inlined_as_list: true, description: "Requests for information on the application file that opened a case, under APP-050 to APP-053. CAS-040."}
       applicationStatus: {range: StatusProjection, multivalued: true, inlined_as_list: true, description: "What the applicant sees of the application file that opened a case, under APP-080 to APP-083. CAS-040."}
+      applicationFiles: {range: ApplicationFile, multivalued: true, inlined_as_list: true, description: "The application files that opened cases, as the applications service holds them, so that a check can see how a file moves when its case closes. CAS-040."}
 
   # Case types (CAS-020 to CAS-024)
 
