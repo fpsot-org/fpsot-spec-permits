@@ -147,6 +147,6 @@ Les mêmes données DOIVENT alimenter la page publique et le formulaire de réce
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.2.0 |Non publiée |Place les deux déclarations de travaux dans la catégorie des déclarations du titulaire.
+|0.2.0 |2026-12-16 |Place les deux déclarations de travaux dans la catégorie des déclarations du titulaire.
 |0.1.0 |2026-12-11 |Première version.
 |===

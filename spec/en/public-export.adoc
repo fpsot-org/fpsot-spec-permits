@@ -144,6 +144,6 @@ This release names no field mapping for such a feed.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.2.0 |Unreleased |Accepts the refresh codes `as-needed`, `irregular` and `not-planned`, and points at the open data page of the integrations specification.
+|0.2.0 |2026-12-16 |Accepts the refresh codes `as-needed`, `irregular` and `not-planned`, and points at the open data page of the integrations specification.
 |0.1.0 |2026-12-11 |First version.
 |===

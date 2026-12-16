@@ -155,6 +155,6 @@ Portland left deferred submittals and specialty programs out of its timeliness r
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.2.0 |Unreleased |Copies the deemed mark of the decisions and case specifications.
+|0.2.0 |2026-12-16 |Copies the deemed mark of the decisions and case specifications.
 |0.1.0 |2026-12-11 |First version.
 |===

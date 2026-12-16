@@ -130,6 +130,6 @@ The recorded acceptance answers it.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.2.0 |Unreleased |Asks the decision record behind a discharge, a waiver or a finding of not met to name the condition.
+|0.2.0 |2026-12-16 |Asks the decision record behind a discharge, a waiver or a finding of not met to name the condition.
 |0.1.0 |2026-12-11 |First version.
 |===

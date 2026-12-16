@@ -137,6 +137,6 @@ The permit record keeps the identifier and the check, and the register keeps the
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.2.0 |Unreleased |Points at the handoff of the kind inspection of the service requests specification.
+|0.2.0 |2026-12-16 |Points at the handoff of the kind inspection of the service requests specification.
 |0.1.0 |2026-12-11 |First version.
 |===

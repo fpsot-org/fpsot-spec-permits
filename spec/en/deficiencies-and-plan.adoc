@@ -127,6 +127,6 @@ A flag that a person must raise is never raised, so this one comes from the reco
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.2.0 |Unreleased |Keeps the inspector out of their own override, and says what a plan gives when the holder declared no work period.
+|0.2.0 |2026-12-16 |Keeps the inspector out of their own override, and says what a plan gives when the holder declared no work period.
 |0.1.0 |2026-12-11 |First version.
 |===

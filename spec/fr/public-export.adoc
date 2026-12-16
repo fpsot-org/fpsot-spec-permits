@@ -144,6 +144,6 @@ Cette version ne nomme aucune correspondance de champs pour un tel flux.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.2.0 |Non publiée |Accepte les codes de fréquence `as-needed`, `irregular` et `not-planned`, et renvoie à la page sur les données ouvertes de la spécification sur les intégrations.
+|0.2.0 |2026-12-16 |Accepte les codes de fréquence `as-needed`, `irregular` et `not-planned`, et renvoie à la page sur les données ouvertes de la spécification sur les intégrations.
 |0.1.0 |2026-12-11 |Première version.
 |===

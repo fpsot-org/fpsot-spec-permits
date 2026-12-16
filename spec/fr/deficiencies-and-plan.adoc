@@ -128,6 +128,6 @@ Un indicateur qu’une personne doit lever n’est jamais levé, alors celui-ci 
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.2.0 |Non publiée |Écarte l’inspecteur de sa propre dérogation, et dit ce que donne un plan quand le titulaire n’a déclaré aucune période de travaux.
+|0.2.0 |2026-12-16 |Écarte l’inspecteur de sa propre dérogation, et dit ce que donne un plan quand le titulaire n’a déclaré aucune période de travaux.
 |0.1.0 |2026-12-11 |Première version.
 |===

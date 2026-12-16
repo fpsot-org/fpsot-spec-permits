@@ -132,6 +132,6 @@ Le dossier du permis garde l’identifiant et la vérification, et le registre g
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.2.0 |Non publiée |Renvoie à la transmission de type inspection de la spécification sur les requêtes de service.
+|0.2.0 |2026-12-16 |Renvoie à la transmission de type inspection de la spécification sur les requêtes de service.
 |0.1.0 |2026-12-11 |Première version.
 |===

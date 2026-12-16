@@ -163,6 +163,6 @@ Each inspection MUST emit the events of PRM-111 when someone requests, books, ch
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.2.0 |Unreleased |Accepts an inspection that a service request handed off, with no reason for its access (PRM-062), sets the form of the inspector id, and tests a full booking of a field inspection.
+|0.2.0 |2026-12-16 |Accepts an inspection that a service request handed off, with no reason for its access (PRM-062), sets the form of the inspector id, and tests a full booking of a field inspection.
 |0.1.0 |2026-12-11 |First version.
 |===

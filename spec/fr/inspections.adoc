@@ -168,6 +168,6 @@ Chaque inspection DOIT émettre les événements de PRM-111 quand quelqu’un la
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.2.0 |Non publiée |Accepte une inspection qu’une requête de service a transmise, sans motif d’accès (PRM-062), fixe la forme de l’identifiant de l’inspecteur, et vérifie un rendez-vous complet d’une inspection sur le terrain.
+|0.2.0 |2026-12-16 |Accepte une inspection qu’une requête de service a transmise, sans motif d’accès (PRM-062), fixe la forme de l’identifiant de l’inspecteur, et vérifie un rendez-vous complet d’une inspection sur le terrain.
 |0.1.0 |2026-12-11 |Première version.
 |===

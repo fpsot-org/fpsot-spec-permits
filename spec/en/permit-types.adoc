@@ -140,6 +140,6 @@ The same data MUST feed the public page and the intake form.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.2.0 |Unreleased |Puts the two works declarations in the category of the holder declarations.
+|0.2.0 |2026-12-16 |Puts the two works declarations in the category of the holder declarations.
 |0.1.0 |2026-12-11 |First version.
 |===

@@ -6,6 +6,8 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-16
+
 ### Changed (breaking)
 
 - PRM-034: `works-started` and `works-completed` are holder declarations of REG-035 (registry v0.2.0): the pack catalog gives them the category `holder-declaration`, each declaration names the permit in `Filing.declaredFor` and opens, ends and restates no row, and the class `permit` of the pack loses its two `issued → issued` transitions on them. A declaration in the category `change` that restates the permit, which the check accepted, is now refused. The declarations of nine examples change that way. The pack is version 0.2.0. PRM-034 cites REG-035 for the declarations instead of REG-021.
@@ -78,5 +80,6 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 - Several archived copies of the Québec, federal and Ontario texts and of the open datasets are older than the text or data read; the references and the profiles say so for each one. No archived copy exists for section 903.03 of the Canadian Aviation Regulations on its own page; the full text of the regulations is cited instead.
 - The check computes no business-day calendar, so it verifies the structure of the figures, the order of the median and the percentiles, the split of discretionary files and the count of open files, not the values of the percentiles. The `examples` job installs neither LinkML nor rdflib, so the continuous integration runs neither `linkml-validate` nor the checks of the concept schemes; `examples/test-examples.sh` runs both where they are installed.
 
-[Unreleased]: https://github.com/fpsot-org/fpsot-spec-permits/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/fpsot-org/fpsot-spec-permits/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/fpsot-org/fpsot-spec-permits/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/fpsot-org/fpsot-spec-permits/releases/tag/v0.1.0

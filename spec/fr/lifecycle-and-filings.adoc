@@ -225,6 +225,6 @@ Un permis que personne ne ferme cache les deux.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.2.0 |Non publiée |Fait des déclarations de travaux des déclarations du titulaire du registre, empêche un début antidaté de mettre fin à l’état `lapsed`, et exige une décision défavorable derrière chaque acte défavorable, jugée selon les issues d’octroi complet du type de permis.
+|0.2.0 |2026-12-16 |Fait des déclarations de travaux des déclarations du titulaire du registre, empêche un début antidaté de mettre fin à l’état `lapsed`, et exige une décision défavorable derrière chaque acte défavorable, jugée selon les issues d’octroi complet du type de permis.
 |0.1.0 |2026-12-11 |Première version.
 |===

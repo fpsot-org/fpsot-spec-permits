@@ -129,6 +129,6 @@ L’acceptation consignée y répond.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.2.0 |Non publiée |Demande à l’enregistrement de décision derrière un acquittement, une levée ou un constat de non-respect de nommer la condition.
+|0.2.0 |2026-12-16 |Demande à l’enregistrement de décision derrière un acquittement, une levée ou un constat de non-respect de nommer la condition.
 |0.1.0 |2026-12-11 |Première version.
 |===

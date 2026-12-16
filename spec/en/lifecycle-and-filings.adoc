@@ -213,6 +213,6 @@ A permit that nobody closes hides both.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.2.0 |Unreleased |Makes the works declarations holder declarations of the registry, bars a backdated start from ending the state `lapsed`, and asks for an adverse decision behind each adverse act, judged against the full-grant outcomes of the permit type.
+|0.2.0 |2026-12-16 |Makes the works declarations holder declarations of the registry, bars a backdated start from ending the state `lapsed`, and asks for an adverse decision behind each adverse act, judged against the full-grant outcomes of the permit type.
 |0.1.0 |2026-12-11 |First version.
 |===

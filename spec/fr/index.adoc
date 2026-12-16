@@ -293,6 +293,6 @@ Le modèle suit link:https://linkml.io/linkml/[LinkML], et les événements suiv
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.2.0 |Non publiée |Prend les définitions communes dans le modèle des types de données, et cite les nouvelles versions des modèles importés.
+|0.2.0 |2026-12-16 |Prend les définitions communes dans le modèle des types de données, et cite les nouvelles versions des modèles importés.
 |0.1.0 |2026-12-11 |Première version.
 |===

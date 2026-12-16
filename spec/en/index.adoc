@@ -274,6 +274,6 @@ The model follows link:https://linkml.io/linkml/[LinkML], and the events follow 
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.2.0 |Unreleased |Takes the shared definitions from the data types model, and cites the new versions of the imported models.
+|0.2.0 |2026-12-16 |Takes the shared definitions from the data types model, and cites the new versions of the imported models.
 |0.1.0 |2026-12-11 |First version.
 |===
