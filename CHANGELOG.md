@@ -6,6 +6,41 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-16
+
+### Changed (breaking)
+
+- PRM-034: `works-started` and `works-completed` are holder declarations of REG-035 (registry v0.2.0): the pack catalog gives them the category `holder-declaration`, each declaration names the permit in `Filing.declaredFor` and opens, ends and restates no row, and the class `permit` of the pack loses its two `issued → issued` transitions on them. A declaration in the category `change` that restates the permit, which the check accepted, is now refused. The declarations of nine examples change that way. The pack is version 0.2.0. PRM-034 cites REG-035 for the declarations instead of REG-021.
+- PRM-034: a works-started declaration received after an `automatic` inactivity rule of PRM-033 was met no longer ends the state `lapsed` by an earlier instant that it declares; only an inspection, or a declaration received before the period ended, shows that the works started in time. A backdated declaration that cleared a lapse before is now refused.
+- PRM-038: the decision record of a suspension, a revocation or a cancellation must be adverse under CAS-066: `decided`, with an outcome that is not a full grant of the permit type. The permit type lists its full-grant outcomes in the new slot `PermitType.fullGrantOutcomes`, as a case type does under CAS-066, and a type whose permits take an adverse act must list them; the check reads them there instead of a fixed set. The type of `parks-suspension-revocation/` lists `granted` and `reinstated`.
+- PRM-055: the decision record behind a move to `discharged`, `not-met` or `waived` names the condition among its input facts, under DEC-042. The suspension decision of `parks-suspension-revocation/` that finds a condition not met now names it.
+- PRM-064: the inspector id is a code of lower-case letters and digits with dots, hyphens or underscores between them, a pattern on `Inspection.inspectorId`. An id such as `Gagnon`, which the check accepted, is now refused. The slot cites OBS-092 and DAT-092 instead of IAM-057.
+- PRM-072: the supervisor of an override is never the inspector of the inspection that it lets pass.
+- The model no longer defines `PermitSemanticVersion`, `PermitJurisdictionCode`, `PermitOpaqueId` and `PermitVerification`, and uses the shared `SemanticVersion`, `JurisdictionCode`, `OpaqueId` and `Verification` of the data types model instead (DAT-090 to DAT-097). `PermitSource` extends the shared `ProfileSource` and keeps only its two marks `archiveOlderThanText` and `exampleOnly`, with its address still required. A tool that names the old classes must use the new names. The patterns and the codes are the same, except `OpaqueId`, whose pattern is wider, so every value that was valid stays valid. Item 28 of `TERMS-NEEDED.md` records the names of release 0.1.0.
+
+### Changed
+
+- PRM-005: the thirteen names that two or more imported models once defined differently now have one definition each, in the data types model or with the prefix of their specification. The model, the index page and `AGENTS.md` no longer list them. `examples/check-examples.py` keeps a bare `Profile` and `ProfileDefaults` as a regression check, refuses a name of the permits model that an import also defines, and refuses any name defined twice with different content. `LegalSource` leaves the list, since DAT-098 now defines it once.
+- PRM-062: a complaint inspection that a service request issue handed off under PRM-063 needs no reason for its access, as one that names its case needs none. The page and the check now say so.
+- PRM-086: the deemed decision record is marked `deemed` under DEC-049 of decisions v0.3.0, and the `PermitDecisionLink` copies the mark, as the `DecisionLink` of the case does under CAS-065 of case v0.2.0. The page no longer says that the decisions specification has no such mark.
+- PRM-100: the refresh of an export declaration is an ISO 8601 duration or one of the codes `as-needed`, `irregular` and `not-planned` of the scheme `refresh-frequencies` of the integrations specification, through the new enumeration `PermitExportRefresh`. The rule points, as information only, at the open data page of the integrations specification (INT-092, INT-096). Every declaration that was valid stays valid.
+- PRM-063 and PRM-094: an inspection of the origin `complaint` that a service request issue handed off with the kind `inspection` of SRQ-038 (service requests v0.2.0) names its permit and the issue in the new optional slot `Inspection.issuePublicId` instead of a case, and never the reporter. The event `org.fpsot.permits.inspection.requested` carries the optional `issuePublicId`. The page no longer says that the service requests specification has no such handoff.
+- PRM-074 and PRM-075: `InspectionPlan.declaredWorkPeriod` is optional. When the holder declared no work period, the plan gives no expected date and no stage becomes overdue, while the flags `not-started` and `stalled` still apply.
+- The model imports release v0.2.0 of the data types model, release v0.1.2 of the party model, release v0.3.0 of the decisions model, release v0.3.0 of the applications model, release v0.2.0 of the registry model, release v0.2.0 of the fees model, release v0.2.0 of the appointments model and release v0.2.0 of the case model; their copies replace the files in `model/imports/` unchanged. The applications copy is now the same release as the one that the case and appointments models import, so known gap 1 of release 0.1.0 is closed. No example of this specification hits the new rules of those releases: no example holds a closed file, a notification, an acting party or a deemed case link.
+- The `examples` job of the continuous integration installs its tools with the action `setup-example-tools` of `fpsot-org/GitHub-Actions`, and `examples/test-examples.sh` validates the examples, the profiles, the pack and the full bookings against the LinkML model and checks the concept schemes with rdflib. With `FPSOT_EXAMPLE_TOOLS=required`, which that action sets, a missing LinkML, rdflib or pyshacl fails the run instead of skipping a step.
+- The pages cite registry v0.2.0, applications v0.3.0, case v0.2.0, fees v0.2.0, appointments v0.2.0, service requests v0.2.0, decisions v0.3.0, data types v0.2.0, data models v0.1.2 and integrations v0.1.0.
+- The model is version 0.2.0.
+
+### Added
+
+- Gap 3 of release 0.1.0 tested: `examples/quebec-construction-permit/appointments.json` holds the first visit of that example as a full `Booking` of the appointments model, with its field service point of the kind `place`, the inspector as a resource, its slot and its confirmation. It passes `linkml-validate` against the imported appointments model and the check of the appointments specification, and `examples/check-examples.py` compares it with the booking link of the permit record. The service point carries the address of the unit, not of the site, and the visit is checked in on the staff list.
+- Checks and 20 broken copies in `examples/test-examples.sh`: a bare `Profile` defined or `ProfileDefaults` ranged over, a shared type redefined; a works declaration in the category `change`, with changes, without `declaredFor`, from another party, or named by a transition; a backdated works-started declaration received after the lapse; an override by the inspector; a discharge decision that does not name the condition; a suspension on a grant or on a reinstatement; an adverse act on a permit whose type lists no full-grant outcomes; an inspector id that is a name; a plan with dates and no declared work period; an export refresh outside the list; a complaint inspection with neither case nor issue; an issue on a stage inspection; a booking link that differs from its full booking. And 5 accepted copies: the refresh `irregular`, a plan with no declared work period, an inspection handed off by an issue, the same on a suspended permit with no reason for its access, and a backdated declaration received in time.
+
+### Fixed
+
+- The archived copy of the Act respecting access to documents held by public bodies (A-2.1) is the capture of 2026-09-18: the later capture replays as a refused page.
+- The Ottawa Auditor General's investigation report links to its archived copy, since the publisher's site now refuses automated readers.
+
 ## [0.1.0] - 2026-12-11
 
 ### Added
@@ -46,5 +81,6 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 - Several archived copies of the Québec, federal and Ontario texts and of the open datasets are older than the text or data read; the references and the profiles say so for each one. No archived copy exists for section 903.03 of the Canadian Aviation Regulations on its own page; the full text of the regulations is cited instead.
 - The check computes no business-day calendar, so it verifies the structure of the figures, the order of the median and the percentiles, the split of discretionary files and the count of open files, not the values of the percentiles. The `examples` job installs neither LinkML nor rdflib, so the continuous integration runs neither `linkml-validate` nor the checks of the concept schemes; `examples/test-examples.sh` runs both where they are installed.
 
-[Unreleased]: https://github.com/fpsot-org/fpsot-spec-permits/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/fpsot-org/fpsot-spec-permits/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/fpsot-org/fpsot-spec-permits/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/fpsot-org/fpsot-spec-permits/releases/tag/v0.1.0

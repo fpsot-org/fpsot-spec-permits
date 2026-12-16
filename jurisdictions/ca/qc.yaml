@@ -2,7 +2,7 @@
 # The research read the French text of each act at LégisQuébec on 2026-12-10, current to
 # 2026-10-15, one municipal by-law as a worked example and the municipal retention schedule of BAnQ
 # in its version of 2025. The archived copies of C-27.1 (2026-03-14), P-9.002 (2026-04-20), Q-2
-# (2026-03-30) and A-2.1 (2026-10-07) are older than the text read, and no later copy exists, so they
+# (2026-03-30) and A-2.1 (2026-09-18) are older than the text read, and no later copy exists, so they
 # are not a proof of that text. This file is informational and not legal advice.
 code: CA-QC
 name: {en: Québec, fr: Québec}
@@ -50,7 +50,7 @@ rows:
   - id: PRM-102
     text: {en: "The access act makes public the name and establishment address of the holder of a license that a law requires to carry on a trade or a business; a natural person's name on a building permit has no such rule. Question 1 for counsel.", fr: "La loi sur l’accès rend publics le nom et l’adresse de l’établissement du titulaire d’un permis dont la détention est requise par la loi pour exercer un commerce ou un métier; le nom d’une personne physique sur un permis de construction n’a aucune règle de ce genre. Question 1 pour les conseillers juridiques."}
     status: same
-    source: {title: "Loi sur l'accès aux documents des organismes publics et sur la protection des renseignements personnels, RLRQ, c. A-2.1, articles 54, 56 et 57", date: "2026-10-15", url: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1", archive: "https://web.archive.org/web/20261007185511/https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1"}
+    source: {title: "Loi sur l'accès aux documents des organismes publics et sur la protection des renseignements personnels, RLRQ, c. A-2.1, articles 54, 56 et 57", date: "2026-10-15", url: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1", archive: "https://web.archive.org/web/20260918195718/https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1"}
     last_checked: "2026-12-10"
   - id: PRM-113
     text: {en: "The municipal retention schedule keeps the register of construction, demolition and renovation permits permanently; the rule for permit files was not located in the text read. To be verified.", fr: "Le calendrier municipal de conservation garde en permanence le registre des permis de construction, de démolition et de rénovation; la règle des dossiers de permis n’a pas été localisée dans le texte lu. À vérifier."}

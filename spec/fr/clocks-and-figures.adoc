@@ -113,11 +113,11 @@ Deux villes ont publié des chiffres que des tiers ne pouvaient pas recalculer, 
 
 [[PRM-086]]
 *PRM-086.* Quand une règle d’un profil donne un effet au silence, l’expiration du décompte DOIT l’énoncer selon CAS-065.
-L’organisme DOIT alors consigner la décision réputée comme enregistrement de décision selon DEC-040.
+L’organisme DOIT alors consigner la décision réputée comme enregistrement de décision selon DEC-040, marqué `deemed` selon DEC-049.
 Cet enregistrement DOIT nommer l’expiration du décompte et l’ensemble scellé de la demande parmi ses intrants selon DEC-042.
 Un service de permis NE DOIT PAS écrire la décision lui-même.
 
-Le `PermitDecisionLink` de cet enregistrement DOIT fixer `deemed`, puisque la spécification sur les décisions n’a aucune marque de ce genre.
+Le `PermitDecisionLink` de cet enregistrement DOIT reprendre cette marque dans `deemed`, comme le `DecisionLink` d’une affaire le fait selon CAS-065.
 Un lien de décision qui décide d’un dossier et nomme une expiration de décompte avec un effet DOIT fixer `deemed`.
 La marque découle des faits, jamais d’une seule déclaration.
 Le titulaire DOIT pouvoir obtenir un certificat de la décision réputée quand le profil en donne un.
@@ -125,8 +125,9 @@ Une décision réputée sous un profil dont la règle ne donne aucun effet au si
 
 Les profils `core`, `ca-qc` et `ca-federal` ne donnent aucun effet au silence.
 Le permis tacite français figure comme donnée de comparaison.
-La spécification sur les décisions n’a aucune marque pour une décision réputée.
-Cette spécification demande à l’enregistrement de nommer l’expiration, et consigne la lacune.
+La spécification sur les décisions marque l’enregistrement selon DEC-049.
+La spécification sur les affaires reprend la marque sur son lien selon CAS-065.
+Le lien du permis porte la même marque : les trois enregistrements concordent.
 
 == Populations honnêtes
 
@@ -157,5 +158,6 @@ Portland excluait les soumissions différées et les programmes spécialisés de
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
+|0.2.0 |2026-12-16 |Reprend la marque de décision réputée des spécifications sur les décisions et sur les affaires.
 |0.1.0 |2026-12-11 |Première version.
 |===

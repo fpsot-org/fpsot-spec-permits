@@ -16,13 +16,14 @@ description: >-
   re-validation; notifications and calendar exports; and the jurisdiction
   profile of appointments. Instants, local date-times, time zones, durations
   and multilingual text come from the data types specification (DAT-010 to
-  DAT-034), legal sources and decision records from the decisions
-  specification (DEC-031, DEC-040), parties and postal addresses from the
-  Party model of the data models specification (DMO-040, DMO-045), and the
-  reference number, the acting party, the channel, the digest, the profile
-  source, the calendar rule, the language rule and the delivery status from
-  the applications specification (APP-010 to APP-091); this model redefines
-  none of them. Its notification class is AppointmentNotification, since the
+  DAT-034), as do the jurisdiction code, the semantic version, the language
+  tag and the profile source among the shared definitions (DAT-090 to
+  DAT-098), decision records from the decisions specification (DEC-040),
+  parties and postal addresses from the Party model of the data models
+  specification (DMO-040, DMO-045), and the reference number, the acting
+  party, the channel, the digest, the calendar rule, the language rule and
+  the delivery status from the applications specification (APP-010 to
+  APP-091); this model redefines none of them. Its notification class is AppointmentNotification, since the
   applications model already holds a class named Notification. Each element
   cites its requirement IDs. The model says nothing about storage (DMO-003).
   The service point, the resource, the availability, the slot, the booking,
@@ -31,7 +32,7 @@ description: >-
   and the calendar export are entities under DMO-021, each with its id. A
   service type, a queue, a no-show policy and a profile are published
   versioned artifacts, identified by code and version, so they have no id.
-version: 0.1.0
+version: 0.2.0
 license: Community-Spec-1.0
 prefixes:
   linkml: https://w3id.org/linkml/
@@ -44,16 +45,18 @@ default_prefix: appointments
 default_range: string
 imports:
   - linkml:types
-  # A copy of model/data-types.yaml, release v0.1.2 of the FPSOT data types specification (DMO-012).
+  # A copy of model/data-types.yaml, release v0.2.0 of the FPSOT data types specification (DMO-012).
+  # It holds JurisdictionCode, SemanticVersion, LanguageTag, ProfileSource and the other shared
+  # definitions (DAT-090).
   - imports/data-types
-  # A copy of model/decisions.yaml, release v0.2.0 of the FPSOT decisions specification, with no
+  # A copy of model/decisions.yaml, release v0.3.0 of the FPSOT decisions specification, with no
   # change (DMO-012). LinkML resolves its own import, imports/data-types, from its folder, so
   # model/imports/imports/data-types.yaml holds a second copy of the same data types file.
   - imports/decisions
-  # A copy of model/party.yaml, release v0.1.1 of the FPSOT data models specification, with no
+  # A copy of model/party.yaml, release v0.1.2 of the FPSOT data models specification, with no
   # change (DMO-012). It imports the same data types file from model/imports/imports/.
   - imports/party
-  # A copy of model/applications.yaml, release v0.1.1 of the FPSOT applications specification, with
+  # A copy of model/applications.yaml, release v0.3.0 of the FPSOT applications specification, with
   # no change. Its own imports resolve from model/imports/imports/, which holds unchanged copies of
   # the same data types, decisions and party files, and model/imports/imports/imports/ holds the
   # data types file that those copies import in turn.
@@ -72,8 +75,8 @@ types:
     pattern: "^[A-HJ-NP-Z]{1,2}$"
   TicketCode:
     typeof: string
-    description: "A ticket: the queue code and a daily number of three digits, such as B041. APT-051."
-    pattern: "^[A-HJ-NP-Z]{1,2}[0-9]{3}$"
+    description: "A ticket: the queue code and a daily number of at least three digits, padded with zeros to three, such as B041, or of four digits once the day passes 999, such as B1000. APT-051."
+    pattern: "^[A-HJ-NP-Z]{1,2}([0-9]{3}|[1-9][0-9]{3})$"
   CheckInCode:
     typeof: string
     description: "A short numeric code that staff can ask for at check-in, never the reference. APT-040."
@@ -454,19 +457,19 @@ classes:
       publishedUri: {range: uri, required: true, description: "APT-057."}
 
   Ticket:
-    description: "A walk-in or check-in visit in a queue. It holds no personal data and opens nothing online. APT-050, APT-051."
+    description: "A walk-in or check-in visit in a queue. It holds no personal data beyond the language of the person, and opens nothing online. APT-050, APT-051."
     attributes:
       id: {identifier: true, range: Uuid, description: "DMO-021."}
       servicePointId: {range: ServicePoint, required: true, description: "APT-051."}
       queueCode: {range: QueueCode, required: true, description: "APT-051."}
-      number: {range: integer, minimum_value: 0, maximum_value: 999, required: true, description: "The daily number. APT-051."}
-      code: {range: TicketCode, required: true, description: "The queue code and the number on three digits. APT-051."}
+      number: {range: integer, minimum_value: 0, maximum_value: 9999, required: true, description: "The daily number, which goes on past 999 instead of starting again. APT-051."}
+      code: {range: TicketCode, required: true, description: "The queue code and the number on three digits, or on four digits past 999. APT-051."}
       serviceDay: {range: CalendarDate, required: true, description: "The local day in the zone of the service point. APT-051."}
       issuedAt: {range: Instant, required: true, description: "APT-050."}
       issuedBy: {range: TicketIssuer, required: true, description: "APT-050."}
       bookingId: {range: Booking, description: "For a check-in ticket. APT-040."}
       priorityClass: {range: CodeValue, description: "APT-054."}
-      language: {range: LanguageTag, required: true, description: "APT-085."}
+      language: {range: LanguageTag, required: true, description: "The language in which the person is served and called, the only personal data that a ticket holds. APT-051, APT-085."}
       state: {range: TicketState, required: true, description: "APT-050."}
       history: {range: TicketStateChange, multivalued: true, inlined_as_list: true, required: true, description: "APT-050, APT-055."}
       transferredTo: {range: Ticket, description: "Required when transferred. APT-055."}
@@ -581,6 +584,7 @@ classes:
       priorityClasses: {range: ProfileCode, multivalued: true, inlined_as_list: true, description: "APT-054."}
       retentionClasses: {range: RetentionRule, multivalued: true, inlined_as_list: true, description: "APT-082."}
       noShowPolicies: {range: NoShowPolicy, multivalued: true, inlined_as_list: true, description: "APT-043."}
+      presumedReceipts: {range: PresumedReceipt, multivalued: true, inlined_as_list: true, description: "The channels on which the law of the profile presumes that a person received a notice after a period. APT-046."}
       rules: {range: ProfileRule, multivalued: true, inlined_as_list: true, description: "The other legal rules of the profile, each with its sources. APT-011."}
 
   AppointmentDefaults:
@@ -611,6 +615,13 @@ classes:
       appliesWhen: {range: MultilingualText, inlined: true, required: true, description: "APT-082."}
       appliesTo: {range: RetentionTrigger, required: true, description: "The condition that a check can test. APT-082."}
       sourceId: {range: CodeValue, description: "Absent only in core. APT-011."}
+
+  PresumedReceipt:
+    description: "A presumption of receipt that the law of a profile sets for one channel. APT-046."
+    attributes:
+      channel: {range: NotificationChannel, required: true, description: "The channel of the notice, such as post. APT-046."}
+      period: {range: Duration, required: true, description: "The time after the sending at which the law presumes the receipt. APT-046."}
+      sourceId: {range: CodeValue, required: true, description: "The id of a source of the same profile. APT-011, APT-046."}
 
   NoShowPolicy:
     description: "The data that a consequence of a no-show needs: its legal basis, its window, its excuse path and its notice. APT-043."

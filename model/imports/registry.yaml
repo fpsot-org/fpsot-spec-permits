@@ -18,9 +18,9 @@ description: >-
   entities under DMO-021, each with its id. A slot that names a profile, a
   pack, a filing type or a scheme by its code refers to a published
   versioned artifact, not to an entity, so DMO-021 does not apply to it,
-  and the classes that describe them (Profile, DomainPack and their parts)
+  and the classes that describe them (RegistryProfile, DomainPack and their parts)
   have no id.
-version: 0.1.0
+version: 0.2.0
 license: Community-Spec-1.0
 prefixes:
   linkml: https://w3id.org/linkml/
@@ -31,31 +31,16 @@ default_prefix: registry
 default_range: string
 imports:
   - linkml:types
-  # A copy of model/data-types.yaml, release v0.1.2 of the FPSOT data types specification (DMO-012).
-  # The file is identical in releases v0.1.1 and v0.1.2.
+  # A copy of model/data-types.yaml, release v0.2.0 of the FPSOT data types specification (DMO-012).
+  # It holds JurisdictionCode, OpaqueId, SemanticVersion, Sha256Digest, Verification,
+  # VisibilityClass, Any, ProfileSource and LegalSource (DAT-090).
   - imports/data-types
-  # A copy of model/party.yaml, release v0.1.0 of the FPSOT data models specification, with no
+  # A copy of model/party.yaml, release v0.1.2 of the FPSOT data models specification, with no
   # change (DMO-012). LinkML resolves its own import, imports/data-types, from its folder, so
   # model/imports/imports/data-types.yaml holds a second copy of the same data types file.
   - imports/party
 
 types:
-  SemanticVersion:
-    typeof: string
-    description: "A version number under Semantic Versioning 2.0.0, without a leading v, such as 1.2.0. REG-014, REG-101."
-    pattern: "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
-  Sha256Digest:
-    typeof: string
-    description: "A SHA-256 hash as 64 lower-case hexadecimal digits. REG-030, REG-031."
-    pattern: "^[0-9a-f]{64}$"
-  OpaqueId:
-    typeof: string
-    description: "An opaque identifier of a person or a workload, such as the sub claim of IAM-036. Never a name, an email address or a number that identifies a person. IAM-091, REG-025."
-    pattern: "^\\S{1,255}$"
-  JurisdictionCode:
-    typeof: string
-    description: "An ISO 3166-1 alpha-2 code, or an ISO 3166-2 subdivision code, such as CA or CA-QC. REG-013."
-    pattern: "^[A-Z]{2}(-[A-Z0-9]{1,3})?$"
   FieldPath:
     typeof: string
     description: "The path of a field of a class of this model or of a pack schema, as the class name, a dot and the slot names, such as Entitlement.parties.partyId. REG-070."
@@ -83,10 +68,6 @@ slots:
     description: "The id of the source, in the sources of the same profile, that sets this parameter. REG-013."
 
 classes:
-  Any:
-    class_uri: linkml:Any
-    description: "Any JSON value. Used only for the value of a field in an extract, whose type depends on the field. REG-084."
-
   RegistryContainer:
     tree_root: true
     description: >-
@@ -111,12 +92,6 @@ classes:
       same id. REG-041.
     slots: [createdByFiling, endedByFiling, validFrom, validTo]
 
-  LegalSource:
-    description: "A provision or an order, by a stable URI. REG-025, REG-093."
-    attributes:
-      uri: {range: uri, required: true, description: "A stable URI of the provision or the order, down to the article when one exists. DEC-031."}
-      citation: {pattern: "\\S", description: "The short citation as the issuer writes it, such as SOR/2025-272, s. 105."}
-
   Fraction:
     description: "A share of the whole, as two integers. REG-053."
     attributes:
@@ -135,13 +110,14 @@ classes:
     is_a: Entity
     description: >-
       One legal event in a register: an application that a party submits, an
-      act of the registrar, a correction, an order, a migration or a
-      destruction. Its content never changes once submitted. Until the filing
-      reaches a final processing status, the register sets only the three
-      statuses, completedAt, sequence, previousCommitment, changes,
-      deadlineStatus, decisionIds and updatedAt. After that status, the
-      register seals it and nothing changes, except the destruction of its
-      content and salt under REG-093. REG-020 to REG-033.
+      act of the registrar, a correction, an order, a migration, a
+      destruction or a holder declaration. Its content never changes once
+      submitted. Until the filing reaches a final processing status, the
+      register sets only the three statuses, completedAt, sequence,
+      previousCommitment, changes, deadlineStatus, decisionIds and updatedAt.
+      After that status, the register seals it and nothing changes, except
+      the destruction of its content and salt under REG-093. REG-020 to
+      REG-035.
     attributes:
       registerCode:
         range: CodeValue
@@ -221,6 +197,10 @@ classes:
       corrects:
         range: Uuid
         description: "The filing that this correction replaces. Only in the correction category. REG-027."
+      declaredFor:
+        range: RowReference
+        inlined: true
+        description: "The entitlement that a holder declaration is about. Only in the holder-declaration category, where it is required. REG-035."
       destructionTargets:
         range: DestructionTarget
         multivalued: true
@@ -576,7 +556,7 @@ classes:
 
   # ---- Published artifacts: profiles ----
 
-  Profile:
+  RegistryProfile:
     description: "A jurisdiction profile: the legal parameters of the registers of one jurisdiction, each with its source. REG-010 to REG-016."
     attributes:
       code: {range: CodeValue, required: true, description: "The code of the profile, which is also its file name."}
@@ -584,27 +564,16 @@ classes:
       title: {range: MultilingualText, inlined: true, required: true, description: "The title of the profile, in English and French."}
       jurisdiction: {range: JurisdictionCode, description: "The jurisdiction whose law the profile follows. Absent for core."}
       sources: {range: ProfileSource, multivalued: true, inlined_as_list: true, description: "The outside sources of the profile. REG-013."}
-      defaults: {range: ProfileDefaults, inlined: true, description: "Only in core: the values that apply when no other profile sets one."}
+      defaults: {range: RegistryProfileDefaults, inlined: true, description: "Only in core: the values that apply when no other profile sets one."}
       registers: {range: RegisterDeclaration, multivalued: true, inlined_as_list: true, description: "The registers that the profile declares. REG-010."}
 
-  ProfileDefaults:
+  RegistryProfileDefaults:
     description: "The defaults of the core profile. REG-016, REG-070."
     attributes:
       sealProfile: {range: SealProfile, required: true, description: "The floor of LOG-002 for every register."}
       unlistedFieldVisibility: {range: VisibilityClass, required: true, description: "The class of a field that neither the pack nor a profile lists."}
       unlistedFieldOpposable: {range: boolean, required: true, description: "Whether a field that neither the pack nor a profile lists is opposable."}
       tenancies: {range: CodeValue, multivalued: true, required: true, description: "The default tenancy codes: sole, joint and in-common. REG-053."}
-
-  ProfileSource:
-    description: "An outside source that a profile relies on, with whether the research read it. REG-013."
-    attributes:
-      id: {range: CodeValue, required: true, description: "The id that parameters of the profile cite."}
-      title: {required: true, pattern: "\\S", description: "The title of the source, as its publisher gives it."}
-      url: {range: uri, required: true, description: "The address of the source."}
-      version: {pattern: "\\S", description: "The version of the source, when it has one."}
-      date: {pattern: "\\S", description: "The date of the source, as its publisher gives it."}
-      archive: {range: uri, description: "An archived copy of the source."}
-      verification: {range: Verification, required: true, description: "Whether the research read the source at its origin."}
 
   PackReference:
     description: "The domain pack that a register uses. REG-010, REG-100."
@@ -798,6 +767,7 @@ enums:
       change: {description: "Opens and ends rows."}
       correction: {description: "Replaces the changes and the effective instant of an earlier filing. REG-027."}
       destruction: {description: "Destroys the content and the salt of earlier filings, and changes no row. REG-093."}
+      holder-declaration: {description: "Records a fact that a party of an entitlement declares about it, such as the start or the end of works, and changes no row. REG-035."}
   ProcessingStatus:
     description: "The processing status of a filing. completed, rejected and withdrawn are final. REG-024."
     permissible_values:
@@ -831,13 +801,6 @@ enums:
       effective-date: {description: "The date of effectiveAt. The default."}
       submission-date: {description: "The date of submittedAt."}
       completion-date: {description: "The date of completedAt."}
-  VisibilityClass:
-    description: "Who may see a field, from the widest to the narrowest. REG-070."
-    permissible_values:
-      public: {description: "Anyone."}
-      parties: {description: "The parties of the record and their representatives, and the agency."}
-      agency: {description: "The register body and the recipients of an access policy."}
-      restricted: {description: "Only the roles that a profile names for the purpose."}
   OmissionReason:
     description: "Why a view leaves a field out, after the exempt and unknown cases of BODS 0.4. REG-073."
     permissible_values:
@@ -863,11 +826,6 @@ enums:
     permissible_values:
       seal-log: {}
       seal-log-preserve: {}
-  Verification:
-    description: "Whether the research read a source at its origin. REG-013."
-    permissible_values:
-      read: {}
-      to-be-verified: {}
   PackStatus:
     description: "Whether a pack is published or only planned. REG-010."
     permissible_values:

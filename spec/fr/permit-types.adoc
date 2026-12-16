@@ -94,7 +94,9 @@ Chaque classe DOIT énumérer ses états par acte, ses états par le temps et se
 Le module NE DOIT PAS tenir une valeur qu’une loi fixe, selon REG-101.
 
 Le catalogue tient `issue`, `amend`, `extend`, `renew`, `transfer`, `suspend`, `reinstate`, `revoke`, `surrender` et `cancel`.
-Il tient aussi `works-started`, `works-completed`, `close-out`, `occupancy-issue`, `stop-work`, `migrate`, `correct` et `destroy`.
+Il tient aussi `close-out`, `occupancy-issue`, `stop-work`, `migrate`, `correct` et `destroy`.
+Il tient `works-started` et `works-completed` dans la catégorie `holder-declaration` de REG-035, et aucune transition ne les nomme.
+
 La classe `permit` a les états par acte `issued`, `suspended`, `revoked`, `surrendered`, `cancelled` et `closed`.
 Ses états par le temps sont `not-yet-valid`, `active`, `expired` et `lapsed`.
 Un certificat d’occupation est un droit distinct, lié à son permis par l’emplacement visé.
@@ -145,5 +147,6 @@ Les mêmes données DOIVENT alimenter la page publique et le formulaire de réce
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
+|0.2.0 |2026-12-16 |Place les deux déclarations de travaux dans la catégorie des déclarations du titulaire.
 |0.1.0 |2026-12-11 |Première version.
 |===

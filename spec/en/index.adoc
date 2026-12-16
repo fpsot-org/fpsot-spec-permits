@@ -119,14 +119,14 @@ It MUST NOT define its own.
 [cols="2,3",options="header"]
 |===
 |Part |Owner and rules
-|Instants, dates, durations, intervals, identifiers, money and geometry |Data types: DAT-010, DAT-014, DAT-023, DAT-043, DAT-050 to DAT-055, DAT-060 to DAT-066, DAT-080 to DAT-082
+|Instants, dates, durations, intervals, identifiers, money, geometry and the shared definitions of the models |Data types: DAT-010, DAT-014, DAT-023, DAT-043, DAT-050 to DAT-055, DAT-060 to DAT-066, DAT-080 to DAT-082, DAT-090 to DAT-098
 |Parties, issued identifiers, history and extensions |Data models: DMO-021 to DMO-023, DMO-040, DMO-043, DMO-044, DMO-046, DMO-050 to DMO-057
-|Entitlements, filings, assets, identifiers, encumbrances, lifecycle mechanics, visibility, extracts, retention and domain packs |Registry: REG-016, REG-021 to REG-031, REG-045, REG-046, REG-050 to REG-052, REG-055, REG-057 to REG-059, REG-061, REG-070 to REG-077, REG-080 to REG-084, REG-090 to REG-094, REG-100 to REG-106
+|Entitlements, filings, assets, identifiers, encumbrances, lifecycle mechanics, visibility, extracts, retention and domain packs |Registry: REG-016, REG-021 to REG-031, REG-035, REG-045, REG-046, REG-050 to REG-052, REG-055, REG-057 to REG-059, REG-061, REG-070 to REG-077, REG-080 to REG-084, REG-090 to REG-094, REG-100 to REG-106
 |File states, requests for information, clocks, calendars, attachments, representation, status projection and notifications |Applications: APP-030 to APP-032, APP-037, APP-050 to APP-057, APP-060 to APP-066, APP-070 to APP-074, APP-080 to APP-088, APP-101
 |Cases, clocks, notices of intent, exhibits, consultation tasks and links |Case: CAS-020, CAS-024, CAS-030, CAS-037, CAS-038, CAS-060 to CAS-067, CAS-070 to CAS-076, CAS-083, CAS-100 to CAS-102
 |Fee schedules, quotes, orders, refunds and remissions |Fees: FEE-020 to FEE-030, FEE-040, FEE-045, FEE-060 to FEE-066
 |Service points, resources, service types and bookings |Appointments: APT-020 to APT-023, APT-035 to APT-038, APT-041, APT-095
-|Decision records, legal sources, parameters, reasons and notices |Decisions: DEC-024, DEC-031, DEC-037, DEC-040 to DEC-046, DEC-050 to DEC-057
+|Decision records, legal sources, parameters, reasons and notices |Decisions: DEC-024, DEC-031, DEC-037, DEC-040 to DEC-046, DEC-049, DEC-050 to DEC-057
 |Service request issues, handoffs, reporter privacy and open data |Service requests: SRQ-038, SRQ-057, SRQ-073, SRQ-077, SRQ-081, SRQ-084
 |Concept schemes, mappings and their files |Vocabularies: VOC-001 to VOC-008, VOC-010, VOC-011, VOC-030 to VOC-037, VOC-041, VOC-042, VOC-050 to VOC-053
 |Interfaces, idempotency, errors and events |RESTful API: API-019, API-049, API-060, API-092, API-093, API-100 to API-104
@@ -140,13 +140,19 @@ It MUST NOT define its own.
 The model in `model/permits.yaml` imports unchanged copies of eight models.
 They are the models of the data types, the party, the decisions and the applications.
 The others are the models of the registry, the fees, the appointments and the case.
-Thirteen names appear in two or more of them with different definitions and the same meaning.
-They are `Any`, `LegalSource`, `Profile`, `ProfileDefaults`, `ProfileSource`, `Verification`, `JurisdictionCode`, `VisibilityClass`, `OpaqueId`, `SemanticVersion`, `Sha256Digest`, `MonthDay` and `LanguageTag`.
+The shared definitions of the models live in the data types model, under DAT-090 to DAT-098.
+They include `SemanticVersion`, `JurisdictionCode`, `OpaqueId`, `Verification`, `ProfileSource` and `LegalSource`, which the permits model uses.
 
-The permits model MUST NOT range a slot over one of the thirteen.
+The permits model MUST NOT define a name that an imported model defines.
+It MUST NOT define a bare `Profile` or `ProfileDefaults`, nor range a slot over one of them.
 It MUST NOT define `Condition`, `Deadline` or `Notice`, which the registry and decisions models hold.
 It names its own classes with a prefix, such as `PermitProfile`, `PermitType` and `PermitCondition`.
-The check of `examples/check-examples.py` lists the thirteen and refuses any other name defined twice.
+
+Each imported model once gave its own profile one of the two bare names.
+Each now carries the prefix of its specification.
+The two names stay in the check of `examples/check-examples.py` as a regression check.
+The check also refuses a name of the permits model that an import defines.
+It refuses any name defined twice with different content.
 
 == Versions and conformance testing
 
@@ -186,6 +192,7 @@ The rules come in twelve parts, and two informative pages follow them.
 This specification builds on other {abbr-fpsot} specifications, and cites their rules by number.
 
 * The registry specification sets the entitlement under REG-057, the filing under REG-021 and the lifecycle under REG-045.
+It sets the holder declaration under REG-035.
 It sets the asset under REG-050, the encumbrance under REG-059, the extract under REG-084 and the domain pack under REG-100.
 * The applications specification sets the file states under APP-030, the requests for information under APP-050 and the clocks under APP-054.
 It sets representation under APP-070 to APP-074 and notifications under APP-084 to APP-087.
@@ -194,17 +201,20 @@ It sets the notice of intent under CAS-066.
 * The fees specification sets the fee item under FEE-022, the order under FEE-040 and its status under FEE-045.
 * The appointments specification sets the booking under APT-035 and its key under APT-038.
 * The decisions specification sets the result under DEC-024, the legal source under DEC-031 and the record under DEC-040.
+It sets the deemed mark under DEC-049.
 * The service requests specification sets the handoff under SRQ-038 and the export declaration under SRQ-084.
+* The integrations specification maps an export to an open dataset under INT-092.
+It maps the refresh to the codes of a portal under INT-096.
 * The vocabularies specification sets the concept schemes under VOC-001 to VOC-005, and their mappings under VOC-041 and VOC-042.
 * The RESTful API specification sets idempotency under API-060, and events under API-100 to API-104.
 * The naming specification sets the names of fields, events and codes, under NAM-010, NAM-050 and NAM-060.
 
 This release cites these versions of the other specifications.
 
-* Registry v0.1.0, applications v0.2.0, case v0.1.0, fees v0.1.0, appointments v0.1.0 and service requests v0.1.0.
-* Decisions v0.2.0, data types v0.1.2 and data models v0.1.1.
-The model imports the applications v0.1.1 copy that the case and appointments models import.
-Every path then resolves to the same content.
+* Registry v0.2.0, applications v0.3.0, case v0.2.0, fees v0.2.0, appointments v0.2.0 and service requests v0.2.0.
+* Decisions v0.3.0, data types v0.2.0 and data models v0.1.2.
+The model imports their models, and every path resolves to the same content.
+* Integrations v0.1.0.
 * Vocabularies v0.1.0, RESTful API v0.2.0, identity v0.1.0 and observability v0.1.1.
 * Signed records v0.1.1 and testing v0.1.1.
 * Accessibility v0.1.1 and internationalization v0.1.3.
@@ -264,5 +274,6 @@ The model follows link:https://linkml.io/linkml/[LinkML], and the events follow 
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.2.0 |2026-12-16 |Takes the shared definitions from the data types model, and cites the new versions of the imported models.
 |0.1.0 |2026-12-11 |First version.
 |===

@@ -88,7 +88,9 @@ Each class MUST list its act-driven states, its time-driven states and its trans
 The pack MUST NOT hold a value that a law sets, under REG-101.
 
 The catalog holds `issue`, `amend`, `extend`, `renew`, `transfer`, `suspend`, `reinstate`, `revoke`, `surrender` and `cancel`.
-It also holds `works-started`, `works-completed`, `close-out`, `occupancy-issue`, `stop-work`, `migrate`, `correct` and `destroy`.
+It also holds `close-out`, `occupancy-issue`, `stop-work`, `migrate`, `correct` and `destroy`.
+It holds `works-started` and `works-completed` in the category `holder-declaration` of REG-035, and no transition names them.
+
 The class `permit` has the act-driven states `issued`, `suspended`, `revoked`, `surrendered`, `cancelled` and `closed`.
 Its time-driven states are `not-yet-valid`, `active`, `expired` and `lapsed`.
 An occupancy certificate is a separate entitlement, linked to its permit through the subject.
@@ -138,5 +140,6 @@ The same data MUST feed the public page and the intake form.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.2.0 |2026-12-16 |Puts the two works declarations in the category of the holder declarations.
 |0.1.0 |2026-12-11 |First version.
 |===

@@ -3,7 +3,11 @@
 # Tests examples/check-examples.py: the repository passes, and each broken copy fails
 # for the reason that its case names. Each case copies the files that the check reads,
 # breaks one rule, and expects the check to report that rule. When linkml-validate is on
-# the PATH, the examples and the profiles are also validated against the LinkML model.
+# the PATH, the examples, the profiles and the pack are also validated against the LinkML model.
+#
+# FPSOT_EXAMPLE_TOOLS=required, which the action setup-example-tools of fpsot-org/GitHub-Actions
+# sets in CI, makes a missing LinkML, rdflib or pyshacl fail the run. Without it, as on a
+# workstation, the steps that need a missing tool are skipped with a note.
 set -uo pipefail
 here=$(cd "$(dirname "$0")/.." && pwd)
 check="$here/examples/check-examples.py"
@@ -11,25 +15,35 @@ fail=0
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
+missing=""
+command -v linkml-validate >/dev/null 2>&1 || missing="$missing linkml-validate"
+python3 -c 'import rdflib' >/dev/null 2>&1 || missing="$missing rdflib"
+python3 -c 'import pyshacl' >/dev/null 2>&1 || missing="$missing pyshacl"
+if [ -n "$missing" ] && [ "${FPSOT_EXAMPLE_TOOLS:-}" = required ]; then
+  echo "FAIL: FPSOT_EXAMPLE_TOOLS=required, but these tools are missing:$missing"
+  echo "Install them with the action setup-example-tools of fpsot-org/GitHub-Actions, or unset the variable."
+  exit 1
+fi
+
 if ! python3 -I "$check" "$here"; then
   echo "FAIL: the repository itself does not pass"; fail=1
 fi
 
+# LinkML validation against the model. A field inspection booked as a full booking of the
+# appointments model (gap 3) is validated against the imported appointments model.
 if command -v linkml-validate >/dev/null 2>&1; then
-  for f in "$here"/examples/*/permits.json; do
-    if ! out=$(linkml-validate -s "$here/model/permits.yaml" -C PermitContainer "$f" 2>&1); then
-      echo "FAIL: linkml-validate ${f#"$here"/}:"; echo "$out" | head -5; fail=1
+  lfail=0
+  lv() {
+    local out
+    if ! out=$(linkml-validate -s "$1" -C "$2" "$3" 2>&1); then
+      echo "FAIL: linkml-validate $2 ${3#"$here"/}:"; echo "$out" | head -5; lfail=1
     fi
-  done
-  for f in "$here"/profiles/*.yaml "$here"/examples/*/profile-*.yaml; do
-    if ! out=$(linkml-validate -s "$here/model/permits.yaml" -C PermitProfile "$f" 2>&1); then
-      echo "FAIL: linkml-validate ${f#"$here"/}:"; echo "$out" | head -5; fail=1
-    fi
-  done
-  if ! out=$(linkml-validate -s "$here/model/permits.yaml" -C DomainPack "$here/packs/permits.yaml" 2>&1); then
-    echo "FAIL: linkml-validate packs/permits.yaml:"; echo "$out" | head -5; fail=1
-  fi
-  [ $fail -eq 0 ] && echo "ok: linkml-validate accepts the examples, the profiles and the pack"
+  }
+  for f in "$here"/examples/*/permits.json; do lv "$here/model/permits.yaml" PermitContainer "$f"; done
+  for f in "$here"/profiles/*.yaml "$here"/examples/*/profile-*.yaml; do lv "$here/model/permits.yaml" PermitProfile "$f"; done
+  lv "$here/model/permits.yaml" DomainPack "$here/packs/permits.yaml"
+  for f in "$here"/examples/*/appointments.json; do lv "$here/model/imports/appointments.yaml" AppointmentsContainer "$f"; done
+  if [ $lfail -eq 0 ]; then echo "ok: linkml-validate accepts the examples, the profiles, the pack and the full bookings"; else fail=1; fi
 else
   echo "note: linkml-validate is not installed, so only the structural check runs"
 fi
@@ -75,7 +89,7 @@ WW, CM, PE, FT, PS = 'examples/work-without-permit/', 'examples/clock-and-measur
 D = 'permits.json'
 CORE, QCP, FRP = 'profiles/core.yaml', 'profiles/ca-qc.yaml', FT + 'profile-fr-comparison.yaml'
 def closeout(d, reason, at, role='staff', **extra):
-    e = d['entitlements'][0]; f = json.loads(json.dumps(d['filings'][-1])); n = len(d['filings']) + 1
+    e = d['entitlements'][0]; f = json.loads(json.dumps(d['filings'][0])); n = len(d['filings']) + 1
     f.update({'id': '019b000d-0000-7000-8000-00000000009' + str(n), 'filingType': 'close-out', 'sequence': n, 'submittedAt': at, 'effectiveAt': at, 'completedAt': at, 'decisionIds': [d['decisions'][0]['id']]})
     f['changes'] = {'ends': [{'kind': 'entitlement', 'entityId': e['id']}], 'opens': {'entitlements': [dict(e, lifecycleState='closed')]}}
     d['filings'].append(f); e['lifecycleState'] = 'closed'
@@ -119,7 +133,7 @@ case_fails completed-with-outstanding-inspection 'as completed while 1 required 
 case_fails completed-without-passed-final 'required stage final neither passed nor was waived by a decision record \(PRM-039\)' \
   'd = rj(QC + D); d["inspections"][3]["result"] = "not-passed"; d["inspections"][3]["nextStep"] = "re-inspection"; wj(QC + D, d)'
 case_fails close-out-with-open-life-safety-deficiency 'while the life-safety deficiency vapor-barrier-gap is open \(PRM-039, PRM-070\)' \
-  'd = rj(IS + D); x = d["deficiencies"][0]; x["state"] = "open"; [x.pop(k, None) for k in ("clearedByInspectionId", "clearedAt")]; e = d["entitlements"][0]; f = json.loads(json.dumps(d["filings"][1])); f.update({"id": "019b000d-0000-7000-8000-000000000099", "filingType": "close-out", "sequence": 3, "submittedAt": "2026-08-10T14:00:00Z", "effectiveAt": "2026-08-10T14:00:00Z", "completedAt": "2026-08-10T14:00:00Z"}); f["changes"]["opens"]["entitlements"][0]["lifecycleState"] = "closed"; d["filings"].append(f); e["lifecycleState"] = "closed"; d["closeOuts"] = [{"id": "019b000f-0000-7000-8000-000000000099", "createdAt": "2026-08-10T14:00:00Z", "updatedAt": "2026-08-10T14:00:00Z", "entitlementId": e["id"], "filingId": f["id"], "reason": "completed", "at": "2026-08-10T14:00:00Z", "actor": {"actorId": "agent-permis-0042", "role": "staff"}, "planId": d["plans"][0]["id"]}]; wj(IS + D, d)'
+  'd = rj(IS + D); x = d["deficiencies"][0]; x["state"] = "open"; [x.pop(k, None) for k in ("clearedByInspectionId", "clearedAt")]; e = d["entitlements"][0]; f = json.loads(json.dumps(d["filings"][0])); f.update({"id": "019b000d-0000-7000-8000-000000000099", "filingType": "close-out", "sequence": 3, "submittedAt": "2026-08-10T14:00:00Z", "effectiveAt": "2026-08-10T14:00:00Z", "completedAt": "2026-08-10T14:00:00Z"}); f["changes"]["opens"]["entitlements"][0]["lifecycleState"] = "closed"; d["filings"].append(f); e["lifecycleState"] = "closed"; d["closeOuts"] = [{"id": "019b000f-0000-7000-8000-000000000099", "createdAt": "2026-08-10T14:00:00Z", "updatedAt": "2026-08-10T14:00:00Z", "entitlementId": e["id"], "filingId": f["id"], "reason": "completed", "at": "2026-08-10T14:00:00Z", "actor": {"actorId": "agent-permis-0042", "role": "staff"}, "planId": d["plans"][0]["id"]}]; wj(IS + D, d)'
 case_fails blocking-condition-not-discharged 'condition fence-screen that blocks close-out is open \(PRM-039, PRM-056\)' \
   'd = rj(QC + D); c = d["conditions"][0]; c["state"] = "open"; c["stateHistory"] = c["stateHistory"][:1]; c["effect"] = "blocks-close-out"; wj(QC + D, d)'
 case_fails occupancy-as-permit-state 'stores the lifecycle state occupancy: a time-driven state is computed at query time' \
@@ -193,7 +207,7 @@ case_fails unrequested-inspection-passes-final 'required stage final was passed 
 case_fails stage-inspection-without-checklist-whatever-origin 'names a stage and records no approved document set or no checklist, whatever its origin \(PRM-065\)' \
   'd = rj(QC + D); i = d["inspections"][2]; i["origin"] = "unrequested"; [i.pop(k) for k in ("requestedBy", "requestedAt", "checklist")]; wj(QC + D, d)'
 case_fails inspection-on-expired-permit-without-reason 'took place while the permit was expired, with no recorded reason \(PRM-062\)' \
-  'd = rj(QC + D); d["entitlements"][0]["validity"]["end"] = "2026-05-01"; [e.__setitem__("validity", {"start": "2026-03-02", "end": "2026-05-01"}) for f in d["filings"] for e in f["changes"].get("opens", {}).get("entitlements", []) if e["entitlementClass"] == "permit"]; wj(QC + D, d)'
+  'd = rj(QC + D); d["entitlements"][0]["validity"]["end"] = "2026-05-01"; [e.__setitem__("validity", {"start": "2026-03-02", "end": "2026-05-01"}) for f in d["filings"] for e in f.get("changes", {}).get("opens", {}).get("entitlements", []) if e["entitlementClass"] == "permit"]; wj(QC + D, d)'
 case_fails dwelling-inspection-without-consent-or-warrant 'entered a dwelling while the entry power lcv-411 of the profile is to be verified on dwellings, and records neither the consent of the occupant nor a warrant \(PRM-064\)' \
   'd = rj(QC + D); d["inspections"][0]["dwelling"] = True; wj(QC + D, d)'
 case_fails inspection-without-requester 'records no requester or no request instant \(PRM-063\)' \
@@ -345,6 +359,57 @@ case_fails weak-digest 'names a weak digest: MD5 and SHA-1 are not used at all \
 case_fails real-domain-in-example 'which is not a domain reserved for documentation \(PRM-115\)' \
   'd = rj(PE + D); d["exportRows"][0]["link"] = "https://permits.somecity.ca/PC-2026-0005"; wj(PE + D, d)'
 
+# Consolidation round: the shared definitions of the models (PRM-005).
+case_fails model-defines-bare-profile 'the permits model defines Profile, a bare profile name that each specification prefixes \(PRM-005\)' \
+  'm = ry("model/permits.yaml"); m["classes"]["Profile"] = {"description": "A profile."}; wy("model/permits.yaml", m)'
+case_fails model-ranges-bare-profile-defaults 'ranges over ProfileDefaults, a bare profile name that no specification defines any more \(PRM-005\)' \
+  'm = ry("model/permits.yaml"); m["classes"]["PermitProfile"]["attributes"]["defaults"]["range"] = "ProfileDefaults"; wy("model/permits.yaml", m)'
+case_fails model-redefines-shared-type 'the permits model defines SemanticVersion, which an imported model also defines \(PRM-005\)' \
+  'm = ry("model/permits.yaml"); m["types"]["SemanticVersion"] = {"typeof": "string", "pattern": "^[0-9.]+$"}; wy("model/permits.yaml", m)'
+
+# Works started and works completed as holder declarations of REG-035 (PRM-034).
+case_fails works-started-as-change 'filing 2 \(works-started\) has the category change, while the catalog of the pack gives holder-declaration \(PRM-034, REG-021\)' \
+  'd = rj(QC + D); d["filings"][1]["category"] = "change"; wj(QC + D, d)'
+case_fails declaration-restates-permit 'filing 3 \(works-completed\) is a holder declaration and opens, ends or restates a row \(PRM-034, REG-035\)' \
+  'd = rj(QC + D); f = d["filings"][2]; f["changes"] = {"ends": [f["declaredFor"]]}; wj(QC + D, d)'
+case_fails declaration-without-permit 'filing 2 \(works-started\) is a holder declaration and names no entitlement of the example in declaredFor \(PRM-034, REG-035\)' \
+  'd = rj(QC + D); del d["filings"][1]["declaredFor"]; wj(QC + D, d)'
+case_fails declaration-by-another-party 'filing 2 \(works-started\) is declared on behalf of a party that the permit does not name \(PRM-034, REG-035\)' \
+  'd = rj(QC + D); d["filings"][1]["onBehalfOfPartyId"] = d["organizations"][0]["id"]; wj(QC + D, d)'
+case_fails declaration-in-a-transition 'a transition of permit names the holder declaration works-started: a declaration changes no state \(PRM-034, REG-035\)' \
+  'p = ry("packs/permits.yaml"); c = p["entitlementClasses"][0]; c["transitions"].append({"from": "issued", "to": "issued", "filingType": "works-started"}); wy("packs/permits.yaml", p)'
+case_fails backdated-works-started-after-lapse 'gives the computed state active while the dates and the lapse rules at 2026-09-01T05:00:00Z give lapsed \(PRM-032, PRM-101\)' \
+  'd = rj(PE + D); f = d["filings"].pop(1); f.update({"submittedAt": "2026-08-01T13:00:00Z", "completedAt": "2026-08-01T13:00:00Z", "createdAt": "2026-08-01T13:00:00Z", "updatedAt": "2026-08-01T13:00:00Z", "sequence": 3}); d["filings"][1]["sequence"] = 2; d["filings"].append(f); d["inspections"] = []; p = d["plans"][0]; p["requiredStages"][0] = {"stageCode": "footings", "status": "outstanding", "expectedBy": "2026-05-15"}; p["outstandingRequiredCount"] = 4; p["nextExpectedEvent"] = "footings"; p["nextExpectedBy"] = "2026-05-15"; [r.update({"outstandingRequiredInspections": 4, "inspectionProgress": "not-started"}) for r in d["exportRows"][:2]]; wj(PE + D, d)'
+
+# Deferred checks of the first review: overrides, discharges, adverse acts and the inspector id.
+case_fails override-by-own-inspector 'was overridden by its own inspector: an inspector never overrides alone \(PRM-072\)' \
+  'd = rj(IS + D); d["overrides"][0]["actor"]["actorId"] = "inspecteur-0107"; wj(IS + D, d)'
+case_fails discharge-decision-without-condition 'moved to discharged on a decision record that does not name the condition among its input facts \(PRM-055, DEC-042\)' \
+  'd = rj(QC + D); x = d["conditions"][0]; k = next(k for k in d["decisions"] if k["id"] == x["stateHistory"][2]["decisionId"]); k["inputFactRefs"] = [r for r in k["inputFactRefs"] if r["kind"] != "condition"]; wj(QC + D, d)'
+case_fails suspension-on-a-grant 'rests on a decision with the result kind decided and the outcome granted, which is not adverse \(PRM-038, CAS-066\)' \
+  'd = rj(PS + D); a = d["adverseActs"][0]; k = next(k for k in d["decisions"] if k["id"] == a["decisionId"]); k["outcome"] = "granted"; wj(PS + D, d)'
+case_fails adverse-act-type-without-full-grants 'acts on a permit whose type lists no full-grant outcomes, so its adversity cannot be derived \(PRM-038, CAS-066\)' \
+  'd = rj(PS + D); del d["permitTypes"][0]["fullGrantOutcomes"]; wj(PS + D, d)'
+case_fails suspension-on-a-reinstatement 'rests on a decision with the result kind decided and the outcome reinstated, which is not adverse \(PRM-038, CAS-066\)' \
+  'd = rj(PS + D); a = d["adverseActs"][0]; k = next(k for k in d["decisions"] if k["id"] == a["decisionId"]); k["outcome"] = "reinstated"; wj(PS + D, d)'
+case_passes issue-inspection-on-suspended-permit \
+  'd = rj(PS + D); i = d["inspections"][1]; del i["accessReason"]; i["origin"] = "complaint"; i.pop("caseId", None); i["issuePublicId"] = "7c9e6679-7425-40de-944b-e07fc1f90ae7"; wj(PS + D, d)'
+case_fails inspector-id-not-a-code 'inspectorId has .Gagnon., which does not match the pattern' \
+  'd = rj(KA + D); d["inspections"][0]["inspectorId"] = "Gagnon"; wj(KA + D, d)'
+
+# A plan with no declared work period (PRM-074), the refresh of an export (PRM-100), an inspection that a
+# service request handed off (PRM-063) and a field inspection booked in full (PRM-062, gap 3).
+case_fails plan-dates-without-work-period 'gives an expected date while the holder declared no work period \(PRM-074\)' \
+  'd = rj(PE + D); del d["plans"][0]["declaredWorkPeriod"]; wj(PE + D, d)'
+case_fails export-refresh-not-a-code 'refresh has .weekly., which is not a value of any of Duration, PermitExportRefresh' \
+  'd = rj(PE + D); d["exportDeclarations"][0]["refresh"] = "weekly"; wj(PE + D, d)'
+case_fails complaint-inspection-without-case-or-issue 'has the origin complaint and names no case of the example, nor a permit and the issue that handed it off \(PRM-063, PRM-094\)' \
+  'd = rj(QC + D); i = json.loads(json.dumps(d["inspections"][0])); [i.pop(k) for k in ("stageCode", "approvedDocumentSet", "checklist")]; i.update({"id": "019b0008-0000-7000-8000-000000000099", "origin": "complaint", "performedAt": "2026-05-20T14:00:00Z", "recordedAt": "2026-05-20T14:00:00Z", "createdAt": "2026-05-20T14:00:00Z", "updatedAt": "2026-05-20T14:00:00Z"}); d["inspections"].append(i); wj(QC + D, d)'
+case_fails issue-on-a-stage-inspection 'names a service request issue and has the origin permit-stage, not complaint \(PRM-063, SRQ-038\)' \
+  'd = rj(QC + D); d["inspections"][0]["issuePublicId"] = "5b0e1c2a-7d3f-4e8a-9b6c-1f2e3d4c5b6a"; wj(QC + D, d)'
+case_fails booking-link-differs-from-booking 'gives state fulfilled, while its booking in examples/quebec-construction-permit/appointments.json gives no-show \(PRM-062, APT-035\)' \
+  'a = rj(QC + "appointments.json"); a["bookings"][0]["state"] = "no-show"; wj(QC + "appointments.json", a)'
+
 # Changes that the rules allow.
 case_passes final-stage-waived-by-decision \
   'd = rj(QC + D); p = d["plans"][1]; p["requiredStages"][3] = {"stageCode": "final", "status": "waived", "waivedByDecisionId": d["decisions"][3]["id"]}; d["inspections"] = d["inspections"][:3]; d["bookings"] = d["bookings"][:3]; del d["closeOuts"][0]["finalInspectionId"]; os.remove(QC + "events/inspection-recorded.json"); wj(QC + D, d)'
@@ -354,6 +419,15 @@ case_passes stage-override-by-supervisor-kept \
   'd = rj(IS + D); d["overrides"][0]["note"] = "Report filed."; wj(IS + D, d)'
 case_passes late-entry-marked \
   'd = rj(QC + D); i = d["inspections"][0]; i["recordedAt"] = "2026-04-17T09:00:00Z"; i["updatedAt"] = i["recordedAt"]; i["lateEntry"] = True; wj(QC + D, d)'
+
+case_passes export-refresh-irregular \
+  'd = rj(PE + D); d["exportDeclarations"][0]["refresh"] = "irregular"; wj(PE + D, d)'
+case_passes plan-without-work-period \
+  'd = rj(QC + D); [(p.pop("declaredWorkPeriod"), p.pop("nextExpectedBy", None), [s.pop("expectedBy", None) for s in p["requiredStages"]]) for p in d["plans"]]; wj(QC + D, d)'
+case_passes complaint-inspection-handed-off-by-issue \
+  'd = rj(QC + D); i = json.loads(json.dumps(d["inspections"][0])); [i.pop(k) for k in ("stageCode", "approvedDocumentSet", "checklist")]; i.update({"id": "019b0008-0000-7000-8000-000000000099", "origin": "complaint", "issuePublicId": "5b0e1c2a-7d3f-4e8a-9b6c-1f2e3d4c5b6a", "performedAt": "2026-05-20T14:00:00Z", "recordedAt": "2026-05-20T14:00:00Z", "createdAt": "2026-05-20T14:00:00Z", "updatedAt": "2026-05-20T14:00:00Z"}); d["inspections"].append(i); wj(QC + D, d)'
+case_passes backdated-works-started-within-period \
+  'd = rj(PE + D); f = d["filings"][1]; f.update({"effectiveAt": "2026-04-06T12:00:00Z"}); wj(PE + D, d)'
 
 if [ $fail -ne 0 ]; then
   echo "FAIL: at least one check of the examples failed"

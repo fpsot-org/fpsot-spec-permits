@@ -20,6 +20,10 @@
       "applicationService": "parks-development-permit-application",
       "formVersion": "2026-01",
       "grantDecisionType": "permit-grant",
+      "fullGrantOutcomes": [
+        "granted",
+        "reinstated"
+      ],
       "requiredDocuments": [
         {
           "code": "site-plan",
@@ -276,7 +280,7 @@
       "updatedAt": "2025-06-02T13:00:00Z",
       "registerCode": "parc-exemple-permits",
       "filingType": "works-started",
-      "category": "change",
+      "category": "holder-declaration",
       "sequence": 2,
       "submittedAt": "2025-06-02T13:00:00Z",
       "effectiveAt": "2025-06-02T13:00:00Z",
@@ -289,45 +293,9 @@
       "authority": {
         "kind": "own-behalf"
       },
-      "changes": {
-        "ends": [
-          {
-            "kind": "entitlement",
-            "entityId": "019b0003-0000-7000-8000-000000000012"
-          }
-        ],
-        "opens": {
-          "entitlements": [
-            {
-              "id": "019b0003-0000-7000-8000-000000000012",
-              "entitlementClass": "permit",
-              "number": {
-                "scheme": "permit-number",
-                "value": "PA-2025-0012",
-                "searchKey": "PA20250012"
-              },
-              "validity": {
-                "start": "2025-05-05",
-                "end": "2027-05-05"
-              },
-              "lifecycleState": "issued",
-              "parties": [
-                {
-                  "partyId": "019b0001-0000-7000-8000-000000000005",
-                  "role": "holder"
-                }
-              ],
-              "assetIds": [
-                "019b0002-0000-7000-8000-000000000011"
-              ],
-              "conditions": [
-                {
-                  "code": "building-code-conformity"
-                }
-              ]
-            }
-          ]
-        }
+      "declaredFor": {
+        "kind": "entitlement",
+        "entityId": "019b0003-0000-7000-8000-000000000012"
       }
     },
     {
@@ -697,6 +665,10 @@
         {
           "kind": "notice-of-intent",
           "id": "019b0016-0000-7000-8000-000000000001"
+        },
+        {
+          "kind": "condition",
+          "id": "019b0006-0000-7000-8000-000000000003"
         }
       ]
     },

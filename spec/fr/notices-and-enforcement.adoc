@@ -78,7 +78,8 @@ Le quatrième est un enregistrement de décision de ne pas poursuivre.
 
 Le dossier du permis NE DOIT PAS tenir l’identité de l’auteur du signalement.
 Il nomme le problème par son identifiant public seulement, selon SRQ-073 et SRQ-077.
-La spécification sur les requêtes de service n’a aucune transmission du genre inspection, et aucune n’est nécessaire.
+Un signalement sur des travaux visés par un permis existant peut plutôt être transmis avec le type `inspection` de SRQ-038.
+L’inspection nomme alors le permis et le problème selon PRM-063, et n’ouvre aucune affaire.
 Une inspection sans permis ni affaire n’a aucun titulaire.
 Une surcharge pour travaux sans permis est un élément de frais du profil selon FEE-022.
 
@@ -131,5 +132,6 @@ Le dossier du permis garde l’identifiant et la vérification, et le registre g
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
+|0.2.0 |2026-12-16 |Renvoie à la transmission de type inspection de la spécification sur les requêtes de service.
 |0.1.0 |2026-12-11 |Première version.
 |===

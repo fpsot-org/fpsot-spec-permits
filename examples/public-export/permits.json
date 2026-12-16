@@ -402,7 +402,7 @@
       "updatedAt": "2026-04-20T13:00:00Z",
       "registerCode": "saint-exemple-permits",
       "filingType": "works-started",
-      "category": "change",
+      "category": "holder-declaration",
       "sequence": 2,
       "submittedAt": "2026-04-20T13:00:00Z",
       "effectiveAt": "2026-04-20T13:00:00Z",
@@ -415,41 +415,9 @@
       "authority": {
         "kind": "own-behalf"
       },
-      "changes": {
-        "ends": [
-          {
-            "kind": "entitlement",
-            "entityId": "019b0003-0000-7000-8000-000000000009"
-          }
-        ],
-        "opens": {
-          "entitlements": [
-            {
-              "id": "019b0003-0000-7000-8000-000000000009",
-              "entitlementClass": "permit",
-              "number": {
-                "scheme": "permit-number",
-                "value": "PC-2026-0005",
-                "searchKey": "PC20260005"
-              },
-              "validity": {
-                "start": "2026-04-01",
-                "end": "2027-04-01"
-              },
-              "lifecycleState": "issued",
-              "parties": [
-                {
-                  "partyId": "019b0001-0000-7000-8000-000000000011",
-                  "role": "holder"
-                }
-              ],
-              "assetIds": [
-                "019b0002-0000-7000-8000-000000000008",
-                "019b0002-0000-7000-8000-000000000009"
-              ]
-            }
-          ]
-        }
+      "declaredFor": {
+        "kind": "entitlement",
+        "entityId": "019b0003-0000-7000-8000-000000000009"
       }
     },
     {

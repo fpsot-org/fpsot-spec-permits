@@ -26,7 +26,7 @@ Each requirement has an ID from `PRM-001` to `PRM-116`.
 * Record public notices, hand non-compliance and 311 reports to cases, link appeals, name parties by id (PRM-090 to PRM-096).
 * Publish a nameless export under a declaration, with mappings that claim no conformance (PRM-100 to PRM-106).
 * Offer interfaces that never delete, send the events, keep an append-only history, migrate with the whole record, test on synthetic fixtures and give holders their view (PRM-110 to PRM-116).
-* Run `bash examples/test-examples.sh` to check the example files, after `pip install --require-hashes -r examples/requirements.txt`.
+* Run `bash examples/test-examples.sh` to check the example files, after `pip install --require-hashes -r examples/requirements.txt`. With LinkML, rdflib and pyshacl installed, it also validates the examples against the model and checks the concept schemes; CI installs them with the action `setup-example-tools` and fails when one is missing.
 
 == Adopt this spec
 

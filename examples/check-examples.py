@@ -14,9 +14,9 @@ It runs three kinds of checks, and reports every failure with the rule it breaks
   enumerations, lists and inheritance). It is not a LinkML validator; examples/test-examples.sh
   also runs linkml-validate when it is installed. Events are checked against the JSON Schemas of
   their types. The concept schemes in vocabularies/ must hold the same codes as the enumerations of
-  the model. Thirteen names are defined differently in two or more imported models; the check
-  tolerates those and refuses any other name defined twice, and refuses a slot of the permits model
-  that ranges over one of the thirteen (PRM-005).
+  the model. The check refuses a name defined twice with different content, a name of the permits
+  model that an imported model also defines, and a definition of, or a slot that ranges over, a
+  bare Profile or ProfileDefaults (PRM-005).
 - Integrity: no file names MD5 or SHA-1; links and telephone numbers in the examples are synthetic,
   apart from the texts of law that the profiles cite; no record names a reporter.
 - Structural checks of the rules: the core profile holds no value of a law, and every other
@@ -69,9 +69,10 @@ REPORTER_KEY = re.compile(r"(?i)(reporter|complainant|plaignant|informant)")
 NAME_KEY = re.compile(r"(?i)(^|[^a-z])(name|nom)($|[A-Z])|fullName|holderName|ownerName|applicantName")
 STATUS_KEY = re.compile(r"(?i)^(status|statut|permitStatus|currentStatus)$")
 
-# The thirteen names that two or more imported models define differently (PRM-005).
-SHARED_NAMES = {"Any", "LegalSource", "Profile", "ProfileDefaults", "ProfileSource", "Verification", "JurisdictionCode",
-                "VisibilityClass", "OpaqueId", "SemanticVersion", "Sha256Digest", "MonthDay", "LanguageTag"}
+# Bare names that each imported model once gave its own profile; since the consolidation of the
+# models, each specification prefixes them, and this model never defines nor ranges over them
+# (PRM-005). A regression check: no imported model defines them any more.
+SHARED_NAMES = {"Profile", "ProfileDefaults"}
 NEVER_DEFINED = {"Condition", "Deadline", "Notice"}
 # Values of a law that only a jurisdiction profile may hold (PRM-012).
 LAW_KEYS = ("sources", "jurisdiction", "calendars", "registers", "decisionRules", "preconditions", "validityTerms", "lapseRules",
@@ -140,6 +141,7 @@ class Model:
         self.types, self.classes, self.enums = {}, {}, {}
         self.seen = set()
         self.own = set()
+        self.imported = set()
         self.own_path = os.path.normpath(path)
         self._read(path)
 
@@ -156,22 +158,30 @@ class Model:
             for name, spec in (schema.get(key) or {}).items():
                 if path == self.own_path:
                     self.own.add(name)
+                else:
+                    self.imported.add(name)
                 if name in store:
                     old, new = dict(store[name] or {}), dict(spec or {})
                     old.pop("description", None)
                     new.pop("description", None)
-                    if old != new and name not in SHARED_NAMES:
+                    if old != new:
                         fail(os.path.relpath(path), f"{name} is defined twice, in this schema and in an import", "PRM-005")
                 store.setdefault(name, spec)
 
     def check_own(self, where):
-        for name in self.own & (SHARED_NAMES | NEVER_DEFINED):
-            fail(where, f"the permits model defines {name}, a name of an imported model", "PRM-005")
+        for name in self.own & SHARED_NAMES:
+            fail(where, f"the permits model defines {name}, a bare profile name that each specification prefixes", "PRM-005")
+        for name in self.own & NEVER_DEFINED:
+            fail(where, f"the permits model defines {name}, a name that the registry or decisions model holds", "PRM-005")
+        for name in sorted(self.own & self.imported):
+            fail(where, f"the permits model defines {name}, which an imported model also defines", "PRM-005")
         for cls in self.own:
             spec = self.classes.get(cls) or {}
             for sname, slot in (spec.get("attributes") or {}).items():
-                if (slot or {}).get("range") in SHARED_NAMES:
-                    fail(where, f"{cls}.{sname} ranges over {slot['range']}, one of the thirteen shared names", "PRM-005")
+                ranges = [(slot or {}).get("range")] + [b.get("range") for b in (slot or {}).get("any_of") or []]
+                for rng in ranges:
+                    if rng in SHARED_NAMES:
+                        fail(where, f"{cls}.{sname} ranges over {rng}, a bare profile name that no specification defines any more", "PRM-005")
 
     def attrs(self, cls):
         chain, c = [], cls
@@ -242,7 +252,24 @@ class Model:
                 self.value(value, slot, where, rule, f"{path}.{name}")
 
     def value(self, v, slot, where, rule, path):
+        if slot.get("any_of"):
+            # The value passes when one branch accepts it, such as a duration or a refresh code (PRM-100).
+            global failures
+            kept = failures
+            for branch in slot["any_of"]:
+                failures = []
+                self.value(v, dict(slot, any_of=None, **branch), where, rule, path)
+                if not failures:
+                    break
+            ok = not failures
+            failures = kept
+            if not ok:
+                fail(where, f"{path} has {v!r}, which is not a value of any of {', '.join(b.get('range', 'string') for b in slot['any_of'])}", rule)
+            return
         rng = slot.get("range", "string")
+        if rng not in self.enums and rng not in self.classes and rng not in self.types and rng not in BUILTIN:
+            fail(where, f"{path} ranges over {rng}, which no model defines", rule)
+            return
         if rng in self.enums:
             if v not in (self.enums[rng].get("permissible_values") or {}):
                 fail(where, f"{path} has {v!r}, which is not a value of {rng}", rule)
@@ -308,8 +335,14 @@ def check_pack(model, root):
     classes = {c["code"]: c for c in pack.get("entitlementClasses") or []}
     if set(classes) != {"permit", "occupancy-certificate"}:
         fail(where, "the pack declares the classes permit and occupancy-certificate", "PRM-025")
+    types = {f["code"]: f for f in pack.get("filingTypes") or []}
+    for code in ("works-started", "works-completed"):
+        if (types.get(code) or {}).get("category") != "holder-declaration":
+            fail(where, f"the filing type {code} is not a holder declaration", "PRM-034, REG-035")
     for c in classes.values():
         for t in c.get("transitions") or []:
+            if (types.get(t.get("filingType")) or {}).get("category") == "holder-declaration":
+                fail(where, f"a transition of {c['code']} names the holder declaration {t['filingType']}: a declaration changes no state", "PRM-034, REG-035")
             if t.get("scheduledEvent") and t["to"] not in c["timeStates"]:
                 fail(where, f"transition to {t['to']} on a scheduled event names an act-driven state", "PRM-032")
             if t.get("filingType") and t["to"] not in c["actStates"]:
@@ -519,6 +552,9 @@ class Ctx:
         for f in self.filings:
             ch = f.get("changes") or {}
             ids = {e["id"] for e in (ch.get("opens") or {}).get("entitlements") or []} | {r["entityId"] for r in ch.get("ends") or [] if r["kind"] == "entitlement"}
+            # A holder declaration changes no row and names its entitlement in declaredFor (REG-035).
+            if (f.get("declaredFor") or {}).get("kind") == "entitlement":
+                ids.add(f["declaredFor"]["entityId"])
             if ent_id in ids:
                 out.append(f)
         return out
@@ -542,6 +578,7 @@ class Ctx:
         return sorted(acts)
 
     def started_at(self, ent_id):
+        """When the works started: the instant that a works-started declaration declares, or the first inspection of a stage (PRM-034, PRM-076)."""
         starts = [instant(f.get("effectiveAt") or f["completedAt"]) for f in self.filings_of(ent_id) if f["filingType"] == "works-started"]
         starts += [instant(i["performedAt"]) for i in self.inspections.values() if i.get("entitlementId") == ent_id and i.get("stageCode")]
         return min(starts) if starts else None
@@ -559,8 +596,16 @@ class Ctx:
         if rule is None or issue is None:
             return None
         start = self.started_at(ent_id)
-        if rule.get("notStartedWithin") and start is None:
-            return issue + duration(rule["notStartedWithin"])
+        if rule.get("notStartedWithin"):
+            deadline = issue + duration(rule["notStartedWithin"])
+            if start is None:
+                return deadline
+            # A works-started declaration that the service received after the period ends no lapse by an earlier instant that it
+            # declares; only an inspection, or a declaration received within the period, shows the start (PRM-033, PRM-034).
+            inspected = any(i.get("entitlementId") == ent_id and i.get("stageCode") for i in self.inspections.values())
+            in_time = any(f["filingType"] == "works-started" and instant(f["submittedAt"]) <= deadline for f in self.filings_of(ent_id))
+            if not inspected and not in_time:
+                return deadline
         if rule.get("interruptedMoreThan") and start is not None and not any(f["filingType"] == "works-completed" for f in self.filings_of(ent_id)):
             period = duration(rule["interruptedMoreThan"])
             acts = [a for a in self.acts_of(ent_id) if a >= start]
@@ -667,6 +712,10 @@ def check_filings_and_states(c):
         if f["filingType"] not in c.pack_types:
             fail(c.where, f"{w} has a type outside the catalog of the pack", "PRM-025, REG-021")
             continue
+        if f.get("category") != c.pack_types[f["filingType"]]["category"]:
+            fail(c.where, f"{w} has the category {f.get('category')}, while the catalog of the pack gives {c.pack_types[f['filingType']]['category']}", "PRM-034, REG-021")
+        if c.pack_types[f["filingType"]]["category"] == "holder-declaration":
+            check_holder_declaration(c, f, w)
         if f["filingType"] in DECIDED_FILINGS:
             decs = [c.decisions.get(d) for d in f.get("decisionIds") or []]
             if not decs or any(d is None for d in decs):
@@ -727,6 +776,29 @@ def check_filings_and_states(c):
                 fail(os.path.relpath(replay), f"after sequence {exp['afterSequence']} the revision is {rev}, not {exp['revision']}", "PRM-035")
 
 
+def check_holder_declaration(c, f, w):
+    """Works started and works completed are holder declarations of REG-035 on the permit (PRM-034)."""
+    target = f.get("declaredFor") or {}
+    ent = c.ents.get(target.get("entityId")) if target.get("kind") == "entitlement" else None
+    if f.get("changes"):
+        fail(c.where, f"{w} is a holder declaration and opens, ends or restates a row", "PRM-034, REG-035")
+    if ent is None:
+        fail(c.where, f"{w} is a holder declaration and names no entitlement of the example in declaredFor", "PRM-034, REG-035")
+        return
+    earlier = [x for x in c.filings_of(ent["id"]) if x["sequence"] < f["sequence"] and x["filingType"] in ("issue", "migrate")]
+    if not earlier:
+        fail(c.where, f"{w} declares a fact about a permit that no earlier issue opened", "PRM-034, REG-035")
+    # The parties of the version of the permit that the latest earlier filing opened.
+    current = ent
+    for y in c.filings_of(ent["id"]):
+        if y["sequence"] < f["sequence"]:
+            current = next((e for e in ((y.get("changes") or {}).get("opens") or {}).get("entitlements") or [] if e["id"] == ent["id"]), current)
+    if f["onBehalfOfPartyId"] not in {p["partyId"] for p in current.get("parties") or []}:
+        fail(c.where, f"{w} is declared on behalf of a party that the permit does not name", "PRM-034, REG-035")
+    elif f.get("authority", {}).get("kind") not in ("own-behalf", "representation"):
+        fail(c.where, f"{w} is declared under the authority {f.get('authority', {}).get('kind')}, not own-behalf or representation", "PRM-034, REG-035")
+
+
 def check_adverse(c, f, act):
     w = f"filing {f['sequence']} ({f['filingType']})"
     if act["decisionId"] not in (f.get("decisionIds") or []):
@@ -734,6 +806,12 @@ def check_adverse(c, f, act):
     dec = c.decisions[act["decisionId"]]
     ent = c.ents.get(act["entitlementId"]) or {}
     ptype = c.type_of_ent(act["entitlementId"])
+    # The full-grant outcomes come from the data of the permit type, as CAS-066 takes them from the case type (PRM-038).
+    grants = (ptype or {}).get("fullGrantOutcomes")
+    if not grants:
+        fail(c.where, f"{w} acts on a permit whose type lists no full-grant outcomes, so its adversity cannot be derived", "PRM-038, CAS-066")
+    elif dec["resultKind"] != "decided" or dec.get("outcome") in grants:
+        fail(c.where, f"{w} rests on a decision with the result kind {dec['resultKind']} and the outcome {dec.get('outcome')}, which is not adverse", "PRM-038, CAS-066")
     needs = [r for r in c.rules(ptype, "adverseDecisionNotices", (ptype or {}).get("kind")) if r.get("noticeOfIntent") and ADVERSE_FILINGS[f["filingType"]] in r["appliesTo"]]
     if needs:
         case = c.cases.get(act.get("caseId") or "")
@@ -891,8 +969,12 @@ def check_conditions(c):
         if x["stateHistory"][-1]["state"] != x["state"]:
             fail(c.where, f"{w} is {x['state']} while its history ends in {x['stateHistory'][-1]['state']}", "PRM-055")
         for h in x["stateHistory"]:
-            if h["state"] in ("discharged", "waived", "not-met") and h.get("decisionId") not in c.decisions:
-                fail(c.where, f"{w} moved to {h['state']} with no decision record of the example", "PRM-055")
+            if h["state"] in ("discharged", "waived", "not-met"):
+                dec = c.decisions.get(h.get("decisionId") or "")
+                if dec is None:
+                    fail(c.where, f"{w} moved to {h['state']} with no decision record of the example", "PRM-055")
+                elif not any(r["kind"] == "condition" and r["id"] == x["id"] for r in dec.get("inputFactRefs") or []):
+                    fail(c.where, f"{w} moved to {h['state']} on a decision record that does not name the condition among its input facts", "PRM-055, DEC-042")
         if x["state"] == "not-met":
             ent = c.ents.get(x["entitlementId"]) or {}
             if ent.get("lifecycleState") in ("suspended", "revoked"):
@@ -922,8 +1004,11 @@ def check_inspections(c):
                 fail(c.where, f"{w} names the stage {i['stageCode']}, which is not a stage of its permit type", "PRM-061")
             if not i.get("approvedDocumentSet") or not i.get("checklist"):
                 fail(c.where, f"{w} names a stage and records no approved document set or no checklist, whatever its origin", "PRM-065")
-        if i["origin"] in ("complaint", "referral") and i.get("caseId") not in c.cases:
-            fail(c.where, f"{w} has the origin {i['origin']} and names no case of the example", "PRM-094")
+        handed_off = i["origin"] == "complaint" and i.get("issuePublicId") and ent_id
+        if i["origin"] in ("complaint", "referral") and i.get("caseId") not in c.cases and not handed_off:
+            fail(c.where, f"{w} has the origin {i['origin']} and names no case of the example, nor a permit and the issue that handed it off", "PRM-063, PRM-094")
+        if i.get("issuePublicId") and i["origin"] != "complaint":
+            fail(c.where, f"{w} names a service request issue and has the origin {i['origin']}, not complaint", "PRM-063, SRQ-038")
         if i["origin"] != "unrequested" and (not i.get("requestedBy") or not i.get("requestedAt")):
             fail(c.where, f"{w} records no requester or no request instant", "PRM-063")
         if i["performedBy"] != "body-staff" and not i.get("attestationDigest"):
@@ -965,6 +1050,8 @@ def check_inspections(c):
                 for o in over:
                     if o["actor"]["role"] != "supervisor":
                         fail(c.where, f"{w} was overridden by an actor who is not a supervisor", "PRM-072")
+                    elif o["actor"]["actorId"] == i["inspectorId"]:
+                        fail(c.where, f"{w} was overridden by its own inspector: an inspector never overrides alone", "PRM-072")
         # A stage passes only while no stop-work order holds (PRM-037).
         if ent_id and i["result"] in PASSED and i.get("stageCode") and c.stop_work_at(ent_id, instant(i["performedAt"])):
             fail(c.where, f"{w} passed while a stop-work encumbrance held on the permit or on its subject", "PRM-037")
@@ -983,8 +1070,9 @@ def check_inspections(c):
                     fail(c.where, f"{w}: its clock was suspended at {ch['at']} while no change of the holder is on record at that instant; a body-initiated reschedule never suspends", "PRM-084")
             if sum(1 for ch in changes if ch["change"] == "started") > 1:
                 fail(c.where, f"{w}: its clock started twice; nothing restarts an inspection clock", "PRM-084")
-        # An inspection or a booking on a permit whose stored state is not issued or whose computed state is not active needs a reason (PRM-062).
-        if ent_id and not (i["origin"] in ("complaint", "referral") and i.get("caseId") in c.cases):
+        # An inspection or a booking on a permit whose stored state is not issued or whose computed state is not active needs a reason,
+        # unless a complaint or a referral names its case or the issue that handed it off (PRM-062, PRM-063).
+        if ent_id and not (i["origin"] in ("complaint", "referral") and (i.get("caseId") in c.cases or i.get("issuePublicId"))):
             for label, at in [("took place", instant(i["performedAt"]))] + [("was booked", instant(b["startAt"])) for b in links]:
                 stored, computed = c.act_state_at(ent_id, at), c.time_state_at(ent_id, at)
                 if (stored not in (None, "issued") or computed != "active") and not i.get("accessReason"):
@@ -1005,6 +1093,8 @@ def check_plans_and_flags(c):
         stages = {s["code"] for s in c.stages_of(ptype)}
         if {ps["stageCode"] for ps in p["requiredStages"]} != stages:
             fail(c.where, f"{w} does not list the stages of the permit type", "PRM-074")
+        if not p.get("declaredWorkPeriod") and (p.get("nextExpectedBy") or any(ps.get("expectedBy") for ps in p["requiredStages"])):
+            fail(c.where, f"{w} gives an expected date while the holder declared no work period", "PRM-074")
         outstanding = sum(1 for ps in p["requiredStages"] if ps["status"] == "outstanding")
         if outstanding != p["outstandingRequiredCount"]:
             fail(c.where, f"{w} counts {p['outstandingRequiredCount']} outstanding stages while {outstanding} are outstanding", "PRM-075")
@@ -1280,6 +1370,26 @@ def check_figures_and_export(c):
             fail(c.where, f"{w} shows the name of the holder while the rule does not", "PRM-092")
 
 
+def check_full_bookings(model, c, apt, where):
+    """A field inspection booked as a full Booking of the appointments model: each booking link of the permit record repeats it
+    (PRM-062, APT-020, APT-035, APT-038)."""
+    model.check(apt, "AppointmentsContainer", where, "PRM-062, APT-035")
+    points = {sp["id"]: sp for sp in apt.get("servicePoints") or []}
+    full = {b["id"]: b for b in apt.get("bookings") or []}
+    for link in c.bookings:
+        b = full.get(link["bookingId"])
+        if b is None:
+            continue
+        w = f"booking link {link['bookingId'][-4:]}"
+        for key in ("serviceType", "state", "startAt", "endAt", "servicePointId", "resourceIds"):
+            if link.get(key) != b.get(key):
+                fail(c.where, f"{w} gives {key} {link.get(key)}, while its booking in {where} gives {b.get(key)}", "PRM-062, APT-035")
+        if link["reference"] != b.get("applicationReference"):
+            fail(c.where, f"{w} gives the reference {link['reference']}, while its booking serves the application {b.get('applicationReference')}", "PRM-062, APT-038")
+        if (points.get(b["servicePointId"]) or {}).get("kind") != "place":
+            fail(where, f"the booking {b['id'][-4:]} of a field inspection is not at a service point of the kind place", "PRM-062, APT-020")
+
+
 def check_subjects(c):
     schemes = {s["code"] for s in c.pack["identifierSchemes"]}
     for s in c.subjects.values():
@@ -1413,6 +1523,9 @@ def main():
         check_plans_and_flags(c)
         check_applications_and_clocks(c)
         check_figures_and_export(c)
+        apt = os.path.join(folder, "appointments.json")
+        if os.path.exists(apt):
+            check_full_bookings(model, c, load(apt), os.path.relpath(apt, root))
         scan_keys(c)
     check_events(root, names)
     check_features(root)

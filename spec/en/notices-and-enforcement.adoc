@@ -82,7 +82,8 @@ The fourth is a decision record not to pursue.
 The permit record MUST NOT hold the identity of the reporter.
 It names the issue by its public id only, under SRQ-073 and SRQ-077.
 
-The service requests specification has no handoff of the kind inspection, and none is needed.
+A report about works under an existing permit may hand off with the kind `inspection` of SRQ-038 instead.
+The inspection then names the permit and the issue under PRM-063, and opens no case.
 An inspection with no permit and no case has no owner.
 A surcharge for work without a permit is a fee item of the profile under FEE-022.
 
@@ -136,5 +137,6 @@ The permit record keeps the identifier and the check, and the register keeps the
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.2.0 |2026-12-16 |Points at the handoff of the kind inspection of the service requests specification.
 |0.1.0 |2026-12-11 |First version.
 |===

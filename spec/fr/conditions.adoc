@@ -77,6 +77,7 @@ Elle DOIT donner son identifiant et son empreinte SHA-256, selon APP-062 et CAS-
 Les états sont `open`, `evidence-submitted`, `discharged`, `not-met`, `waived` et `lapsed`.
 Elle DOIT tenir son historique d’états, avec l’acteur et l’instant de chaque changement.
 Un passage à `discharged`, `not-met` ou `waived` DOIT nommer un enregistrement de décision selon DEC-040.
+Cet enregistrement DOIT nommer la condition parmi ses intrants, selon DEC-042.
 Un service NE DOIT PAS acquitter, lever ou juger non remplie une condition par le seul changement d’un champ.
 
 L’Angleterre nomme l’avis de décision qui acquitte une condition.
@@ -128,5 +129,6 @@ L’acceptation consignée y répond.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
+|0.2.0 |2026-12-16 |Demande à l’enregistrement de décision derrière un acquittement, une levée ou un constat de non-respect de nommer la condition.
 |0.1.0 |2026-12-11 |Première version.
 |===
