@@ -60,12 +60,22 @@ Un rendez-vous de la spécification sur les rendez-vous tient un moment et un li
 Son absence vise une personne qui ne vient pas, non un site sans accès.
 La fiche d’inspection garde les deux à part.
 
+L’exemple `quebec-construction-permit/` tient aussi sa première visite comme rendez-vous complet du modèle des rendez-vous, dans `appointments.json`.
+La vérification de cette spécification l’accepte, et la vérification de la présente spécification le compare au lien de rendez-vous.
+Le point de service est un `place` à l’adresse de l’unité.
+Le site des travaux reste sur l’emplacement visé.
+L’inspecteur enregistre l’arrivée du titulaire sur la liste du personnel.
+
 [[PRM-063]]
 *PRM-063.* Chaque inspection DOIT énoncer son origine du schéma `inspection-origins`.
 Les origines sont `permit-stage`, `complaint`, `proactive-program`, `referral` et `unrequested`.
-Une inspection à l’origine `complaint` ou `referral` DOIT nommer son affaire, selon PRM-094.
+Une inspection à l’origine `complaint` ou `referral` DOIT nommer son affaire selon PRM-094, sauf si un problème l’a transmise.
 Une inspection que personne n’a demandée DOIT quand même entrer au dossier, avec l’origine `unrequested`.
 Chaque autre inspection DOIT consigner qui l’a demandée et quand.
+
+Un problème de la spécification sur les requêtes de service peut transmettre une plainte avec le type `inspection` de SRQ-038.
+L’inspection DOIT alors nommer son permis, et l’identifiant public du problème dans `issuePublicId`.
+Elle NE DOIT PAS nommer l’auteur du signalement, selon SRQ-077.
 
 Un ensemble d’inspections qui en omet le tiers ne répond à aucune question.
 
@@ -74,6 +84,9 @@ Un ensemble d’inspections qui en omet le tiers ne répond à aucune question.
 [[PRM-064]]
 *PRM-064.* Chaque inspection DOIT énoncer son auteur du schéma `inspection-performers` : `body-staff`, `registered-agency` ou `professional`.
 Elle DOIT nommer son inspecteur par un identifiant opaque selon OBS-092, jamais par un nom.
+L’identifiant DOIT être un code de lettres minuscules et de chiffres, comme `inspecteur-0107`.
+Seuls des points, des traits d’union et des traits de soulignement en séparent les parties.
+
 Une inspection dont l’auteur n’est pas l’organisme DOIT porter l’empreinte SHA-256 de l’attestation que l’auteur a donnée.
 Elle DOIT énoncer son mode du schéma `inspection-modes` : `on-site`, `remote` ou `document-review`.
 Quand un profil exige un préavis au titulaire avant une visite, l’inspection DOIT consigner son instant.
@@ -155,5 +168,6 @@ Chaque inspection DOIT émettre les événements de PRM-111 quand quelqu’un la
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
+|0.2.0 |Non publiée |Accepte une inspection qu’une requête de service a transmise, fixe la forme de l’identifiant de l’inspecteur, et vérifie un rendez-vous complet d’une inspection sur le terrain.
 |0.1.0 |2026-12-11 |Première version.
 |===

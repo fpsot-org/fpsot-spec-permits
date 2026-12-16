@@ -16,17 +16,24 @@ Les lignes gardent les quatre axes séparés et portent chacune une source du po
 
 [[PRM-100]]
 *PRM-100.* Une exportation publique DOIT être une vue de recherche du registre selon REG-080 et REG-083.
-Il ne tient que les champs de la catégorie `public` selon REG-070.
-Une `ExportDeclaration` de `model/permits.yaml` DOIT le décrire, sous le modèle de SRQ-084.
+Elle ne tient que les champs de la catégorie `public` selon REG-070.
+Une `ExportDeclaration` de `model/permits.yaml` DOIT la décrire, sous le modèle de SRQ-084.
 
 La déclaration DOIT donner la licence et la fréquence de rafraîchissement.
-Elle DOIT donner l’instant que les lignes reflètent et la dernière déclaration reflétée, selon REG-084.
+La fréquence DOIT être une durée ISO 8601, ou un code quand aucune période ne s’applique.
+Ces codes sont `as-needed`, `irregular` et `not-planned`.
+
+La déclaration DOIT donner l’instant que les lignes reflètent et la dernière déclaration reflétée, selon REG-084.
 Elle DOIT donner le grain des lignes et les sources du point que les lignes peuvent porter.
 Elle DOIT donner la méthode de généralisation et le seuil de regroupement.
 Elle DOIT donner la publicité des noms et la façon de publier les résultats d’inspection.
 Le grain DOIT être une ligne par permis et emplacement visé, ou une ligne par permis, emplacement visé et déclaration.
 
 Une exportation figée à la délivrance de chaque permis DOIT le dire par son `asOf` et sa dernière déclaration.
+
+La spécification de {abbr-fpsot-first} sur les intégrations montre comment publier une exportation publique comme jeu de données ouvertes.
+INT-092 et INT-096 fixent cette correspondance, avec la table des fréquences de rafraîchissement, sur sa link:https://fpsot.org/fr/integrations/open-data/[page sur les données ouvertes].
+Cette page est informative ici et n’ajoute aucune obligation à cette règle.
 
 == Les lignes
 
@@ -137,5 +144,6 @@ Cette version ne nomme aucune correspondance de champs pour un tel flux.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
+|0.2.0 |Non publiée |Accepte les codes de fréquence `as-needed`, `irregular` et `not-planned`, et renvoie à la page sur les données ouvertes de la spécification sur les intégrations.
 |0.1.0 |2026-12-11 |Première version.
 |===

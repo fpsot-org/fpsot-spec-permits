@@ -19,7 +19,7 @@ Other specs own dates, identifiers, money and geometry (DAT), parties and issued
 - A permit is an entitlement of a register, each act a filing; the application is a file, decisions are decision records, enforcement and appeals are cases, fees are fee orders, visits are bookings, a 311 report stays an issue handed off to a case; never redefine APP-030, DEC-024, REG-045 or CAS-060 to CAS-065 (PRM-002).
 - State your conformance classes: `permit-service`, `inspection-service`, `export-publisher`, `front-end`, `profile`, `operator` (PRM-003).
 - Never claim that a permit, a condition, an inspection or a figure meets a law (PRM-004).
-- Take each part from its owner; never range a slot over the thirteen shared names, never define `Condition`, `Deadline` or `Notice` (PRM-005); follow the pinned versions (PRM-006); suites check output only (PRM-007).
+- Take each part from its owner; use the shared definitions of the data types model (DAT-090 to DAT-098), never define a name that an import defines nor a bare `Profile` or `ProfileDefaults`, never define `Condition`, `Deadline` or `Notice` (PRM-005); follow the pinned versions (PRM-006); suites check output only (PRM-007).
 
 ## Profiles
 
@@ -48,11 +48,11 @@ Other specs own dates, identifiers, money and geometry (DAT), parties and issued
 - Store only act-driven states (`issued`, `suspended`, `revoked`, `surrendered`, `cancelled`, `closed`), moved by pack transitions on completed filings; a replay gives the state (PRM-031).
 - Compute `not-yet-valid`, `active`, `expired` and `lapsed` at query time from the profile term; never store them (PRM-032).
 - Inactivity rules are profile data, `automatic` (lapsed at query time) or `discretionary` (a revoke filing on a decision); notify before expiry and record the `expiry-notice` flag (PRM-033).
-- Every act is a filing on the same entitlement naming its decision record; renewal, extension, reinstatement, amendment and transfer never create a new permit; works-started and works-completed are filings (PRM-034).
+- Every act is a filing on the same entitlement naming its decision record; renewal, extension, reinstatement, amendment and transfer never create a new permit; works-started and works-completed are REG-035 holder declarations with `declaredFor` the permit and no row change, effective at the declared instant; a works-started declaration received after an automatic inactivity rule was met never ends `lapsed` (PRM-034).
 - Revision = 1 + amendments, shown in the export; an amendment opens a new document set by digest and re-derives the plan (PRM-035).
 - A transfer states its cause (`sale`, `succession`, `corporate-reorganization`, `court-order`) and both holders; the mechanism is profile data: by-law, order, none, or `unknown` with a counsel question (PRM-036).
 - A stop-work order is a `stop-work` encumbrance with a term, opened and ended by filings, holding until the ending filing or its term end; it blocks stages and close-out on the permit or its subject and is never a state (PRM-037).
-- Suspension, revocation and cancellation are filings on a decision record with a `PermitAdverseAct` (ground, case, notice of intent); the notice of intent precedes the decision where the profile asks; a failed inspection or missed condition never suspends by itself (PRM-038).
+- Suspension, revocation and cancellation are filings on a decision record with a `PermitAdverseAct` (ground, case, notice of intent); the notice of intent precedes the decision where the profile asks; the decision is `decided` with an outcome that grants nothing; a failed inspection or missed condition never suspends by itself (PRM-038).
 - Close with a `close-out` filing and a `PermitCloseOut` reason; `completed` needs every required stage passed (only by an inspection with its stage, document set and checklist) or waived, a passed or waived final, no open life-safety deficiency, no open blocking condition, no open order or stop-work on the permit or its subject; every other reason holds its proof (computed expiry or lapse with the rule, revoke or surrender filing, holder actor, successor, decision record, stalled flag held plus holder notice); `dormant`, `superseded` and `entered-in-error` are decided filings; works-completed starts the final-inspection clock and the conformity window; an occupancy certificate is a separate entitlement that names its permit in an `OccupancyCertificateLink` and waits for its blocking conditions and life-safety deficiencies (PRM-039).
 
 ## Subject
@@ -71,7 +71,7 @@ Other specs own dates, identifiers, money and geometry (DAT), parties and issued
 - Each condition has a legal basis URI or `legalBasisMissing`, shown and counted; it names the imposing decision and authority; who may impose is profile data (PRM-052).
 - Kind from `permit-condition-kinds`, a trigger, a due date unless `ongoing`, a scope and a stage when scoped (PRM-053).
 - A verification method, a security fee order where held, evidence by id and SHA-256 digest (PRM-054).
-- State from `permit-condition-states` with history; `discharged`, `not-met` and `waived` need a decision record (PRM-055).
+- State from `permit-condition-states` with history; `discharged`, `not-met` and `waived` need a decision record that names the condition among its input facts (PRM-055).
 - Effect from `permit-condition-effects`, applied while open; parcel conditions are encumbrances on the subject (PRM-056).
 - `not-met` never alters the permit; it may open an own-motion case; acceptance carries actor and instant, should precede issue (PRM-057).
 
@@ -80,8 +80,8 @@ Other specs own dates, identifiers, money and geometry (DAT), parties and issued
 - An `Inspection` names its permit or subject and case, origin, performer, inspector, mode, result, instants and sealed report (PRM-060).
 - Stages come from a profile list or the type, with kind, mandatory flag, source, order and prerequisites; unread stages carry `[unverified]` (PRM-061).
 - A stage inspection follows a notice of readiness recorded as requester and instant; the visit is a booking keyed by the application reference, with the inspector as resource; an inspection or a booking on a permit whose stored state is not `issued` or whose computed state is not `active` records why, except a complaint or referral inspection with its case (PRM-062).
-- Origin from `inspection-origins`; complaint and referral name their case; unrequested inspections are still recorded; others record who asked and when (PRM-063).
-- Performer from `inspection-performers`, inspector by opaque id, attestation digest for third parties, mode from `inspection-modes`, prior notice recorded where the profile asks; a dwelling inspection records consent or a warrant while the profile marks its entry power to be verified (PRM-064).
+- Origin from `inspection-origins`; referral and complaint name their case, except a complaint that an SRQ issue handed off as `inspection`, which names its permit and `issuePublicId`, never the reporter; unrequested inspections are still recorded; others record who asked and when (PRM-063).
+- Performer from `inspection-performers`, inspector by an opaque id in lower-case letters, digits and separators, attestation digest for third parties, mode from `inspection-modes`, prior notice recorded where the profile asks; a dwelling inspection records consent or a warrant while the profile marks its entry power to be verified (PRM-064).
 - Every inspection that names a stage, whatever its origin, names the approved document set by version and digest and holds a versioned checklist with `yes`, `no` or `not-applicable` items; only such an inspection passes a stage; no free-text result (PRM-065).
 - Result from `inspection-results`, never "in progress"; `passed-with-deficiencies`, `not-passed` and `partial` name a deficiency list or a case, `not-ready` and `no-access` a re-inspection or a case, and only cancellations may name `none`; a result never alters the permit (PRM-066).
 - A re-inspection names the inspection it repeats; re-inspection fees are fee items (PRM-067).
@@ -92,9 +92,9 @@ Other specs own dates, identifiers, money and geometry (DAT), parties and issued
 
 - A `Deficiency` has a code, provision, severity, comply-by date, finding inspection and state; never free text; life-safety open blocks occupancy and close-out (PRM-070).
 - Only a clearing inspection or a decision record clears it; record `coveredBeforeInspection`; orders are cases (PRM-071).
-- A later stage passes only after its prerequisites or with a `StageOverride` by a supervisor with a reason and the event (PRM-072).
+- A later stage passes only after its prerequisites or with a `StageOverride` by a supervisor, never the inspector of that inspection, with a reason and the event (PRM-072).
 - Should require supervisor sign-off on a share of results and sample second visits; results never become final by the system alone when such a rule applies (PRM-073).
-- Derive an `InspectionPlan` at issue and after each amendment from type, stage list and document set, anchored on the declared work period (PRM-074).
+- Derive an `InspectionPlan` at issue and after each amendment from type, stage list and document set, anchored on the declared work period; with no declared period, no expected date and no overdue stage (PRM-074).
 - The plan counts outstanding required stages, gives the next expected event and date, feeds the inspection progress, is core output and appears in the holder view and export (PRM-075).
 - Raise `stalled` after the profile period (shorter than the lapse interruption) with no inspection and no filing, `not-started` after the core period with no works-started and no inspection, `overdue` per stage, `awaiting-close-out` once the computed state is expired or lapsed with no close-out; raise each within the core period; flags are events, cleared when their condition ends, shown in the holder view and the export; risk ranking is a profile should (PRM-076).
 
@@ -106,7 +106,7 @@ Other specs own dates, identifiers, money and geometry (DAT), parties and issued
 - Consultations are CAS-083 tasks; the holder view shows who holds the file; dependent approvals are decision links counted apart (PRM-083).
 - The inspection clock runs from the notice of readiness; only holder-initiated changes suspend, each suspension matching such a change at its instant; nothing restarts a stopped clock; record the initiator and the instant and emit `inspection.changed` (PRM-084).
 - Should publish per type and quarter: received, decided, issued, closed by reason, open count and age, outstanding inspections, processing times as median, p80 and p90 in business days; three measures with median ≤ p80 ≤ p90; count open files; give as-of-right and discretionary apart whenever a discretionary file exists; statutory and agreed-extension shares; computable from the export (PRM-085).
-- A deemed decision needs a profile rule, a CAS-065 expiry and a decision record naming the expiry and the sealed set, never written by the permit service; the `PermitDecisionLink` sets `deemed`, which follows from a clock expiry with an effect among the input facts; a certificate where the profile gives one (PRM-086).
+- A deemed decision needs a profile rule, a CAS-065 expiry and a decision record naming the expiry and the sealed set, never written by the permit service; the record is marked `deemed` under DEC-049 and the `PermitDecisionLink` copies it into `deemed`, as CAS-065 does, which follows from a clock expiry with an effect among the input facts; a certificate where the profile gives one (PRM-086).
 - Never present intake speed as processing time; never drop a review path silently (PRM-087).
 
 ## Notices, enforcement and parties
@@ -115,13 +115,13 @@ Other specs own dates, identifiers, money and geometry (DAT), parties and issued
 - Evidence by digest; compute the third-party appeal end from the rule; online publication never replaces a site posting (PRM-091).
 - No natural person's name on a notice unless the profile rule says so (PRM-092).
 - Non-compliance opens an own-motion case with a notice and due date; orders are case decisions, stop-work also an encumbrance; link cases by id, purpose and state without setting them (PRM-093).
-- Work without a permit stays an SRQ issue handed off as `case`; the case opens on `complaint` with a due date; the inspection has origin `complaint`; a regularization application records its origin and case; the case closes on one of four bases; never hold the reporter (PRM-094).
+- Work without a permit stays an SRQ issue handed off as `case`; a report about works under a permit may hand off as `inspection`; the case opens on `complaint` with a due date; the inspection has origin `complaint`; a regularization application records its origin and case; the case closes on one of four bases; never hold the reporter (PRM-094).
 - Objections are case exhibits of `interested-party`; appeals and reviews are linked cases; the package is the sealed set, decision and conditions; routes are profile data; a derogation is its own case (PRM-095).
 - Parties are `Party` records by id; licenses are `PartyIdentification` in issuer form with recorded checks; no competence judgment; representatives act under IAM-061 to IAM-064; no free-text contractor (PRM-096).
 
 ## Public export
 
-- A search view of public fields under an `ExportDeclaration`: license, refresh, asOf, last filing, grain, point sources, generalization, threshold, name publicity, inspection outcomes (PRM-100).
+- A search view of public fields under an `ExportDeclaration`: license, refresh (a duration or `as-needed`, `irregular`, `not-planned`), asOf, last filing, grain, point sources, generalization, threshold, name publicity, inspection outcomes (PRM-100).
 - Rows are `PermitExportRow` with number, revision, reference, the axes (lifecycle as `storedState` and `computedState` at `asOf`), the open flags, dates, subject identifiers, point and source, value, dwelling units, outstanding inspections, occupancy date, flagged conditions and link, each column matching the record at `asOf`; no mixed status, no natural person (PRM-101).
 - Never a natural person's name; an organization name only on a row whose own permit type sets `holderNamePublic` under a rule of one of its profiles for its kind with a scope other than `none`; professionals stay closed in this release (PRM-102).
 - Exact parcel and address for building permits unless the type or a profile generalizes; the point source is one the declaration lists (PRM-103).

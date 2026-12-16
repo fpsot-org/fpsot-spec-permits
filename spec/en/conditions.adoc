@@ -77,6 +77,7 @@ It MUST give its id and its SHA-256 digest, under APP-062 and CAS-070.
 The states are `open`, `evidence-submitted`, `discharged`, `not-met`, `waived` and `lapsed`.
 It MUST hold its history of states, with the actor and the instant of each change.
 A move to `discharged`, `not-met` or `waived` MUST name a decision record under DEC-040.
+That record MUST name the condition among its input facts, under DEC-042.
 A service MUST NOT discharge, waive or find a condition not met by a change of a field alone.
 
 England names the decision notice that discharges a condition.
@@ -129,5 +130,6 @@ The recorded acceptance answers it.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.2.0 |Unreleased |Asks the decision record behind a discharge, a waiver or a finding of not met to name the condition.
 |0.1.0 |2026-12-11 |First version.
 |===

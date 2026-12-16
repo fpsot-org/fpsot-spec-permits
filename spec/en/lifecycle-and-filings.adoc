@@ -78,8 +78,14 @@ So MUST a suspension, a reinstatement, a revocation, a cancellation and an occup
 A renewal, an extension, a reinstatement, an amendment or a transfer MUST NOT create a new permit number.
 It MUST NOT create a new entitlement either.
 
-The works-started and works-completed declarations of the holder MUST be filings too.
-Their effective instant MUST be the date that the holder declares.
+The works-started and works-completed declarations of the holder MUST be holder declarations of the pack catalog, under REG-035.
+Each MUST name the permit in `declaredFor`, and MUST NOT open, end or restate a row.
+Their effective instant MUST be the instant that the holder declares, which the catalog allows before the submission.
+
+An `automatic` inactivity rule of PRM-033 can give `lapsed` before the holder declares the start of works.
+A works-started declaration received after that MUST NOT end the state.
+An earlier instant that it declares changes nothing.
+Only an inspection, or a declaration received within the period, shows a start in time.
 
 New York distinguishes a renewal by a "filing reason" on a new row, and Chicago by a permit type.
 Both break the history of the permit.
@@ -126,6 +132,8 @@ Each MUST have a `PermitAdverseAct` that gives the ground from the scheme `permi
 Where a profile asks for a notice of intent before the act, the case MUST record a `NoticeOfIntent` under CAS-066.
 The body MUST send it before the decision.
 A decision made before its notice of intent is non-conformant.
+
+The decision record MUST be adverse under CAS-066: `decided`, with an outcome that grants the holder nothing.
 
 A failed inspection, a missed condition or a missed due date MUST NOT suspend or revoke a permit by itself.
 It may open a case under PRM-093, whose decision leads to the filing.
@@ -204,5 +212,6 @@ A permit that nobody closes hides both.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.2.0 |Unreleased |Makes the works declarations holder declarations of the registry, bars a backdated start from ending the state `lapsed`, and asks for an adverse decision behind each adverse act.
 |0.1.0 |2026-12-11 |First version.
 |===

@@ -17,12 +17,14 @@ description: >-
   cases. Instants, dates, durations, intervals and multilingual text come from
   the data types specification (DAT-004 to DAT-006, DAT-010, DAT-014, DAT-015,
   DAT-020 to DAT-024, DAT-030 to DAT-034), parties from the Party
-  model of the data models specification (DMO-040), legal sources, profile
-  references and decision records from the decisions specification (DEC-010,
-  DEC-031, DEC-040), the clock classes, the acting party, the digest, the
-  media type, the channel, the request for information, the attachment, the
-  application file, the status projection, the profile source and the profile
-  rule from the applications specification (APP-010, APP-011, APP-050,
+  model of the data models specification (DMO-040), the legal source, the
+  profile source, the visibility classes and the other shared definitions
+  from the data types specification (DAT-090 to DAT-098), profile references
+  and decision records from the decisions specification (DEC-010, DEC-040),
+  the clock classes, the acting party, the digest, the media type, the
+  channel, the request for information, the attachment, the application file,
+  the status projection and the profile rule from the applications
+  specification (APP-010, APP-011, APP-050,
   APP-054, APP-055, APP-062, APP-071, APP-080, APP-091), and the
   booking from the appointments specification (APT-035); this model
   redefines none of them. Each element cites its requirement IDs. The model
@@ -32,7 +34,7 @@ description: >-
   link, the hold, the batch review and the access event are entities under
   DMO-021, each with its id. A case type and a profile are published
   versioned artifacts, identified by code and version, so they have no id.
-version: 0.1.0
+version: 0.2.0
 license: Community-Spec-1.0
 prefixes:
   linkml: https://w3id.org/linkml/
@@ -54,21 +56,21 @@ default_prefix: case
 default_range: string
 imports:
   - linkml:types
-  # A copy of model/data-types.yaml, release v0.1.2 of the FPSOT data types specification (DMO-012).
+  # A copy of model/data-types.yaml, release v0.2.0 of the FPSOT data types specification (DMO-012).
+  # It holds OpaqueId, SemanticVersion, LanguageTag, JurisdictionCode, VisibilityClass,
+  # ProfileSource, LegalSource and the other shared definitions (DAT-090).
   - imports/data-types
-  # A copy of model/decisions.yaml, release v0.2.0 of the FPSOT decisions specification, with no
+  # A copy of model/decisions.yaml, release v0.3.0 of the FPSOT decisions specification, with no
   # change (DMO-012). LinkML resolves its own import, imports/data-types, from its folder, so
   # model/imports/imports/ holds a second copy of the same data types file.
   - imports/decisions
-  # A copy of model/party.yaml, release v0.1.1 of the FPSOT data models specification, with no
+  # A copy of model/party.yaml, release v0.1.2 of the FPSOT data models specification, with no
   # change (DMO-012).
   - imports/party
-  # A copy of model/applications.yaml, release v0.1.1 of the FPSOT applications specification, with
-  # no change. Its own imports resolve from model/imports/imports/. Release v0.2.0 of the
-  # applications specification adds the handoff kind case (APP-101); this copy moves to it together
-  # with the appointments model, which imports v0.1.1 too.
+  # A copy of model/applications.yaml, release v0.3.0 of the FPSOT applications specification, with
+  # no change. Its own imports resolve from model/imports/imports/.
   - imports/applications
-  # A copy of model/appointments.yaml, release v0.1.0 of the FPSOT appointments specification, with
+  # A copy of model/appointments.yaml, release v0.2.0 of the FPSOT appointments specification, with
   # no change. Its imports resolve from model/imports/imports/, which holds unchanged copies of the
   # files that model/imports/ of the appointments specification holds at that release.
   - imports/appointments
@@ -319,6 +321,7 @@ classes:
       outcome: {range: CodeValue, description: "Copied from the record. CAS-033."}
       reliedOnExhibitIds: {range: Exhibit, multivalued: true, description: "The exhibits that the decision relies on, read from the input facts of the record under DEC-042. CAS-075."}
       recourseDeadline: {range: CalendarDate, description: "Copied from the notice of the record, never computed. CAS-065, DEC-057."}
+      deemed: {range: boolean, description: "Copied from the record under DEC-049: true when the expiry of a clock of the case produced it. Absent or false otherwise. CAS-065."}
 
   FileClockReference:
     description: "A clock of the application file that opened a case. The file keeps it as the record under APP-054; the case holds no copy. CAS-040."
@@ -560,7 +563,7 @@ classes:
       renditions: {range: Rendition, multivalued: true, inlined_as_list: true, description: "CAS-074."}
       provenance: {range: Provenance, inlined: true, required: true, description: "CAS-071."}
       applicationAttachment: {range: AttachmentReference, inlined: true, description: "Required when it comes from an application. CAS-072."}
-      visibility: {range: VisibilityClass, required: true, description: "CAS-073, REG-070."}
+      visibility: {range: VisibilityClass, required: true, description: "A visibility class of REG-070, from the shared code list of the data types model. CAS-073, DAT-090."}
       disclosures: {range: Disclosure, multivalued: true, inlined_as_list: true, description: "CAS-073."}
       exclusion: {range: ExhibitExclusion, inlined: true, description: "CAS-078."}
       promotedFromNoteId: {range: WorkingNote, description: "The working note that became this exhibit. CAS-077."}
@@ -814,14 +817,14 @@ classes:
       updatedAt: {range: Instant, required: true, description: "DMO-050."}
 
   AccessEvent:
-    description: "A read of a case or of an exhibit by staff, under OBS-042. CAS-111."
+    description: "A view of the access event of OBS-042 for a read of a case or of an exhibit by anyone other than a party or its representative. The observability specification owns the event and ships no model to import, so this class carries the fields that CAS-111 needs. CAS-111."
     attributes:
       id: {identifier: true, range: Uuid, description: "DMO-021."}
       caseId: {range: Case, required: true, description: "CAS-111."}
       exhibitId: {range: Exhibit, description: "CAS-111."}
       actorId: {range: OpaqueId, required: true, description: "IAM-091."}
       at: {range: Instant, required: true, description: "CAS-111."}
-      purpose: {range: CodeValue, required: true, description: "OBS-042, OBS-095."}
+      purpose: {range: CodeValue, required: true, description: "The purpose code that the event carries in org.fpsot.purpose. OBS-042, OBS-095."}
       holdsRoleOnCase: {range: boolean, required: true, description: "CAS-111."}
 
   # Profiles (CAS-010 to CAS-014)
@@ -931,7 +934,7 @@ classes:
     description: "The defaults of the core profile, which hold no value of a law. CAS-014."
     attributes:
       expiryEffect: {range: ExpiryEffect, required: true, description: "none. CAS-014, CAS-065."}
-      exhibitVisibility: {range: VisibilityClass, required: true, description: "CAS-014, CAS-073."}
+      exhibitVisibility: {range: VisibilityClass, required: true, description: "The default class of an exhibit, a visibility class of REG-070. CAS-014, CAS-073."}
       confidentialityLevel: {range: CodeValue, required: true, description: "CAS-014, CAS-113."}
       duplicateAction: {range: DuplicateAction, required: true, description: "warn. CAS-014, CAS-104."}
       workingNotesAreExhibits: {range: boolean, required: true, description: "false. CAS-014, CAS-077."}
@@ -1075,13 +1078,6 @@ enums:
       calendar-ended: {}
       no-day-count: {}
       no-calendar: {}
-  VisibilityClass:
-    description: "The four classes of REG-070, from the widest to the narrowest. CAS-073."
-    permissible_values:
-      public: {}
-      parties: {}
-      agency: {}
-      restricted: {}
   RenditionKind:
     description: CAS-074.
     permissible_values:

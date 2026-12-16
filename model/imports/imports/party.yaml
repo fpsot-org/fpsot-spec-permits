@@ -24,7 +24,7 @@ default_prefix: party
 default_range: string
 imports:
   - linkml:types
-  # A copy of model/data-types.yaml, release v0.1.1 of the FPSOT data types specification (DMO-012).
+  # A copy of model/data-types.yaml, release v0.2.0 of the FPSOT data types specification (DMO-012).
   - imports/data-types
 
 types:
@@ -32,10 +32,6 @@ types:
     typeof: string
     description: "An ISO 3166-1 alpha-2 country code, in the form of its issuer, such as CA. DMO-033, LOC-053."
     pattern: "^[A-Z]{2}$"
-  LanguageTag:
-    typeof: string
-    description: "A BCP 47 language tag, such as fr or fr-CA. DMO-033, LOC-001."
-    pattern: "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$"
   TelephoneNumberValue:
     typeof: string
     description: "A telephone number in the international E.164 form, with a plus sign and digits only, such as +15145550123. DMO-034."

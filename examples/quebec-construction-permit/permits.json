@@ -398,7 +398,7 @@
       "updatedAt": "2026-04-13T13:00:00Z",
       "registerCode": "saint-exemple-permits",
       "filingType": "works-started",
-      "category": "change",
+      "category": "holder-declaration",
       "sequence": 2,
       "submittedAt": "2026-04-13T13:00:00Z",
       "effectiveAt": "2026-04-13T12:00:00Z",
@@ -411,45 +411,9 @@
       "authority": {
         "kind": "own-behalf"
       },
-      "changes": {
-        "ends": [
-          {
-            "kind": "entitlement",
-            "entityId": "019b0003-0000-7000-8000-000000000001"
-          }
-        ],
-        "opens": {
-          "entitlements": [
-            {
-              "id": "019b0003-0000-7000-8000-000000000001",
-              "entitlementClass": "permit",
-              "number": {
-                "scheme": "permit-number",
-                "value": "PC-2026-0001",
-                "searchKey": "PC20260001"
-              },
-              "validity": {
-                "start": "2026-03-02",
-                "end": "2027-03-02"
-              },
-              "lifecycleState": "issued",
-              "parties": [
-                {
-                  "partyId": "019b0001-0000-7000-8000-000000000011",
-                  "role": "holder"
-                }
-              ],
-              "assetIds": [
-                "019b0002-0000-7000-8000-000000000001"
-              ],
-              "conditions": [
-                {
-                  "code": "fence-screen"
-                }
-              ]
-            }
-          ]
-        }
+      "declaredFor": {
+        "kind": "entitlement",
+        "entityId": "019b0003-0000-7000-8000-000000000001"
       }
     },
     {
@@ -458,7 +422,7 @@
       "updatedAt": "2026-10-02T13:00:00Z",
       "registerCode": "saint-exemple-permits",
       "filingType": "works-completed",
-      "category": "change",
+      "category": "holder-declaration",
       "sequence": 3,
       "submittedAt": "2026-10-02T13:00:00Z",
       "effectiveAt": "2026-10-01T21:00:00Z",
@@ -471,45 +435,9 @@
       "authority": {
         "kind": "own-behalf"
       },
-      "changes": {
-        "ends": [
-          {
-            "kind": "entitlement",
-            "entityId": "019b0003-0000-7000-8000-000000000001"
-          }
-        ],
-        "opens": {
-          "entitlements": [
-            {
-              "id": "019b0003-0000-7000-8000-000000000001",
-              "entitlementClass": "permit",
-              "number": {
-                "scheme": "permit-number",
-                "value": "PC-2026-0001",
-                "searchKey": "PC20260001"
-              },
-              "validity": {
-                "start": "2026-03-02",
-                "end": "2027-03-02"
-              },
-              "lifecycleState": "issued",
-              "parties": [
-                {
-                  "partyId": "019b0001-0000-7000-8000-000000000011",
-                  "role": "holder"
-                }
-              ],
-              "assetIds": [
-                "019b0002-0000-7000-8000-000000000001"
-              ],
-              "conditions": [
-                {
-                  "code": "fence-screen"
-                }
-              ]
-            }
-          ]
-        }
+      "declaredFor": {
+        "kind": "entitlement",
+        "entityId": "019b0003-0000-7000-8000-000000000001"
       }
     },
     {

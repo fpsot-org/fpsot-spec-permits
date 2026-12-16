@@ -58,12 +58,22 @@ A booking of the appointments specification holds a time and a place.
 Its no-show is about a person who does not come, not a site with no access.
 The inspection record keeps those apart.
 
+The example `quebec-construction-permit/` also holds its first visit as a full booking of the appointments model, in `appointments.json`.
+The check of that specification accepts it, and the check of this specification compares it with the booking link.
+The service point is a `place` with the address of the unit.
+The site of the works stays on the subject.
+The inspector checks the holder in on the staff list.
+
 [[PRM-063]]
 *PRM-063.* Each inspection MUST state its origin from the scheme `inspection-origins`.
 The origins are `permit-stage`, `complaint`, `proactive-program`, `referral` and `unrequested`.
-An inspection with the origin `complaint` or `referral` MUST name its case, under PRM-094.
+An inspection with the origin `complaint` or `referral` MUST name its case under PRM-094, unless an issue handed it off.
 An inspection that nobody asked for MUST still enter the record, with the origin `unrequested`.
 Every other inspection MUST record who asked for it and when.
+
+An issue of the service requests specification can hand off a complaint with the kind `inspection` of SRQ-038.
+The inspection then MUST name its permit, and the public id of the issue in `issuePublicId`.
+It MUST NOT name the reporter, under SRQ-077.
 
 A set of inspections that leaves out a third of them answers no question.
 
@@ -72,6 +82,9 @@ A set of inspections that leaves out a third of them answers no question.
 [[PRM-064]]
 *PRM-064.* Each inspection MUST state its performer from the scheme `inspection-performers`: `body-staff`, `registered-agency` or `professional`.
 It MUST name its inspector by an opaque id under OBS-092, never by a name.
+The id MUST be a code of lower-case letters and digits, such as `inspecteur-0107`.
+Only dots, hyphens and underscores separate its parts.
+
 An inspection whose performer is not the body MUST carry the SHA-256 digest of the attestation that the performer gave.
 It MUST state its mode from the scheme `inspection-modes`: `on-site`, `remote` or `document-review`.
 Where a profile asks for a notice to the holder before a visit, the inspection MUST record its instant.
@@ -150,5 +163,6 @@ Each inspection MUST emit the events of PRM-111 when someone requests, books, ch
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.2.0 |Unreleased |Accepts an inspection that a service request handed off, sets the form of the inspector id, and tests a full booking of a field inspection.
 |0.1.0 |2026-12-11 |First version.
 |===

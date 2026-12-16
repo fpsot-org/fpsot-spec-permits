@@ -7,7 +7,7 @@
 # from a jurisdiction profile (REG-015, PRM-012). The formats of the parcel identifiers were not read
 # at their issuers, so formatVerified is false and no format is given (REG-051, PRM-044).
 code: permits
-version: 0.1.0
+version: 0.2.0
 title: {en: Permits pack, fr: Module des permis}
 schema: model/permits.yaml
 assetKinds:
@@ -138,16 +138,12 @@ filingTypes:
     mayEnd: [entitlement]
     retroactive: false
   - code: works-started
-    category: change
+    category: holder-declaration
     title: {en: Declaration that the works started, fr: Déclaration de début des travaux}
-    mayOpen: [entitlement]
-    mayEnd: [entitlement]
     retroactive: true
   - code: works-completed
-    category: change
+    category: holder-declaration
     title: {en: Declaration that the works are complete, fr: Déclaration d’achèvement des travaux}
-    mayOpen: [entitlement]
-    mayEnd: [entitlement]
     retroactive: true
   - code: close-out
     category: change
@@ -191,8 +187,6 @@ entitlementClasses:
       - {from: issued, to: issued, filingType: renew}
       - {from: expired, to: issued, filingType: renew}
       - {from: issued, to: issued, filingType: transfer}
-      - {from: issued, to: issued, filingType: works-started}
-      - {from: issued, to: issued, filingType: works-completed}
       - {from: issued, to: suspended, filingType: suspend}
       - {from: suspended, to: issued, filingType: reinstate}
       - {from: issued, to: revoked, filingType: revoke}

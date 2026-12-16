@@ -128,14 +128,14 @@ Elle NE DOIT PAS définir le sien.
 [cols="2,3",options="header"]
 |===
 |Élément |Responsable et règles
-|Instants, dates, durées, intervalles, identifiants, argent et géométrie |Types de données : DAT-010, DAT-014, DAT-023, DAT-043, DAT-050 à DAT-055, DAT-060 à DAT-066, DAT-080 à DAT-082
+|Instants, dates, durées, intervalles, identifiants, argent, géométrie et définitions communes des modèles |Types de données : DAT-010, DAT-014, DAT-023, DAT-043, DAT-050 à DAT-055, DAT-060 à DAT-066, DAT-080 à DAT-082, DAT-090 à DAT-098
 |Parties, identifiants attribués, historique et extensions |Modèles de données : DMO-021 à DMO-023, DMO-040, DMO-043, DMO-044, DMO-046, DMO-050 à DMO-057
-|Droits, déclarations, biens, identifiants, charges, mécanique du cycle de vie, visibilité, extraits, conservation et modules de domaine |Registre : REG-016, REG-021 à REG-031, REG-045, REG-046, REG-050 à REG-052, REG-055, REG-057 à REG-059, REG-061, REG-070 à REG-077, REG-080 à REG-084, REG-090 à REG-094, REG-100 à REG-106
+|Droits, déclarations, biens, identifiants, charges, mécanique du cycle de vie, visibilité, extraits, conservation et modules de domaine |Registre : REG-016, REG-021 à REG-031, REG-035, REG-045, REG-046, REG-050 à REG-052, REG-055, REG-057 à REG-059, REG-061, REG-070 à REG-077, REG-080 à REG-084, REG-090 à REG-094, REG-100 à REG-106
 |États de dossier, demandes de renseignements, décomptes, calendriers, pièces jointes, représentation, projection d’état et notifications |Demandes : APP-030 à APP-032, APP-037, APP-050 à APP-057, APP-060 à APP-066, APP-070 à APP-074, APP-080 à APP-088, APP-101
 |Affaires, décomptes, préavis, pièces, tâches de consultation et liens |Affaires : CAS-020, CAS-024, CAS-030, CAS-037, CAS-038, CAS-060 à CAS-067, CAS-070 à CAS-076, CAS-083, CAS-100 à CAS-102
 |Barèmes de frais, devis, demandes de paiement, remboursements et remises |Frais : FEE-020 à FEE-030, FEE-040, FEE-045, FEE-060 à FEE-066
 |Points de service, ressources, types de service et rendez-vous |Rendez-vous : APT-020 à APT-023, APT-035 à APT-038, APT-041, APT-095
-|Enregistrements de décision, sources juridiques, paramètres, motifs et avis |Décisions : DEC-024, DEC-031, DEC-037, DEC-040 à DEC-046, DEC-050 à DEC-057
+|Enregistrements de décision, sources juridiques, paramètres, motifs et avis |Décisions : DEC-024, DEC-031, DEC-037, DEC-040 à DEC-046, DEC-049, DEC-050 à DEC-057
 |Problèmes signalés, transmissions, vie privée de l’auteur et données ouvertes |Requêtes de service : SRQ-038, SRQ-057, SRQ-073, SRQ-077, SRQ-081, SRQ-084
 |Schémas de concepts, correspondances et leurs fichiers |Vocabulaires : VOC-001 à VOC-008, VOC-010, VOC-011, VOC-030 à VOC-037, VOC-041, VOC-042, VOC-050 à VOC-053
 |Interfaces, idempotence, erreurs et événements |API REST : API-019, API-049, API-060, API-092, API-093, API-100 à API-104
@@ -149,13 +149,19 @@ Elle NE DOIT PAS définir le sien.
 Le modèle de `model/permits.yaml` importe des copies inchangées de huit modèles.
 Ce sont les modèles des types de données, de la partie, des décisions et des demandes.
 Les autres sont les modèles du registre, des frais, des rendez-vous et des affaires.
-Treize noms figurent dans deux ou plus d’entre eux avec des définitions différentes et le même sens.
-Ce sont `Any`, `LegalSource`, `Profile`, `ProfileDefaults`, `ProfileSource`, `Verification`, `JurisdictionCode`, `VisibilityClass`, `OpaqueId`, `SemanticVersion`, `Sha256Digest`, `MonthDay` et `LanguageTag`.
+Les définitions communes des modèles se trouvent dans le modèle des types de données, selon DAT-090 à DAT-098.
+Elles comprennent `SemanticVersion`, `JurisdictionCode`, `OpaqueId`, `Verification`, `ProfileSource` et `LegalSource`, que le modèle des permis emploie.
 
-Le modèle des permis NE DOIT PAS donner l’un des treize comme portée d’un attribut.
+Le modèle des permis NE DOIT PAS définir un nom qu’un modèle importé définit.
+Il NE DOIT PAS définir un `Profile` ou un `ProfileDefaults` sans préfixe, ni donner l’un d’eux comme portée d’un attribut.
 Il NE DOIT PAS définir `Condition`, `Deadline` ni `Notice`, que les modèles du registre et des décisions tiennent.
 Il nomme ses propres classes avec un préfixe, comme `PermitProfile`, `PermitType` et `PermitCondition`.
-La vérification d’`examples/check-examples.py` énumère les treize et refuse tout autre nom défini deux fois.
+
+Chaque modèle importé donnait autrefois à son profil l’un des deux noms sans préfixe.
+Chacun porte maintenant le préfixe de sa spécification.
+Les deux noms restent dans la vérification d’`examples/check-examples.py` comme vérification de non-régression.
+La vérification refuse aussi un nom du modèle des permis qu’un import définit.
+Elle refuse tout nom défini deux fois avec un contenu différent.
 
 == Versions et essais de conformité
 
@@ -197,6 +203,7 @@ Cette spécification s’appuie sur d’autres spécifications de la {abbr-fpsot
 
 * La spécification sur le registre fixe le droit selon REG-057 et la déclaration selon REG-021.
 Elle fixe le cycle de vie selon REG-045.
+Elle fixe la déclaration du titulaire selon REG-035.
 Elle fixe le bien selon REG-050, la charge selon REG-059, l’extrait selon REG-084 et le module de domaine selon REG-100.
 * La spécification sur les demandes fixe les états de dossier selon APP-030 et les demandes de renseignements selon APP-050.
 Elle fixe les décomptes selon APP-054.
@@ -208,7 +215,10 @@ Elle fixe le préavis selon CAS-066.
 Elle fixe l’état de celle-ci selon FEE-045.
 * La spécification sur les rendez-vous fixe le rendez-vous selon APT-035 et sa clé selon APT-038.
 * La spécification sur les décisions fixe le résultat selon DEC-024, la source juridique selon DEC-031 et l’enregistrement selon DEC-040.
+Elle fixe la marque de décision réputée selon DEC-049.
 * La spécification sur les requêtes de service fixe la transmission selon SRQ-038 et la déclaration d’exportation selon SRQ-084.
+* La spécification sur les intégrations fait correspondre une exportation à un jeu de données ouvertes selon INT-092.
+Elle fait correspondre la fréquence de rafraîchissement aux codes d’un portail selon INT-096.
 * La spécification sur les vocabulaires fixe les schémas de concepts selon VOC-001 à VOC-005.
 Elle fixe leurs correspondances selon VOC-041 et VOC-042.
 * La spécification sur les API REST fixe l’idempotence selon API-060, et les événements selon API-100 à API-104.
@@ -216,11 +226,11 @@ Elle fixe leurs correspondances selon VOC-041 et VOC-042.
 
 Cette version cite ces versions des autres spécifications.
 
-* Registre v0.1.0, demandes v0.2.0, affaires v0.1.0 et frais v0.1.0.
-* Rendez-vous v0.1.0 et requêtes de service v0.1.0.
-* Décisions v0.2.0, types de données v0.1.2 et modèles de données v0.1.1.
-Le modèle importe la copie v0.1.1 des demandes que les modèles des affaires et des rendez-vous importent.
-Chaque chemin résout alors vers le même contenu.
+* Registre v0.2.0, demandes v0.3.0, affaires v0.2.0 et frais v0.2.0.
+* Rendez-vous v0.2.0 et requêtes de service v0.2.0.
+* Décisions v0.3.0, types de données v0.2.0 et modèles de données v0.1.2.
+Le modèle importe leurs modèles, et chaque chemin résout vers le même contenu.
+* Intégrations v0.1.0.
 * Vocabulaires v0.1.0, API REST v0.2.0, identité v0.1.0 et observabilité v0.1.1.
 * Enregistrements signés v0.1.1 et essais v0.1.1.
 * Accessibilité v0.1.1 et internationalisation v0.1.3.
@@ -283,5 +293,6 @@ Le modèle suit link:https://linkml.io/linkml/[LinkML], et les événements suiv
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
+|0.2.0 |Non publiée |Prend les définitions communes dans le modèle des types de données, et cite les nouvelles versions des modèles importés.
 |0.1.0 |2026-12-11 |Première version.
 |===

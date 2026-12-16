@@ -36,10 +36,12 @@ The deficiency MUST name that case.
 [[PRM-072]]
 *PRM-072.* A stage MUST NOT pass while a prerequisite stage has not passed and no decision record waived it.
 A `StageOverride` is the only exception.
+
 An override MUST name the inspection, the stage and the prerequisite.
 It MUST name an actor with the role `supervisor`, a reason code and the instant.
 The service MUST emit the event `org.fpsot.permits.inspection.overridden` for each one.
 An inspector MUST NOT override alone.
+The actor of an override MUST NOT be the inspector of the inspection that it lets pass.
 
 An investigation in Toronto found framing passed before the foundation, with no reason on record.
 The override keeps the exception and names who took it.
@@ -65,11 +67,14 @@ It MUST name the inspection or the decision record behind a passed or waived sta
 
 It MUST anchor its expected dates on the work period that the holder declared.
 It MUST NOT anchor them on the issue date plus a fixed offset.
+When the holder declared no work period, the plan MUST give no expected date.
+No stage then becomes overdue.
+The flags `not-started` and `stalled` of PRM-076 still apply.
 A plan derived after an amendment MUST name the plan that it replaces and carry the new revision, under PRM-035.
 
 [[PRM-075]]
 *PRM-075.* The plan MUST give the count of required stages that are outstanding.
-It MUST give the next expected event and the date by which the body expects it.
+It MUST give the next expected event and, under PRM-074, the date by which the body expects it.
 The inspection progress of PRM-030 MUST come from the plan: `not-started`, `in-progress`, `complete` or `not-applicable`.
 The plan and the list of overdue stages MUST be core output of the service.
 The staff MUST get them with no configuration.
@@ -122,5 +127,6 @@ A flag that a person must raise is never raised, so this one comes from the reco
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.2.0 |Unreleased |Keeps the inspector out of their own override, and says what a plan gives when the holder declared no work period.
 |0.1.0 |2026-12-11 |First version.
 |===

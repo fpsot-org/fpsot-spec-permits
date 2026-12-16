@@ -20,13 +20,20 @@ It holds only the fields of the class `public` under REG-070.
 An `ExportDeclaration` of `model/permits.yaml` MUST describe it, under the pattern of SRQ-084.
 
 The declaration MUST give the license and the refresh.
-It MUST give the instant that the rows reflect and the last filing reflected, under REG-084.
+The refresh MUST be an ISO 8601 duration, or a code when no period applies.
+Those codes are `as-needed`, `irregular` and `not-planned`.
+
+The declaration MUST give the instant that the rows reflect and the last filing reflected, under REG-084.
 It MUST give the grain of the rows and the point sources that rows may carry.
 It MUST give the generalization method and the grouping threshold.
 It MUST give the name publicity and how it publishes inspection outcomes.
 The grain MUST be one row per permit and subject, or one row per permit, subject and filing.
 
 An export frozen at the issue of each permit MUST say so through its `asOf` and its last filing.
+
+The {abbr-fpsot-first} integrations specification shows how to publish a public export as an open dataset.
+INT-092 and INT-096 set that mapping, with the crosswalk of the refresh values, on its link:https://fpsot.org/integrations/open-data/[open data page].
+That page is informative here, and adds no duty to this rule.
 
 == The rows
 
@@ -137,5 +144,6 @@ This release names no field mapping for such a feed.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.2.0 |Unreleased |Accepts the refresh codes `as-needed`, `irregular` and `not-planned`, and points at the open data page of the integrations specification.
 |0.1.0 |2026-12-11 |First version.
 |===

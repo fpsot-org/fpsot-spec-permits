@@ -83,8 +83,14 @@ Il en va de même pour une suspension, un rétablissement, une révocation, une 
 Un renouvellement, une prolongation, un rétablissement, une modification ou un transfert NE DOIT PAS créer un nouveau numéro de permis.
 Il NE DOIT PAS non plus créer un nouveau droit.
 
-Les déclarations de début et d’achèvement des travaux du titulaire DOIVENT aussi être des déclarations du registre.
-Leur instant d’effet DOIT être la date que le titulaire déclare.
+Les déclarations de début et d’achèvement des travaux DOIVENT être des déclarations du titulaire du catalogue, selon REG-035.
+Chacune DOIT nommer le permis dans `declaredFor`, et NE DOIT PAS ouvrir, fermer ni réénoncer de ligne.
+Leur instant d’effet DOIT être l’instant que le titulaire déclare, que le catalogue permet avant le dépôt.
+
+Une règle d’inactivité `automatic` de PRM-033 peut donner `lapsed` avant que le titulaire déclare le début des travaux.
+Une déclaration de début des travaux reçue après NE DOIT PAS mettre fin à cet état.
+Un instant antérieur qu’elle déclare ne change rien.
+Seule une inspection, ou une déclaration reçue dans la période, montre un début à temps.
 
 New York distingue un renouvellement par un « motif de dépôt » sur une nouvelle ligne.
 Chicago le distingue par un type de permis.
@@ -133,6 +139,8 @@ Chacune DOIT avoir un `PermitAdverseAct` qui donne le motif du schéma `permit-r
 Quand un profil exige un préavis avant l’acte, l’affaire DOIT consigner un `NoticeOfIntent` selon CAS-066.
 L’organisme DOIT l’envoyer avant la décision.
 Une décision prise avant son préavis est non conforme.
+
+L’enregistrement de décision DOIT être défavorable selon CAS-066 : `decided`, avec une issue qui n’accorde rien au titulaire.
 
 Une inspection non réussie, une condition manquée ou une échéance manquée NE DOIT PAS suspendre un permis par elle-même.
 Elle NE DOIT PAS non plus le révoquer.
@@ -216,5 +224,6 @@ Un permis que personne ne ferme cache les deux.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
+|0.2.0 |Non publiée |Fait des déclarations de travaux des déclarations du titulaire du registre, empêche un début antidaté de mettre fin à l’état `lapsed`, et exige une décision défavorable derrière chaque acte défavorable.
 |0.1.0 |2026-12-11 |Première version.
 |===
